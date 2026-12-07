@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "De tabel toont de gebruikte vaste puntenschaal, geen kiesbare landschaal. A (4,0) met vier studiepunten en B (3,0) met twee: (4×4 + 3×2)/6 = 3,6667, getoond als 3,67. Ongebruikte punten op nul. Herkansingen, pass/fail en gewichten verschillen per instelling. Geen officiële cijferlijst of toelatingsconversie.",
   "calc.gpa.explain.points": "Cijferpunten",
   "field.annualGrossSalary": "Jaarlijks brutosalaris",
-  "result.enteredAmount": "Ingevoerd bedrag"
+  "result.enteredAmount": "Ingevoerd bedrag",
+  "consent.saveFailed": "Je keuze kon niet worden opgeslagen. Sta cookies voor deze website toe en probeer het opnieuw."
 }

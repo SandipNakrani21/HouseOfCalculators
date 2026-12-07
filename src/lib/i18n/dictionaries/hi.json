@@ -368,5 +368,6 @@
   "calc.sip.stepUpHint": "हर साल किस्त इतने प्रतिशत बढ़ाएं।",
   "country.ru": "रूस",
   "country.cn": "चीन",
-  "levy.housingFund": "आवास निधि"
+  "levy.housingFund": "आवास निधि",
+  "consent.saveFailed": "आपकी पसंद सेव नहीं हो सकी। इस साइट को कुकीज़ सेव करने दें, फिर दोबारा कोशिश करें।"
 }

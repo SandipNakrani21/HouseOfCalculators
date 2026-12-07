@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "Tabella fissa effettiva, non scala nazionale selezionabile. A (4,0) con quattro crediti e B (3,0) con due: (4×4 + 3×2)/6 = 3,6667, visualizzato 3,67. Crediti inutilizzati a zero. Ripetizioni, idoneità e pesi dipendono dall’istituto. Non è certificato ufficiale o conversione per ammissione.",
   "calc.gpa.explain.points": "Punti del voto",
   "field.annualGrossSalary": "Stipendio lordo annuo",
-  "result.enteredAmount": "Importo inserito"
+  "result.enteredAmount": "Importo inserito",
+  "consent.saveFailed": "Impossibile salvare la scelta. Consenti i cookie per questo sito e riprova."
 }

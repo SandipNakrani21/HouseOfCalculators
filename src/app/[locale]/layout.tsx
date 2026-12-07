@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { Analytics } from "@/components/consent/Analytics";
 import { AdsterraSitewide } from "@/components/consent/Adsterra";
-import { AnalyticsConsent } from "@/components/consent/ConsentBanner";
+import { AnalyticsConsent, FirstVisitConsent } from "@/components/consent/ConsentBanner";
 import { ConsentScript } from "@/components/consent/ConsentScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -160,6 +160,7 @@ export default async function LocaleLayout({
               <AdsterraSitewide paths={adPaths} />
             </main>
             <SiteFooter ready={ready} popular={popular} />
+            <FirstVisitConsent />
             <WelcomeDialog ready={ready} />
             <RevealObserver />
             <Interactions />

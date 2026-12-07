@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "Tabla fija real, no escala nacional seleccionable. A (4,0) con cuatro créditos y B (3,0) con dos: (4×4 + 3×2)/6 = 3,6667, mostrado 3,67. Créditos sin usar a cero. Repeticiones, aprobado/suspenso y ponderación dependen del centro. No es expediente oficial ni conversión de admisión.",
   "calc.gpa.explain.points": "Puntos de calificación",
   "field.annualGrossSalary": "Salario bruto anual",
-  "result.enteredAmount": "Importe introducido"
+  "result.enteredAmount": "Importe introducido",
+  "consent.saveFailed": "No se pudo guardar tu elección. Permite que este sitio guarde cookies y vuelve a intentarlo."
 }

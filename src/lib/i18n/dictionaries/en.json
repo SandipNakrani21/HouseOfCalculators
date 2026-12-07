@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "The table shows the actual fixed grade-point mapping used here, not a selectable national scale. Example: A (4.0) with four credits and B (3.0) with two credits gives (4×4 + 3×2) / 6 = 3.6667, displayed as 3.67. Set unused course credits to zero. Institutions differ on credits, repeats, pass/fail and honours weighting; apply their policy separately. This result is not an official transcript or admissions conversion.",
   "calc.gpa.explain.points": "Grade points",
   "field.annualGrossSalary": "Annual gross salary",
-  "result.enteredAmount": "Entered amount"
+  "result.enteredAmount": "Entered amount",
+  "consent.saveFailed": "Your choice could not be saved. Please allow this site to save cookies, then try again."
 }

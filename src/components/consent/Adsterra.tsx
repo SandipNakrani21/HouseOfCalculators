@@ -7,8 +7,10 @@ import copy from "@/config/adsterra-copy.json";
 import { useLocale } from "@/lib/locale-context";
 
 function readChoice() {
-  const raw = document.cookie.split("; ").find(c => c.startsWith(`${ADSTERRA_COOKIE}=`))?.slice(ADSTERRA_COOKIE.length + 1);
-  return parseAdsterraChoice(raw);
+  try {
+    const raw = document.cookie.split("; ").find(c => c.startsWith(`${ADSTERRA_COOKIE}=`))?.slice(ADSTERRA_COOKIE.length + 1);
+    return parseAdsterraChoice(raw);
+  } catch { return null; }
 }
 
 function stopFrame(frame: HTMLIFrameElement | null) {
@@ -18,10 +20,11 @@ function stopFrame(frame: HTMLIFrameElement | null) {
 }
 
 /** Shared by the inline permission prompt and the persistent privacy controls. */
-export function AdsterraChoices({ expanded = false }: { expanded?: boolean }) {
+export function AdsterraChoices({ expanded = false, onChoiceSaved }: { expanded?: boolean; onChoiceSaved?: () => void }) {
   const { language, t } = useLocale();
   const c = copy[language.code as keyof typeof copy] ?? copy.en;
   const [choice, setChoice] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const refresh = () => setChoice(readChoice());
     refresh();
@@ -29,18 +32,24 @@ export function AdsterraChoices({ expanded = false }: { expanded?: boolean }) {
     return () => window.removeEventListener("hoc:adsterra", refresh);
   }, []);
   if (!ADSTERRA_ENABLED) return null;
-  const choose = (next: string) => {
-    document.cookie = `${ADSTERRA_COOKIE}=${encodeURIComponent(JSON.stringify({ vendor: "adsterra-v1", choice: next, at: Date.now() }))}; path=/; max-age=${ADSTERRA_LIFETIME / 1000}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
+  const choose = (next: "granted" | "denied") => {
+    try {
+      document.cookie = `${ADSTERRA_COOKIE}=${encodeURIComponent(JSON.stringify({ vendor: "adsterra-v1", choice: next, at: Date.now() }))}; path=/; max-age=${ADSTERRA_LIFETIME / 1000}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
+    } catch { /* Report the failure below; never treat it as a saved grant. */ }
     // Cookie failure must fail closed.
     window.dispatchEvent(new Event("hoc:adsterra"));
+    const saved = readChoice() === next;
+    setFailed(!saved);
+    if (saved) onChoiceSaved?.();
   };
   return <details open={expanded || undefined} className="mb-4 text-sm text-muted">
     <summary className="cursor-pointer underline">{c[1]}</summary>
     <p className="my-3 max-w-4xl">{c[4]} <a className="underline" href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra: {t("legal.privacy.title")}</a></p>
     <div className="flex flex-wrap gap-3">
-      <button className="btn btn-outline btn-md" aria-pressed={choice === "denied"} onClick={() => choose("denied")}>{c[3]}</button>
-      <button className="btn btn-outline btn-md" aria-pressed={choice === "granted"} onClick={() => choose("granted")}>{c[2]}</button>
+      <button type="button" className="btn btn-outline btn-md" aria-pressed={choice === "denied"} onClick={() => choose("denied")}>{c[3]}</button>
+      <button type="button" className="btn btn-outline btn-md" aria-pressed={choice === "granted"} onClick={() => choose("granted")}>{c[2]}</button>
     </div>
+    {failed ? <p role="alert" className="mt-3">{t("consent.saveFailed")}</p> : null}
   </details>;
 }
 

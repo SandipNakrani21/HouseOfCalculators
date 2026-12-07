@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "表格显示实际固定成绩映射，并非可选国家尺度。A（4.0）四学分与B（3.0）两学分：(4×4＋3×2)/6＝3.6667，显示3.67。未用课程设为0学分。重修、通过/不通过、荣誉加权按院校规则另行处理，不是正式成绩单或招生换算。",
   "calc.gpa.explain.points": "成绩点数",
   "field.annualGrossSalary": "税前年薪",
-  "result.enteredAmount": "输入金额"
+  "result.enteredAmount": "输入金额",
+  "consent.saveFailed": "无法保存您的选择。请允许此网站保存 Cookie，然后重试。"
 }

@@ -366,5 +366,6 @@
   "calc.sip.stepUpHint": "દર વર્ષે હપ્તો આટલા ટકા વધારો.",
   "country.ru": "રશિયા",
   "country.cn": "ચીન",
-  "levy.housingFund": "આવાસ ભંડોળ"
+  "levy.housingFund": "આવાસ ભંડોળ",
+  "consent.saveFailed": "તમારી પસંદગી સાચવી શકાઈ નથી. આ સાઇટને cookies સાચવવાની મંજૂરી આપો અને ફરી પ્રયાસ કરો."
 }

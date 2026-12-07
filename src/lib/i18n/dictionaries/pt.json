@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "Tabela fixa realmente usada, não escala nacional selecionável. A (4,0) com quatro créditos e B (3,0) com dois: (4×4 + 3×2)/6 = 3,6667, exibido 3,67. Créditos não usados em zero. Repetição, aprovado/reprovado e pesos variam por instituição. Não é histórico oficial ou conversão de admissão.",
   "calc.gpa.explain.points": "Pontos da nota",
   "field.annualGrossSalary": "Salário bruto anual",
-  "result.enteredAmount": "Valor informado"
+  "result.enteredAmount": "Valor informado",
+  "consent.saveFailed": "Não foi possível guardar a sua escolha. Permita cookies neste site e tente novamente."
 }

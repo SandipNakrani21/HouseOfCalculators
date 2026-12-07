@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "Tablo gerçek sabit not eşlemesidir, seçilebilir ülke ölçeği değil. Dört kredili A (4,0) ve iki kredili B (3,0): (4×4 + 3×2)/6 = 3,6667, gösterim 3,67. Kullanılmayan krediler sıfır. Tekrar, geçti/kaldı ve ağırlık kurumca değişir. Resmî transkript veya kabul dönüşümü değildir.",
   "calc.gpa.explain.points": "Not puanı",
   "field.annualGrossSalary": "Yıllık brüt maaş",
-  "result.enteredAmount": "Girilen tutar"
+  "result.enteredAmount": "Girilen tutar",
+  "consent.saveFailed": "Seçiminiz kaydedilemedi. Bu sitenin çerez kaydetmesine izin verip tekrar deneyin."
 }

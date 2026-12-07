@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "Die Tabelle zeigt die tatsächlich feste Notenskala, keine wählbare Länderskala. A (4,0) mit vier Credits und B (3,0) mit zwei: (4×4 + 3×2)/6 = 3,6667, angezeigt 3,67. Unbenutzte Kurse auf null Credits. Wiederholungen, bestanden/nicht bestanden und Zusatzgewichtung hängen von der Hochschule ab. Kein offizielles Zeugnis oder Zulassungsäquivalent.",
   "calc.gpa.explain.points": "Notenpunkte",
   "field.annualGrossSalary": "Jährliches Bruttogehalt",
-  "result.enteredAmount": "Eingegebener Betrag"
+  "result.enteredAmount": "Eingegebener Betrag",
+  "consent.saveFailed": "Ihre Auswahl konnte nicht gespeichert werden. Bitte erlauben Sie Cookies für diese Website und versuchen Sie es erneut."
 }

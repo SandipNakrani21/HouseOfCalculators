@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "Le tableau donne la correspondance fixe réellement utilisée, pas une échelle nationale sélectionnable. A (4,0), quatre crédits, et B (3,0), deux crédits : (4×4 + 3×2)/6 = 3,6667, affiché 3,67. Crédits inutilisés à zéro. Répétitions, validation sans note et pondérations dépendent de l’établissement. Ni relevé officiel ni conversion d’admission.",
   "calc.gpa.explain.points": "Points de note",
   "field.annualGrossSalary": "Salaire brut annuel",
-  "result.enteredAmount": "Montant saisi"
+  "result.enteredAmount": "Montant saisi",
+  "consent.saveFailed": "Votre choix n’a pas pu être enregistré. Autorisez les cookies pour ce site, puis réessayez."
 }

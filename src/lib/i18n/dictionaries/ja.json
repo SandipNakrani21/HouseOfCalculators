@@ -2620,5 +2620,6 @@
   "calc.gpa.explain.context": "表は実際に使用する固定の点数対応で、国別に選べる尺度ではありません。A（4.0）4単位、B（3.0）2単位なら(4×4＋3×2)/6＝3.6667、表示3.67。未使用科目は0単位。再履修、合否科目、加重点は学校の規則を別途適用してください。正式な成績証明や入学換算ではありません。",
   "calc.gpa.explain.points": "成績点",
   "field.annualGrossSalary": "年間の額面給与",
-  "result.enteredAmount": "入力金額"
+  "result.enteredAmount": "入力金額",
+  "consent.saveFailed": "選択を保存できませんでした。このサイトの Cookie 保存を許可してから、もう一度お試しください。"
 }
