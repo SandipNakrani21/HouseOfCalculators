@@ -1,9 +1,8 @@
 import { ANALYTICS_ON, GA_SESSION_COOKIE } from "@/config/analytics";
-import { ADSTERRA_ENABLED } from "@/config/adsterra";
 import { CONSENT_COOKIE, COUNTRY_COOKIE, LOCALE_COOKIE } from "@/lib/preferences";
 
 /**
- * The five pages an advertising-supported site needs, built the same way as
+ * The five supporting pages, built the same way as
  * the guides: structure here, prose in the dictionary. Legal text is exactly
  * the kind of content that rots when it is pasted into a component, so it is
  * keyed and listed like everything else.
@@ -95,7 +94,6 @@ export function legalParams(): Record<string, string> {
 }
 
 const GOOGLE_PRIVACY = "https://business.safety.google/privacy/";
-const ADSTERRA_PRIVACY = "https://adsterra.com/privacy-policy/";
 const ALL_ABOUT_COOKIES = "https://www.allaboutcookies.org";
 const GA_OPTOUT = "https://tools.google.com/dlpage/gaoptout";
 
@@ -112,15 +110,16 @@ const privacy: LegalPage = {
   titleKey: "legal.privacy.title",
   descKey: "legal.privacy.desc",
   introKey: "legal.privacy.intro",
-  updated: "2026-11-23",
+  updated: "2026-12-07",
   sections: [
     {
       titleKey: "legal.privacy.summary.title",
-      body: ["legal.privacy.summary.1"],
+      body: [],
       bullets: [
         "legal.privacy.summary.b1",
-        "legal.privacy.summary.b2",
-        "legal.privacy.summary.b3",
+        "legal.cookies.own.b1",
+        "legal.cookies.own.b2",
+        ...(ANALYTICS_ON ? ["legal.cookies.analytics.1"] : []),
       ],
     },
     {
@@ -135,14 +134,8 @@ const privacy: LegalPage = {
         "legal.privacy.notCollected.b1",
         "legal.privacy.notCollected.b2",
         "legal.privacy.notCollected.b3",
-        "legal.privacy.notCollected.b4",
       ],
     },
-    ...(ADSTERRA_ENABLED ? [{
-      titleKey: "legal.privacy.ads.title",
-      body: ["legal.privacy.ads.1"],
-      links: [{ labelKey: "legal.link.adsterra", href: ADSTERRA_PRIVACY }],
-    }] : []),
     ...whenAnalytics({
       titleKey: "legal.privacy.analytics.title",
       body: ["legal.privacy.analytics.1", "legal.privacy.analytics.2", "legal.privacy.analytics.3"],
@@ -157,10 +150,9 @@ const privacy: LegalPage = {
     },
     {
       titleKey: "legal.privacy.rights.title",
-      body: ["legal.privacy.rights.1", "legal.privacy.rights.2"],
+      body: ["legal.privacy.rights.1"],
       bullets: [
         "legal.privacy.rights.b1",
-        "legal.privacy.rights.b2",
         "legal.privacy.rights.b3",
       ],
     },
@@ -185,28 +177,23 @@ const cookies: LegalPage = {
   titleKey: "legal.cookies.title",
   descKey: "legal.cookies.desc",
   introKey: "legal.cookies.intro",
-  updated: "2026-10-19",
+  updated: "2026-12-07",
   sections: [
     {
       titleKey: "legal.cookies.own.title",
-      body: ["legal.cookies.own.1"],
-      bullets: ["legal.cookies.own.b1", "legal.cookies.own.b2"],
+      body: [ANALYTICS_ON ? "legal.cookies.noTracking.withAnalytics" : "legal.cookies.noTracking.1"],
+      bullets: ["legal.cookies.own.b1", "legal.cookies.own.b2", ...(ANALYTICS_ON ? ["legal.cookies.own.b3"] : [])],
     },
-    ...(ADSTERRA_ENABLED ? [{
-      titleKey: "legal.cookies.third.title",
-      body: ["legal.cookies.third.1"],
-      links: [{ labelKey: "legal.link.adsterra", href: ADSTERRA_PRIVACY }],
-    }] : []),
     ...whenAnalytics({
       titleKey: "legal.cookies.analytics.title",
       body: ["legal.cookies.analytics.1"],
       bullets: ["legal.cookies.analytics.b1", "legal.cookies.analytics.b2"],
       links: [{ labelKey: "legal.link.gaOptout", href: GA_OPTOUT }],
     }),
-    ...(!ADSTERRA_ENABLED ? [{
+    {
       titleKey: "legal.cookies.noTracking.title",
       body: [ANALYTICS_ON ? "legal.cookies.noTracking.withAnalytics" : "legal.cookies.noTracking.1"],
-    }] : []),
+    },
     {
       titleKey: "legal.cookies.control.title",
       body: ["legal.cookies.control.1"],

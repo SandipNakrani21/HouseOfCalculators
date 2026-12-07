@@ -22,7 +22,6 @@ import type { Visual } from "@/lib/visuals";
  *   How it works / formula → FAQ → guides → other countries → related grid →
  *   call to action
  *
- * with one shared ad after the page content in the locale layout.
  * New tool-like pages should use this rather than laying out their
  * own, so they all read as one product.
  */

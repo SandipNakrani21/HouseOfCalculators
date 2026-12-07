@@ -7,7 +7,6 @@ const { createRoot } = require('react-dom/client');
 require('./load-typescript.cjs');
 
 process.env.NEXT_PUBLIC_GA_ID = 'G-LB0LPMFZXJ';
-process.env.NEXT_PUBLIC_ADSTERRA_ENABLED = 'true';
 global.IS_REACT_ACT_ENVIRONMENT = true;
 const originalLoad = Module._load;
 Module._load = function (name, ...args) {
@@ -55,7 +54,8 @@ async function scenario(run, url = 'https://example.test/en-us?private=input#sec
     assert.equal(document.getElementById('ga-loader'), null);
     assert.equal(document.querySelector('[role="dialog"]'), null);
     await click('consent.manage');
-    assert.ok(document.querySelector('[role="dialog"] details'));
+    assert.ok(document.querySelector('[role="dialog"]'));
+    assert.equal(document.querySelector('iframe'), null, 'Privacy controls contain no advertising frame');
     assert.equal(events().length, 0);
     await click('consent.acceptWithStats');
     assert.ok(document.getElementById('ga-loader'));
@@ -86,7 +86,6 @@ async function scenario(run, url = 'https://example.test/en-us?private=input#sec
     await click('consent.acceptWithStats');
     assert.equal(document.querySelector('[role="dialog"]'), null);
     assert.equal(events().length, 1, 'Changing to accept sends the current page view');
-    assert.ok(!document.cookie.includes('hoc_adsterra_v1'), 'Analytics acceptance does not grant advertising');
   });
   await scenario(async ({ click, events }) => {
     Object.defineProperty(document, 'cookie', { configurable: true, get: () => '', set: () => {} });
@@ -98,27 +97,6 @@ async function scenario(run, url = 'https://example.test/en-us?private=input#sec
     await click('consent.acceptWithStats');
     assert.equal(document.querySelector('aside'), null, 'Retry after storage recovery dismisses the notice');
     assert.equal(events().length, 1);
-  });
-  await scenario(async ({ click, events }) => {
-    await click('consent.manage');
-    document.querySelector('details').open = true;
-    await click('Allow Adsterra ads');
-    assert.ok(!document.querySelector('[role="dialog"]'), 'Advertising acceptance closes the dialog');
-    assert.equal(require('../src/lib/preferences.ts').readConsent(), null, 'Advertising acceptance does not grant analytics');
-    assert.equal(events().length, 0);
-    await click('consent.manage');
-    document.querySelector('details').open = true;
-    await click('Reject / revoke Adsterra');
-    assert.ok(!document.querySelector('[role="dialog"]'), 'Advertising rejection closes the dialog');
-    assert.equal(events().length, 0);
-    await click('consent.manage');
-    document.querySelector('details').open = true;
-    Object.defineProperty(document, 'cookie', { configurable: true, get: () => '', set: () => {} });
-    await click('Allow Adsterra ads');
-    assert.ok(document.querySelector('[role="dialog"] details [role="alert"]'), 'Advertising storage failures have visible feedback');
-    delete document.cookie;
-    await click('Allow Adsterra ads');
-    assert.ok(!document.querySelector('[role="dialog"]'), 'Advertising storage recovery closes the dialog');
   });
   await scenario(async ({ click, events }) => {
     assert.equal(window.dataLayer.some(row => row[0] === 'config'), false);

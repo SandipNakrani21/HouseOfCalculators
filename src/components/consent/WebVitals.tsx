@@ -25,7 +25,6 @@ const reportMetric: ReportMetric = (metric) => {
     navigation_type: metric.navigationType,
     page_location: `${url.origin}${url.pathname}`,
     page_path: url.pathname,
-    ad_frame_present: document.querySelector('iframe[src="/api/adsterra-native"]') ? 1 : 0,
     non_interaction: true,
   });
 };

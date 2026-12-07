@@ -367,5 +367,10 @@
   "country.ru": "રશિયા",
   "country.cn": "ચીન",
   "levy.housingFund": "આવાસ ભંડોળ",
-  "consent.saveFailed": "તમારી પસંદગી સાચવી શકાઈ નથી. આ સાઇટને cookies સાચવવાની મંજૂરી આપો અને ફરી પ્રયાસ કરો."
+  "consent.saveFailed": "તમારી પસંદગી સાચવી શકાઈ નથી. આ સાઇટને cookies સાચવવાની મંજૂરી આપો અને ફરી પ્રયાસ કરો.",
+  "legal.privacy.desc": "{app} તમારી પસંદગીઓ, હોસ્ટિંગ માહિતી અને વૈકલ્પિક analytics કેવી રીતે સંભાળે છે.",
+  "legal.privacy.analytics.2": "Analytics cookies સ્વીકાર્યા પછી જ Google Analytics લોડ થાય છે. Privacy choicesમાંથી સંમતિ પાછી ખેંચવાથી આગળના events અટકે છે અને ઉપલબ્ધ Google Analytics cookies દૂર થાય છે.",
+  "legal.privacy.analytics.3": "Analyticsના સરનામામાં query parameters કે fragments સમાવાતા નથી. સંમતિથી loading speed, responsiveness અને visual stability માપવામાં આવે છે. Calculator inputs નોંધાતા નથી. Data retention Google Analyticsમાં નક્કી થાય છે.",
+  "legal.privacy.children.1": "આ સામાન્ય માહિતી માટેની સાઇટ છે, ખાસ બાળકો માટેની સેવા નથી. Technical processing અને વૈકલ્પિક analytics આ policyમાં સમજાવ્યાં છે.",
+  "legal.cookies.own.b3": "{consentCookie} — તમારી analytics પસંદગી, સમય અને policy version વધુમાં વધુ 180 દિવસ સાચવે છે. Privacy choicesમાંથી બદલી શકો છો."
 }

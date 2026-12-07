@@ -133,19 +133,16 @@
 /* ======================================================== scroll reveal */
 
 /*
- * `data-reveal="up|down|left|right|zoom|scale|fade"` fades an element in as it
+ * `data-reveal="up|down|left|right|zoom|scale|fade"` moves an element as it
  * enters the viewport; RevealObserver adds `.is-visible`.
  *
- * By default it fades back out when it leaves, so sections fade in and out as
- * you scroll in either direction. `data-reveal-once` keeps it visible after
- * the first time.
- *
- * Hidden states additionally require the observer's `reveal-ready` marker.
- * Disabled JavaScript or failed client initialization leaves content visible.
+ * Text and links stay opaque before and after intersection. Reading content
+ * must not require scrolling, hydration, or an observer callback. The observer
+ * only controls the decorative movement; data-reveal-once keeps its position.
  */
 @media (scripting: enabled) {
 :where(html.reveal-ready) [data-reveal] {
-  opacity: 0;
+  opacity: 1;
   transition:
     opacity var(--reveal-duration) var(--reveal-ease),
     transform var(--reveal-duration) var(--reveal-ease);
@@ -180,7 +177,7 @@
   transform: none;
 }
 :where(html.reveal-ready) [data-reveal="stagger"] > * {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(32px);
   transition:
     opacity var(--reveal-duration) var(--reveal-ease),

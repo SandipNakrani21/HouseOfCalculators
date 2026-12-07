@@ -2,9 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { AdsterraChoices } from "@/components/consent/Adsterra";
 import { Modal } from "@/components/ui/Modal";
-import { ADSTERRA_ENABLED } from "@/config/adsterra";
 import { ANALYTICS_ON } from "@/config/analytics";
 import { clearAnalyticsCookies, publishConsent, useConsentState } from "@/lib/consent-state";
 import { useLocale } from "@/lib/locale-context";
@@ -58,6 +56,9 @@ export function FirstVisitConsent() {
 
 export function AnalyticsConsent() {
   useEffect(() => {
+    // Expire the retired advertising preference; it no longer controls any tag.
+    try { document.cookie = "hoc_adsterra_v1=; path=/; max-age=0; samesite=lax"; }
+    catch { /* Browser storage can be disabled; analytics still fails closed. */ }
     if (!ANALYTICS_ON) return;
     let timer: number | undefined;
     const refresh = () => {
@@ -93,16 +94,15 @@ export function PrivacyChoices({ className = "" }: { className?: string }) {
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const label = t("consent.manage");
-  if (!ANALYTICS_ON && !ADSTERRA_ENABLED) return null;
+  if (!ANALYTICS_ON) return null;
   return <>
     <button type="button" className={className} onClick={() => setOpen(true)}>{label}</button>
     <Modal open={open} onClose={() => setOpen(false)} label={label} title={label} closeLabel={t("common.close")}>
-      <AdsterraChoices onChoiceSaved={() => setOpen(false)} />
-      {ANALYTICS_ON ? <section className="text-sm text-muted">
+      <section className="text-sm text-muted">
         <h3 className="font-semibold text-heading">{t("legal.cookies.analytics.title")}</h3>
         <p className="my-3">{t("legal.cookies.analytics.1")}</p>
         <AnalyticsChoices onChoiceSaved={() => setOpen(false)} />
-      </section> : null}
+      </section>
     </Modal>
   </>;
 }

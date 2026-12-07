@@ -83,9 +83,9 @@ The spec's muted grey (#94A3B8) fails WCAG AA for text on white, so it is
 
 ## 4. Motion
 
-- `data-reveal="up|down|left|right|zoom|fade"` on any element: fades in when it
-  enters the viewport and back out when it leaves. Add `data-reveal-once` to
-  keep it visible after the first time.
+- `data-reveal="up|down|left|right|zoom|fade"` on any element: moves when it
+  enters the viewport. Content stays opaque before and after scrolling. Add
+  `data-reveal-once` to keep the final position after the first entrance.
 - `data-reveal="stagger"` on a list: children cascade in 90ms apart.
 - `data-parallax` + `style={{ "--depth": 0.15 }}`: drifts against the scroll.
 - Above-the-fold content uses `animate-fade-up` (with `--delay`); the page's

@@ -1,6 +1,6 @@
 # Public artwork/font/media responses served directly by Hostinger.
 # No routing rules: preserve Hostinger's generated Node.js configuration.
-# Restricted to assets; never applies to HTML or the Adsterra document.
+# Restricted to assets; never applies to HTML pages.
 <IfModule mod_headers.c>
   <FilesMatch "(?i)[.](svg|png|jpe?g|gif|webp|avif|ico|woff2?|mp4|webm)$">
     Header onsuccess unset X-Content-Type-Options

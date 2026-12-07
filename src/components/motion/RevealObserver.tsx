@@ -8,14 +8,13 @@ import { useEffect } from "react";
  *
  * Pages stay server components: they only add an attribute, and this one
  * observer adds `is-visible` as each element scrolls into view and removes it
- * again when the element leaves, so sections fade in and out in both
- * directions. An element with `data-reveal-once` stays visible after its
- * first entrance. A mutation observer picks up elements that arrive later
+ * again when the element leaves, so decorative movement can repeat in both
+ * directions. Content stays opaque throughout. `data-reveal-once` keeps its
+ * final position. A mutation observer picks up elements that arrive later
  * (calculator results, a client-side navigation) without every component
  * wiring its own.
  *
- * If IntersectionObserver is missing, everything is revealed at once rather
- * than left invisible.
+ * If IntersectionObserver is missing, all movement is skipped.
  */
 
 /** How much of an element must show before it fades in. */
@@ -41,7 +40,7 @@ export function RevealObserver() {
             element.classList.add("is-visible");
             if (element.hasAttribute("data-reveal-once")) intersection.unobserve(element);
           } else if (!entry.isIntersecting && !element.contains(document.activeElement)) {
-            // Fully out of view: reset, so it fades in again next time.
+            // Reset movement out of view; CSS keeps the text opaque.
             element.classList.remove("is-visible");
           }
         }

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Analytics } from "@/components/consent/Analytics";
-import { AdsterraSitewide } from "@/components/consent/Adsterra";
 import { AnalyticsConsent, FirstVisitConsent } from "@/components/consent/ConsentBanner";
 import { ConsentScript } from "@/components/consent/ConsentScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -13,17 +12,15 @@ import { RevealObserver } from "@/components/motion/RevealObserver";
 import { RouteProgress } from "@/components/motion/RouteProgress";
 import { WelcomeDialog } from "@/components/navigation/WelcomeDialog";
 import { ToastProvider } from "@/components/ui/Toast";
-import { CALCULATORS, calculatorsFor } from "@/config/calculators";
-import { canonicalCountryToolSlug, isCalculatorPublished } from "@/config/calculators/publication";
+import { calculatorsFor } from "@/config/calculators";
 import { COUNTRIES } from "@/config/countries";
 import { LOCALES, localeFromPath } from "@/config/locales";
 import { createFormatter } from "@/lib/format";
 import { createTranslator } from "@/lib/i18n";
 import { LocaleDictionaryProvider } from "@/lib/i18n/LocaleDictionaryProvider";
 import { buildNavMenu } from "@/lib/nav-menu";
-import { calculatorPath, countryPath, siteUrl } from "@/lib/routes";
+import { calculatorPath, siteUrl } from "@/lib/routes";
 import { SITE_NAME, buildMetadata, readyLocales } from "@/lib/seo";
-import { sitemapEntries } from "@/lib/sitemap";
 
 import "../globals.css";
 
@@ -106,17 +103,6 @@ export default async function LocaleLayout({
     }));
 
   const navMenu = buildNavMenu({ locale: locale.code, country, t, calcContext });
-  // Ad coverage includes usable saved-tool aliases and the rewritten root home.
-  // Keep search identity separate: aliases still canonicalize to their main tool
-  // and stay out of sitemaps; unknown and unpublished URLs remain excluded.
-  const adPaths = [
-    "/",
-    ...sitemapEntries(locale.code).map(entry => new URL(entry.url).pathname),
-    ...CALCULATORS.filter(calc => calc.isCountrySpecific).flatMap(calc =>
-      calc.countries.filter(country => isCalculatorPublished(calc, country) &&
-        canonicalCountryToolSlug(calc.slug, country) !== calc.slug)
-        .map(country => `${countryPath(locale.code, country)}/${calc.slug}`)),
-  ];
 
   return (
     <html
@@ -157,7 +143,6 @@ export default async function LocaleLayout({
             <main id="main" className="relative isolate flex-1 overflow-x-clip">
               <div aria-hidden className="page-wash" />
               {children}
-              <AdsterraSitewide paths={adPaths} />
             </main>
             <SiteFooter ready={ready} popular={popular} />
             <FirstVisitConsent />

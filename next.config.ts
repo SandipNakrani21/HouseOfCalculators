@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { ADSTERRA_ENABLED, ADSTERRA_POLICY } from "./src/config/adsterra";
 
 import { ANALYTICS_ON } from "./src/config/analytics";
 
@@ -45,7 +44,7 @@ const csp = [
   `img-src 'self' blob: data: ${GA.img}`,
   "font-src 'self'",
   `connect-src 'self'${isDev ? " ws: wss:" : ""} ${GA.connect}`,
-  `frame-src ${ADSTERRA_ENABLED ? "'self'" : "'none'"}`,
+  "frame-src 'none'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -127,14 +126,6 @@ const nextConfig: NextConfig = {
         // Keep this limited to public artwork rather than HTML or ad routes.
         source: "/:folder(flags|landing|illustrations)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }],
-      },
-      // Only the consent-gated native document may be framed by this site.
-      {
-        source: "/api/adsterra-native",
-        headers: [
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Content-Security-Policy", value: ADSTERRA_POLICY },
-        ],
       },
       // Later rules override earlier ones for the same header.
       ...EMBEDDABLE.map((source) => ({
