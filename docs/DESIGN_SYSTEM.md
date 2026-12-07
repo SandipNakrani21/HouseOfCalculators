@@ -58,8 +58,7 @@ The spec's muted grey (#94A3B8) fails WCAG AA for text on white, so it is
 | `Badge` | `variant` soft / tone / outline, `tone`, `icon`. `.chip` for quick links |
 | `SectionHeader`, `ViewAllLink` | Title (+ eyebrow, icon, intro) left, "View all →" right |
 | `ContentCard`, `CategoryCard`, `CalculatorCard` | Link cards with the lift / blue border / sliding arrow hover |
-| `CardGrid` | 4 → 2 → 1 grid with staggered reveal. `pageSize` + `loadMoreLabel` turn on load-more-on-scroll |
-| `LoadMore` | Used by `CardGrid`. All items stay in the HTML (SEO, no-JS) |
+| `CardGrid` | 4 → 2 → 1 grid; every card is visible on first render |
 | `Hero`, `SearchBar` | Two-column hero with gradient second line; search with "Popular" chips |
 | `StatsStrip`, `StatCard` | Icon + counting number + label. Real, computed numbers only |
 | `FeatureItem` | Icon circle + title + text |

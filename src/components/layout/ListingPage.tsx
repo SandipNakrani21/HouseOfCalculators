@@ -33,7 +33,7 @@ export type ListingGroup = {
  * The template every listing page follows - a section index (/calculators),
  * a category (/tools/date-time) or a country (/countries/us):
  *
- *   Breadcrumb → title and intro → cards (in groups, or one grid) → ad
+ *   Breadcrumb → title and intro → cards (in groups, or one grid)
  *
  * plus the list as schema.org CollectionPage data. Pass `groups` for a page
  * split under subheadings, or `items` for a single grid.
@@ -45,7 +45,6 @@ export function ListingPage({
   header,
   groups,
   items,
-  loadMoreLabel,
   emptyLabel,
 }: {
   locale: LocaleCode;
@@ -89,11 +88,11 @@ export function ListingPage({
           shownGroups.map((group) => (
             <section key={group.key} className="mb-16 sm:mb-20">
               <SectionHeader visual={group.visual} title={group.title} action={group.action} />
-              <Cards items={group.items} pageSize={9} loadMoreLabel={loadMoreLabel} />
+              <Cards items={group.items} />
             </section>
           ))
         ) : all.length ? (
-          <Cards items={all} pageSize={12} loadMoreLabel={loadMoreLabel} />
+          <Cards items={all} />
         ) : emptyLabel ? (
           <p className="rounded-lg border border-dashed border-border-strong p-10 text-center text-sm text-muted">
             {emptyLabel}
@@ -117,9 +116,9 @@ export function ListingPage({
   );
 }
 
-function Cards({ items, pageSize, loadMoreLabel }: { items: ListingItem[]; pageSize: number; loadMoreLabel: string }) {
+function Cards({ items }: { items: ListingItem[] }) {
   return (
-    <CardGrid pageSize={pageSize} loadMoreLabel={loadMoreLabel}>
+    <CardGrid>
       {items.map((item) => (
         <li key={item.key}>
           <ContentCard

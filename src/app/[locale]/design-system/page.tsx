@@ -266,7 +266,7 @@ export default async function DesignSystemPage({
           </div>
         </Block>
 
-        <Block id="feedback" title="Loading states" note="Skeleton, SkeletonText, SkeletonCard, SkeletonImage; LoadMore via <CardGrid pageSize>.">
+        <Block id="feedback" title="Loading states" note="Skeleton, SkeletonText, SkeletonCard and SkeletonImage. Card grids show every link immediately.">
           <div className="grid gap-4 sm:grid-cols-3">
             <SkeletonCard />
             <div className="card space-y-3 p-5">
@@ -280,7 +280,7 @@ export default async function DesignSystemPage({
             </div>
           </div>
           <div className="mt-6">
-            <CardGrid columns={4} dense pageSize={4} loadMoreLabel="Load more">
+            <CardGrid columns={4} dense>
               {Array.from({ length: 10 }, (_, index) => (
                 <li key={index}>
                   <CalculatorCard href={here} visual={{ icon: "Hash", tone: TONES[index % TONES.length]! }} title={`Item ${index + 1}`} />

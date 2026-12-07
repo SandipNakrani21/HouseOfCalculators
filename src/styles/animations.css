@@ -206,11 +206,6 @@
 [data-reveal="stagger"] > :nth-child(11) { --i: 10; }
 [data-reveal="stagger"] > :nth-child(n + 12) { --i: 11; }
 
-/* Items a "load more" list is holding back. Visible without scripting. */
-@media (scripting: enabled) {
-  [data-more-hidden] { display: none; }
-}
-
 /*
  * Parallax: each layer drifts against the scroll by its --depth (set in its
  * own style). Interactions writes only --scroll-y, on <html>, so no element

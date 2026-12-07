@@ -1,9 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Children, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { IconTile } from "@/components/ui/Icon";
-import { LoadMore } from "@/components/ui/LoadMore";
 import type { Visual } from "@/lib/visuals";
 
 /**
@@ -122,25 +121,19 @@ export function CalculatorCard(props: {
  * The grid cards sit in: 3 → 2 → 1 columns (`dense` keeps 2 from 480px),
  * children cascading in 90ms apart as the grid scrolls into view.
  *
- * With `pageSize`, a long list shows that many items and loads the rest in
- * batches as the visitor scrolls (see LoadMore). All items are still in the
- * HTML, so nothing is hidden from search engines or no-script visitors.
+ * Every card remains visible on first render. Directory links must not depend
+ * on scrolling or pressing a button to become visible to visitors or crawlers.
  */
 export function CardGrid({
   children,
   columns = 3,
   dense = false,
-  pageSize,
-  loadMoreLabel,
   className = "",
 }: {
   children: ReactNode;
   columns?: 2 | 3 | 4;
   /** Two columns even on phones, for grids of adaptive cards. */
   dense?: boolean;
-  pageSize?: number;
-  /** Required with pageSize: the button text, e.g. "Load more". */
-  loadMoreLabel?: string;
   className?: string;
 }) {
   const grid = {
@@ -150,14 +143,6 @@ export function CardGrid({
     4: "sm:grid-cols-2 lg:grid-cols-3",
   }[columns];
   const classes = `grid ${dense ? "grid-cols-1 gap-4 xs:grid-cols-2 sm:gap-5 lg:gap-6" : "gap-4 sm:gap-5 lg:gap-6"} ${grid} ${className}`;
-
-  if (pageSize && Children.count(children) > pageSize) {
-    return (
-      <LoadMore pageSize={pageSize} label={loadMoreLabel ?? "Load more"} className={classes}>
-        {children}
-      </LoadMore>
-    );
-  }
 
   return (
     <ul data-reveal="stagger" className={classes}>
