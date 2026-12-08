@@ -195,7 +195,12 @@ export function area2D(
       // Parallel sides and height determine area; both legs are still unknown.
       return { area: ((a + b) / 2) * c, perimeter: NaN };
     case "parallelogram":
-      return { area: a * b, perimeter: 2 * (a + (c || b)) };
+      // Height = side × sin(angle), so height cannot exceed that side.
+      // Keep invalid geometry explicit for direct callers as well as the UI.
+      return {
+        area: c >= b ? a * b : NaN,
+        perimeter: c >= b ? 2 * (a + c) : NaN,
+      };
   }
 }
 

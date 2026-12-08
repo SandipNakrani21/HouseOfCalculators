@@ -81,7 +81,6 @@ const securityHeaders = [
       "serial=()",
       "usb=()",
       "xr-spatial-tracking=()",
-      "browsing-topics=()",
       "fullscreen=(self)",
     ].join(", "),
   },
@@ -116,6 +115,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // App Router owns HTML Vary; keep negotiated homepages out of shared caches.
+      { source: "/", headers: [{ key: "Vary", value: "Accept, Accept-Language, Cookie" }, { key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/:locale(en-us|en-gb|de-de|fr-fr|es-es|pt-br|ru-ru|tr-tr|ja-jp|zh-cn|it-it|nl-nl)", headers: [{ key: "Vary", value: "Accept" }, { key: "Cache-Control", value: "private, no-store" }] },
       {
         // Bundled WOFF2 filenames change when the font bytes change.
         source: "/fonts/:file([a-z-]+\\.[0-9a-f]{16}\\.woff2)",

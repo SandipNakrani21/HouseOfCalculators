@@ -1,47 +1,13 @@
-import {
-  Activity, ArrowLeftRight, Banknote, BarChart3, Bike, BookOpen, Box,
-  Briefcase, Building2, Cake, Calculator, Calendar, CalendarDays, CalendarPlus,
-  CalendarRange, Car, ChartLine, ChefHat, Clock, Coins, Cog, Columns3, Cookie,
-  Database, Dices, Divide, Droplets, FileText, Flame, Footprints, Fuel, Gauge,
-  Globe, GraduationCap, Grid3x3, Hammer, HardHat, Hash, HeartHandshake, HeartPulse, Home, Info,
-  Landmark, Lightbulb, LineChart, Lock, Mail, Megaphone, Paintbrush, Percent,
-  PieChart, PiggyBank, Plug, Receipt, Ruler, Scale, Scroll, Shield, ShieldCheck,
-  Shuffle, Sigma, Smartphone, Sparkles, Superscript, Table2, Tag, Target, Thermometer,
-  Timer, TrendingUp, Triangle, Type, Users, Utensils, Wallet, Weight, Wrench,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { ICON_NAMES, type IconName, type Tone, type Visual } from "@/lib/visuals";
 
-import type { IconName, Tone, Visual } from "@/lib/visuals";
-
-/**
- * Icon names to components. Listed explicitly rather than looked up on the
- * whole `lucide-react` namespace, so only these icons reach the bundle.
- */
-const ICONS: Record<IconName, LucideIcon> = {
-  Activity, ArrowLeftRight, Banknote, BarChart3, Bike, BookOpen, Box,
-  Briefcase, Building2, Cake, Calculator, Calendar, CalendarDays, CalendarPlus,
-  CalendarRange, Car, ChartLine, ChefHat, Clock, Coins, Cog, Columns3, Cookie,
-  Database, Dices, Divide, Droplets, FileText, Flame, Footprints, Fuel, Gauge,
-  Globe, GraduationCap, Grid3x3, Hammer, HardHat, Hash, HeartHandshake, HeartPulse, Home, Info,
-  Landmark, Lightbulb, LineChart, Lock, Mail, Megaphone, Paintbrush, Percent,
-  PieChart, PiggyBank, Plug, Receipt, Ruler, Scale, Scroll, Shield, ShieldCheck,
-  Shuffle, Sigma, Smartphone, Sparkles, Superscript, Table2, Tag, Target, Thermometer,
-  Timer, TrendingUp, Triangle, Type, Users, Utensils, Wallet, Weight, Wrench,
-  Zap,
-};
-
-export function Icon({
-  name,
-  className = "h-5 w-5",
-  strokeWidth = 2,
-}: {
-  name: IconName;
-  className?: string;
-  strokeWidth?: number;
+/** Reuse one cacheable path set instead of serializing every icon on every page. */
+export function Icon({ name, className = "h-5 w-5", strokeWidth = 2 }: {
+  name: IconName; className?: string; strokeWidth?: number;
 }) {
-  const Component = ICONS[name] ?? Calculator;
-  return <Component aria-hidden className={className} strokeWidth={strokeWidth} />;
+  const symbol = ICON_NAMES.includes(name) ? name : "Calculator";
+  return <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
+    className={"lucide " + className}><use href={"/icons/ui.svg#" + symbol} /></svg>;
 }
 
 const TILE_SIZES = {

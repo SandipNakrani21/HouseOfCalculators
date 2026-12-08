@@ -337,7 +337,7 @@ const SHAPES_3D: Shape3D[] = ["box", "cylinder", "sphere", "cone"];
 export const areaCalculator: CalculatorDef = {
   slug: "area",
   icon: "🟦",
-  version: 2,
+  version: 3,
   category: "math",
   titleKey: "calc.area.title",
   descKey: "calc.area.desc",
@@ -376,7 +376,11 @@ export const areaCalculator: CalculatorDef = {
       step: 0.1,
       slider: false,
       default: 5,
-      resolve: values => ({ labelKey: str(values, "shape") === "trapezoid" ? "field.geometry.height" : "field.geometry.sideB" }),
+      resolve: values => ({
+        labelKey: str(values, "shape") === "trapezoid" ? "field.geometry.height" : "field.geometry.sideB",
+        // The sloping side cannot be shorter than its perpendicular height.
+        min: str(values, "shape") === "parallelogram" ? Math.max(0.1, num(values, "b", 6)) : 0.1,
+      }),
       visibleWhen: (values) => {
         const shape = str(values, "shape", "rectangle");
         return shape === "trapezoid" || shape === "parallelogram";

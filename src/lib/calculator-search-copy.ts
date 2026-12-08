@@ -1,16 +1,51 @@
 import type { CountryCode } from "@/config/countries";
 import type { LocaleCode } from "@/config/locales";
+import type { TranslateFn } from "@/lib/i18n/core";
 
 /** A compact source period for metadata; detailed scope stays on the page. */
 export function calculatorMetadataPeriod(period: string): string {
-  return period.match(/\b(?:19|20)\d{2}(?:[–\/-](?:\d{4}|\d{2}))?\b/)?.[0] ?? period;
+  return period.match(/(?<!\d)(?:19|20)\d{2}(?:[–\/-](?:\d{4}|\d{2}))?\b/)?.[0] ?? period;
 }
 
-/** Translate the reviewed period without changing its source year or scope. */
-export function calculatorReviewPeriod(locale: LocaleCode, slug: string, country: CountryCode, period?: string): string | undefined {
-  if (locale === "it-IT" && slug === "income-tax" && country === "it") {
-    return period?.replace(/full-year ordinary employment$/, "(lavoro dipendente ordinario per l’intero anno)");
+/** Translate source periods without changing their years, eligibility or geography. */
+const REVIEW_PERIODS: [RegExp, string, string[]][] = [
+  [/^(\d{4}) (?:full-year ordinary|ordinary full-year) employment$/, "fullYearEmployment", ["year"]],
+  [/^Tax year\s*(\d{4}[–-]\d{2})$/, "taxYear", ["period"]],
+  [/^(\d{4}) regular pay, 12 equal payments$/, "regularPay", ["year"]],
+  [/^(\d{4}) single-person federal assessment$/, "federalSingle", ["year"]],
+  [/^(\d{4}) wages \/ (\d{4}) assessment$/, "wagesAssessment", ["year", "assessment"]],
+  [/^(\d{4}) income \/ (\d{4}) assessment$/, "incomeAssessment", ["year", "assessment"]],
+  [/^(\d{4}); single resident$/, "singleResident", ["year"]],
+  [/^(\d{4}); federal only$/, "federalOnly", ["year"]],
+  [/^(\d{4}) gains \/ (\d{4}) assessment$/, "gainsAssessment", ["year", "assessment"]],
+  [/^(\d{4}) ordinary securities$/, "securities", ["year"]],
+  [/^(\d{4}) ordinary employee contributions$/, "employeeContributions", ["year"]],
+  [/^(\d{4}) ordinary employee regime$/, "employeeRegime", ["year"]],
+  [/^(\d{4}-\d{2}) to (\d{4}-\d{2}), Tokyo Kyokai Kenpo$/, "tokyo", ["from", "to"]],
+  [/^(\d{4}) ordinary IMSS employee$/, "imss", ["year"]],
+  [/^(\d{4}-\d{2}) to (\d{4}-\d{2}), Beijing$/, "beijing", ["from", "to"]],
+  [/^(\d{4}(?:[–-]\d{2})?) default; optional (\d{4}(?:[–-]\d{2})?)$/, "defaultOptional", ["period", "previous"]],
+  [/^(\d{4}) first eligibility; FRA (\d+); constant-value illustration$/, "eligibility", ["year", "age"]],
+  [/^(\d{4}[–-]\d{2}); accumulation illustration$/, "accumulation", ["period"]],
+  [/^(\d{4}); outside Quebec$/, "outsideQuebec", ["year"]],
+  [/^(\d{4}); rates effective (\d{4}-\d{2}-\d{2})$/, "effectiveRates", ["year", "date"]],
+  [/^(\d{4}) ordinary assessed church-income-tax surcharge$/, "churchSurcharge", ["year"]],
+  [/^(\d{4}) Vienna Roman Catholic ordinary employee$/, "vienna", ["year"]],
+  [/^(\d{4}) City of Zurich Reformed church$/, "zurich", ["year"]],
+  [/^(\d{4}) full-year capped ruling$/, "cappedRuling", ["year"]],
+  [/^(\d{4}); ordinary private employer$/, "privateEmployer", ["year"]],
+  [/^(\d{4}) ordinary German employer annual cost$/, "germanEmployer", ["year"]],
+  [/^(\d{4}) ordinary employer wage cost$/, "employerCost", ["year"]],
+  [/^(\d{4}) selected half-year; optional historical\s*(\d{4})$/, "selectedHalfYear", ["year", "previous"]],
+];
+
+export function calculatorReviewPeriod(period: string | undefined, t: TranslateFn): string | undefined {
+  if (!period) return period;
+  for (const [pattern, key, names] of REVIEW_PERIODS) {
+    const match = period.match(pattern);
+    if (match) return t(`review.period.${key}`, Object.fromEntries(names.map((name, index) => [name, match[index + 1]])));
   }
+  // Bare years and ranges need no translation; unknown source periods stay intact.
   return period;
 }
 

@@ -96,11 +96,14 @@ export default async function LocaleLayout({
     fmt: createFormatter(country, locale.language, t),
   };
   const popular = calculatorsFor(country)
-    .slice(0, 6)
     .map((calc) => ({
       title: t(calc.titleKey, calc.params?.(calcContext)),
       href: calculatorPath(locale.code, calc, locale.defaultCountry),
-    }));
+    }))
+    // Country aliases (for example Brazil salary → income tax) resolve to
+    // one destination. Keep a single link and React key for that page.
+    .filter((item, index, items) => items.findIndex(other => other.href === item.href) === index)
+    .slice(0, 6);
 
   const navMenu = buildNavMenu({ locale: locale.code, country, t, calcContext });
 

@@ -29,7 +29,7 @@ import { allContent, type ContentItem } from "@/lib/content";
 import { createFormatter } from "@/lib/format";
 import { createTranslator, plural } from "@/lib/i18n";
 import { categoryPath, countryPath, sectionPath } from "@/lib/routes";
-import { buildMetadata, jsonLd, organizationSchema, websiteSchema } from "@/lib/seo";
+import { buildMetadata, collectionPageSchema, jsonLd, organizationSchema, websiteSchema } from "@/lib/seo";
 import type { IconName, Tone, Visual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
 
@@ -408,6 +408,11 @@ export default async function HomePage({
       </div>
 
       {/* Site-wide structured data: who publishes the site, and its search. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionPageSchema({
+        name: t("home.hero.line1") + " " + t("home.hero.line2"), description: t("home.hero.subtitle"),
+        path: "/" + locale.path, locale: code,
+        items: popular.map(({ item }) => ({ name: item.title, path: item.href })),
+      })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema(code)) }} />
     </>

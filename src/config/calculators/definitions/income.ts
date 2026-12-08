@@ -23,7 +23,7 @@ const ALL: CountryCode[] = [
 export const salaryCalculator: CalculatorDef = {
   slug: "salary",
   icon: "💼",
-  version: 13,
+  version: 14,
   category: "finance",
   isCountrySpecific: true,
   titleKey: "calc.salary.title",

@@ -64,7 +64,7 @@ export function CalculatorPageBody({
   const params = calculator.params?.(ctx);
   const relevance = countryRelevanceOf(calculator);
   const review = ruleReview(calculator.slug, country);
-  const displayedPeriod = calculatorReviewPeriod(locale, calculator.slug, country, review?.period);
+  const displayedPeriod = calculatorReviewPeriod(review?.period, t);
   const searchCopy = calculatorSearchCopy(locale, calculator.slug, country, review?.period);
   const replacement = reviewedCalculator(calculator.slug, country);
   // The reviewed scope already appears beside the inputs/results and in the

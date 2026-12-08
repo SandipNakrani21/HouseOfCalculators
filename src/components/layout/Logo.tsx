@@ -18,7 +18,9 @@ import Image from "next/image";
 const LOGO = { width: 836, height: 240 };
 
 export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
-  return <img src="/brand/mark.png" alt="" width={96} height={96} className={`shrink-0 ${className}`} />;
+  // These marks appear in the decorative, below-fold homepage mockup.
+  // Lazy loading also prevents React from preloading them on route prefetch.
+  return <img src="/brand/mark.png" alt="" width={96} height={96} loading="lazy" decoding="async" className={`shrink-0 ${className}`} />;
 }
 
 export function Logo({

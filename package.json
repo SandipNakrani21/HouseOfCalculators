@@ -8,10 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "i18n": "node scripts/i18n-coverage.mjs",
-    "metadata": "node scripts/calculator-metadata.cjs && node scripts/client-dictionaries.cjs",
+    "metadata": "node scripts/calculator-metadata.cjs && node scripts/client-dictionaries.cjs && node scripts/icon-sprite.cjs",
     "package:deploy": "node scripts/package-deploy.cjs",
-    "check": "node scripts/calculator-metadata.cjs --check && node scripts/client-dictionaries.cjs --check && node scripts/check-analytics-consent.cjs && npm run lint && npx tsc --noEmit && npm run i18n",
-    "i18n:en-us": "node scripts/en-us-spelling.mjs"
+    "check": "node scripts/icon-sprite.cjs --check && node scripts/calculator-metadata.cjs --check && node scripts/client-dictionaries.cjs --check && node scripts/check-analytics-consent.cjs && npm run lint && npx tsc --noEmit && npm run i18n",
+    "i18n:en-us": "node scripts/en-us-spelling.mjs",
+    "postbuild": "node scripts/trim-build-cache.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",

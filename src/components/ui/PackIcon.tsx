@@ -37,7 +37,8 @@ export function PackIcon({
       // Vector already: nothing for the optimiser to do.
       unoptimized
       className={`inline-block shrink-0 ${className}`}
-      style={{ width: size, height: size }}
+      // A narrow tile can cap the width; let height follow the SVG ratio.
+      style={{ width: size, height: "auto" }}
     />
   );
 }

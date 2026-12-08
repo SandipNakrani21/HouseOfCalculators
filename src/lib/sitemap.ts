@@ -24,6 +24,7 @@ import {
 } from "@/lib/routes";
 import { LOCALES, type LocaleCode } from "@/config/locales";
 import { calculatorLocales, hreflangAlternates, readyLocales } from "@/lib/seo";
+import { pageLearning } from "@/config/page-learning";
 import { guideDates } from "@/lib/guide-dates";
 
 export type SitemapEntry = {
@@ -47,7 +48,7 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
   const locales = readyLocales();
   const entries: SitemapEntry[] = [];
 
-  // `lastModified` only where the date is real (a guide's review date).
+  // Use genuine editorial/model review dates, including the homepage discovery update.
   // Stamping every URL with the build time tells search engines that all 700
   // pages changed on every deploy, and they learn to ignore the field.
   const add = (
@@ -72,7 +73,7 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
     ["calculators", "converters", "tools", "charts", "guides", "countries"].includes(section),
   );
 
-  add(localeHome(locale), 1, "weekly");
+  add(localeHome(locale), 1, "weekly", "2026-12-09");
 
   for (const section of liveSections) {
     add(sectionPath(locale, section), 0.8, "weekly");
@@ -89,7 +90,7 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
     if (calc.isCountrySpecific) continue;
     const offeredIn = calculatorLocales(calc);
     if (!offeredIn.includes(locale)) continue;
-    add(contentPath(locale, "calculators", calc.category, calc.slug), 0.9, "monthly", undefined, offeredIn);
+    add(contentPath(locale, "calculators", calc.category, calc.slug), 0.9, "monthly", pageLearning(contentPath(locale, "calculators", calc.category, calc.slug))?.reviewed ?? (calc.slug === "area" ? "2026-12-08" : undefined), offeredIn);
   }
 
   for (const converter of CONVERTERS) {
@@ -146,7 +147,7 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
       // Editorial publication gate, not a claim that Google requires citations.
       if (!ruleReview(calc.slug, country)) continue;
       if (canonicalCountryToolSlug(calc.slug, country) !== calc.slug) continue;
-      add(countryToolPath(locale, country, calc.slug), 0.9, "monthly");
+      add(countryToolPath(locale, country, calc.slug), 0.9, "monthly", ruleReview(calc.slug, country)?.reviewed);
     }
   }
 
@@ -192,7 +193,10 @@ export function localeSitemapXml(locale: LocaleCode): string {
 /** The index at /sitemap.xml: one child sitemap per ready locale. */
 export function sitemapIndexXml(): string {
   const children = readyLocales().map(
-    (locale) => `<sitemap><loc>${xmlEscape(absoluteUrl(localeSitemapPath(locale)))}</loc></sitemap>`,
+    (locale) => {
+      const latest = sitemapEntries(locale).flatMap(entry => entry.lastModified ? [entry.lastModified] : []).sort().at(-1);
+      return `<sitemap><loc>${xmlEscape(absoluteUrl(localeSitemapPath(locale)))}</loc>${latest ? `<lastmod>${latest}</lastmod>` : ""}</sitemap>`;
+    },
   );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

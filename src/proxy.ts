@@ -11,6 +11,7 @@ import {
   type LocaleCode,
 } from "@/config/locales";
 import { SITE_ORIGIN } from "@/config/site";
+import { agentLinks, prefersMarkdown } from "@/lib/agent-discovery";
 import { LOCALE_COOKIE } from "@/lib/preferences";
 import { isLocaleReady } from "@/lib/seo";
 
@@ -72,7 +73,7 @@ export function proxy(request: NextRequest) {
   }
 
   // Every page is static and read-only: nothing here accepts a submission
-  // (no forms post to this origin, no server actions, no API). Anything but a
+  // (no forms post here and no server actions). The separate read-only MCP API is excluded by the matcher. Anything but a
   // read is refused before it reaches rendering.
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new NextResponse(null, { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -80,6 +81,21 @@ export function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const [first, ...rest] = pathname.split("/").filter(Boolean);
+
+  // Negotiate only homepages; every representation retains the HTML canonical.
+  const homeLocale = pathname === "/" ? pickLocale(request) : first && rest.length === 0 ? localeFromPath(first)?.code : undefined;
+  if (homeLocale && isLocaleReady(homeLocale) && (pathname === "/" || first === LOCALES[homeLocale].path)) {
+    const markdown = prefersMarkdown(request.headers.get("accept"));
+    const target = request.nextUrl.clone();
+    target.pathname = "/" + LOCALES[homeLocale].path + (markdown ? "/index.md" : "");
+    const response = pathname === "/" && homeLocale !== DEFAULT_LOCALE && !markdown
+      ? NextResponse.redirect(at("/" + LOCALES[homeLocale].path))
+      : markdown || pathname === "/" ? NextResponse.rewrite(target) : NextResponse.next();
+    response.headers.set("Link", agentLinks(homeLocale));
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.append("Vary", pathname === "/" ? "Accept, Accept-Language, Cookie" : "Accept");
+    return response;
+  }
 
   if (first && isLocalePath(first)) {
     const locale = localeFromPath(first)!;
@@ -96,17 +112,6 @@ export function proxy(request: NextRequest) {
   }
 
   const locale = pickLocale(request);
-
-  // The bare domain shows the default locale's home page in place when that
-  // is the best guess, instead of redirecting. Crawlers (which send no
-  // language) then find the home page at
-  // the address they asked for; its canonical link still names /en-us, so it
-  // is not indexed twice. Anyone else is still sent to their own language.
-  if (pathname === "/" && locale === DEFAULT_LOCALE) {
-    const home = request.nextUrl.clone();
-    home.pathname = `/${LOCALES[DEFAULT_LOCALE].path}`;
-    return NextResponse.rewrite(home);
-  }
 
   return NextResponse.redirect(at(`/${LOCALES[locale].path}${pathname === "/" ? "" : pathname}`));
 }
