@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { WebMCP } from "@/components/search/WebMCP";
 import { Analytics } from "@/components/consent/Analytics";
 import { AnalyticsConsent, FirstVisitConsent } from "@/components/consent/ConsentBanner";
 import { ConsentScript } from "@/components/consent/ConsentScript";
@@ -138,6 +139,7 @@ export default async function LocaleLayout({
         <LocaleDictionaryProvider localeCode={locale.code}>
           <ToastProvider closeLabel={t("common.close")}>
             <RouteProgress />
+            <WebMCP />
             <SiteHeader ready={ready} menu={navMenu} />
             {/* overflow-x-clip: decorative glows run past the screen edge. Clipping
                 on <body> alone does not stop phone browsers zooming out to fit
