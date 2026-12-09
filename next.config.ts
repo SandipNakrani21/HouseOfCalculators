@@ -97,6 +97,7 @@ const EMBEDDABLE = ["/opengraph-image", "/icon.png", "/apple-icon.png", "/favico
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  images: { deviceSizes: [640, 828], imageSizes: [160, 256, 384] },
   // Do not advertise the framework and version to scanners.
   poweredByHeader: false,
   // Shared hosting (Hostinger) limits how many processes an account may run,

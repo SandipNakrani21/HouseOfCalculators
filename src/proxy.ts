@@ -91,7 +91,7 @@ export function proxy(request: NextRequest) {
     const response = pathname === "/" && homeLocale !== DEFAULT_LOCALE && !markdown
       ? NextResponse.redirect(at("/" + LOCALES[homeLocale].path))
       : markdown || pathname === "/" ? NextResponse.rewrite(target) : NextResponse.next();
-    response.headers.set("Link", agentLinks(homeLocale));
+    response.headers.set("Link", agentLinks(homeLocale, markdown));
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.append("Vary", pathname === "/" ? "Accept, Accept-Language, Cookie" : "Accept");
     return response;

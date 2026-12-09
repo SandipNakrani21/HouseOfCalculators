@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/site";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "@/config/locales";
 
 /** Explicit Markdown preference; normal browsers and RSC requests keep HTML. */
@@ -12,7 +13,7 @@ export function prefersMarkdown(accept: string | null): boolean {
   return quality("text/markdown") > 0 && quality("text/markdown") >= quality("text/html");
 }
 
-export function agentLinks(locale: LocaleCode = DEFAULT_LOCALE): string {
+export function agentLinks(locale: LocaleCode = DEFAULT_LOCALE, markdown = false): string {
   const base = "/" + LOCALES[locale].path;
-  return '<' + base + '/llms.txt>; rel="describedby"; type="text/plain", <' + base + '/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
+  return (markdown ? '<' + SITE_ORIGIN + base + '>; rel="canonical", ' : '') + '<' + base + '/llms.txt>; rel="describedby"; type="text/plain", <' + base + '/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
 }

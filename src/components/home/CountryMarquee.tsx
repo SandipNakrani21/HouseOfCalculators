@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Coins, Wrench } from "lucide-react";
-import Image from "next/image";
+import { CountryFlag } from "@/components/ui/CountryBadge";
 import Link from "next/link";
 import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -103,12 +103,9 @@ export function CountryMarquee({
                     <span className="relative transition-transform duration-500 ease-premium group-hover:-translate-y-1 group-hover:scale-[1.04] group-focus-visible:-translate-y-1 group-focus-visible:scale-[1.04]">
                       {/* The white band round the flag fills with brand blue on hover. */}
                       <span className="relative block h-[5.5rem] w-[5.5rem] rounded-full bg-surface p-1 shadow-[var(--shadow-card)] ring-1 ring-border transition-[box-shadow,background-color] duration-500 group-hover:bg-primary group-hover:shadow-lift group-hover:ring-primary group-focus-visible:bg-primary group-focus-visible:shadow-lift group-focus-visible:ring-primary sm:h-[6.5rem] sm:w-[6.5rem] xl:h-[7rem] xl:w-[7rem]">
-                        <Image
-                          src={`/flags/${chip.code}.svg`}
-                          alt=""
-                          width={126}
-                          height={126}
-                          unoptimized
+                        <CountryFlag
+                          code={chip.code}
+                          pixels={126}
                           // The drift moves flags in with a transform, which
                           // never triggers lazy loading: load them up front.
                           loading="eager"
@@ -186,12 +183,9 @@ function Popup({
     >
       <div id={id} role="tooltip" className="animate-menu rounded-lg border border-border bg-surface p-4 shadow-lift">
         <div className="flex items-center gap-3">
-          <Image
-            src={`/flags/${chip.code}.svg`}
-            alt=""
-            width={36}
-            height={36}
-            unoptimized
+          <CountryFlag
+            code={chip.code}
+            pixels={36}
             className="h-9 w-9 shrink-0 rounded-full object-cover shadow-[0_0_0_1px_rgba(15,23,42,0.08)]"
           />
           <p className="font-bold leading-tight text-heading">{chip.name}</p>

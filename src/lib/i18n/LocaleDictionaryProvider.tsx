@@ -3,26 +3,34 @@
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import type { LocaleCode } from "@/config/locales";
+import type { Dictionary } from "./core";
+import { LocaleProvider } from "@/lib/locale-context";
 
-// Keep the dynamic imports in a client boundary so each locale is code split.
-// SSR stays enabled: translations and calculator inputs are present in HTML.
+function provider(localeCode: LocaleCode, load: () => Promise<{ default: Dictionary }>) {
+  return dynamic(() => load().then(({ default: dictionary }) => {
+    function Provider({ children }: { children: ReactNode }) {
+      return <LocaleProvider localeCode={localeCode} dictionary={dictionary}>{children}</LocaleProvider>;
+    }
+    return Provider;
+  }));
+}
 const providers = {
-  "en-US": dynamic(() => import("./client/en-us")),
-  "en-GB": dynamic(() => import("./client/en-gb")),
-  "de-DE": dynamic(() => import("./client/de-de")),
-  "fr-FR": dynamic(() => import("./client/fr-fr")),
-  "es-ES": dynamic(() => import("./client/es-es")),
-  "pt-BR": dynamic(() => import("./client/pt-br")),
-  "ru-RU": dynamic(() => import("./client/ru-ru")),
-  "tr-TR": dynamic(() => import("./client/tr-tr")),
-  "ja-JP": dynamic(() => import("./client/ja-jp")),
-  "zh-CN": dynamic(() => import("./client/zh-cn")),
-  "it-IT": dynamic(() => import("./client/it-it")),
-  "nl-NL": dynamic(() => import("./client/nl-nl")),
-  "hi-IN": dynamic(() => import("./client/hi-in")),
-  "gu-IN": dynamic(() => import("./client/gu-in")),
-  "mr-IN": dynamic(() => import("./client/mr-in")),
-  "ar-AE": dynamic(() => import("./client/ar-ae")),
+  "en-US": provider("en-US", () => import("./client/en-us.json")),
+  "en-GB": provider("en-GB", () => import("./client/en-gb.json")),
+  "de-DE": provider("de-DE", () => import("./client/de-de.json")),
+  "fr-FR": provider("fr-FR", () => import("./client/fr-fr.json")),
+  "es-ES": provider("es-ES", () => import("./client/es-es.json")),
+  "pt-BR": provider("pt-BR", () => import("./client/pt-br.json")),
+  "ru-RU": provider("ru-RU", () => import("./client/ru-ru.json")),
+  "tr-TR": provider("tr-TR", () => import("./client/tr-tr.json")),
+  "ja-JP": provider("ja-JP", () => import("./client/ja-jp.json")),
+  "zh-CN": provider("zh-CN", () => import("./client/zh-cn.json")),
+  "it-IT": provider("it-IT", () => import("./client/it-it.json")),
+  "nl-NL": provider("nl-NL", () => import("./client/nl-nl.json")),
+  "hi-IN": provider("hi-IN", () => import("./client/hi-in.json")),
+  "gu-IN": provider("gu-IN", () => import("./client/gu-in.json")),
+  "mr-IN": provider("mr-IN", () => import("./client/mr-in.json")),
+  "ar-AE": provider("ar-AE", () => import("./client/ar-ae.json")),
 };
 export function LocaleDictionaryProvider({ localeCode, children }: { localeCode: LocaleCode; children: ReactNode }) {
   const Provider = providers[localeCode];
