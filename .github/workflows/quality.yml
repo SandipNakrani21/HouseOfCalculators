@@ -16,7 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm run build
+      - run: npm run build:release
       - run: npm run package:deploy
       - run: node scripts/verify-deploy.cjs
       - name: Archive the Linux runtime (no source, tests or build cache)

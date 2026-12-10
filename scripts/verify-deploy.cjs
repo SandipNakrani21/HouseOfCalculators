@@ -6,11 +6,15 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
 if (!/^[\w-]+$/.test(buildId)) throw new Error('Invalid build ID');
-const cwd = path.join(root, 'dist', `deploy-${buildId}-${process.platform}-${process.arch}`);
+const hostBuild = process.argv.includes('--host');
+const cwd = hostBuild ? root : path.join(root, 'dist', `deploy-${buildId}-${process.platform}-${process.arch}`);
 const runtimeCache = path.resolve(cwd, '.next/cache');
 const hadRuntimeCache = fs.existsSync(runtimeCache);
 const port = 3102;
-const server = spawn(process.execPath, ['server.js'], {
+const serverArgs = hostBuild
+  ? [require.resolve('next/dist/bin/next'), 'start', '--port', String(port), '--hostname', '127.0.0.1']
+  : ['server.js'];
+const server = spawn(process.execPath, serverArgs, {
   cwd, env: { ...process.env, NODE_ENV: 'production', PORT: String(port), HOSTNAME: '127.0.0.1' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
@@ -26,11 +30,18 @@ async function main() {
     if (server.exitCode !== null) throw new Error(log);
     await new Promise(resolve => setTimeout(resolve, 100));
   }
-  assert.ok(ready, 'Standalone runtime starts');
+  assert.ok(ready, 'Built runtime starts');
+  const builtConfig = JSON.parse(fs.readFileSync(path.join(cwd, '.next/required-server-files.json'), 'utf8')).config;
+  assert.equal(builtConfig.output, hostBuild ? undefined : 'standalone', 'Correct deployment mode');
+  if (hostBuild) assert.ok(!fs.existsSync(path.join(cwd, '.next/standalone')), 'No duplicate standalone output');
+  for (const route of ['/robots.txt', '/sitemap.xml', '/sitemaps/en-us.xml']) {
+    assert.equal((await fetch(base + route)).status, 200, route);
+  }
+  assert.equal((await fetch(base + '/en-us/not-a-real-storage-qa-page')).status, 404, 'Missing route remains a 404');
   const locales = ['en-us', 'en-gb', 'de-de', 'fr-fr', 'es-es', 'pt-br', 'ru-ru', 'tr-tr', 'ja-jp', 'zh-cn', 'it-it', 'nl-nl'];
   let checked = 0;
   for (const locale of locales) {
-    for (const route of ['', '/calculators/finance/mortgage', '/countries/us/salary', '/converters/length']) {
+    for (const route of ['', '/calculators/finance/mortgage', '/countries/us/salary', '/converters/length', '/calculators/finance/loan', '/tools/date-time/working-days']) {
       const response = await fetch(base + '/' + locale + route, { redirect: 'manual' });
       assert.equal(response.status, 200, locale + route);
       const html = await response.text();
@@ -46,6 +57,9 @@ async function main() {
   const html = await (await fetch(base + '/en-us/countries/us/salary')).text();
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]).filter(url => url.startsWith('/_next/'));
   for (const script of scripts) assert.equal((await fetch(base + script)).status, 200, script);
+  const styles = [...html.matchAll(/<link[^>]+href="([^"]+)"/g)].map(match => match[1]).filter(url => url.startsWith('/_next/') && url.endsWith('.css'));
+  assert.ok(styles.length > 0, 'Page has stylesheet assets');
+  for (const style of styles) assert.equal((await fetch(base + style)).status, 200, style);
   // These Turkish routes appeared in the historical 5xx examples. Exercise
   // real flight/prefetch responses, not only HTML with an _rsc query string.
   let rscRequests = 0;
@@ -74,7 +88,7 @@ async function main() {
     }
   }
   const release = await (await fetch(base + '/.well-known/release.json')).json();
-  console.log(JSON.stringify({ buildId, routes: checked, scripts: scripts.length, rscRequests, images, release, status: 'PASS' }, null, 2));
+  console.log(JSON.stringify({ buildId, mode: hostBuild ? 'host' : 'standalone', routes: checked, scripts: scripts.length, styles: styles.length, rscRequests, images, release, status: 'PASS' }, null, 2));
 }
 main().catch(error => { console.error(error, log); process.exitCode = 1; }).finally(async () => {
   if (server.pid && server.exitCode === null) {

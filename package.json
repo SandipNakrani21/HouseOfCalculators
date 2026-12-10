@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "node scripts/build.cjs",
     "start": "next start",
     "lint": "eslint",
     "i18n": "node scripts/i18n-coverage.mjs",
@@ -12,7 +12,10 @@
     "package:deploy": "node scripts/package-deploy.cjs",
     "check": "node scripts/icon-sprite.cjs --check && node scripts/calculator-metadata.cjs --check && node scripts/client-dictionaries.cjs --check && node scripts/check-analytics-consent.cjs && node scripts/check-tax-rules.cjs && npm run lint && npx tsc --noEmit && npm run i18n",
     "i18n:en-us": "node scripts/en-us-spelling.mjs",
-    "postbuild": "node scripts/trim-build-cache.cjs"
+    "postbuild": "node scripts/trim-build-cache.cjs",
+    "build:release": "node scripts/build.cjs --standalone",
+    "postbuild:release": "node scripts/trim-build-cache.cjs",
+    "storage:audit": "node scripts/storage-audit.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",

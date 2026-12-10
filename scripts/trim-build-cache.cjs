@@ -5,8 +5,7 @@ const root = path.resolve(__dirname, '..');
 const nextRoot = path.join(root, '.next');
 const cacheRoot = path.join(nextRoot, 'cache');
 if (!fs.existsSync(path.join(nextRoot, 'BUILD_ID'))) throw new Error('A successful production build is required.');
-if (!fs.existsSync(cacheRoot)) { console.log('No production compiler cache to trim.'); process.exit(0); }
-for (const dir of [nextRoot, cacheRoot]) {
+for (const dir of [nextRoot, ...(fs.existsSync(cacheRoot) ? [cacheRoot] : [])]) {
   if (fs.lstatSync(dir).isSymbolicLink() || !fs.realpathSync(dir).startsWith(fs.realpathSync(root) + path.sep)) {
     throw new Error('Refusing cache cleanup outside the project.');
   }
@@ -23,6 +22,16 @@ function measure(dir) {
 }
 const targets = [];
 // Preserve runtime image caches and all source/user files.
+// Next preserves dev output across production builds. Remove it only when
+// there is no active development-server lock; never touch a running dev server.
+const devRoot = path.resolve(nextRoot, 'dev');
+if (fs.existsSync(devRoot) && !fs.existsSync(path.join(devRoot, 'lock'))) {
+  if (fs.lstatSync(devRoot).isSymbolicLink() || !fs.realpathSync(devRoot).startsWith(fs.realpathSync(nextRoot) + path.sep)) {
+    throw new Error('Unexpected development-output link.');
+  }
+  measure(devRoot);
+  targets.push(devRoot);
+}
 for (const compiler of ['webpack', 'swc']) {
   const target = path.resolve(cacheRoot, compiler);
   if (!target.startsWith(cacheRoot + path.sep) || path.dirname(target) !== cacheRoot) throw new Error('Invalid compiler-cache path.');
@@ -33,4 +42,4 @@ for (const compiler of ['webpack', 'swc']) {
 }
 // Targets have been resolved and checked above; only disposable build caches are removed.
 for (const target of targets) fs.rmSync(target, { recursive: true, force: true });
-console.log(JSON.stringify({ removedCompilerCacheBytes: bytes, files, targets }));
+console.log(JSON.stringify({ removedBuildCacheBytes: bytes, files, targets }));

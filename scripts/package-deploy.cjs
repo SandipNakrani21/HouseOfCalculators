@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, '..');
 const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
 if (!/^[\w-]+$/.test(buildId)) throw new Error('Invalid build ID');
 const standalone = path.join(root, '.next/standalone');
-if (!fs.existsSync(path.join(standalone, 'server.js'))) throw new Error('Run npm run build first.');
+if (!fs.existsSync(path.join(standalone, 'server.js'))) throw new Error('Run npm run build:release first.');
 const platform = process.platform + '-' + process.arch;
 const destination = path.join(root, 'dist', `deploy-${buildId}-${platform}`);
 const allowedSourceDirectories = new Set([
@@ -37,6 +37,7 @@ fs.writeFileSync(path.join(destination, 'package.json'), JSON.stringify({
 }, null, 2) + '\n');
 let bytes = 0;
 let files = 0;
+let directories = 0;
 function inspect(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
@@ -46,6 +47,7 @@ function inspect(dir) {
       throw new Error('Development or private file in release: ' + relative);
     }
     if (entry.isDirectory()) {
+      directories++;
       if (relative.startsWith('src/') && !allowedSourceDirectories.has(relative)) {
         throw new Error('Unexpected source directory in runtime package: ' + relative);
       }
@@ -61,6 +63,6 @@ function inspect(dir) {
   }
 }
 inspect(destination);
-const report = { buildId, platform: process.platform, arch: process.arch, bytes, files, destination };
+const report = { buildId, platform: process.platform, arch: process.arch, bytes, files, directories, entries: files + directories + 2, destination };
 fs.writeFileSync(path.join(destination, 'release-manifest.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));

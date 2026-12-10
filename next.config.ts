@@ -96,7 +96,8 @@ const securityHeaders = [
 const EMBEDDABLE = ["/opengraph-image", "/icon.png", "/apple-icon.png", "/favicon.ico", "/logo.png"];
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Hostinger runs next start; only portable releases need the duplicate runtime.
+  output: process.env.CALCULATOR_STANDALONE === "1" ? "standalone" : undefined,
   // Previously rendered pages and crawlers still request the 750px logo URL.
   // Keep that width valid across releases rather than returning a 400.
   images: { deviceSizes: [640, 750, 828], imageSizes: [160, 256, 384] },

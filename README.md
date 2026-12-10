@@ -11,7 +11,8 @@ organic search and Google AdSense.
 ```bash
 npm run dev        # http://localhost:3000 (the only environment)
 npm run check      # lint + types + i18n coverage
-npm run build      # pre-render routes and create the standalone runtime
+npm run build      # pre-render routes for hosting with npm start (one runtime copy)
+npm run build:release # create a portable standalone runtime for packaging
 npm run package:deploy # copy only runtime files into dist/deploy-<build-id>
 ```
 
@@ -19,6 +20,21 @@ Project status, decisions and the pending list live in
 [`PROJECT_STATE.md`](PROJECT_STATE.md). The UI rules live in
 [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md); the working rules in
 [`CLAUDE.md`](CLAUDE.md).
+
+## Hosting storage
+
+Use `npm run build` and `npm start` for Git-based hosting. The default build
+keeps one Next.js runtime instead of also generating a duplicate standalone tree.
+Successful builds trim disposable compiler caches and inactive development output;
+runtime image caches are preserved. Run `npm run storage:audit` to measure bytes
+and file/directory counts without deleting anything. Verify a hosting build with
+`node scripts/verify-deploy.cjs --host` before deploying.
+
+For a portable release, use `npm run build:release`, then
+`npm run package:deploy`. CI uses this explicit release build. Upload the packaged
+runtime alone, without the source checkout, full build directory or old releases.
+Standalone native dependencies must be built for the server's OS and architecture.
+Existing release archives are retained; deleting server backups is a separate action.
 
 ## What is in it
 
