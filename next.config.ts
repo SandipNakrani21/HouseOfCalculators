@@ -97,7 +97,9 @@ const EMBEDDABLE = ["/opengraph-image", "/icon.png", "/apple-icon.png", "/favico
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  images: { deviceSizes: [640, 828], imageSizes: [160, 256, 384] },
+  // Previously rendered pages and crawlers still request the 750px logo URL.
+  // Keep that width valid across releases rather than returning a 400.
+  images: { deviceSizes: [640, 750, 828], imageSizes: [160, 256, 384] },
   // Do not advertise the framework and version to scanners.
   poweredByHeader: false,
   // Shared hosting (Hostinger) limits how many processes an account may run,

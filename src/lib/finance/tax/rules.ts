@@ -190,8 +190,10 @@ const canada = defineRules({
   taxYear: "2026",
   verifiedFor: "Tax year 2026, federal only - provincial tax not included",
   noteKey: "calc.income-tax.note.ca",
-  credit: ({ gross }) => {
-    const phaseOut = Math.min(Math.max((gross - 181_440) / (258_482 - 181_440), 0), 1);
+  credit: ({ taxable }) => {
+    // TD1-WS uses net income, not gross wages. In this wage-only model,
+    // entered RRSP/other income deductions reduce both net and taxable income.
+    const phaseOut = Math.min(Math.max((taxable - 181_440) / (258_482 - 181_440), 0), 1);
     return (16_452 - 1_623 * phaseOut) * 0.14;
   },
   slabs: CA_FEDERAL,

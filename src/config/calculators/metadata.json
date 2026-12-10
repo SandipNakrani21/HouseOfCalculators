@@ -36,7 +36,7 @@
   {
     "slug": "income-tax",
     "icon": "🧾",
-    "version": 17,
+    "version": 18,
     "category": "finance",
     "titleKey": "calc.income-tax.title",
     "descKey": "calc.income-tax.desc",
@@ -71,7 +71,7 @@
   {
     "slug": "salary",
     "icon": "💼",
-    "version": 15,
+    "version": 16,
     "category": "finance",
     "titleKey": "calc.salary.title",
     "descKey": "calc.salary.desc",
@@ -377,7 +377,7 @@
   {
     "slug": "social-security",
     "icon": "🛡️",
-    "version": 10,
+    "version": 11,
     "category": "finance",
     "titleKey": "calc.social-security.title",
     "descKey": "calc.social-security.desc",

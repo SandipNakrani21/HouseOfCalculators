@@ -7,6 +7,8 @@ const root = path.resolve(__dirname, '..');
 const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
 if (!/^[\w-]+$/.test(buildId)) throw new Error('Invalid build ID');
 const cwd = path.join(root, 'dist', `deploy-${buildId}-${process.platform}-${process.arch}`);
+const runtimeCache = path.resolve(cwd, '.next/cache');
+const hadRuntimeCache = fs.existsSync(runtimeCache);
 const port = 3102;
 const server = spawn(process.execPath, ['server.js'], {
   cwd, env: { ...process.env, NODE_ENV: 'production', PORT: String(port), HOSTNAME: '127.0.0.1' },
@@ -44,7 +46,47 @@ async function main() {
   const html = await (await fetch(base + '/en-us/countries/us/salary')).text();
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]).filter(url => url.startsWith('/_next/'));
   for (const script of scripts) assert.equal((await fetch(base + script)).status, 200, script);
+  // These Turkish routes appeared in the historical 5xx examples. Exercise
+  // real flight/prefetch responses, not only HTML with an _rsc query string.
+  let rscRequests = 0;
+  for (const route of ['/tr-tr/terms', '/tr-tr/calculators/finance/loan']) {
+    for (const prefetch of [false, true]) {
+      const flight = await fetch(base + route + '?_rsc=deploy-check', {
+        headers: { RSC: '1', ...(prefetch ? { 'Next-Router-Prefetch': '1' } : {}) },
+        signal: AbortSignal.timeout(15000),
+      });
+      assert.equal(flight.status, 200, `${route} RSC`);
+      assert.match(flight.headers.get('content-type') ?? '', /^text\/x-component/);
+      assert.ok((await flight.text()).length > 0, 'Nonempty RSC response');
+      rscRequests++;
+    }
+  }
+  // Older cached HTML can retain optimizer URLs from the previous release.
+  // Check the original 750px logos as well as the current responsive widths.
+  let images = 0;
+  for (const logo of ['logo.webp', 'logo-on-dark.webp']) {
+    for (const width of [640, 750, 828]) {
+      const image = await fetch(base + `/_next/image?url=%2Fbrand%2F${logo}&w=${width}&q=75`);
+      assert.equal(image.status, 200, `${logo} at ${width}px`);
+      assert.match(image.headers.get('content-type') ?? '', /^image\//);
+      assert.ok((await image.arrayBuffer()).byteLength > 0, 'Nonempty optimized image');
+      images++;
+    }
+  }
   const release = await (await fetch(base + '/.well-known/release.json')).json();
-  console.log(JSON.stringify({ buildId, routes: checked, scripts: scripts.length, release, status: 'PASS' }, null, 2));
+  console.log(JSON.stringify({ buildId, routes: checked, scripts: scripts.length, rscRequests, images, release, status: 'PASS' }, null, 2));
 }
-main().catch(error => { console.error(error, log); process.exitCode = 1; }).finally(() => server.kill());
+main().catch(error => { console.error(error, log); process.exitCode = 1; }).finally(async () => {
+  if (server.pid && server.exitCode === null) {
+    await new Promise(resolve => { server.once('exit', resolve); server.kill(); });
+  }
+  // Image regression checks must not leave their generated cache in the
+  // release that CI archives. Preserve caches that existed before this check.
+  if (!hadRuntimeCache) {
+    const distRoot = path.resolve(root, 'dist') + path.sep;
+    if (!path.resolve(cwd).startsWith(distRoot) || !runtimeCache.startsWith(path.resolve(cwd) + path.sep)) {
+      throw new Error('Refusing to remove a cache outside the tested release.');
+    }
+    fs.rmSync(runtimeCache, { recursive: true, force: true });
+  }
+});

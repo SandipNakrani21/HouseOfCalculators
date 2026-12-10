@@ -116,7 +116,7 @@ export function CalculatorRunner({
   const changedEarlier = (slug === "capital-gains" && ["fr", "de"].includes(countryCode))
     || (["income-tax", "salary", "social-security"].includes(slug) && countryCode === "pl")
     || (slug === "30-percent-ruling" && countryCode === "nl")
-    || (["income-tax", "salary"].includes(slug) && ["au", "in"].includes(countryCode))
+    || (["income-tax", "salary"].includes(slug) && ["au", "in", "ca"].includes(countryCode))
     || slug === "hecs";
   const review = (REVIEW_METADATA as Record<string, { period: string }>)[`${slug}:${countryCode}`];
   const shareVersion = review || changedEarlier ? calculator.version : undefined;

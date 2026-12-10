@@ -20,7 +20,13 @@ if (fs.existsSync(destination)) {
 }
 if (!fs.existsSync(destination)) {
   fs.mkdirSync(destination, { recursive: true });
-  fs.cpSync(standalone, destination, { recursive: true, dereference: true });
+  // Running standalone locally can create an image/runtime cache. Do not
+  // copy that into a release: the validation below deliberately rejects it.
+  fs.cpSync(standalone, destination, {
+    recursive: true,
+    dereference: true,
+    filter: source => !/^\.next\/(?:cache|dev)(?:\/|$)/.test(path.relative(standalone, source).split(path.sep).join('/')),
+  });
   fs.cpSync(path.join(root, '.next/static'), path.join(destination, '.next/static'), { recursive: true });
   fs.cpSync(path.join(root, 'public'), path.join(destination, 'public'), { recursive: true });
 }

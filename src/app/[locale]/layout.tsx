@@ -11,7 +11,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Interactions } from "@/components/motion/Interactions";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { RouteProgress } from "@/components/motion/RouteProgress";
-import { WelcomeDialog } from "@/components/navigation/WelcomeDialog";
 import { ToastProvider } from "@/components/ui/Toast";
 import { calculatorsFor } from "@/config/calculators";
 import { COUNTRIES } from "@/config/countries";
@@ -151,7 +150,6 @@ export default async function LocaleLayout({
             </main>
             <SiteFooter ready={ready} popular={popular} />
             <FirstVisitConsent />
-            <WelcomeDialog ready={ready} />
             <RevealObserver />
             <Interactions />
           </ToastProvider>

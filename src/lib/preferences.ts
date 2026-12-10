@@ -57,10 +57,6 @@ export function readStoredCountry(): string | null {
   return read(COUNTRY_COOKIE);
 }
 
-export function hasStoredLocale(): boolean {
-  return read(LOCALE_COOKIE) !== null;
-}
-
 export function storeConsent(choice: ConsentChoice): void {
   write(CONSENT_COOKIE, JSON.stringify({ version: CONSENT_VERSION, choice, at: Date.now(), scope: "outside-tcf" }), CONSENT_LIFETIME_MS / 1000);
 }
