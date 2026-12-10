@@ -257,11 +257,12 @@ export const GUIDES: GuideDefinition[] = [
     notesKeys: ["guide.what-amortisation.note.1"],
     faqKeys: ["guide.what-amortisation.faq.1", "guide.what-amortisation.faq.2"],
     related: [
+      { section: "calculators", category: "finance", slug: "loan" },
       { section: "charts", category: "finance", slug: "amortisation-example" },
       { section: "calculators", category: "finance", slug: "mortgage" },
     ],
     published: "2026-09-21",
-    reviewed: "2026-10-27",
+    reviewed: "2026-12-10",
   },
   {
     slug: "what-is-inflation",
