@@ -339,7 +339,7 @@ export const personalLoanCalculator: CalculatorDef = {
   explainerKeys: ["calc.loan.explain", "calc.loan.rateAssumption"],
   // What emi() computes; a zero rate falls back to amount ÷ months.
   formula: {
-    expression: "P = A × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)",
+    expression: "P = A × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1) (i > 0); P = A ÷ n (i = 0)",
     variables: [
       { symbol: "P", key: "guide.loan-payment.var.payment" },
       { symbol: "A", key: "guide.loan-payment.var.amount" },

@@ -294,7 +294,7 @@
   "calc.loan.faq.3.q": "Faiz oranı taksitimi nasıl etkiler?",
   "calc.loan.faq.3.a": "Daha yüksek bir oran hem aylık taksiti hem de toplam faizi artırır, çünkü her ayın faizi kalan borcun bir payıdır. Kredi ne kadar uzunsa etki o kadar büyük olur, çünkü oran daha fazla ay boyunca uygulanır.",
   "calc.loan.faq.4.q": "Kredi vadesi toplam faizi nasıl etkiler?",
-  "calc.loan.faq.4.a": "Daha uzun bir vade aylık taksiti düşürür ama toplam faizi artırır, çünkü borç daha yavaş azalır ve faiz daha uzun süre işler. Daha kısa bir vade aylık olarak daha pahalı, toplamda daha ucuzdur.",
+  "calc.loan.faq.4.a": "Bu karşılaştırma sabit ve pozitif faiz oranı varsayar. Daha uzun bir vade aylık taksiti düşürür ama toplam faizi artırır, çünkü borç daha yavaş azalır ve faiz daha uzun süre işler. Daha kısa bir vade aylık olarak daha pahalı, toplamda daha ucuzdur. %0 faizde daha uzun vade her taksiti azaltır; ancak bu modelde faiz veya ücret olmadığından toplam ödeme alınan borca eşit kalır.",
   "calc.loan.faq.5.q": "Bu hesaplayıcıyı başka bir para biriminde kullanabilir miyim?",
   "calc.loan.faq.5.a": "Evet. Ülke seçimi para birimini, sayı biçimini ve giriş aralıklarını değiştirir. Başlangıç faizleri örnektir, güncel kredi teklifi değildir. Size sunulan faizi girin. Formül aynıdır; ülke seçimi kredi mevzuatını, ücretleri veya başvuru uygunluğunu modellemez.",
   "calc.loan.faq.6.q": "Anapara ile faiz arasındaki fark nedir?",
@@ -2598,7 +2598,7 @@
   "tool.percentage.explain.context": "Dört mod farklı taban kullanır: değerin yüzdesi, parça/bütün, değişim/başlangıç ve işaretli yüzde uygulama. Bütün veya başlangıç sıfırsa oran tanımsızdır. %10’dan %15’e çıkış +5 yüzde puan, göreli olarak +%50’dir. %10 artış ardından %10 azalış, ikinci taban 110 olduğundan 100’ü 99 yapar.",
   "tool.number-to-words.explain.context": "Yalnızca İngilizce sayı sözcükleri; kısa ölçek (billion = 1.000 million). En büyük mutlak değer 999.999.999.999,99. Sayısal giriş en çok iki ondalık; içeride ikiye yuvarlanır. Standart İngilizce tam sayılar, isteğe bağlı minus/negative ve point sonrası en çok iki ondalık okunur. Kabul ve ret örnekleri aşağıdadır. Para birimi adları ve bankaya özgü çek metinleri yoktur.",
   "tool.password-generator.explain.context": "Uzunluk 8–64 karakter. Küçük harfler her zaman havuzdadır; seçenekler aşağıdaki kümeleri ekler. Her konum birleşik havuzdan bağımsız seçilir: bir kümeyi açmak o türün çıkacağını garanti etmez. Bit = uzunluk × log₂(havuz büyüklüğü), eşit olasılıklı bağımsız seçim varsayımıyla; kırılma süresi garantisi değildir. Hedef sitenin kurallarını kontrol edin. Her hesapta yeni parola kullanın; tekrar kullanım, oltalama, güvensiz saklama veya ele geçirilmiş cihaza karşı koruma sağlamaz. Yayımlanmış örnek kullanmayın.",
-  "tool.working-days.explain.context": "Ülkeden bağımsız pazartesi–cuma, iki uç dahil sayılır. 2026-10-05 ile 2026-10-09 beş iş günüdür; uygun bir hafta içi tatil girilirse dört kalır. Tarih değil sayı girin; hafta sonlarını ve tekrarları dışlayın. Ülke veya işveren takvimi yüklenmez. Çıkarma sonrası alt sınır sıfırdır.",
+  "tool.working-days.explain.context": "Ülkeden bağımsız pazartesi–cuma, iki uç dahil sayılır. 2026-10-05 ile 2026-10-09 beş iş günüdür; uygun bir hafta içi tatil girilirse dört kalır. Tarih değil sayı girin; hafta sonlarını ve tekrarları dışlayın. Ülke veya işveren takvimi yüklenmez. Tatil sayısı seçilen aralıktaki hafta içi günü sayısını aşamaz. Aralığı kısaltırsanız tatil sayısını yeniden kontrol edin. Tarihleri ters çevirmek aynı dahilî sayımı verir. Tatiller çıkarılmadan önce tek bir hafta içi günü bir, tek bir cumartesi veya pazar sıfır sayılır.",
   "tool.age.explain.context": "UTC takvim hesabı kullanır. 29 Şubat yıldönümü artık olmayan yılda 28 Şubat’a sıkıştırılır: 2000-02-29 ile 2025-02-28 burada 25 tamamlanmış yıl verir. Yasal yaş veya uygunluk belirlemez. Gelecekte doğum geçersizdir, sıfır yaş değildir.",
   "tool.countdown.explain.context": "Hedef seçilen gün başında 00:00 UTC’dir, yerel gece yarısı değildir. 2026-10-10 00:00 UTC, UTC+05:30’da 05:30 ve UTC−07:00’da 9 Ekim 17:00’dir. Hedeften sonra geçen süre gösterilir. Günler sabit 24 saattir; yerel yaz saati değişimini izlemez.",
   "chart.conversion.explain.lookup": "Satırı yatay okuyun: ilk sütun giriş, diğerleri aynı miktarın belirtilen birimleridir. Aşağıda ilk satır tekrarlanır. 1.000 ve üstü 0, 1 ve üstü 2, diğerleri 4 ondalıkla gösterilir; yuvarlama küçük değerleri gizleyebilir. Sonraki hesaplarda yuvarlanmış hücre zinciri yerine dönüştürücü katsayılarını kullanın.",
@@ -2649,5 +2649,7 @@
   "review.period.privateEmployer": "{year}; olağan özel sektör işvereni",
   "review.period.germanEmployer": "{year}: olağan Alman işvereninin yıllık maliyeti",
   "review.period.employerCost": "{year}: olağan işveren ücret maliyeti",
-  "review.period.selectedHalfYear": "{year}: seçilen yarıyıl; isteğe bağlı geçmiş yıl {previous}"
+  "review.period.selectedHalfYear": "{year}: seçilen yarıyıl; isteğe bağlı geçmiş yıl {previous}",
+  "tool.date-difference.relatedCount": "Pazartesi–cuma günlerini sayıp hafta içine denk gelen tatilleri çıkarmak için şunu kullanın:",
+  "tool.working-days.relatedCount": "Hafta sonları dahil tarihler arasında geçen takvim günü sayısı için şunu kullanın:"
 }

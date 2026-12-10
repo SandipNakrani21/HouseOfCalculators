@@ -1,4 +1,5 @@
 import { ToolContext, hasToolContext } from "@/components/tools/ToolContext";
+import { DateToolLinks } from "@/components/tools/DateToolLinks";
 import { PlanningExample } from "@/components/tools/PlanningExample";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -87,6 +88,7 @@ export default async function ToolPage({
         title: t("calc.howItWorks"),
         body: <div className="space-y-4" data-tool-examples={slug}>
           <p className="text-sm leading-relaxed text-muted">{t(tool.explainerKey)}</p>
+          <DateToolLinks slug={slug} locale={code} t={t} />
           <h3 className="font-semibold">{t("quality.example")}</h3>
           <p className="text-sm text-muted">{t(["random-number", "dice-roller", "coin-flip", "random-picker", "password-generator"].includes(slug) ? "quality.randomExamples" : "quality.toolExamples")}</p>
           <div className="overflow-x-auto"><table className="w-full text-sm"><caption className="sr-only">{t("quality.example")}</caption><thead><tr><th scope="col" className="p-3 text-start">{t("quality.inputs")}</th><th scope="col" className="p-3 text-start">{t("quality.outputs")}</th></tr></thead><tbody>{examples.map((example, index) => <tr key={index} className="border-t border-border"><th scope="row" className="tabular p-3 text-start font-normal">{example.input}</th><td className="tabular p-3">{example.output}</td></tr>)}</tbody></table></div>
