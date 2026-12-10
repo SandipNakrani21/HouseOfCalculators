@@ -44,3 +44,6 @@ next-env.d.ts
 # Preserve unverified media locally without republishing it in release commits.
 /assets-pending-review/*.mp4
 /assets-pending-review/*.webp
+
+# Local QA exports and temporary build copies are not deployment inputs.
+/tmp/
