@@ -26,14 +26,23 @@ Project status, decisions and the pending list live in
 Use `npm run build` and `npm start` for Git-based hosting. The default build
 keeps one Next.js runtime instead of also generating a duplicate standalone tree.
 Successful builds trim disposable compiler caches and inactive development output;
-runtime image caches are preserved. Run `npm run storage:audit` to measure bytes
-and file/directory counts without deleting anything. Verify a hosting build with
+runtime image caches are preserved. Byte-identical, non-revalidating RSC and
+image output is hard-linked after a hosting build; all paths and contents remain
+available. Builds with ISR are left untouched. Hard-link support is optional: if
+the filesystem refuses it, independent files are retained. Run `npm run storage:audit` to measure bytes
+and file/directory counts without deleting anything, including unique file bytes
+and inodes within each measured tree. A hosting provider may count paths rather
+than unique inodes; a copy/upload can also expand hard links, so only a fresh
+provider measurement proves the final saving. Verify a hosting build with
 `node scripts/verify-deploy.cjs --host` before deploying.
 
 For a portable release, use `npm run build:release`, then
 `npm run package:deploy`. CI uses this explicit release build. Upload the packaged
 runtime alone, without the source checkout, full build directory or old releases.
-Standalone native dependencies must be built for the server's OS and architecture.
+Packaging also deduplicates immutable runtime data after copying it, so a
+link-preserving tar archive can retain those savings. Release manifests report
+both path counts and unique file bytes/inodes. Standalone native dependencies
+must be built for the server's OS and architecture.
 Existing release archives are retained; deleting server backups is a separate action.
 
 ## What is in it

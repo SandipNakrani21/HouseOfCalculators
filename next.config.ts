@@ -116,6 +116,13 @@ const nextConfig: NextConfig = {
       .filter((directive) => !directive.startsWith("frame-ancestors"))
       .join("; "),
   },
+  async redirects() {
+    return [{
+      source: "/:locale/guides/:category/:slug/twitter-image",
+      destination: "/:locale/guides/:category/:slug/opengraph-image",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

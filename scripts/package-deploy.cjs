@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Standalone deployment packaging runs in Node. */
 const fs = require('node:fs');
 const path = require('node:path');
+const { deduplicateBuild } = require('./deduplicate-build.cjs');
 const root = path.resolve(__dirname, '..');
 const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
 if (!/^[\w-]+$/.test(buildId)) throw new Error('Invalid build ID');
@@ -35,7 +36,10 @@ fs.writeFileSync(path.join(destination, 'package.json'), JSON.stringify({
   name: 'calculator-hub-release', private: true,
   scripts: { start: 'node server.js' }, engines: { node: '>=20.9.0' },
 }, null, 2) + '\n');
+const deduplication = deduplicateBuild(path.join(destination, '.next'));
 let bytes = 0;
+let uniqueBytes = 0;
+const inodes = new Set();
 let files = 0;
 let directories = 0;
 function inspect(dir) {
@@ -57,12 +61,15 @@ function inspect(dir) {
         const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata)\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
         if (!runtimeData) throw new Error('Unexpected source file in runtime package: ' + relative);
       }
-      bytes += fs.statSync(file).size;
+      const stat = fs.statSync(file, { bigint: true });
+      bytes += Number(stat.size);
+      const inode = stat.dev + ':' + stat.ino;
+      if (!inodes.has(inode)) { inodes.add(inode); uniqueBytes += Number(stat.size); }
       files++;
     }
   }
 }
 inspect(destination);
-const report = { buildId, platform: process.platform, arch: process.arch, bytes, files, directories, entries: files + directories + 2, destination };
+const report = { buildId, platform: process.platform, arch: process.arch, bytes, files, directories, entries: files + directories + 2, uniqueBytes, uniqueFiles: inodes.size, deduplication, destination };
 fs.writeFileSync(path.join(destination, 'release-manifest.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));
