@@ -18,17 +18,18 @@ export function registerCatalogueTool(
   browser: Navigator & ContextOwner,
   search: (query: string, limit: number, signal?: AbortSignal) => Promise<unknown>,
 ): () => void {
-  const model = page.modelContext ?? browser.modelContext;
-  if (typeof model?.registerTool !== "function") return () => {};
   const controller = new AbortController();
+  let model: ToolContext | undefined;
   let registered = false;
   const cleanup = () => {
     controller.abort();
     // Pre-Chrome-148 implementations do not support signal-based removal.
-    if (registered) model.unregisterTool?.(NAME);
+    if (registered) model?.unregisterTool?.(NAME);
     registered = false;
   };
   try {
+    model = page.modelContext ?? browser.modelContext;
+    if (typeof model?.registerTool !== "function") return () => {};
     const ready = model.registerTool({
       name: NAME,
       description: "Search The Calculators House public calculators, converters, tools and guides in the current language and selected country. Returns titles, descriptions and links; does not navigate, calculate personal results, change preferences or send inputs to a server.",
