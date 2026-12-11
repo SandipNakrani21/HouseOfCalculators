@@ -2,16 +2,23 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-function measure(directory) {
-  const result = { bytes: 0, files: 0, directories: 0, links: 0 };
+function measure(directory) { return measureWithSharedSet(directory, new Set()); }
+function measureWithSharedSet(directory, seen) {
+  const result = { bytes: 0, files: 0, directories: 0, links: 0, uniqueFileBytes: 0, uniqueFiles: 0 };
+
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isSymbolicLink()) result.links++;
     else if (entry.isDirectory()) {
-      const child = measure(file);
+      const child = measureWithSharedSet(file, seen);
       for (const key of Object.keys(result)) result[key] += child[key];
       result.directories++;
-    } else { result.bytes += fs.statSync(file).size; result.files++; }
+    } else {
+      const stat = fs.statSync(file, { bigint: true });
+      result.bytes += Number(stat.size); result.files++;
+      const inode = `${stat.dev}:${stat.ino}`;
+      if (!seen.has(inode)) { seen.add(inode); result.uniqueFiles++; result.uniqueFileBytes += Number(stat.size); }
+    }
   }
   return result;
 }
