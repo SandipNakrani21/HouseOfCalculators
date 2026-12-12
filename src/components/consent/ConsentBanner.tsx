@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Modal } from "@/components/ui/Modal";
 import { ANALYTICS_ON } from "@/config/analytics";
@@ -15,9 +15,6 @@ declare global {
 }
 
 const ANALYTICS_CHOICE_EVENT = "hoc:analytics-choice";
-const subscribeHydration = () => () => {};
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
 
 /** The same save path is used by the first-visit notice and footer controls. */
 function AnalyticsChoices({ onChoiceSaved }: { onChoiceSaved?: () => void }) {
@@ -44,9 +41,8 @@ function AnalyticsChoices({ onChoiceSaved }: { onChoiceSaved?: () => void }) {
 export function FirstVisitConsent() {
   const { t, locale } = useLocale();
   const consent = useConsentState();
-  const hydrated = useSyncExternalStore(subscribeHydration, clientSnapshot, serverSnapshot);
-  if (!ANALYTICS_ON || !hydrated || consent.ready) return null;
-  return <aside aria-label={t("legal.cookies.analytics.title")} data-print-exclude className="card fixed bottom-4 left-4 right-4 z-40 max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:right-auto sm:w-96">
+  if (!ANALYTICS_ON || consent.ready) return null;
+  return <aside aria-label={t("legal.cookies.analytics.title")} data-first-visit-consent data-print-exclude className="card fixed bottom-4 left-4 right-4 z-40 max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:right-auto sm:w-96">
     <h2 className="text-h3 font-semibold text-heading">{t("legal.cookies.analytics.title")}</h2>
     <p className="my-3 text-sm text-muted">{t("legal.cookies.analytics.1")}</p>
     <AnalyticsChoices />
@@ -64,6 +60,7 @@ export function AnalyticsConsent() {
     const refresh = () => {
       window.clearTimeout(timer);
       const record = readConsentRecord();
+      document.documentElement.toggleAttribute("data-consent-known", Boolean(record));
       const analytics = record?.choice ?? "denied";
       const purposes = {
         ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: analytics,

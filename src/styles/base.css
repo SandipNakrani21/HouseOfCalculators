@@ -3,6 +3,12 @@
  * unlayered CSS beats utilities regardless of specificity, which once made
  * `text-white` on footer headings silently lose to the h2 colour.
  */
+/* The first-visit notice is in HTML for immediate paint. A small head script
+   suppresses it for visitors whose valid consent choice is already saved. */
+html[data-consent-known] [data-first-visit-consent] {
+  display: none;
+}
+
 @layer base {
   * {
     border-color: var(--border);
