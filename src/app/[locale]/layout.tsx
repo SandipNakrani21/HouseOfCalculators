@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import type { ReactNode } from "react";
 
 import { WebMCP } from "@/components/search/WebMCP";
 import { Analytics } from "@/components/consent/Analytics";
 import { AnalyticsConsent, FirstVisitConsent } from "@/components/consent/ConsentBanner";
-import { ConsentScript } from "@/components/consent/ConsentScript";
+import { ConsentBootstrap, ConsentScript } from "@/components/consent/ConsentScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Interactions } from "@/components/motion/Interactions";
@@ -120,7 +119,11 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        <Script id="public-agent-tools" src="/agent-tools.js" strategy="beforeInteractive" />
+        <ConsentBootstrap />
+        {/* Register independently of the Next bootstrap, including renderers
+            that cannot execute the app's bundled JavaScript. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script id="public-agent-tools" src="/agent-tools.js?v=20261212" />
         {/* Keep the original Latin preloads; other subsets load as needed. */}
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin.636a5ac981f94f8b.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin-ext.9e7b0a821b9dfcb4.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

@@ -1,8 +1,8 @@
 /* Public, read-only page navigation tool. Runs before React hydration. */
 (() => {
-  const context = document.modelContext ?? navigator.modelContext;
-  if (typeof context?.registerTool !== 'function') return;
   try {
+    const context = document.modelContext ?? navigator.modelContext;
+    if (typeof context?.registerTool !== 'function') return;
     const ready = context.registerTool({
       name: 'find_public_page_links',
       description: 'Find public links already present in the current page navigation and main content. Returns link titles and same-site URLs without navigating or changing anything. This is not the full site catalogue; use search_calculators_house for catalogue search after the page is interactive.',

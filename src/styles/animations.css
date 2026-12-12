@@ -215,51 +215,6 @@
   translate: 0 calc(var(--scroll-y, 0) * var(--depth, 0) * -1px);
 }
 
-/* ============================================================= typewriter
- * The hero heading types itself out: each character (`.type-char`, with its
- * start time in --d) appears in turn, and a caret travels along just ahead
- * of the text, then blinks a few times at the end (`.type-last`). Pure CSS,
- * so the full heading is in the HTML for crawlers and screen readers from
- * the start. Only with motion allowed: otherwise it is simply shown. */
-@media (prefers-reduced-motion: no-preference) {
-  .type-char {
-    position: relative;
-    opacity: 0;
-    animation: type-in 1ms linear var(--d) forwards;
-  }
-  .type-char::after {
-    content: "";
-    position: absolute;
-    inset-block: 0.14em 0.1em;
-    inset-inline-end: -0.06em;
-    width: 0.07em;
-    border-radius: 999px;
-    /* Animated through its colour rather than opacity: an opacity animation
-       on 34 pseudo-elements can be left stranded on the compositor. */
-    background-color: transparent;
-    animation: caret-pass var(--step) linear var(--d) forwards;
-  }
-  .type-last::after {
-    animation:
-      caret-pass var(--step) linear var(--d) forwards,
-      caret-blink 1s linear calc(var(--d) + var(--step)) 4 forwards;
-  }
-}
-@keyframes type-in {
-  to { opacity: 1; }
-}
-/* Hard switches written as keyframe pairs, and "off" already reached well
-   before 100%: an animation can finish at a progress of 0.9999999..., which a
-   steps() timing (or an "on" 100% frame) would leave showing the caret. */
-@keyframes caret-pass {
-  0%, 90% { background-color: var(--primary); }
-  91%, 100% { background-color: transparent; }
-}
-@keyframes caret-blink {
-  0%, 50% { background-color: var(--primary); }
-  51%, 100% { background-color: transparent; }
-}
-
 /* ======================================================= reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
