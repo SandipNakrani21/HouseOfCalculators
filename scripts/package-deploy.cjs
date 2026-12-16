@@ -58,7 +58,7 @@ function inspect(dir) {
       inspect(file);
     } else {
       if (relative.startsWith('src/')) {
-        const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata)\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
+        const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata|source-labels)\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
         if (!runtimeData) throw new Error('Unexpected source file in runtime package: ' + relative);
       }
       const stat = fs.statSync(file, { bigint: true });
