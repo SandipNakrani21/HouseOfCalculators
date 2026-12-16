@@ -78,6 +78,8 @@ export default async function CountryPage({
         title: t("country.page.title", { country: name }),
         description: t("country.page.intro", { country: name }),
         children: (
+          <div>
+          {country === "pl" ? <p className="mt-4 max-w-3xl text-sm leading-relaxed text-on-navy-muted">{t("country.pl.selection")}</p> : null}
           <dl className="card mt-5 flex flex-wrap gap-x-10 gap-y-3 px-5 py-4">
             <div>
               <dt className="text-xs font-medium text-muted">{t("country.currency")}</dt>
@@ -92,6 +94,7 @@ export default async function CountryPage({
               </dd>
             </div>
           </dl>
+          </div>
         ),
       }}
       items={tools.map((calc) => ({

@@ -308,7 +308,7 @@ const about: LegalPage = {
   titleKey: "legal.about.title",
   descKey: "legal.about.desc",
   introKey: "legal.about.intro",
-  updated: "2026-11-12",
+  updated: "2026-12-16",
   sections: [
     {
       titleKey: "legal.about.what.title",

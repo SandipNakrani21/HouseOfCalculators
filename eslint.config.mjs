@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "docs/recheck-2026-10-09/**",
     // Local QA exports and isolated build copies are generated artifacts.
     "tmp/**",
+    "SEO-AUDIT/**",
   ]),
 ]);
 

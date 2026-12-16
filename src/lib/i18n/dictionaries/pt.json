@@ -1429,7 +1429,7 @@
   "legal.about.what.2": "O objetivo do design é restrito: responder à pergunta da página em que você chegou, mostrar o cálculo e deixar você mudar as premissas e ver a resposta se mexer.",
   "legal.about.built.title": "Como é feito",
   "legal.about.built.1": "Todos os cálculos rodam no seu navegador. Nada é enviado a um servidor para ser calculado, e é isso que torna os resultados instantâneos quando você arrasta um controle deslizante e que deixa a política de privacidade tão curta.",
-  "legal.about.built.2": "As verificações atuais abrangem metadados gerados, estilo do código, tipos e consistência dos dicionários. Os exemplos usam o mesmo mecanismo da calculadora; não verificam os cálculos de forma independente nem certificam regras nacionais. A antiga suíte de testes numéricos e de componentes não é mais mantida.",
+  "legal.about.built.2": "As verificações cobrem metadados, estilo, tipos, dicionários e casos fixos de referência/regressão de modelos fiscais selecionados. Comparam os resultados com valores esperados definidos separadamente, sem abranger todos os países, situações pessoais ou regras declarativas. Os exemplos continuam a usar o motor da calculadora e não são validação independente. Não se afirma certificação profissional nem uma suite completa de testes de componentes.",
   "legal.about.numbers.title": "De onde vêm os números",
   "legal.about.numbers.1": "Algumas relações são exatas por definição, como 1 polegada = 2,54 centímetros. Outras conversões usam fatores arredondados ou aritmética de ponto flutuante; os resultados exibidos também são arredondados. As tabelas reutilizam dados e fórmulas da ferramenta, favorecendo consistência sem comprovar a precisão de forma independente. Confira unidades, hipóteses e precisão antes de usar o resultado.",
   "legal.about.numbers.2": "Para solicitar uma correção, use a página de Contato e inclua a URL, o país, a versão do modelo e exemplos sem dados sensíveis. As páginas nacionais mostram o escopo da revisão de fontes quando disponível; ele vale apenas para as regras e o período indicados.",
@@ -2651,5 +2651,9 @@
   "review.period.employerCost": "{year}: custo salarial ordinário do empregador",
   "review.period.selectedHalfYear": "{year}: semestre selecionado; histórico {previous} opcional",
   "tool.date-difference.relatedCount": "Para contar de segunda a sexta e subtrair feriados que caiam nesses dias, use:",
-  "tool.working-days.relatedCount": "Para o número de dias corridos decorridos entre as datas, incluindo fins de semana, use:"
+  "tool.working-days.relatedCount": "Para o número de dias corridos decorridos entre as datas, incluindo fins de semana, use:",
+  "review.method.it.1": "Calcule primeiro as contribuições do trabalhador: IVS normal de 9,19 %, mais 1 % acima de 56.224 €. O limite da base de 122.295 € aplica-se apenas à primeira inscrição obrigatória após 1995. Some as outras contribuições obrigatórias reais introduzidas.",
+  "review.method.it.2": "Subtraia estas contribuições dedutíveis ao salário anual para obter o salário tributável, superior a 20.000 € neste modelo. Aplique 23 % aos primeiros 28.000 €, 33 % à parcela de 28.000 a 50.000 € e 43 % ao excedente; cada taxa só incide no seu escalão.",
+  "review.method.it.3": "Subtraia os créditos de emprego anual e adicional modelados, sem imposto nacional negativo. Some a sobretaxa regional/municipal apurada que introduziu e subtraia impostos e contribuições ao bruto. Valores mensais são médias anuais, não recibos de vencimento. Consulte âmbito e fontes abaixo.",
+  "country.pl.selection": "Escolha Imposto sobre o rendimento para PIT anual de emprego e deduções incluídas, Salário para inserir remuneração por período, ou Segurança social para isolar contribuições do trabalhador. Verifique ano e condições em cada página; não preparam uma declaração fiscal."
 }
