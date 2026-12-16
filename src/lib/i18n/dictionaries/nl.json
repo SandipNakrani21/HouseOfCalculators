@@ -1429,7 +1429,7 @@
   "legal.about.what.2": "Het ontwerpdoel is smal: de vraag beantwoorden op de pagina waar je terechtkwam, het rekenwerk laten zien en je de aannames laten veranderen terwijl je het antwoord ziet meebewegen.",
   "legal.about.built.title": "Hoe het is gebouwd",
   "legal.about.built.1": "Elke berekening draait in je browser. Er wordt niets naar een server gestuurd om te laten berekenen, en daarom zijn de resultaten direct als je een schuifregelaar versleept, en daarom is het privacybeleid zo kort.",
-  "legal.about.built.2": "De huidige projectcontroles omvatten gegenereerde metadata, codestijl, typen en consistente woordenboeken. Rekenvoorbeelden gebruiken dezelfde rekenkern als de calculator; ze controleren de rekenkunde niet onafhankelijk en certificeren geen nationale regels. De eerdere numerieke en componenttests worden niet meer onderhouden.",
+  "legal.about.built.2": "Projectcontroles omvatten metadata, codestijl, typen, woordenboeken en vaste referentie-/regressiegevallen voor geselecteerde belastingmodellen. Uitkomsten worden vergeleken met afzonderlijk vastgelegde verwachte bedragen; niet elk land, persoonlijke situatie of aangifteregel is gedekt. Voorbeelden gebruiken nog dezelfde rekenmotor en zijn geen onafhankelijke validatie. Er wordt geen professionele certificering of volledige componenttestsuite geclaimd.",
   "legal.about.numbers.title": "Waar de cijfers vandaan komen",
   "legal.about.numbers.1": "Sommige relaties zijn per definitie exact, zoals 1 inch = 2,54 centimeter. Andere omzettingen gebruiken afgeronde factoren of drijvendekommagetallen; ook getoonde resultaten zijn afgerond. Tabellen delen gegevens en formules met het bijbehorende hulpmiddel. Dat helpt consistentie, maar bewijst nauwkeurigheid niet onafhankelijk. Controleer eenheden, aannames en precisie vóór gebruik.",
   "legal.about.numbers.2": "Vraag een correctie aan via de contactpagina met de pagina-URL, het land, de modelversie en voorbeelden zonder gevoelige gegevens. Landpagina’s tonen waar beschikbaar de reikwijdte van de broncontrole; die geldt alleen voor de genoemde regels en periode.",
@@ -2651,5 +2651,9 @@
   "review.period.employerCost": "{year}: gewone loonkosten voor de werkgever",
   "review.period.selectedHalfYear": "{year}: gekozen halfjaar; historisch {previous} optioneel",
   "tool.date-difference.relatedCount": "Om maandag tot en met vrijdag te tellen en feestdagen op werkdagen af te trekken, gebruikt u:",
-  "tool.working-days.relatedCount": "Voor het aantal verstreken kalenderdagen tussen de datums, inclusief weekenden, gebruikt u:"
+  "tool.working-days.relatedCount": "Voor het aantal verstreken kalenderdagen tussen de datums, inclusief weekenden, gebruikt u:",
+  "review.method.it.1": "Bereken eerst werknemersbijdragen: gewone IVS 9,19%, plus 1% boven €56.224. Het maximum van de pensioengrondslag van €122.295 geldt alleen bij eerste verplichte verzekering na 1995. Tel de werkelijk ingevoerde overige verplichte bijdragen op.",
+  "review.method.it.2": "Trek deze aftrekbare bijdragen van het jaarloon af. Het belastbare loon moet in dit model boven €20.000 liggen. Belast de eerste €28.000 tegen 23%, het deel van €28.000 tot €50.000 tegen 33% en het meerdere tegen 43%; elk tarief geldt alleen binnen zijn schijf.",
+  "review.method.it.3": "Trek de gemodelleerde jaarlijkse arbeids- en aanvullende kortingen af, zonder negatieve nationale belasting. Voeg de ingevoerde vastgestelde regionale/gemeentelijke toeslag toe en trek belasting en bijdragen van bruto af. Maandbedragen zijn jaargemiddelden, geen loonstroken. Controleer bereik en bronnen hieronder.",
+  "country.pl.selection": "Kies Inkomstenbelasting voor jaarlijkse arbeids-PIT en gedekte aftrek, Salaris voor invoer per betaalperiode, of Sociale zekerheid voor alleen werknemersbijdragen. Controleer modeljaar en voorwaarden op elke pagina; de tools maken geen belastingaangifte."
 }

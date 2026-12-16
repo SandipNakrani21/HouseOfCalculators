@@ -312,7 +312,7 @@ export default async function HomePage({
                 own colours. */}
             <div className="[--heading:#fff] [--muted:var(--color-on-navy-muted)]">
               <div data-reveal="up">
-                <p className="text-base font-semibold text-primary">{t("home.why.eyebrow")}</p>
+                <p className="text-base font-semibold text-primary-on-navy">{t("home.why.eyebrow")}</p>
                 <h2 className="mt-1 text-h2">{t("home.why.heading", { app: t("app.name") })}</h2>
               </div>
               <ul data-reveal="stagger" className="mt-10 grid gap-8 sm:grid-cols-2">

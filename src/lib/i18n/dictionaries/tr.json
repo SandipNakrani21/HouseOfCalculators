@@ -1429,7 +1429,7 @@
   "legal.about.what.2": "Tasarım hedefi dardır: geldiğiniz sayfadaki soruyu yanıtlamak, hesabı göstermek ve varsayımları değiştirip yanıtın nasıl değiştiğini izlemenizi sağlamak.",
   "legal.about.built.title": "Nasıl yapıldı",
   "legal.about.built.1": "Her hesaplama tarayıcınızda çalışır. Hesaplanmak üzere hiçbir şey sunucuya gönderilmez; bir kaydırıcıyı sürüklediğinizde sonuçların anında gelmesini sağlayan da, gizlilik politikasını bu kadar kısa kılan da budur.",
-  "legal.about.built.2": "Güncel proje kontrolleri üretilen meta verileri, kod stilini, türleri ve sözlük tutarlılığını kapsar. Örnekler hesaplayıcıyla aynı motoru kullanır; aritmetiği bağımsız doğrulamaz ve ülke kurallarını onaylamaz. Önceki sayısal ve bileşen test paketi artık sürdürülmemektedir.",
+  "legal.about.built.2": "Proje kontrolleri meta verileri, kod stilini, türleri, sözlükleri ve seçili vergi modellerinin sabit referans/regresyon durumlarını kapsar. Sonuçlar ayrı belirlenmiş beklenen tutarlarla karşılaştırılır; her ülkeyi, kişisel durumu veya beyanname kuralını kapsamaz. Örnekler aynı hesaplama motorunu kullanır ve bağımsız doğrulama değildir. Mesleki sertifika veya kapsamlı bileşen testi iddia edilmez.",
   "legal.about.numbers.title": "Rakamlar nereden geliyor",
   "legal.about.numbers.1": "Bazı birim ilişkileri tanım gereği kesindir: 1 inç = 2,54 santimetre gibi. Diğer dönüşümlerde yuvarlanmış katsayılar veya kayan nokta hesabı kullanılır; gösterilen sonuçlar da yuvarlanır. Tablolar ilgili aracın veri ve formüllerini paylaşır; bu tutarlılığı destekler ancak bağımsız doğruluk kanıtı değildir. Sonucu kullanmadan birimleri, varsayımları ve hassasiyeti kontrol edin.",
   "legal.about.numbers.2": "Düzeltme istemek için İletişim sayfasını kullanın; sayfa URL’sini, ülkeyi, model sürümünü ve hassas veri içermeyen örnek girdileri ekleyin. Ülke sayfalarında varsa kaynak incelemesinin kapsamı belirtilir; inceleme yalnızca belirtilen kurallar ve dönem için geçerlidir.",
@@ -2651,5 +2651,9 @@
   "review.period.employerCost": "{year}: olağan işveren ücret maliyeti",
   "review.period.selectedHalfYear": "{year}: seçilen yarıyıl; isteğe bağlı geçmiş yıl {previous}",
   "tool.date-difference.relatedCount": "Pazartesi–cuma günlerini sayıp hafta içine denk gelen tatilleri çıkarmak için şunu kullanın:",
-  "tool.working-days.relatedCount": "Hafta sonları dahil tarihler arasında geçen takvim günü sayısı için şunu kullanın:"
+  "tool.working-days.relatedCount": "Hafta sonları dahil tarihler arasında geçen takvim günü sayısı için şunu kullanın:",
+  "review.method.it.1": "Önce çalışan primlerini hesaplayın: normal IVS %9,19 ve 56.224 € üzerinde ek %1. 122.295 € emeklilik matrahı tavanı yalnızca ilk zorunlu sigortası 1995 sonrası olanlar içindir. Girilen gerçek diğer zorunlu çalışan primlerini ekleyin.",
+  "review.method.it.2": "Bu indirilebilir primleri yıllık ücretten çıkararak vergiye tabi ücreti bulun; modelde bu tutar 20.000 € üzerinde olmalıdır. İlk 28.000 € için %23, 28.000–50.000 € arası için %33, üzeri için %43 uygulayın. Her oran yalnızca kendi dilimine uygulanır.",
+  "review.method.it.3": "Modellenen tam yıl çalışan ve ek vergi indirimlerini çıkarın; ulusal vergi sıfırın altına inmez. Girilen tahakkuk etmiş bölgesel/belediye ek vergisini ekleyin; vergiler ve primleri brütten çıkarın. Aylık sonuçlar yıllık ortalamadır, bordro değildir. Aşağıdaki kapsam ve kaynakları kontrol edin.",
+  "country.pl.selection": "Yıllık ücret PIT ve dahil indirimler için Gelir Vergisi, dönemlik ücret girmek için Maaş veya yalnız çalışan primleri için Sosyal Güvenlik seçin. Her sayfanın model yılını ve koşullarını kontrol edin; araçlar beyanname hazırlamaz."
 }

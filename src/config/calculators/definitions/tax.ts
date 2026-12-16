@@ -198,7 +198,7 @@ export const consumptionTaxCalculator: CalculatorDef = {
   countryRelevance: "currency",
   titleKey: "calc.vat.title",
   descKey: "calc.vat.desc",
-  params: ({ t }) => ({ tax: t("field.taxRate") }),
+  params: ({ country, t }) => ({ tax: t(country.consumptionTax.labelKey) }),
   countries: ALL,
   fields: ({ countryCode }) => [
     {

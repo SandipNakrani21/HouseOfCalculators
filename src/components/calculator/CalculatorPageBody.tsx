@@ -27,6 +27,7 @@ import { canonicalCountryToolSlug, isCalculatorPublished } from "@/config/calcul
 import { LoanComparison } from "@/components/calculator/LoanComparison";
 import { RetirementComparison } from "@/components/calculator/RetirementComparison";
 import { reviewedCalculator } from "@/config/calculators/reviewed";
+import { sourceLabel } from "@/lib/source-label";
 
 /** schema.org application categories for the calculator subjects. */
 const APP_CATEGORY: Record<string, string> = {
@@ -129,6 +130,11 @@ export function CalculatorPageBody({
               title: t("calc.howItWorks"),
               body: (
                 <div className="space-y-3">
+                  {replacement?.country === "it" && ["income-tax", "salary"].includes(calculator.slug) ? (
+                    <ol className="list-decimal space-y-3 ps-5 text-sm leading-relaxed text-muted">
+                      {[1, 2, 3].map(step => <li key={step}>{t(`review.method.it.${step}`)}</li>)}
+                    </ol>
+                  ) : null}
                   {explanationKeys?.map((key) => (
                     <p key={key} className="text-sm leading-relaxed text-muted">
                       {t(key, params)}
@@ -163,12 +169,12 @@ export function CalculatorPageBody({
                     <h3 className="font-semibold">{t("calc.sources")}</h3>
                     {review.kind !== "formula" ? <p className="mt-1 text-sm text-muted">{t("calc.ruleReview", { period: displayedPeriod ?? review.period, revision: review.revision, date: review.reviewed })}</p> : null}
                     <div className="text-muted"><h4 className="mt-3 font-semibold">{t("quality.limits")}</h4><ScopeList text={t(reviewScopeKey(calculator.slug, country))} language={language} /></div>
-                    <ul className="mt-3 space-y-2 text-sm">{review.sources.map(source => <li key={source}><a className="text-primary underline underline-offset-4" href={source} target="_blank" rel="noreferrer">{new URL(source).hostname}</a></li>)}</ul>
+                    <ul className="mt-3 space-y-2 text-sm">{review.sources.map(source => <li key={source}><a className="text-primary underline underline-offset-4 [overflow-wrap:anywhere]" href={source} target="_blank" rel="noreferrer">{sourceLabel(source)}</a></li>)}</ul>
                   </aside> : null}
                   {health ? <aside className="rounded-md border border-border p-4">
                     <h3 className="font-semibold">{t("calc.sources")}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{t(health.scopeKey)}</p>
-                    <ul className="mt-3 space-y-2 text-sm">{health.sources.map(source => <li key={source}><a className="text-primary underline underline-offset-4" href={source} target="_blank" rel="noreferrer">{new URL(source).hostname}</a></li>)}</ul>
+                    <ul className="mt-3 space-y-2 text-sm">{health.sources.map(source => <li key={source}><a className="text-primary underline underline-offset-4 [overflow-wrap:anywhere]" href={source} target="_blank" rel="noreferrer">{sourceLabel(source)}</a></li>)}</ul>
                   </aside> : null}
                 </div>
               ),

@@ -30,9 +30,9 @@
   /*
    * The spec's muted grey (#94a3b8) is 2.6:1 on white, below WCAG AA for
    * text. It is kept as --subtle for placeholders, icons and dividers; small
-   * secondary copy uses --muted, the nearest slate that passes AA (4.8:1).
+   * secondary copy uses --muted with extra contrast on the tinted page surface.
    */
-  --muted: #64748b;
+  --muted: #536278;
   --subtle: #94a3b8;
   --alert: #dc2626;            /* required-field style asterisks, errors */
   --alert-on-navy: #f87171;    /* the same, readable on the navy bar */
@@ -51,16 +51,16 @@
   --gradient-result: linear-gradient(135deg, var(--navy), var(--primary-dark));
 
   /* --------------------------------------- category accent pairs (fg/bg) */
-  --tone-blue-fg: #2563eb;   --tone-blue-bg: #dbeafe;
-  --tone-green-fg: #16a34a;  --tone-green-bg: #dcfce7;
-  --tone-violet-fg: #7c3aed; --tone-violet-bg: #ede9fe;  /* "purple" */
-  --tone-orange-fg: #ea580c; --tone-orange-bg: #ffedd5;
-  --tone-pink-fg: #db2777;   --tone-pink-bg: #fce7f3;
-  --tone-teal-fg: #0d9488;   --tone-teal-bg: #ccfbf1;
-  --tone-rose-fg: #e11d48;   --tone-rose-bg: #ffe4e6;    /* "red" */
-  --tone-amber-fg: #ca8a04;  --tone-amber-bg: #fef9c3;   /* "yellow" */
-  --tone-sky-fg: #0284c7;    --tone-sky-bg: #e0f2fe;
-  --tone-indigo-fg: #4f46e5; --tone-indigo-bg: #e0e7ff;
+  --tone-blue-fg: #1d4ed8;   --tone-blue-bg: #dbeafe;
+  --tone-green-fg: #15803d;  --tone-green-bg: #dcfce7;
+  --tone-violet-fg: #6d28d9; --tone-violet-bg: #ede9fe;  /* "purple" */
+  --tone-orange-fg: #c2410c; --tone-orange-bg: #ffedd5;
+  --tone-pink-fg: #be185d;   --tone-pink-bg: #fce7f3;
+  --tone-teal-fg: #0f766e;   --tone-teal-bg: #ccfbf1;
+  --tone-rose-fg: #be123c;   --tone-rose-bg: #ffe4e6;    /* "red" */
+  --tone-amber-fg: #854d0e;  --tone-amber-bg: #fef9c3;   /* "yellow" */
+  --tone-sky-fg: #0369a1;    --tone-sky-bg: #e0f2fe;
+  --tone-indigo-fg: #4338ca; --tone-indigo-bg: #e0e7ff;
 
   /* Chart series. `principal` is money put in, `returns` what it grew by. */
   --tone-principal: #93c5fd;
