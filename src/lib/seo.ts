@@ -12,6 +12,7 @@ import { OPERATOR, OPERATOR_ENTITY_TYPE, OPERATOR_PROFILE_URLS } from "@/config/
 import { SOCIAL_LINKS } from "@/config/site";
 import { isLanguageReady } from "@/lib/i18n";
 import { absoluteUrl, swapLocale } from "@/lib/routes";
+import { sourceLabel } from "@/lib/source-label";
 
 /**
  * A locale ships once its dictionary covers enough of the site. Gating here as
@@ -221,6 +222,8 @@ export function organizationSchema(): Record<string, unknown> {
     url: absoluteUrl("/"),
     logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
     slogan: "Every Calculation. One Global Home.",
+    publishingPrinciples: absoluteUrl(`/${LOCALES[DEFAULT_LOCALE].path}/about#how-we-check`),
+    correctionsPolicy: absoluteUrl(`/${LOCALES[DEFAULT_LOCALE].path}/about#corrections`),
     ...(profiles.length ? { sameAs: profiles } : {}),
     knowsLanguage: readyLocales(),
     description:
@@ -339,7 +342,7 @@ export function breadcrumbSchema(
  * visible content; it does not guarantee a search feature or AI citation.
  */
 export function faqSchema(
-  items: { question: string; answer: string }[],
+  items: { question: string; answer: string; references?: { name: string; url: string }[] }[],
   locale: LocaleCode,
 ): Record<string, unknown> {
   return {
@@ -349,7 +352,10 @@ export function faqSchema(
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: {
+        "@type": "Answer", text: item.answer,
+        ...(item.references?.length ? { citation: item.references.map(({ name, url }) => ({ "@type": "WebPage", name, url })) } : {}),
+      },
     })),
   };
 }
@@ -392,6 +398,6 @@ export function webApplicationSchema({
     offers: { "@type": "Offer", price: "0", priceCurrency: COUNTRIES[LOCALES[locale].defaultCountry].currency.code },
     isPartOf: { "@id": websiteId(locale) },
     publisher: publisherRef(),
-    ...(sources.length ? { citation: [...new Set(sources)].map((url) => ({ "@type": "WebPage", url })) } : {}),
+    ...(sources.length ? { citation: [...new Set(sources)].map((url) => ({ "@type": "WebPage", name: sourceLabel(url), url })) } : {}),
   };
 }

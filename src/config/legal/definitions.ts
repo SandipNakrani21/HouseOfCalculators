@@ -23,6 +23,8 @@ export const LEGAL_SLUGS = [
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
 
 export type LegalSection = {
+  /** Stable anchors for published checking and correction information. */
+  id?: string;
   /** Dictionary key for the heading. */
   titleKey: string;
   /** Dictionary keys, one paragraph each. */
@@ -315,11 +317,13 @@ const about: LegalPage = {
       body: ["legal.about.what.1", "legal.about.what.2"],
     },
     {
-      titleKey: "legal.about.built.title",
+        id: "how-we-check",
+        titleKey: "legal.about.built.title",
       body: ["legal.about.built.1", "legal.about.built.2"],
     },
     {
-      titleKey: "legal.about.numbers.title",
+        id: "corrections",
+        titleKey: "legal.about.numbers.title",
       body: ["legal.about.numbers.1", "legal.about.numbers.2"],
     },
     {

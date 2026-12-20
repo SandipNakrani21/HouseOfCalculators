@@ -1,0 +1,42 @@
+{
+  "reportDate": "2026-12-14",
+  "verifiedOn": "2026-12-20",
+  "reportedAffected": 1006,
+  "exportedAndFetched": 1000,
+  "unavailableExamples": 6,
+  "live": {
+    "selfCanonical200": 866,
+    "aliasCanonical200": 13,
+    "permanentRedirects": 121,
+    "httpErrors": 0,
+    "noindexOn200": 0,
+    "missingMainOn200": 0
+  },
+  "lastCrawlMonth": {
+    "October": 718,
+    "November": 264,
+    "December": 18
+  },
+  "localFix": {
+    "redirectAliases": 48,
+    "countries": [
+      "br",
+      "tr",
+      "cn",
+      "mx"
+    ],
+    "modelMigration": "salary v16 to equivalent income-tax v18, guarded"
+  },
+  "qa": {
+    "check": "PASS",
+    "releaseBuild": "PASS",
+    "buildId": "ZFQzuqiF3WTlOBd9X6aU0",
+    "localHttp": "PASS",
+    "modelMigration": "PASS",
+    "generatedCorpus": "PASS",
+    "browser": "PASS within reported scope"
+  },
+  "unresolved": "No confirmed technical blocker for 866 current self-canonical examples; Google indexing choice is not fully explained. Six affected URLs not exposed by export.",
+  "pushed": false,
+  "deployed": false
+}

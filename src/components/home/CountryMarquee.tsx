@@ -3,7 +3,7 @@
 import { ArrowRight, Coins, Wrench } from "lucide-react";
 import { CountryFlag } from "@/components/ui/CountryBadge";
 import Link from "next/link";
-import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 
 import type { CountryCode } from "@/config/countries";
@@ -44,25 +44,62 @@ export function CountryMarquee({
   const { setCountry } = useLocale();
   const [active, setActive] = useState<Active | null>(null);
   const popupId = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const focusFrame = useRef<number | null>(null);
+  const [loadFlags, setLoadFlags] = useState(false);
+  const cancelHide = useCallback(() => {
+    if (hideTimer.current !== null) clearTimeout(hideTimer.current);
+    hideTimer.current = null;
+  }, []);
+  const cancelFocus = useCallback(() => {
+    if (focusFrame.current !== null) cancelAnimationFrame(focusFrame.current);
+    focusFrame.current = null;
+  }, []);
+  const hide = useCallback(() => { cancelHide(); cancelFocus(); setActive(null); }, [cancelHide, cancelFocus]);
+  const scheduleHide = () => {
+    cancelHide();
+    hideTimer.current = setTimeout(hide, 180);
+  };
+  useEffect(() => () => { cancelHide(); cancelFocus(); }, [cancelHide, cancelFocus]);
+  // Preload every moving flag shortly before the section enters view.
+  // Native lazy loading remains the fallback when IntersectionObserver is absent.
+  useEffect(() => {
+    if (!root.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setLoadFlags(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "1000px 0px" });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
   // Portals need the document, which only exists after hydration.
   const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
 
-  // The card is placed against the viewport, so it closes on scroll.
+  // The card is placed against the viewport, so it closes on scroll or resize.
   useEffect(() => {
     if (!active) return;
-    const close = () => setActive(null);
-    window.addEventListener("scroll", close, { passive: true });
-    return () => window.removeEventListener("scroll", close);
-  }, [active]);
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") hide(); };
+    window.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("resize", hide);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", hide);
+      window.removeEventListener("resize", hide);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [active, hide]);
 
   const show = (chip: CountryChip, element: HTMLElement) => {
+    cancelHide();
     const box = element.getBoundingClientRect();
     setActive({ chip, x: box.left + box.width / 2, top: box.top, bottom: box.bottom });
   };
-  const hide = () => setActive(null);
 
   return (
-    <div className="space-y-2 sm:space-y-4">
+    <div ref={root} data-country-marquee className="space-y-2 sm:space-y-4">
       {rows.map((row, index) => (
         <div
           key={index}
@@ -73,6 +110,7 @@ export function CountryMarquee({
           style={{ "--marquee-duration": `${row.length * 6 + index * 10}s` } as CSSProperties}
         >
           <ul
+            style={{ animationPlayState: active ? "paused" : undefined }}
             className={`marquee-track motion-reduce:flex-wrap motion-reduce:justify-center ${
               index % 2 ? "[animation-direction:reverse]" : ""
             }`}
@@ -95,8 +133,16 @@ export function CountryMarquee({
                     tabIndex={copy ? -1 : undefined}
                     aria-describedby={active?.chip.code === chip.code && !copy ? popupId : undefined}
                     onMouseEnter={(event) => show(chip, event.currentTarget)}
-                    onMouseLeave={hide}
-                    onFocus={(event) => show(chip, event.currentTarget)}
+                    onMouseLeave={scheduleHide}
+                    onFocus={(event) => {
+                      const element = event.currentTarget;
+                      cancelFocus();
+                      // Measure after keyboard focus has stopped/scrolled the row.
+                      focusFrame.current = requestAnimationFrame(() => {
+                        focusFrame.current = null;
+                        if (document.activeElement === element) show(chip, element);
+                      });
+                    }}
                     onBlur={hide}
                     className="group mx-auto flex max-w-full flex-col items-center gap-3 rounded-lg px-2 py-1 outline-none"
                   >
@@ -106,9 +152,7 @@ export function CountryMarquee({
                         <CountryFlag
                           code={chip.code}
                           pixels={126}
-                          // The drift moves flags in with a transform, which
-                          // never triggers lazy loading: load them up front.
-                          loading="eager"
+                          loading={loadFlags ? "eager" : "lazy"}
                           className="h-full w-full rounded-full object-cover"
                         />
                       </span>
@@ -148,7 +192,7 @@ export function CountryMarquee({
       ))}
 
       {mounted && active
-        ? createPortal(<Popup id={popupId} active={active} labels={labels} />, document.body)
+        ? createPortal(<Popup id={popupId} active={active} labels={labels} onMouseEnter={cancelHide} onMouseLeave={scheduleHide} />, document.body)
         : null}
     </div>
   );
@@ -158,9 +202,13 @@ function Popup({
   id,
   active,
   labels,
+  onMouseEnter,
+  onMouseLeave,
 }: {
   id: string;
   active: Active;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
   labels: { currency: string; tools: string; view: string };
 }) {
   const { chip } = active;
@@ -173,7 +221,9 @@ function Popup({
     // entrance animation sets its own transform, which would otherwise
     // replace the centring one.)
     <div
-      className="pointer-events-none fixed z-[60]"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      className="fixed z-[60]"
       style={{
         width: POPUP_WIDTH,
         left,

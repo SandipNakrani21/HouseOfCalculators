@@ -114,7 +114,7 @@ export function getDictionary(lang: LanguageCode, locale?: LocaleCode): Dictiona
  * as the raw key, which the QA pass looks for.
  */
 const SERVER_ONLY_KEY =
-  /^(?:(?:calc|tool|chart|conv)\.[^.]+\.(?:faq|explain)(?:\.|$)|guide\.[^.]+\.(?!(?:title|desc)$)[^.]+|legal\.|review\.method\.|country\.pl\.selection$)/;
+  /^(?:(?:calc|tool|chart|conv)\.[^.]+\.(?:faq|explain)(?:\.|$)|guide\.[^.]+\.(?!(?:title|desc)$)[^.]+|quality\.editorial|legal\.|review\.(?:method|faq)\.|country\.pl\.selection$)/;
 
 const CLIENT_DICTIONARIES = new Map<string, Dictionary>();
 // The consent panel is client-rendered and needs its legal disclosure copy.

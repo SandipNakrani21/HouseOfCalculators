@@ -74,7 +74,7 @@ export function DetailPage({
   /** The calculator card itself. */
   children: ReactNode;
   howItWorks?: { title: string; body: ReactNode };
-  faq?: { title: string; items: { id: string; question: string; answer: string }[] };
+  faq?: { title: string; items: { id: string; question: string; answer: string; references?: { name: string; url: string }[]; sourceLink?: { href: string; label: string } }[] };
   /** The guides that explain this page (see lib/guide-links). */
   guides?: { title: string; items: RelatedItem[] };
   /** A country tool: the same tool for the other countries that have it. */
@@ -111,7 +111,13 @@ export function DetailPage({
             {faq?.items.length ? (
               <ContentSection icon={<CircleHelp className="h-5 w-5" />} tone="violet" title={faq.title}>
                 <Accordion
-                  items={faq.items.map((item) => ({ id: item.id, question: item.question, answer: item.answer }))}
+                  items={faq.items.map((item) => ({
+                    id: item.id, question: item.question,
+                    answer: item.sourceLink ? <>
+                      <p data-faq-answer>{item.answer}</p>
+                      <a href={item.sourceLink.href} className="mt-2 inline-block text-primary underline underline-offset-4">{item.sourceLink.label}</a>
+                    </> : item.answer,
+                  }))}
                 />
               </ContentSection>
             ) : null}

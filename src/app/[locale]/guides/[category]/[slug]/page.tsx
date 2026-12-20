@@ -23,7 +23,7 @@ import {
   localeHome,
   sectionPath,
 } from "@/lib/routes";
-import { buildMetadata, faqSchema, jsonLd, publisherRef, readyLocales } from "@/lib/seo";
+import { buildMetadata, faqSchema, jsonLd, publisherRef, readyLocales, SITE_NAME } from "@/lib/seo";
 import { itemVisual, sectionVisual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
 import { allContent } from "@/lib/content";
@@ -112,6 +112,7 @@ export default async function GuidePage({
     image: absoluteUrl(`${url}/opengraph-image`),
     mainEntityOfPage: absoluteUrl(url),
     author: publisherRef(),
+    publishingPrinciples: absoluteUrl(`${localeHome(code)}/about#how-we-check`),
     publisher: { ...publisherRef(), logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 } },
     ...(sources.length ? { citation: sources.map(({ name, href }) => ({ "@type": "WebPage", name, url: href })) } : {}),
   };
@@ -144,6 +145,9 @@ export default async function GuidePage({
             })}
           </time>
         </p>
+        <Link data-guide-publisher href={`${localeHome(code)}/about`} className="mt-2 inline-block text-sm text-primary underline underline-offset-4">
+          {t("guide.editorial.publisher", { publisher: SITE_NAME })}
+        </Link>
       </PageHeader>
       <div className="container-prose pb-12 sm:pb-16">
         <article>
@@ -229,6 +233,13 @@ export default async function GuidePage({
               </p>
             </section>
           ) : null}
+
+          <aside data-guide-editorial className="mt-10 space-y-3 rounded-md border border-border p-4 text-sm leading-relaxed text-muted">
+            <h2 className="font-semibold text-heading">{t("quality.editorialTitle")}</h2>
+            <p>{t("quality.editorialChecks")}</p>
+            <p>{t("quality.editorialReport")}</p>
+            <Link href={`${localeHome(code)}/contact`} className="inline-block text-primary underline underline-offset-4">{t("legal.contact.title")}</Link>
+          </aside>
 
           {sources.length ? <section className="mt-10" data-guide-sources={slug}><h2 className="mb-3 text-xl font-bold">{t("calc.sources")}</h2><ul className="space-y-2 text-sm">{sources.map(source => <li key={source.href}><a className="text-primary underline" href={source.href} target="_blank" rel="noreferrer">{source.name}</a></li>)}</ul></section> : null}
 
