@@ -81,7 +81,7 @@ function Section({
     ));
   };
   return (
-    <section className="mb-8">
+    <section id={section.id} className="mb-8 scroll-mt-28">
       <h2 className="mb-3 text-lg font-semibold text-heading sm:text-xl">
         {t(section.titleKey, params)}
       </h2>

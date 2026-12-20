@@ -64,10 +64,20 @@ export default async function ToolPage({
   const related = toolsIn(tool.category).filter((item) => item.slug !== slug);
   const examples = toolExamples(slug, t, createFormatter(locale.defaultCountry, locale.language, t));
   const sources = toolSources(tool.category, slug);
+  const faqItems = ["working-days", "date-difference"].includes(slug)
+    ? [1, 2, 3].map(index => {
+      const key = `tool.${slug}.faq.${index}`;
+      return { id: key, question: t(`${key}.q`), answer: t(`${key}.a`) };
+    }) : [];
 
   return (
     <DetailPage
       locale={code}
+      sources={sources.map(source => source.href)}
+      faq={faqItems.length ? {
+        title: t("calc.faq"),
+        items: faqItems,
+      } : undefined}
       breadcrumbLabel={t("a11y.breadcrumb")}
       trail={[
         { name: t("nav.home"), path: localeHome(code) },

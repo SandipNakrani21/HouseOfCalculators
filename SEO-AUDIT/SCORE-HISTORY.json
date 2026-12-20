@@ -1,0 +1,318 @@
+{
+  "method": "Unchanged seven-category weighted audit, total 100. Internal assessment; not a Google or Lighthouse score. Unverified evidence is not treated as a confirmed code defect.",
+  "policy": "Append a checkpoint after each completed change batch and QA. Record before/after, criterion changes, evidence and local/live scope. Preserve previous checkpoints. Never award points merely because files changed; scores can stay unchanged or decrease.",
+  "recordedAt": "2026-12-19T22:28:38.095Z",
+  "checkpoints": [
+    {
+      "id": 1,
+      "stage": "Original audit",
+      "before": null,
+      "after": 74.45,
+      "delta": null,
+      "evidence": [
+        "LIVE-UPDATED-SCORE.json"
+      ],
+      "note": "Original baseline retained from existing audit; no historical timestamp inferred."
+    },
+    {
+      "id": 2,
+      "stage": "First local SEO improvement pass",
+      "before": 74.45,
+      "after": 77.2,
+      "delta": 2.75,
+      "qa": "PASS within documented scope",
+      "scope": "Local; not deployed",
+      "changes": "Descriptions, contextual country FAQs, canonical internal links and generated corpus checks.",
+      "evidence": [
+        "LOCAL-SEO-IMPROVEMENTS.md"
+      ]
+    },
+    {
+      "id": 3,
+      "stage": "Source attribution follow-up",
+      "before": 77.2,
+      "after": 77.45,
+      "delta": 0.25,
+      "qa": "PASS within documented scope",
+      "scope": "Local; not deployed",
+      "changes": "Named FAQ citations and direct source-panel links; cumulative 35 descriptions.",
+      "evidence": [
+        "FOLLOWUP-SEO-QA.md",
+        "POST-FIX-SCORE.json"
+      ]
+    },
+    {
+      "id": 4,
+      "stage": "GSC exclusion investigation and salary redirect fix",
+      "before": 77.45,
+      "after": 77.45,
+      "delta": 0,
+      "qa": "PASS within documented scope",
+      "scope": "Local fixes; live website read-only checks",
+      "scoreStatus": "Last assessed score carried forward; complete rubric reassessment pending.",
+      "changes": "1,000 exported exclusions checked live; 48 salary redirects and guarded legacy share migration implemented.",
+      "evidence": [
+        "GSC-CRAWLED-NOT-INDEXED.md",
+        "GSC-CRAWLED-NOT-INDEXED.json"
+      ]
+    },
+    {
+      "id": 5,
+      "recordedAt": "2026-12-19T22:01:51.312Z",
+      "stage": "GSC evidence reassessment",
+      "before": 77.45,
+      "after": 79.45,
+      "delta": 2,
+      "qa": "Prior GSC investigation evidence reviewed",
+      "scope": "Read-only live/GSC evidence; local redirect candidate remains undeployed",
+      "changes": "T9 receives partial credit for actual indexing/crawl evidence. No code-only or recovery points invented.",
+      "criterionChanges": [
+        {
+          "id": "T9",
+          "before": null,
+          "after": 2,
+          "evidence": "Authenticated GSC report dated 2026-12-14, all 1,000 exported excluded examples fetched publicly, three priority URL inspections and two Google live tests. Indexed-system last-crawl dates reviewed. Six affected URLs not exposed by export; historical server logs, full site crawl history and post-release reindexing remain unavailable. Partial credit, not a recovery claim.",
+          "recordedAt": "2026-12-19T22:01:51.312Z"
+        }
+      ],
+      "categories": [
+        {
+          "name": "Technical SEO",
+          "max": 25,
+          "before": 18.25,
+          "earned": 21.75,
+          "normalizedPercent": 87
+        },
+        {
+          "name": "On-page SEO",
+          "max": 15,
+          "before": 14,
+          "earned": 14.5,
+          "normalizedPercent": 96.7
+        },
+        {
+          "name": "Content SEO and E-E-A-T",
+          "max": 10,
+          "before": 6.5,
+          "earned": 6.5,
+          "normalizedPercent": 65
+        },
+        {
+          "name": "AEO",
+          "max": 15,
+          "before": 12.5,
+          "earned": 13.25,
+          "normalizedPercent": 88.3
+        },
+        {
+          "name": "GEO",
+          "max": 15,
+          "before": 8,
+          "earned": 8,
+          "normalizedPercent": 53.3
+        },
+        {
+          "name": "Performance and UX",
+          "max": 10,
+          "before": 6.45,
+          "earned": 6.7,
+          "normalizedPercent": 67
+        },
+        {
+          "name": "Local and International SEO",
+          "max": 10,
+          "before": 8.75,
+          "earned": 8.75,
+          "normalizedPercent": 87.5
+        }
+      ],
+      "evidence": [
+        "GSC-CRAWLED-NOT-INDEXED.md"
+      ]
+    },
+    {
+      "id": 6,
+      "recordedAt": "2026-12-19T22:01:51.312Z",
+      "stage": "Localized tool FAQ and source-attribution fixes; agent functional QA",
+      "before": 79.45,
+      "after": 80.2,
+      "delta": 0.75,
+      "qa": "PASS within documented scope",
+      "scope": "Local; not pushed or deployed",
+      "changes": "A3 +0.25, A5 +0.25, G2 +0.25. Tool sources now in application schema; two localized FAQ sets; runtime evidence strengthened.",
+      "criterionChanges": [
+        {
+          "id": "A3",
+          "before": 2.5,
+          "after": 2.75,
+          "evidence": "Adds three model-specific FAQs each for Working Days and Date Difference in eleven base languages/twelve published locales. All 72 rendered Q&A pairs match visible answers and FAQPage text. Counting claims checked against implemented UTC arithmetic. Remaining topic coverage and native-language review incomplete.",
+          "recordedAt": "2026-12-19T22:01:51.312Z"
+        },
+        {
+          "id": "A5",
+          "before": 1.5,
+          "after": 1.75,
+          "evidence": "Existing country FAQ source links retained. Fixes missing application citations on 15 sourced tools: all 180 localized source panels match structured citation URLs; five existing source identities reused as labels. Full expert/primary-source verification remains incomplete.",
+          "recordedAt": "2026-12-19T22:01:51.312Z"
+        },
+        {
+          "id": "G2",
+          "before": 2.5,
+          "after": 2.75,
+          "evidence": "Catalogue registration/search, validation, abort and cleanup checked in twelve locales (84 functional checks) using simulated modelContext; public link-bootstrap execution/filtering checked. Local MCP initialize, 13 resource reads and rejection cases pass. Not native browser WebMCP or third-party scanner certification.",
+          "recordedAt": "2026-12-19T22:01:51.312Z"
+        }
+      ],
+      "categories": [
+        {
+          "name": "Technical SEO",
+          "max": 25,
+          "before": 18.25,
+          "earned": 21.75,
+          "normalizedPercent": 87
+        },
+        {
+          "name": "On-page SEO",
+          "max": 15,
+          "before": 14,
+          "earned": 14.5,
+          "normalizedPercent": 96.7
+        },
+        {
+          "name": "Content SEO and E-E-A-T",
+          "max": 10,
+          "before": 6.5,
+          "earned": 6.5,
+          "normalizedPercent": 65
+        },
+        {
+          "name": "AEO",
+          "max": 15,
+          "before": 12.5,
+          "earned": 13.75,
+          "normalizedPercent": 91.7
+        },
+        {
+          "name": "GEO",
+          "max": 15,
+          "before": 8,
+          "earned": 8.25,
+          "normalizedPercent": 55
+        },
+        {
+          "name": "Performance and UX",
+          "max": 10,
+          "before": 6.45,
+          "earned": 6.7,
+          "normalizedPercent": 67
+        },
+        {
+          "name": "Local and International SEO",
+          "max": 10,
+          "before": 8.75,
+          "earned": 8.75,
+          "normalizedPercent": 87.5
+        }
+      ],
+      "evidence": [
+        "CRITERIA-IMPROVEMENT-QA.md"
+      ]
+    },
+    {
+      "id": 7,
+      "stage": "Guide publisher/policy clarity and country asset/keyboard fixes",
+      "before": 80.2,
+      "after": 81.05,
+      "delta": 0.85,
+      "qa": "PASS within documented local scope",
+      "scope": "Local; not pushed or deployed",
+      "changes": [
+        {
+          "id": "C1",
+          "after": 1.75,
+          "evidence": "144 localized guides visibly identify the existing brand publisher and expose accurate check/correction guidance. About policy anchors resolve. No independent expert biography or certification invented.",
+          "before": 1.5
+        },
+        {
+          "id": "G3",
+          "after": 1.75,
+          "evidence": "Visible guide publisher matches the existing structured entity; localized Article publishing-principle links and Organization check/correction URLs resolve to real public policy sections. External identity profiles remain deferred.",
+          "before": 1.5
+        },
+        {
+          "id": "P4",
+          "after": 0.85,
+          "evidence": "Native warm-cache Chrome observed 1 initial flag request and 22 near the country section. All moving flags start lazy; client dictionary modules save 3491 gzip bytes in total. This is not a cold-transfer, live-speed or complete unused-asset measurement.",
+          "before": 0.75
+        },
+        {
+          "id": "P5",
+          "after": 1.5,
+          "evidence": "Reproduced and fixed translated-row keyboard-focus clipping on desktop; tooltip Escape, pointer persistence, scroll/resize dismissal and cleanup passed functional checks. Desktop focus geometry and mobile guide/home rendering observed. Complete tablet popup, screen-reader and sitewide interaction coverage remain unverified.",
+          "before": 1.25
+        }
+      ],
+      "evidence": [
+        "SEO-AUDIT/CONTENT-GEO-UX-QA.md"
+      ]
+    }
+  ],
+  "latestAssessedScore": 81.05,
+  "target": 95,
+  "targetMet": false,
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "max": 25,
+      "before": 18.25,
+      "earned": 21.75,
+      "normalizedPercent": 87
+    },
+    {
+      "name": "On-page SEO",
+      "max": 15,
+      "before": 14,
+      "earned": 14.5,
+      "normalizedPercent": 96.7
+    },
+    {
+      "name": "Content SEO and E-E-A-T",
+      "max": 10,
+      "before": 6.5,
+      "earned": 6.75,
+      "normalizedPercent": 67.5
+    },
+    {
+      "name": "AEO",
+      "max": 15,
+      "before": 12.5,
+      "earned": 13.75,
+      "normalizedPercent": 91.7
+    },
+    {
+      "name": "GEO",
+      "max": 15,
+      "before": 8,
+      "earned": 8.5,
+      "normalizedPercent": 56.7
+    },
+    {
+      "name": "Performance and UX",
+      "max": 10,
+      "before": 6.45,
+      "earned": 7.05,
+      "normalizedPercent": 70.5
+    },
+    {
+      "name": "Local and International SEO",
+      "max": 10,
+      "before": 8.75,
+      "earned": 8.75,
+      "normalizedPercent": 87.5
+    }
+  ],
+  "pushed": false,
+  "deployed": false,
+  "unverifiedWeight": 8,
+  "theoreticalCeilingWithoutDeferredEvidence": 92
+}

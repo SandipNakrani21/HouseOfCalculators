@@ -120,7 +120,12 @@ export function CalculatorRunner({
     || slug === "hecs";
   const review = (REVIEW_METADATA as Record<string, { period: string }>)[`${slug}:${countryCode}`];
   const shareVersion = review || changedEarlier ? calculator.version : undefined;
-  const shared = useMemo(() => readShareQuery(search, baseFields, shareVersion), [search, baseFields, shareVersion]);
+  const shared = useMemo(() => readShareQuery(search, baseFields, shareVersion,
+    // Only these four wage-only v16 salary models equal the v18 income model.
+    // Pin both revisions so a later rule change cannot silently reuse old inputs.
+    slug === "income-tax" && shareVersion === 18 && ["tr", "br", "cn", "mx"].includes(countryCode)
+      ? { version: 16, fieldAliases: { salary: "income" } } : undefined,
+  ), [search, baseFields, shareVersion, slug, countryCode]);
   const [oldLinkDismissed, setOldLinkDismissed] = useState(false);
   const sharedCountry =
     shared?.country &&

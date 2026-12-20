@@ -28,6 +28,7 @@ import { LoanComparison } from "@/components/calculator/LoanComparison";
 import { RetirementComparison } from "@/components/calculator/RetirementComparison";
 import { reviewedCalculator } from "@/config/calculators/reviewed";
 import { sourceLabel } from "@/lib/source-label";
+import { countryReviewFaqs } from "@/lib/country-review-faq";
 
 /** schema.org application categories for the calculator subjects. */
 const APP_CATEGORY: Record<string, string> = {
@@ -73,6 +74,21 @@ export function CalculatorPageBody({
   const explanationKeys = replacement || hasInterpretation(calculator.slug) ? [] : calculator.explainerKeys;
   const explanationFormula = replacement ? undefined : calculator.formula;
   const health = healthReferences(calculator.slug);
+  const faqItems = [
+    ...(lockCountry && review && review.kind !== "formula" ? countryReviewFaqs({
+      t,
+      country: t(`country.${country}`),
+      calculator: t(calculator.titleKey, params),
+      period: displayedPeriod,
+      scope: t(reviewScopeKey(calculator.slug, country)),
+      sources: review.sources,
+    }) : []),
+    ...(calculator.faqKeys ?? []).map(key => ({
+      id: key,
+      question: t(`${key}.q`, params),
+      answer: t(`${key}.a`, params),
+    })),
+  ];
 
   const related = relatedTo(calculator, country, lockCountry)
     .filter((item) => !item.isCountrySpecific || canonicalCountryToolSlug(item.slug, country) === item.slug)
@@ -92,7 +108,7 @@ export function CalculatorPageBody({
         .filter((other) => other !== country && isCalculatorPublished(calculator, other))
         .map((other) => ({
           key: other,
-          href: countryToolPath(locale, other, calculator.slug),
+          href: countryToolPath(locale, other, canonicalCountryToolSlug(calculator.slug, other)),
           label: t(`country.${other}`),
           country: other,
         }))
@@ -165,7 +181,7 @@ export function CalculatorPageBody({
                   <LoanComparison calculator={calculator} ctx={ctx} />
                   <RetirementComparison calculator={calculator} ctx={ctx} />
                   {relevance === "rules" && !review ? <p className="rounded-md border border-border p-4 text-sm text-muted">{t("quality.unreviewed")}</p> : null}
-                  {review ? <aside className="rounded-md border border-border p-4">
+                  {review ? <aside id="rule-sources" className="scroll-mt-28 rounded-md border border-border p-4">
                     <h3 className="font-semibold">{t("calc.sources")}</h3>
                     {review.kind !== "formula" ? <p className="mt-1 text-sm text-muted">{t("calc.ruleReview", { period: displayedPeriod ?? review.period, revision: review.revision, date: review.reviewed })}</p> : null}
                     <div className="text-muted"><h4 className="mt-3 font-semibold">{t("quality.limits")}</h4><ScopeList text={t(reviewScopeKey(calculator.slug, country))} language={language} /></div>
@@ -182,14 +198,10 @@ export function CalculatorPageBody({
           : undefined
       }
       faq={
-        calculator.faqKeys?.length
+        faqItems.length
           ? {
               title: t("calc.faq"),
-              items: calculator.faqKeys.map((key) => ({
-                id: key,
-                question: t(`${key}.q`, params),
-                answer: t(`${key}.a`, params),
-              })),
+              items: faqItems,
             }
           : undefined
       }

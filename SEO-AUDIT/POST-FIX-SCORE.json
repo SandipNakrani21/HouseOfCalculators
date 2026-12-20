@@ -1,0 +1,585 @@
+{
+  "assessment": "QA-pass local worktree assessment; not live deployed",
+  "method": "Same established rubric; no fabricated evidence, no score denominator changes, no conversion of Lighthouse into overall SEO.",
+  "before": 74.45,
+  "earned": 81.05,
+  "target": 95,
+  "targetMet": false,
+  "verifiedWeight": 92,
+  "unverifiedWeight": 8,
+  "theoreticalCeilingWithoutDeferredEvidence": 92,
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "max": 25,
+      "before": 18.25,
+      "earned": 21.75,
+      "normalizedPercent": 87
+    },
+    {
+      "name": "On-page SEO",
+      "max": 15,
+      "before": 14,
+      "earned": 14.5,
+      "normalizedPercent": 96.7
+    },
+    {
+      "name": "Content SEO and E-E-A-T",
+      "max": 10,
+      "before": 6.5,
+      "earned": 6.75,
+      "normalizedPercent": 67.5
+    },
+    {
+      "name": "AEO",
+      "max": 15,
+      "before": 12.5,
+      "earned": 13.75,
+      "normalizedPercent": 91.7
+    },
+    {
+      "name": "GEO",
+      "max": 15,
+      "before": 8,
+      "earned": 8.5,
+      "normalizedPercent": 56.7
+    },
+    {
+      "name": "Performance and UX",
+      "max": 10,
+      "before": 6.45,
+      "earned": 7.05,
+      "normalizedPercent": 70.5
+    },
+    {
+      "name": "Local and International SEO",
+      "max": 10,
+      "before": 8.75,
+      "earned": 8.75,
+      "normalizedPercent": 87.5
+    }
+  ],
+  "criteria": [
+    {
+      "category": "Technical SEO",
+      "id": "T1",
+      "criterion": "Robots access",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "robots.txt HTTP 200; public paths allowed, /api/ excluded."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T2",
+      "criterion": "Sitemap validity and sampled coverage",
+      "max": 3,
+      "earned": 3,
+      "status": "Validated within newly stated local scope",
+      "evidence": "All twelve generated sitemap files and all 3,654 unique sitemap URLs have generated indexable canonical HTML."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T3",
+      "criterion": "Sampled HTTP and index directives",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "374/374 HTML responses 200; no noindex found on sampled public pages."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T4",
+      "criterion": "Canonical and redirect consistency",
+      "max": 3,
+      "earned": 2.75,
+      "status": "Partially implemented / validated",
+      "evidence": "373 self-canonical; root intentionally canonicalizes to /en-us; http www takes 2 hops."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T5",
+      "criterion": "Internal links and architecture",
+      "max": 4,
+      "earned": 3.5,
+      "status": "Validated within newly stated local scope",
+      "evidence": "All 282,498 generated internal links checked against output; every sitemap URL reachable, maximum depth four. Canonical destination correction for cross-country salary aliases. This does not cover external HTTP destinations or real Google crawling."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T6",
+      "criterion": "Server-rendered primary content",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "Initial HTML contains titles, explanations, results, links and JSON-LD; live home rendered successfully."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T7",
+      "criterion": "Structured data implementation",
+      "max": 3,
+      "earned": 2.75,
+      "status": "Validated within newly stated local scope",
+      "evidence": "Generated JSON-LD parses across the full corpus; visible country FAQ/FAQPage equality additionally checked on 84 pages in twelve locales. External rich-result eligibility not certified. Additional source/schema checks cover all 276 localized tool pages in this pass."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T8",
+      "criterion": "Mobile markup and images",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially implemented / validated",
+      "evidence": "Viewport, dimensions and alt present; narrow browser and emulated mobile observed, not all touch/focus flows."
+    },
+    {
+      "category": "Technical SEO",
+      "id": "T9",
+      "criterion": "Actual Google indexing and crawl history",
+      "max": 4,
+      "earned": 2,
+      "status": "Partially implemented / validated within documented scope",
+      "evidence": "Authenticated GSC report dated 2026-12-14, all 1,000 exported excluded examples fetched publicly, three priority URL inspections and two Google live tests. Indexed-system last-crawl dates reviewed. Six affected URLs not exposed by export; historical server logs, full site crawl history and post-release reindexing remain unavailable. Partial credit, not a recovery claim."
+    },
+    {
+      "category": "On-page SEO",
+      "id": "O1",
+      "criterion": "Title completeness and specificity",
+      "max": 3,
+      "earned": 3,
+      "status": "Partially implemented / validated",
+      "evidence": "Corrected country tax-name parameter; built US title/H1 Sales Tax validated."
+    },
+    {
+      "category": "On-page SEO",
+      "id": "O2",
+      "criterion": "Description usefulness",
+      "max": 3,
+      "earned": 2.75,
+      "status": "Validated within newly stated local scope",
+      "evidence": "Twenty-three existing English descriptions reviewed against implemented tools and expanded with actual scope/limits. English-US spelling regenerated; no artificial minimum-length requirement."
+    },
+    {
+      "category": "On-page SEO",
+      "id": "O3",
+      "criterion": "Heading structure",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "All 374 have exactly one H1; sampled content follows H2/H3."
+    },
+    {
+      "category": "On-page SEO",
+      "id": "O4",
+      "criterion": "Intent and differentiated pages",
+      "max": 3,
+      "earned": 2.75,
+      "status": "Partially implemented / validated",
+      "evidence": "Formula/education hub guidance and Poland tool selection improved; broader intent not fully assessed."
+    },
+    {
+      "category": "On-page SEO",
+      "id": "O5",
+      "criterion": "Social metadata",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "OG title/description/url/image and Twitter card present in sample."
+    },
+    {
+      "category": "On-page SEO",
+      "id": "O6",
+      "criterion": "Image text and dimensions",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "No img missing alt or width/height in sampled HTML; decorative blank alt allowed."
+    },
+    {
+      "category": "Content SEO and E-E-A-T",
+      "id": "C1",
+      "criterion": "Publisher identity and correction process",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially validated within documented local scope",
+      "evidence": "144 localized guides visibly identify the existing brand publisher and expose accurate check/correction guidance. About policy anchors resolve. No independent expert biography or certification invented."
+    },
+    {
+      "category": "Content SEO and E-E-A-T",
+      "id": "C2",
+      "criterion": "Independent numerical review process",
+      "max": 2,
+      "earned": 1.5,
+      "status": "Partially implemented / validated",
+      "evidence": "Existing seven-country checks rediscovered and run; six Italy boundary checks added. No expert certification."
+    },
+    {
+      "category": "Content SEO and E-E-A-T",
+      "id": "C3",
+      "criterion": "Primary references and freshness",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially implemented / validated",
+      "evidence": "69 named primary-source labels; remaining URLs expose document identity, full review pending."
+    },
+    {
+      "category": "Content SEO and E-E-A-T",
+      "id": "C4",
+      "criterion": "Useful original explanation and scope",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially implemented / validated",
+      "evidence": "Selected sparse hubs improved, not all content expanded."
+    },
+    {
+      "category": "Content SEO and E-E-A-T",
+      "id": "C5",
+      "criterion": "All statutory and medical models factually certified",
+      "max": 2,
+      "earned": null,
+      "status": "Not Verified",
+      "evidence": "Not a comprehensive independent tax/medical/legal model validation."
+    },
+    {
+      "category": "AEO",
+      "id": "A1",
+      "criterion": "Direct answers and scope",
+      "max": 4,
+      "earned": 3.25,
+      "status": "Partially implemented / validated",
+      "evidence": "Italy calculation sequence adds direct answer within explicit model scope."
+    },
+    {
+      "category": "AEO",
+      "id": "A2",
+      "criterion": "Worked examples, formulas and steps",
+      "max": 4,
+      "earned": 4,
+      "status": "Partially implemented / validated",
+      "evidence": "Localized contribution-to-tax steps precede Italy worked example; 53 built pages checked."
+    },
+    {
+      "category": "AEO",
+      "id": "A3",
+      "criterion": "Question coverage and contextual FAQs",
+      "max": 3,
+      "earned": 2.75,
+      "status": "Partially implemented / validated within documented scope",
+      "evidence": "Adds three model-specific FAQs each for Working Days and Date Difference in eleven base languages/twelve published locales. All 72 rendered Q&A pairs match visible answers and FAQPage text. Counting claims checked against implemented UTC arithmetic. Remaining topic coverage and native-language review incomplete."
+    },
+    {
+      "category": "AEO",
+      "id": "A4",
+      "criterion": "Machine-readable text and tables",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "Source HTML includes headings, output tables and explanations."
+    },
+    {
+      "category": "AEO",
+      "id": "A5",
+      "criterion": "Attribution next to extracted answers",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially implemented / validated within documented scope",
+      "evidence": "Existing country FAQ source links retained. Fixes missing application citations on 15 sourced tools: all 180 localized source panels match structured citation URLs; five existing source identities reused as labels. Full expert/primary-source verification remains incomplete."
+    },
+    {
+      "category": "GEO",
+      "id": "G1",
+      "criterion": "AI search crawler technical access",
+      "max": 3,
+      "earned": 3,
+      "status": "Validated within stated scope",
+      "evidence": "Robots explicitly allows OAI-SearchBot, PerplexityBot etc.; this does not verify real bot WAF treatment."
+    },
+    {
+      "category": "GEO",
+      "id": "G2",
+      "criterion": "Machine discovery and agent enhancements",
+      "max": 3,
+      "earned": 2.75,
+      "status": "Partially implemented / validated within documented scope",
+      "evidence": "Catalogue registration/search, validation, abort and cleanup checked in twelve locales (84 functional checks) using simulated modelContext; public link-bootstrap execution/filtering checked. Local MCP initialize, 13 resource reads and rejection cases pass. Not native browser WebMCP or third-party scanner certification."
+    },
+    {
+      "category": "GEO",
+      "id": "G3",
+      "criterion": "Entity clarity",
+      "max": 3,
+      "earned": 1.75,
+      "status": "Partially validated within documented local scope",
+      "evidence": "Visible guide publisher matches the existing structured entity; localized Article publishing-principle links and Organization check/correction URLs resolve to real public policy sections. External identity profiles remain deferred."
+    },
+    {
+      "category": "GEO",
+      "id": "G4",
+      "criterion": "Citation-worthy expertise",
+      "max": 2,
+      "earned": 1,
+      "status": "Partially implemented / validated",
+      "evidence": "Transparent formulas and source links; independent expertise/original research less evidenced."
+    },
+    {
+      "category": "GEO",
+      "id": "G5",
+      "criterion": "Actual five-engine AI citations",
+      "max": 2,
+      "earned": null,
+      "status": "Not Verified",
+      "evidence": "No direct ChatGPT/Gemini/Perplexity/Copilot/AI Overview citation test. Six web-search proxy queries only."
+    },
+    {
+      "category": "GEO",
+      "id": "G6",
+      "criterion": "AI referral measurement",
+      "max": 2,
+      "earned": null,
+      "status": "Not Verified",
+      "evidence": "No fresh consented analytics/referral dataset inspected."
+    },
+    {
+      "category": "Performance and UX",
+      "id": "P1",
+      "criterion": "Fresh homepage mobile/desktop lab",
+      "max": 3,
+      "earned": 2.95,
+      "status": "Partially implemented / validated",
+      "evidence": "Fresh live homepage mobile99 desktop99, LCP1.1s/.3s CLS0 TBT0; not all templates benchmarked."
+    },
+    {
+      "category": "Performance and UX",
+      "id": "P2",
+      "criterion": "Real-user CWV",
+      "max": 2,
+      "earned": null,
+      "status": "Not Verified",
+      "evidence": "Authenticated GSC Core Web Vitals report last updated 2026-12-18: both mobile and desktop lack sufficient usage data for the last 90 days. Real-user metric quality remains unverified; no invented INP/CWV score."
+    },
+    {
+      "category": "Performance and UX",
+      "id": "P3",
+      "criterion": "Accessibility",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially implemented / validated",
+      "evidence": "Live mobile/desktop Lighthouse accessibility100; previous contrast failure absent. Full screen-reader/keyboard certification remains unverified."
+    },
+    {
+      "category": "Performance and UX",
+      "id": "P4",
+      "criterion": "Asset delivery",
+      "max": 1,
+      "earned": 0.85,
+      "status": "Partially validated within documented local scope",
+      "evidence": "Native warm-cache Chrome observed 1 initial flag request and 22 near the country section. All moving flags start lazy; client dictionary modules save 3491 gzip bytes in total. This is not a cold-transfer, live-speed or complete unused-asset measurement."
+    },
+    {
+      "category": "Performance and UX",
+      "id": "P5",
+      "criterion": "Rendered navigation and interaction review",
+      "max": 2,
+      "earned": 1.5,
+      "status": "Partially validated within documented local scope",
+      "evidence": "Reproduced and fixed translated-row keyboard-focus clipping on desktop; tooltip Escape, pointer persistence, scroll/resize dismissal and cleanup passed functional checks. Desktop focus geometry and mobile guide/home rendering observed. Complete tablet popup, screen-reader and sitewide interaction coverage remain unverified."
+    },
+    {
+      "category": "Local and International SEO",
+      "id": "I1",
+      "criterion": "Language declarations and availability",
+      "max": 2,
+      "earned": 2,
+      "status": "Validated within stated scope",
+      "evidence": "12 locales, correct lang; 3 English-only tools intentionally omit unsupported alternates."
+    },
+    {
+      "category": "Local and International SEO",
+      "id": "I2",
+      "criterion": "Sampled reciprocal hreflang/canonical",
+      "max": 3,
+      "earned": 3,
+      "status": "Validated within stated scope",
+      "evidence": "No reciprocity/self/x-default failures among fetched equivalent pairs; no claim about all unfetched targets."
+    },
+    {
+      "category": "Local and International SEO",
+      "id": "I3",
+      "criterion": "Country scope, currency and tax periods",
+      "max": 2,
+      "earned": 1.75,
+      "status": "Partially implemented / validated",
+      "evidence": "Country and language separated; US/UK/India/Italy/Poland disclose scope/year; no all-model validation."
+    },
+    {
+      "category": "Local and International SEO",
+      "id": "I4",
+      "criterion": "Localization quality",
+      "max": 3,
+      "earned": 2,
+      "status": "Partially implemented / validated",
+      "evidence": "Localized titles/content present; crowded numeric prose visible, no native reviewer verification."
+    }
+  ],
+  "scoreChangeLedger": [
+    {
+      "id": "T2",
+      "before": 2.5,
+      "after": 3,
+      "evidence": "All twelve generated sitemap files and all 3,654 unique sitemap URLs have generated indexable canonical HTML."
+    },
+    {
+      "id": "T5",
+      "before": 2.75,
+      "after": 3.5,
+      "evidence": "All 282,498 generated internal links checked against output; every sitemap URL reachable, maximum depth four. Canonical destination correction for cross-country salary aliases. This does not cover external HTTP destinations or real Google crawling."
+    },
+    {
+      "id": "T7",
+      "before": 2.5,
+      "after": 2.75,
+      "evidence": "Generated JSON-LD parses across the full corpus; visible country FAQ/FAQPage equality additionally checked on 84 pages in twelve locales. External rich-result eligibility not certified."
+    },
+    {
+      "id": "O2",
+      "before": 2.25,
+      "after": 2.75,
+      "evidence": "Thirty-five English descriptions reviewed against implemented behavior and expanded with actual scope and limits; US spelling regenerated."
+    },
+    {
+      "id": "A3",
+      "before": 2,
+      "after": 2.5,
+      "evidence": "Country rule-period and exact model-coverage FAQs added in eleven published base languages; 512 interpolation checks and 84 rendered/schema matches. Deeper question coverage still incomplete."
+    },
+    {
+      "id": "P5",
+      "before": 1,
+      "after": 1.25,
+      "evidence": "Country FAQ mouse/keyboard interaction and 390/768/1440px layout inspected locally; complete sitewide interaction/accessibility coverage remains unverified."
+    },
+    {
+      "id": "A5",
+      "before": 1.25,
+      "after": 1.5,
+      "evidence": "Two country-model FAQ answers link directly to the visible model-source panel; named Answer and WebApplication citations verified against visible sources on 84 pages across twelve locales. Independent reviewer remains unverified."
+    },
+    {
+      "id": "T9",
+      "before": null,
+      "after": 2,
+      "evidence": "Authenticated GSC report dated 2026-12-14, all 1,000 exported excluded examples fetched publicly, three priority URL inspections and two Google live tests. Indexed-system last-crawl dates reviewed. Six affected URLs not exposed by export; historical server logs, full site crawl history and post-release reindexing remain unavailable. Partial credit, not a recovery claim.",
+      "recordedAt": "2026-12-19T22:01:51.312Z"
+    },
+    {
+      "id": "A3",
+      "before": 2.5,
+      "after": 2.75,
+      "evidence": "Adds three model-specific FAQs each for Working Days and Date Difference in eleven base languages/twelve published locales. All 72 rendered Q&A pairs match visible answers and FAQPage text. Counting claims checked against implemented UTC arithmetic. Remaining topic coverage and native-language review incomplete.",
+      "recordedAt": "2026-12-19T22:01:51.312Z"
+    },
+    {
+      "id": "A5",
+      "before": 1.5,
+      "after": 1.75,
+      "evidence": "Existing country FAQ source links retained. Fixes missing application citations on 15 sourced tools: all 180 localized source panels match structured citation URLs; five existing source identities reused as labels. Full expert/primary-source verification remains incomplete.",
+      "recordedAt": "2026-12-19T22:01:51.312Z"
+    },
+    {
+      "id": "G2",
+      "before": 2.5,
+      "after": 2.75,
+      "evidence": "Catalogue registration/search, validation, abort and cleanup checked in twelve locales (84 functional checks) using simulated modelContext; public link-bootstrap execution/filtering checked. Local MCP initialize, 13 resource reads and rejection cases pass. Not native browser WebMCP or third-party scanner certification.",
+      "recordedAt": "2026-12-19T22:01:51.312Z"
+    },
+    {
+      "id": "C1",
+      "after": 1.75,
+      "evidence": "144 localized guides visibly identify the existing brand publisher and expose accurate check/correction guidance. About policy anchors resolve. No independent expert biography or certification invented.",
+      "before": 1.5,
+      "recordedAt": "2026-12-19T22:28:38.095Z"
+    },
+    {
+      "id": "G3",
+      "after": 1.75,
+      "evidence": "Visible guide publisher matches the existing structured entity; localized Article publishing-principle links and Organization check/correction URLs resolve to real public policy sections. External identity profiles remain deferred.",
+      "before": 1.5,
+      "recordedAt": "2026-12-19T22:28:38.095Z"
+    },
+    {
+      "id": "P4",
+      "after": 0.85,
+      "evidence": "Native warm-cache Chrome observed 1 initial flag request and 22 near the country section. All moving flags start lazy; client dictionary modules save 3491 gzip bytes in total. This is not a cold-transfer, live-speed or complete unused-asset measurement.",
+      "before": 0.75,
+      "recordedAt": "2026-12-19T22:28:38.095Z"
+    },
+    {
+      "id": "P5",
+      "after": 1.5,
+      "evidence": "Reproduced and fixed translated-row keyboard-focus clipping on desktop; tooltip Escape, pointer persistence, scroll/resize dismissal and cleanup passed functional checks. Desktop focus geometry and mobile guide/home rendering observed. Complete tablet popup, screen-reader and sitewide interaction coverage remain unverified.",
+      "before": 1.25,
+      "recordedAt": "2026-12-19T22:28:38.095Z"
+    }
+  ],
+  "deployment": "Local only, not pushed or deployed",
+  "qa": {
+    "status": "PASS within documented local scope",
+    "buildId": "XXqxFb-_oYjnVCxj9e40h",
+    "releaseBuild": "PASS",
+    "fullCheck": "PASS (three pre-existing lint warnings)",
+    "rendered": {
+      "status": "PASS",
+      "locales": 12,
+      "guides": 144,
+      "aboutPages": 12,
+      "homepages": 12,
+      "scope": "Generated publisher attribution, editorial panels, policy anchors, structured policy URLs and deferred flags. No external expertise or indexing certification."
+    },
+    "corpus": {
+      "scope": "All generated HTML and sitemap output; no HTTP, Google indexing, native translation accuracy or legal certification inferred.",
+      "htmlPages": 3744,
+      "sitemapFiles": 12,
+      "sitemapUrls": 3654,
+      "uniqueSitemapUrls": 3654,
+      "alternatePairs": 47442,
+      "internalLinks": 282786,
+      "unreachableSitemapUrls": [],
+      "maximumClickDepth": 4,
+      "issues": [],
+      "status": "PASS"
+    },
+    "bundle": {
+      "baselineDate": "2026-12-16",
+      "scope": "Static script references in live root homepage compared with local built en-US homepage. Excludes dynamically loaded chunks, network/cache timing and user interactions; gzip estimates are compression of saved bodies, not wire measurements.",
+      "before": {
+        "count": 15,
+        "gzip": 225553,
+        "bytes": 704133
+      },
+      "after": {
+        "count": 15,
+        "gzip": 227064,
+        "bytes": 708997
+      },
+      "deltaGzip": 1511
+    },
+    "functionalTooltip": "PASS",
+    "nativeBrowserScope": "Desktop keyboard geometry; mobile homepage/guide rendering; warm-cache deferred flag request scheduling. Complete tablet popup/screen-reader coverage not established.",
+    "report": "SEO-AUDIT/CONTENT-GEO-UX-QA.md"
+  },
+  "gscObservation": {
+    "reportLastUpdated": "2026-12-14",
+    "indexedApprox": 1020,
+    "notIndexedApprox": 1370,
+    "crawledNotIndexed": 1006,
+    "discoveredNotIndexed": 234,
+    "redirect": 76,
+    "alternateCanonical": 8,
+    "googleDifferentCanonical": 43,
+    "forbidden403": 2,
+    "server5xx": 0,
+    "notFound404": 0,
+    "scope": "Authenticated report read through browser. Historical report, not proof of current candidate indexing. No additional score awarded without priority URL and crawl-history verification."
+  },
+  "latestAssessmentAt": "2026-12-19T22:28:38.095Z"
+}

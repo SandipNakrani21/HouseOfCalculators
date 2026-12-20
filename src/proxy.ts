@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isCountryCode } from "@/config/countries";
+import { canonicalCountryToolSlug } from "@/config/calculators/canonical-slug";
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -106,7 +107,16 @@ export function proxy(request: NextRequest) {
     }
     // A locale that is not translated far enough to ship falls back rather
     // than serving a page that would be mostly English.
-    if (isLocaleReady(locale.code)) return NextResponse.next();
+    if (isLocaleReady(locale.code)) {
+      const [section, country, slug] = rest;
+      if (rest.length === 3 && section === "countries" && isCountryCode(country)) {
+        const canonicalSlug = canonicalCountryToolSlug(slug, country);
+        if (canonicalSlug !== slug) {
+          return NextResponse.redirect(at(`/${locale.path}/countries/${country}/${canonicalSlug}`), 308);
+        }
+      }
+      return NextResponse.next();
+    }
 
     return NextResponse.redirect(at(`/${LOCALES[DEFAULT_LOCALE].path}/${rest.join("/")}`));
   }

@@ -39,9 +39,27 @@ export type SharedInputs = {
   obsolete?: boolean;
 };
 
-export function readShareQuery(search: string, fields: CalculatorField[], version?: number): SharedInputs | null {
+export function readShareQuery(
+  search: string,
+  fields: CalculatorField[],
+  version?: number,
+  legacy?: { version: number; fieldAliases: Record<string, string> },
+): SharedInputs | null {
   if (!search || search === "?") return null;
   const query = new URLSearchParams(search.startsWith("#calc=") ? search.slice(6) : search);
+  // An explicitly reviewed equivalent model can migrate a renamed input.
+  // Other old model versions still take the existing obsolete-link path.
+  if (legacy && version !== undefined && query.get("modelVersion") === String(legacy.version)) {
+    let migrated = false;
+    for (const [oldName, newName] of Object.entries(legacy.fieldAliases)) {
+      if (query.has(oldName) && !query.has(newName) && fields.some(field => field.id === newName)) {
+        query.set(newName, query.get(oldName)!);
+        query.delete(oldName);
+        migrated = true;
+      }
+    }
+    if (migrated) query.set("modelVersion", String(version));
+  }
   const requestedCountry = query.get(SHARE_COUNTRY_PARAM);
   const countryCode = requestedCountry && isCountryCode(requestedCountry) ? requestedCountry : "us";
   const oldFieldNames = ["income", "salary", "period", "purchase", "sale", "holding", "balance", "extra", "years", "rate"];
