@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 
-import { ANALYTICS_ON } from "./src/config/analytics";
 
 /*
  * Security headers for every response.
@@ -27,23 +26,14 @@ function newsletterOrigin(): string {
   }
 }
 
-// Google Analytics 4 (config/analytics): the gtag loader and its collection endpoints.
-const GA = ANALYTICS_ON
-  ? {
-      script: "https://www.googletagmanager.com",
-      img: "https://www.googletagmanager.com https://*.google-analytics.com",
-      connect: "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
-    }
-  : { script: "", img: "", connect: "" };
-
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${GA.script}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' blob: data: ${GA.img}`,
+  `img-src 'self' blob: data:`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""} ${GA.connect}`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "frame-src 'none'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

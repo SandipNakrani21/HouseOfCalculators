@@ -5,7 +5,6 @@ import { legalVisual } from "@/lib/visuals";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PrivacyChoices } from "@/components/consent/ConsentBanner";
 import {
   LEGAL_PAGES,
   getLegalPage,
@@ -206,8 +205,6 @@ export default async function LegalPage({
             ))}
           </ul>
         </nav>
-
-        {page.slug === "cookies" || page.slug === "privacy" ? <PrivacyChoices className="btn btn-outline btn-md mt-6" /> : null}
 
         <JsonLd
           data={webPageSchema({
