@@ -3,9 +3,6 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { WebMCP } from "@/components/search/WebMCP";
-import { Analytics } from "@/components/consent/Analytics";
-import { AnalyticsConsent, FirstVisitConsent } from "@/components/consent/ConsentBanner";
-import { ConsentBootstrap, ConsentScript } from "@/components/consent/ConsentScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Interactions } from "@/components/motion/Interactions";
@@ -119,7 +116,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        <ConsentBootstrap />
         {/* Register independently of the Next bootstrap, including renderers
             that cannot execute the app's bundled JavaScript. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
@@ -154,16 +150,12 @@ export default async function LocaleLayout({
               {children}
             </main>
             <SiteFooter ready={ready} popular={popular} />
-            <FirstVisitConsent />
             <RevealObserver />
             <Interactions />
           </ToastProvider>
         </LocaleDictionaryProvider>
 
         {/* Organization and WebSite structured data live on the homepage. */}
-        <ConsentScript />
-        <AnalyticsConsent />
-        <Analytics />
       </body>
     </html>
   );

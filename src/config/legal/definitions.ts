@@ -1,5 +1,4 @@
-import { ANALYTICS_ON, GA_SESSION_COOKIE } from "@/config/analytics";
-import { CONSENT_COOKIE, COUNTRY_COOKIE, LOCALE_COOKIE } from "@/lib/preferences";
+import { COUNTRY_COOKIE, LOCALE_COOKIE } from "@/lib/preferences";
 
 /**
  * The five supporting pages, built the same way as
@@ -87,24 +86,14 @@ export function legalParams(): Record<string, string> {
   return {
     localeCookie: LOCALE_COOKIE,
     countryCookie: COUNTRY_COOKIE,
-    consentCookie: CONSENT_COOKIE,
-    analyticsCookie: GA_SESSION_COOKIE,
     entity: OPERATOR.entity ?? "[ENTITY NAME]",
     email: OPERATOR.email ?? "",
     jurisdiction: OPERATOR.jurisdiction ?? "[JURISDICTION]",
   };
 }
 
-const GOOGLE_PRIVACY = "https://business.safety.google/privacy/";
 const ALL_ABOUT_COOKIES = "https://www.allaboutcookies.org";
-const GA_OPTOUT = "https://tools.google.com/dlpage/gaoptout";
 
-/**
- * Sections that exist only while Google Analytics is on (config/analytics), so
- * the pages describe exactly what the site does: no analytics section while
- * there is no analytics, and no "there are no analytics cookies" once there are.
- */
-const whenAnalytics = (section: LegalSection): LegalSection[] => (ANALYTICS_ON ? [section] : []);
 
 const privacy: LegalPage = {
   slug: "privacy",
@@ -112,7 +101,7 @@ const privacy: LegalPage = {
   titleKey: "legal.privacy.title",
   descKey: "legal.privacy.desc",
   introKey: "legal.privacy.intro",
-  updated: "2026-12-07",
+  updated: "2026-12-23",
   sections: [
     {
       titleKey: "legal.privacy.summary.title",
@@ -121,7 +110,6 @@ const privacy: LegalPage = {
         "legal.privacy.summary.b1",
         "legal.cookies.own.b1",
         "legal.cookies.own.b2",
-        ...(ANALYTICS_ON ? ["legal.cookies.analytics.1"] : []),
       ],
     },
     {
@@ -138,14 +126,6 @@ const privacy: LegalPage = {
         "legal.privacy.notCollected.b3",
       ],
     },
-    ...whenAnalytics({
-      titleKey: "legal.privacy.analytics.title",
-      body: ["legal.privacy.analytics.1", "legal.privacy.analytics.2", "legal.privacy.analytics.3"],
-      links: [
-        { labelKey: "legal.link.googlePrivacy", href: GOOGLE_PRIVACY },
-        { labelKey: "legal.link.gaOptout", href: GA_OPTOUT },
-      ],
-    }),
     {
       titleKey: "legal.privacy.hosting.title",
       body: ["legal.privacy.hosting.1", "legal.privacy.hosting.2"],
@@ -164,7 +144,7 @@ const privacy: LegalPage = {
     },
     {
       titleKey: "legal.privacy.changes.title",
-      body: [ANALYTICS_ON ? "legal.privacy.changes.withAnalytics" : "legal.privacy.changes.1"],
+      body: ["legal.privacy.changes.1"],
     },
     {
       titleKey: "legal.privacy.contact.title",
@@ -179,22 +159,16 @@ const cookies: LegalPage = {
   titleKey: "legal.cookies.title",
   descKey: "legal.cookies.desc",
   introKey: "legal.cookies.intro",
-  updated: "2026-12-07",
+  updated: "2026-12-23",
   sections: [
     {
       titleKey: "legal.cookies.own.title",
-      body: [ANALYTICS_ON ? "legal.cookies.noTracking.withAnalytics" : "legal.cookies.noTracking.1"],
-      bullets: ["legal.cookies.own.b1", "legal.cookies.own.b2", ...(ANALYTICS_ON ? ["legal.cookies.own.b3"] : [])],
+      body: ["legal.cookies.noTracking.1"],
+      bullets: ["legal.cookies.own.b1", "legal.cookies.own.b2"],
     },
-    ...whenAnalytics({
-      titleKey: "legal.cookies.analytics.title",
-      body: ["legal.cookies.analytics.1"],
-      bullets: ["legal.cookies.analytics.b1", "legal.cookies.analytics.b2"],
-      links: [{ labelKey: "legal.link.gaOptout", href: GA_OPTOUT }],
-    }),
     {
       titleKey: "legal.cookies.noTracking.title",
-      body: [ANALYTICS_ON ? "legal.cookies.noTracking.withAnalytics" : "legal.cookies.noTracking.1"],
+      body: ["legal.cookies.noTracking.1"],
     },
     {
       titleKey: "legal.cookies.control.title",
