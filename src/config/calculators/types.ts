@@ -46,6 +46,8 @@ export type CalculatorField = {
   /** Slider is hidden when false - used for free-form amounts. */
   slider?: boolean;
   default: number | string | boolean;
+  /** Used in the worked example where the tool itself must not assume an answer, e.g. a confirmation. */
+  example?: boolean;
   options?: SelectOption[];
   /** Hide this field unless the predicate passes, for dependent inputs. */
   visibleWhen?: (values: FieldValues) => boolean;

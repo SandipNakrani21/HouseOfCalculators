@@ -153,10 +153,10 @@ export const GUIDES: GuideDefinition[] = [
     keywords: "percentage of change increase decrease formula",
     introKeys: ["guide.percentage.intro.1", "guide.percentage.intro.2"],
     formula: {
-      expression: "change % = (new − old) ÷ old × 100",
+      expression: "% = (b − a) ÷ a × 100",
       variables: [
-        { symbol: "old", key: "guide.percentage.var.old" },
-        { symbol: "new", key: "guide.percentage.var.new" },
+        { symbol: "a", key: "guide.percentage.var.old" },
+        { symbol: "b", key: "guide.percentage.var.new" },
       ],
     },
     stepKeys: [

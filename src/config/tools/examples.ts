@@ -7,7 +7,7 @@ import { debtPayoff, savingsGoal } from "@/lib/tools/planning";
 export type ToolExample = { input: string; output: string };
 /** Fixed teaching examples. Random examples describe possible outcomes, not a promised draw. */
 export function toolExamples(slug: string, t: TranslateFn, fmt: Formatter): ToolExample[] {
-  const n = (value: number | bigint) => fmt.number(value, { decimals: typeof value === "bigint" || Number.isInteger(value) ? 0 : 4 });
+  const n = (value: number | bigint) => typeof value === "bigint" ? fmt.number(value) : fmt.compact(value, 4);
   const date = (value: string) => parseDate(value)!;
   const row = (input: string, output: string | number): ToolExample => ({ input, output: typeof output === "number" ? n(output) : output });
   switch (slug) {
@@ -18,7 +18,7 @@ export function toolExamples(slug: string, t: TranslateFn, fmt: Formatter): Tool
     case "week-number": return ["2021-01-01", "2021-01-04"].map(value => { const answer = isoWeek(date(value)); return row(value, t("tool.result.weekValue", answer)); });
     case "day-of-week": return ["2026-10-10", "2026-10-12"].map(value => row(value, new Intl.DateTimeFormat(fmt.locale, { weekday: "long", timeZone: "UTC" }).format(date(value))));
     case "countdown": return [row("2026-10-09T12:00:00Z → 2026-10-10T00:00:00Z", "12 × " + t("unit.time.hour.plural")), row("2026-10-10T00:00:00Z → 2026-10-10T00:00:00Z", "0")];
-    case "percentage": return [row(`${t("tool.pct.mode.of")}: 15% × 200`, percentage.of(15, 200)), row(`${t("tool.pct.mode.share")}: 30 / 200 × 100`, fmt.percent(percentage.share(30, 200))), row(`${t("tool.pct.mode.change")}: (125 − 100) / 100 × 100`, fmt.percent(percentage.change(100, 125))), row(`${t("tool.pct.mode.apply")}: 200 × (1 − 10 / 100)`, percentage.apply(200, -10)), row("0 → 100; 30 / 0", t("validation.zeroDenominator")), row("100 × 1.10 × 0.90", percentage.apply(percentage.apply(100, 10), -10))];
+    case "percentage": return [row(`${t("tool.pct.mode.of")}: ${fmt.percent(15, { decimals: 0 })} × 200`, percentage.of(15, 200)), row(`${t("tool.pct.mode.share")}: 30 / 200 × 100`, fmt.percent(percentage.share(30, 200))), row(`${t("tool.pct.mode.change")}: (125 − 100) / 100 × 100`, fmt.percent(percentage.change(100, 125))), row(`${t("tool.pct.mode.apply")}: 200 × (1 − 10 / 100)`, percentage.apply(200, -10)), row(`100 × ${fmt.number(1.1, { decimals: 2 })} × ${fmt.number(0.9, { decimals: 2 })}`, percentage.apply(percentage.apply(100, 10), -10))];
     case "number-to-words": return [12.05, 101].map(value => row(fmt.number(value, { decimals: Number.isInteger(value) ? 0 : 2 }), numberToWords(value)));
     case "words-to-number": return ["one hundred and one", "minus twelve point zero five", "one two", "seventy dogs", "douze", "one point zero zero five"].map(value => { const answer = wordsToNumber(value); return row(value, answer === null ? t("tool.result.wordsUnreadable") : answer); });
     case "roman-numerals": return [row("1994", toRoman(1994)), row("IX", fromRoman("IX")!), row("IC", t("tool.result.invalidNumeral"))];

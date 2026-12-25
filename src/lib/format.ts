@@ -23,6 +23,8 @@ export type Formatter = {
   number: (value: number | bigint, opts?: { decimals?: number }) => string;
   /** 12.5% */
   percent: (value: number, opts?: { decimals?: number }) => string;
+  /** A calculated value without trailing zeros, rounded to at most `max` decimals. */
+  compact: (value: number, max?: number) => string;
   /** The bare currency symbol, for input prefixes. */
   symbol: string;
   locale: string;
@@ -60,6 +62,20 @@ function currencyShape(locale: string, code: string, fallback: string): Currency
   }
 }
 
+/** Languages that set the percent sign apart from the number. */
+const SPACED_PERCENT = new Set<LanguageCode>(["de", "fr", "es", "ru"]);
+
+/** Japanese and Chinese count large amounts in ten thousands, with no space before the unit. */
+const MYRIAD: Partial<Record<LanguageCode, readonly (readonly [number, string])[]>> = {
+  ja: [[1e8, "億"], [1e4, "万"]],
+  zh: [[1e8, "亿"], [1e4, "万"]],
+};
+
+/** An ISO date written the way the reader's language writes dates. */
+export function longDate(locale: string, iso: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+}
+
 export function createFormatter(
   country: CountryCode,
   lang: LanguageCode,
@@ -73,15 +89,17 @@ export function createFormatter(
   // some locales (mr-IN among them) abandon Indian lakh grouping inside the
   // currency pattern, and ₹30,00,000 turning into ₹3,000,000 is exactly the
   // kind of wrong a money calculator cannot afford.
+  // Italian money amounts keep the separator in four-digit numbers: 2.200,00 €.
+  const useGrouping = lang === "it" ? "always" : undefined;
   const shape = currencyShape(locale, currency.code, currency.symbol);
 
   const number = (value: number | bigint, opts?: { decimals?: number }) => {
     if (typeof value === "number" && !Number.isFinite(value)) return "—";
     const decimals = opts?.decimals ?? 0;
     if (typeof value === "number" && value !== 0 && Math.abs(value) < 0.5 * 10 ** -decimals) {
-      return new Intl.NumberFormat(locale, { notation: "scientific", maximumSignificantDigits: 8 }).format(value);
+      return new Intl.NumberFormat(locale, { useGrouping, notation: "scientific", maximumSignificantDigits: 8 }).format(value);
     }
-    return new Intl.NumberFormat(locale, {
+    return new Intl.NumberFormat(locale, { useGrouping,
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
     }).format(typeof value === "bigint" ? value : safe(value));
@@ -98,13 +116,17 @@ export function createFormatter(
     number,
     currency: (value, opts) => {
       if (!Number.isFinite(value)) return "—";
-      const decimals = opts?.decimals ?? currency.decimals;
-      return withSymbol(new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value));
+      // A currency without cents keeps decimals only for small unit prices.
+      const decimals = currency.decimals === 0 && (Math.abs(value) >= 100 || Number.isInteger(value)) ? 0 : opts?.decimals ?? currency.decimals;
+      return withSymbol(new Intl.NumberFormat(locale, { useGrouping, minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value));
     },
     currencyShort: (value) => {
       if (!Number.isFinite(value)) return "—";
-      const { amount, unitKey } = abbreviate(safe(value), country);
-      const body = new Intl.NumberFormat(locale, {
+      const myriad = MYRIAD[lang]?.find(([divisor]) => Math.abs(value) >= divisor);
+      if (myriad) return withSymbol(`${new Intl.NumberFormat(locale, { useGrouping, maximumFractionDigits: 2 }).format(value / myriad[0])}${myriad[1]}`);
+      // Neither language abbreviates thousands.
+      const { amount, unitKey } = MYRIAD[lang] ? { amount: value, unitKey: null } : abbreviate(safe(value), country);
+      const body = new Intl.NumberFormat(locale, { useGrouping,
         minimumFractionDigits: 0,
         maximumFractionDigits: unitKey ? 2 : 0,
       }).format(amount);
@@ -113,8 +135,16 @@ export function createFormatter(
       const unit = unitKey ? ` ${t(unitKey)}` : "";
       return withSymbol(`${body}${unit}`);
     },
-    percent: (value, opts) =>
-      Number.isFinite(value) ? `${number(value, { decimals: opts?.decimals ?? 2 })}%` : "—",
+    compact: (value, max = 6) => {
+      const rounded = Number(value.toFixed(max));
+      return number(rounded === 0 ? value : rounded, { decimals: String(rounded).split(".")[1]?.length ?? (rounded === 0 ? max : 0) });
+    },
+    percent: (value, opts) => {
+      if (!Number.isFinite(value)) return "—";
+      const body = number(value, { decimals: opts?.decimals ?? 2 });
+      // Turkish writes the sign first: %20.
+      return lang === "tr" ? `%${body}` : `${body}${SPACED_PERCENT.has(lang) ? "\u00a0" : ""}%`;
+    },
   };
 }
 

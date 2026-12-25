@@ -190,6 +190,8 @@ export const incomeTaxCalculator: CalculatorDef = {
 
 /* ------------------------------------------------------- Consumption tax */
 
+const STANDARD_RATE_COUNTRIES = new Set<CountryCode>(["de", "fr", "es", "gb", "it", "nl", "ru", "tr", "jp", "cn"]);
+
 export const consumptionTaxCalculator: CalculatorDef = {
   slug: "vat",
   icon: "🧮",
@@ -200,7 +202,7 @@ export const consumptionTaxCalculator: CalculatorDef = {
   descKey: "calc.vat.desc",
   params: ({ country, t }) => ({ tax: t(country.consumptionTax.labelKey) }),
   countries: ALL,
-  fields: ({ countryCode }) => [
+  fields: ({ countryCode, country }) => [
     {
       id: "amount",
       labelKey: "field.amount",
@@ -230,8 +232,9 @@ export const consumptionTaxCalculator: CalculatorDef = {
       max: 100,
       step: 0.01,
       slider: false,
-      // An illustrative starting value, never a claimed national/default rate.
-      default: 0,
+      // Countries with one confirmed national standard rate start there; the
+      // rest start at 0 because the right rate depends on place or product.
+      default: STANDARD_RATE_COUNTRIES.has(countryCode) ? country.consumptionTax.standardRate : 0,
     },
   ],
   compute: (values, { country, t }) => {
@@ -636,6 +639,7 @@ export const stampDutyCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.stamp-duty.explain"],
+  relatedCalculators: ["mortgage", "property-tax"],
 };
 
 /* ------------------------------------------------------------ Church tax */
@@ -747,6 +751,7 @@ export const propertyTaxCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.property-tax.explain"],
+  relatedCalculators: ["mortgage", "stamp-duty"],
 };
 
 // Apply only independently source-reviewed country replacements.

@@ -137,7 +137,7 @@ const nextConfig: NextConfig = {
       {
         // These filenames are mutable: cache repeat visits, then revalidate.
         // Keep this limited to public artwork rather than HTML or ad routes.
-        source: "/:folder(flags|landing|illustrations)/:path*",
+        source: "/:folder(flags|landing|illustrations|videos)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }],
       },
       // Later rules override earlier ones for the same header.

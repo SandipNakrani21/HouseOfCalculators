@@ -48,7 +48,7 @@ export function Hero({
           {badge ? <div className="flex justify-center">{badge}</div> : null}
 
           <h1 className="mt-4 text-[clamp(1.5rem,5.5vw,4.5rem)] font-extrabold leading-[1.1] tracking-tight sm:mt-5">
-            {line1}{" "}
+            {line1}{/[\u3000-\u9fff]$/.test(line1) ? "" : " "}
             <span className="text-gradient block pb-1">
               {line2}
             </span>

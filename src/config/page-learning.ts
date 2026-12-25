@@ -205,5 +205,3 @@ const pages: Record<string, PageLearning> = {
 export function pageLearning(path?: string): PageLearning | undefined {
   return path ? pages[path] : undefined;
 }
-
-export const PAGE_LEARNING_PATHS = Object.keys(pages);

@@ -1,4 +1,5 @@
 import type { CalcContext, CalculatorDef } from "@/config/calculators/types";
+import { plural } from "@/lib/i18n/core";
 import { loanComparisons } from "@/lib/loan-comparisons";
 
 export function LoanComparison({ calculator, ctx }: { calculator: CalculatorDef; ctx: CalcContext }) {
@@ -23,7 +24,7 @@ export function LoanComparison({ calculator, ctx }: { calculator: CalculatorDef;
         <tbody>{scenarios.map(({ fieldId, values, result }) => {
           const field = fields.find(item => item.id === fieldId);
           const value = fieldId ? Number(values[fieldId]) : 0;
-          const label = field ? `${t(field.labelKey)}: ${field.kind === "percent" ? fmt.percent(value) : fmt.number(value)}` : t("comparison.loan.base");
+          const label = field ? `${t(field.labelKey)}${fmt.locale.startsWith("fr") ? "\u00a0:" : ":"} ${field.kind === "percent" ? fmt.percent(value) : field.kind === "years" ? plural(t, fmt.locale, "units.yearsCount", value, { display: fmt.number(value) }) : fmt.number(value)}` : t("comparison.loan.base");
           return <tr key={fieldId ?? "base"} className="border-t border-border">
             <th scope="row" className="p-3 text-start font-medium">{label}</th>
             {[result.primary, result.rows.find(row => row.labelKey === "result.totalInterest"), result.rows.find(row => row.labelKey === "result.totalPayable")].map((row, index) => <td key={index} className="tabular whitespace-nowrap p-3">{row && typeof row.value === "number" ? fmt.currency(row.value) : "—"}</td>)}
@@ -33,7 +34,8 @@ export function LoanComparison({ calculator, ctx }: { calculator: CalculatorDef;
     </div>
     <p className="mt-3 text-sm leading-relaxed text-muted">{t("comparison.loan.scope")}</p>
     <p className="mt-3 text-sm leading-relaxed text-muted">{t("comparison.loan.apr")}</p>
-    <p className="mt-3 text-sm"><a className="text-primary underline" href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" target="_blank" rel="noreferrer">CFPB — Interest rate / APR (US)</a></p>
+    {/* German, French and Spanish pages list references from their own country instead. */}
+    {fmt.locale.startsWith("en") ? <p className="mt-3 text-sm"><a className="text-primary underline" href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" target="_blank" rel="noreferrer">CFPB — Interest rate / APR (US)</a></p> : null}
     {studentSource ? <p className="mt-3 text-sm"><a className="text-primary underline" href={studentSource.href} target="_blank" rel="noreferrer">{t("calc.sources")} — {t(`country.${ctx.countryCode}`)} ({studentSource.name})</a></p> : null}
   </section>;
 }

@@ -6,6 +6,9 @@ import type { TranslateFn } from "@/lib/i18n/core";
 import { compoundFutureValue, amortisationSchedule, emi } from "@/lib/finance";
 import { toRoman } from "@/lib/tools/numbers";
 
+/** "Metre (m)", without repeating a symbol the name already carries. */
+const columnLabel = (name: string, symbol: string) => (name.includes(`(${symbol})`) ? name : `${name} (${symbol})`);
+
 /**
  * Reference tables. These are the pages people scan rather than type into, and
  * every one is generated from the same data the calculators use - so a table
@@ -53,7 +56,7 @@ function conversionTable(converterSlug: string, unitIds: string[]) {
     return {
       columns: units.map((unit) => ({
         key: unit.id,
-        label: `${t(unit.labelKey)} (${unit.symbol})`,
+        label: columnLabel(t(unit.labelKey), unit.symbol),
       })),
       rows: CONVERSION_STEPS.map((step) => {
         const row: Record<string, string> = {
@@ -114,7 +117,7 @@ const CONVERSION_TABLES: ChartDefinition[] = [
       return {
         columns: units.map((unit) => ({
           key: unit.id,
-          label: `${t(unit.labelKey)} (${unit.symbol})`,
+          label: columnLabel(t(unit.labelKey), unit.symbol),
         })),
         rows: degrees.map((celsius) => ({
           celsius: fmt.number(celsius, { decimals: 0 }),
@@ -296,12 +299,13 @@ const MATH_TABLES: ChartDefinition[] = [
     keywords: "si prefixes kilo mega giga milli micro nano",
     related: [{ section: "converters", category: "length" }],
     build: ({ t }) => {
-      const prefixes: [string, string, number][] = [
-        ["Tera", "T", 12], ["Giga", "G", 9], ["Mega", "M", 6], ["Kilo", "k", 3],
-        ["Hecto", "h", 2], ["Deca", "da", 1], ["—", "", 0], ["Deci", "d", -1],
-        ["Centi", "c", -2], ["Milli", "m", -3], ["Micro", "µ", -6],
-        ["Nano", "n", -9], ["Pico", "p", -12],
+      const symbols: [string, number][] = [
+        ["T", 12], ["G", 9], ["M", 6], ["k", 3], ["h", 2], ["da", 1],
+        ["d", -1], ["c", -2], ["m", -3], ["µ", -6], ["n", -9], ["p", -12],
       ];
+      const names = t("chart.prefixes.names").split(",");
+      const prefixes = symbols.map(([symbol, power], index): [string, string, number] => [names[index], symbol, power]);
+      prefixes.splice(6, 0, ["—", "", 0]);
       return {
         columns: [
           { key: "name", label: t("chart.col.prefix") },
@@ -368,7 +372,7 @@ const FINANCE_TABLES: ChartDefinition[] = [
       return {
         columns: [
           { key: "years", label: t("chart.col.years") },
-          ...rates.map((rate) => ({ key: `r${rate}`, label: `${rate}%` })),
+          ...rates.map((rate) => ({ key: `r${rate}`, label: fmt.percent(rate, { decimals: 0 }) })),
         ],
         rows: years.map((year) => ({
           years: String(year),
@@ -415,7 +419,7 @@ const FINANCE_TABLES: ChartDefinition[] = [
         })),
         note: t("chart.amortisation.note", {
           principal: fmt.number(principal),
-          rate: `${rate}%`,
+          rate: fmt.percent(rate, { decimals: 0 }),
           years: months / 12,
           payment: fmt.number(emi(principal, rate, months), { decimals: 2 }),
         }),
@@ -437,7 +441,7 @@ const FINANCE_TABLES: ChartDefinition[] = [
       return {
         columns: [
           { key: "years", label: t("chart.col.years") },
-          ...rates.map((rate) => ({ key: `r${rate}`, label: `${rate}%` })),
+          ...rates.map((rate) => ({ key: `r${rate}`, label: fmt.percent(rate, { decimals: 0 }) })),
         ],
         rows: years.map((year) => ({
           years: String(year),

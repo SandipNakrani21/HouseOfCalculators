@@ -89,6 +89,36 @@ const TYPICAL: Record<CountryCode, { income: number; property: number }> = {
   cn: { income: 150_000, property: 2_000_000 },
 };
 
+/**
+ * Round example prices to start from, in local currency: fuel per litre (per
+ * gallon in the US and UK, where the tool opens in mpg) and electricity per
+ * kWh. Illustrations for the reader to replace, not live prices.
+ */
+export const UNIT_PRICE: Record<CountryCode, { fuel: number; electricity: number }> = {
+  us: { fuel: 3.5, electricity: 0.17 },
+  gb: { fuel: 6.6, electricity: 0.27 },
+  ca: { fuel: 1.5, electricity: 0.16 },
+  au: { fuel: 1.9, electricity: 0.33 },
+  de: { fuel: 1.8, electricity: 0.38 },
+  at: { fuel: 1.6, electricity: 0.3 },
+  ch: { fuel: 1.8, electricity: 0.28 },
+  fr: { fuel: 1.75, electricity: 0.2 },
+  be: { fuel: 1.7, electricity: 0.35 },
+  nl: { fuel: 2.1, electricity: 0.27 },
+  jp: { fuel: 170, electricity: 31 },
+  es: { fuel: 1.5, electricity: 0.15 },
+  mx: { fuel: 24, electricity: 1.5 },
+  it: { fuel: 1.8, electricity: 0.3 },
+  pt: { fuel: 1.75, electricity: 0.24 },
+  br: { fuel: 6, electricity: 0.9 },
+  pl: { fuel: 6, electricity: 1.1 },
+  tr: { fuel: 60, electricity: 3 },
+  ae: { fuel: 2.7, electricity: 0.3 },
+  in: { fuel: 100, electricity: 7 },
+  ru: { fuel: 65, electricity: 7 },
+  cn: { fuel: 8, electricity: 0.5 },
+};
+
 /** Rounds up to the nearest 1, 2 or 5 times a power of ten, so steps read well. */
 function nice(value: number): number {
   if (value <= 0) return 1;
@@ -137,7 +167,9 @@ function buildScale(country: CountryCode): MoneyScale {
     max: Math.max(max, value),
   });
 
-  const income = range(floorAt(10_000), at(1_000_000), defaults.income);
+  // About the yearly minimum wage; a euro conversion would lock out most Russian salaries.
+  const incomeFloor = country === "ru" ? 300_000 : floorAt(10_000);
+  const income = range(incomeFloor, at(1_000_000), defaults.income);
   const loan = range(floorAt(5_000), at(2_000_000), defaults.loan);
   const monthly = range(floorAt(25), at(20_000), defaults.monthly);
   const lump = range(floorAt(500), at(2_000_000), defaults.lump);

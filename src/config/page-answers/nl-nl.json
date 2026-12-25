@@ -1,0 +1,2496 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Deel je vaste kosten door het bedrag dat je per verkoop overhoudt. Een marktkraam kost € 300 staangeld. Je verkoopt porties voor € 8 en de ingrediënten kosten € 3. Per portie blijft dus € 5 over. Na 60 porties speel je quitte. Vanaf portie 61 maak je winst."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Trek de oude waarde van de nieuwe af en deel het verschil door de oude waarde. Stijgt je omzet van € 120.000 naar € 150.000, dan is dat 25% groei. Over drie jaar is dat ongeveer 7,7% per jaar (CAGR). Dat is minder dan 25 gedeeld door 3, omdat groei zich opstapelt.",
+    "figure": {
+      "caption": "€ 120.000 met 7,7% groei per jaar",
+      "bars": [
+        {
+          "label": "Begin",
+          "value": 120000,
+          "display": "€ 120.000"
+        },
+        {
+          "label": "Na 1 jaar",
+          "value": 129266.0814,
+          "display": "€ 129.266"
+        },
+        {
+          "label": "Na 2 jaar",
+          "value": 139247.665,
+          "display": "€ 139.248"
+        },
+        {
+          "label": "Na 3 jaar",
+          "value": 150000,
+          "display": "€ 150.000"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Een opslag reken je over de inkoopprijs, een marge over de verkoopprijs. Koop je iets in voor € 20 en wil je 30% opslag, dan reken je 20 × 1,3 = € 26. Wil je 30% marge overhouden, dan deel je door 0,7 en vraag je ongeveer € 28,57. Beide prijzen zijn exclusief btw."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Trek de kosten van de verkoopprijs af en deel de winst door de verkoopprijs. Een artikel dat € 15 kost en voor € 25 wordt verkocht, levert € 10 winst op. Dat is een marge van 40%. Reken met prijzen exclusief btw. De btw draag je af, dus die hoort niet bij je winst."
+  },
+  "/calculators/business/roas": {
+    "answer": "ROAS staat voor return on ad spend: de omzet uit advertenties gedeeld door de advertentiekosten. Leveren advertenties van € 300 een omzet van € 1.500 op, dan is de ROAS 5. Quitte speel je bij 1 gedeeld door je brutomarge. Met een marge van 40% heb je dus minstens een ROAS van 2,5 nodig."
+  },
+  "/calculators/business/roi": {
+    "answer": "ROI is je winst als percentage van wat je hebt ingelegd. Wordt € 5.000 na verloop van tijd € 6.500, dan is de winst € 1.500 en de ROI 30%. Duurde dat twee jaar, dan is het ongeveer 14,0% per jaar. Met dat jaarcijfer kun je investeringen met een verschillende looptijd beter vergelijken."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Vermenigvuldig lengte, breedte en dikte, alles in meters. Een vloer van 5 bij 3 meter met een dikte van 10 cm vraagt 1,5 m³ beton. Met 10% extra voor verlies wordt dat 1,65 m³. Bij zo’n hoeveelheid kun je de prijs van betonmortel uit een mixer vergelijken met het zelf mengen van losse zakken."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Tel de lengte van alle muren op en vermenigvuldig met de wandhoogte. Een kamer van 4 bij 3,5 meter met een hoogte van 2,4 meter heeft 36 m² muur. Dekt een liter 12 m², dan heb je voor twee lagen 6 liter nodig. Trek deuren en ramen eraf. Het rendement staat op de verpakking.",
+    "figure": {
+      "caption": "Verf voor 36 m² bij 12 m² per liter",
+      "bars": [
+        {
+          "label": "1 laag",
+          "value": 3,
+          "display": "3 liter"
+        },
+        {
+          "label": "2 lagen",
+          "value": 6,
+          "display": "6 liter"
+        },
+        {
+          "label": "3 lagen",
+          "value": 9,
+          "display": "9 liter"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Neem het grondvlak inclusief dakoverstek en deel dat door de cosinus van de dakhelling. Bij 35° is die cosinus ongeveer 0,819. Een grondvlak van 60 m² geeft zo ongeveer 73,2 m² dak. Dit klopt voor een eenvoudig zadeldak. Dakkapellen, schoorstenen en andere onderbrekingen meet je apart op.",
+    "figure": {
+      "caption": "Dakoppervlakte boven 60 m² grondvlak",
+      "bars": [
+        {
+          "label": "Helling 20°",
+          "value": 63.8507,
+          "display": "63,9 m²"
+        },
+        {
+          "label": "Helling 30°",
+          "value": 69.282,
+          "display": "69,3 m²"
+        },
+        {
+          "label": "Helling 35°",
+          "value": 73.2465,
+          "display": "73,2 m²"
+        },
+        {
+          "label": "Helling 45°",
+          "value": 84.8528,
+          "display": "84,9 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Deel het oppervlak door de grootte van één tegel en rond naar boven af. Voor 6 m² badkamermuur heb je 34 tegels van 30 bij 60 cm nodig. Met 10% snijverlies worden dat er 37. Koop alles tegelijk en let op hetzelfde productienummer, want de kleur kan per partij iets verschillen.",
+    "figure": {
+      "caption": "Tegels van 30 × 60 cm met 10% snijverlies",
+      "bars": [
+        {
+          "label": "4 m²",
+          "value": 25,
+          "display": "25 tegels"
+        },
+        {
+          "label": "6 m²",
+          "value": 37,
+          "display": "37 tegels"
+        },
+        {
+          "label": "10 m²",
+          "value": 62,
+          "display": "62 tegels"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Vul je cijfers in als percentage: een 6,2 wordt dus 62%. Sta je gemiddeld 62% voor 60% van het vak, dan heb je 37,2 punten binnen. Voor een eindcijfer van 5,5 mis je er nog 17,8. Die moeten uit de laatste 40% komen, dus daar heb je 44,5% nodig, ongeveer een 4,5.",
+    "figure": {
+      "caption": "Nodig voor de laatste 40% van het vak",
+      "bars": [
+        {
+          "label": "Doel 55%",
+          "value": 44.5,
+          "display": "44,5%"
+        },
+        {
+          "label": "Doel 60%",
+          "value": 57,
+          "display": "57%"
+        },
+        {
+          "label": "Doel 65%",
+          "value": 69.5,
+          "display": "69,5%"
+        },
+        {
+          "label": "Doel 70%",
+          "value": 82,
+          "display": "82%"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "Een GPA is het Amerikaanse gemiddelde op een schaal tot 4,0. Een A en een C voor twee vakken met elk 3 studiepunten geven (12 + 6) ÷ 6 = 3,0. Een Nederlands cijfer reken je niet zomaar om: een 8 is hier hoog. Vraag bij een aanmelding aan de universiteit welke omrekening zij gebruikt.",
+    "figure": {
+      "caption": "Twee vakken van elk 3 studiepunten",
+      "bars": [
+        {
+          "label": "A en A",
+          "value": 4,
+          "display": "4,0"
+        },
+        {
+          "label": "A en B",
+          "value": 3.5,
+          "display": "3,5"
+        },
+        {
+          "label": "A en C",
+          "value": 3,
+          "display": "3,0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Vermenigvuldig elk cijfer met de weging en tel de uitkomsten op. Een 6,0 voor het tentamen (60%) en een 8,0 voor het verslag (40%) geven 3,6 + 3,2 = 6,8. Je kunt gewone cijfers van 1 tot en met 10 invullen. Het procentteken achter het veld mag je dan negeren, zolang je overal dezelfde schaal gebruikt.",
+    "figure": {
+      "caption": "Zo wordt het eindcijfer een 6,8",
+      "bars": [
+        {
+          "label": "Tentamen: 6,0 telt 60%",
+          "value": 3.6,
+          "display": "3,6 punt"
+        },
+        {
+          "label": "Verslag: 8,0 telt 40%",
+          "value": 3.2,
+          "display": "3,2 punt"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Kracht is massa maal versnelling: F = m × a. Een auto van 1.200 kg die met 3 m/s² optrekt, heeft een nettokracht van 3.600 N nodig. De motor moet in werkelijkheid meer leveren, omdat er ook rolweerstand en luchtweerstand zijn. Vul de massa in kilogram in, dan staat de uitkomst in newton.",
+    "figure": {
+      "caption": "Nettokracht bij 1.200 kg",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1200,
+          "display": "1.200 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2400,
+          "display": "2.400 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3600,
+          "display": "3.600 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "De stroom is de spanning gedeeld door de weerstand: I = U ÷ R. Een verwarmingselement van 46 Ω op 230 V trekt 5 A en levert 230 × 5 = 1.150 W. Dat geldt voor gewone weerstanden, niet voor motoren of leds. Laat werk aan de meterkast en vaste bedrading over aan een vakbekwame installateur.",
+    "figure": {
+      "caption": "Stroom bij 230 V",
+      "bars": [
+        {
+          "label": "46 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "92 Ω",
+          "value": 2.5,
+          "display": "2,5 A"
+        },
+        {
+          "label": "230 Ω",
+          "value": 1,
+          "display": "1 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Koppel is kracht maal de lengte van de arm. Trek je met 200 N aan het uiteinde van een sleutel van 0,5 meter, dan is het koppel 100 Nm. Dat geldt als je haaks op de sleutel trekt. Onder een hoek van 60° blijft er ongeveer 86,6 Nm over, omdat maar een deel van de kracht draait.",
+    "figure": {
+      "caption": "Koppel bij 200 N",
+      "bars": [
+        {
+          "label": "Arm van 0,25 m",
+          "value": 50,
+          "display": "50 Nm"
+        },
+        {
+          "label": "Arm van 0,5 m",
+          "value": 100,
+          "display": "100 Nm"
+        },
+        {
+          "label": "Arm van 0,75 m",
+          "value": 150,
+          "display": "150 Nm"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "Haal het percentage van de oorspronkelijke prijs af. Schoenen van € 90 kosten met 25% korting nog € 67,50, dus je bespaart € 22,50. Krijg je daarna nog eens 10% extra, dan betaal je € 60,75. Samen is dat 32,5% korting en geen 35%, omdat de tweede korting over een lager bedrag gaat."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Reken watt maal uren en deel door 1.000, dan heb je kilowattuur. Een elektrisch kacheltje van 2.000 W verbruikt in drie uur 6 kWh. Bij een voorbeeldtarief van € 0,27 per kWh kost dat € 1,62 per dag, of € 48,60 in 30 dagen. Vul je eigen tarief in, dat staat in je energiecontract."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Deel de afstand door 100 en vermenigvuldig met het verbruik en de literprijs. Voor 300 km bij 6,5 liter per 100 km heb je 19,5 liter nodig. Bij € 2,10 per liter kost dat € 40,95, met drie personen dus € 13,65 per persoon. Rijdt je auto 1 op 15? Kies dan kilometers per liter."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Deel het aantal personen waarvoor je kookt door het aantal in het recept. Kook je voor 6 en is het recept voor 4, dan is de factor 1,5. Uit 200 gram bloem wordt dan 300 gram. Houd de oven zelf in de gaten: baktijd en temperatuur veranderen niet in dezelfde verhouding als de ingrediënten.",
+    "figure": {
+      "caption": "200 gram voor 4 personen omgerekend",
+      "bars": [
+        {
+          "label": "2 personen",
+          "value": 100,
+          "display": "100 gram"
+        },
+        {
+          "label": "4 personen",
+          "value": 200,
+          "display": "200 gram"
+        },
+        {
+          "label": "6 personen",
+          "value": 300,
+          "display": "300 gram"
+        },
+        {
+          "label": "8 personen",
+          "value": 400,
+          "display": "400 gram"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "Leen je € 15.000 tegen 7% voor vier jaar, dan betaal je ongeveer € 359 per maand en in totaal zo’n € 2.241 rente. De calculator gaat uit van gelijke maandbedragen tot het einde. Heeft jouw lening een slottermijn, dan is het maandbedrag lager, maar moet je aan het eind nog een groot bedrag betalen.",
+    "faq": [
+      {
+        "question": "Hoeveel scheelt een aanbetaling of inruilauto?",
+        "answer": "Je leent minder en betaalt dus minder rente. Met € 3.000 aanbetaling op een auto van € 15.000 leen je € 12.000. Bij 7% over vier jaar daalt het maandbedrag van ongeveer € 359 naar € 287."
+      },
+      {
+        "question": "Mag ik een autolening eerder aflossen?",
+        "answer": "Ja, een consumptieve lening mag je altijd helemaal of deels eerder aflossen. Staat de rente vast, dan mag de geldverstrekker een vergoeding vragen: hoogstens 1% van het bedrag dat je eerder aflost, of 0,5% als het contract nog een jaar of korter loopt."
+      },
+      {
+        "question": "Heeft een autolening invloed op mijn hypotheek?",
+        "answer": "Ja, dat kan. Een geldverstrekker telt bestaande maandlasten mee, waardoor je vaak minder hypotheek kunt krijgen. Leningen staan meestal geregistreerd bij het BKR."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "Stijgen de prijzen elk jaar 2%, dan kosten boodschappen van € 100 over tien jaar ongeveer € 122. Bij 4% is dat € 148. De Europese Centrale Bank streeft naar 2% op de middellange termijn. Probeer een paar percentages om te zien wat je spaargeld later nog waard is.",
+    "faq": [
+      {
+        "question": "Gebruikt deze calculator de inflatie van het CBS?",
+        "answer": "Nee, je vult zelf een percentage in. Het CBS publiceert elke maand het officiële cijfer voor Nederland. In november 2026 was de inflatie 3,4%."
+      },
+      {
+        "question": "Waarom voelt de inflatie hoger dan het officiële cijfer?",
+        "answer": "Het CBS rekent met een gemiddeld pakket uitgaven. Geef je een groter deel van je geld uit aan huur, energie of boodschappen, dan kan jouw eigen inflatie hoger of lager zijn."
+      },
+      {
+        "question": "Wat is € 1.000 over 20 jaar nog waard?",
+        "answer": "Dat hangt van de inflatie af. Bij 2% per jaar koop je er evenveel voor als nu voor ongeveer € 673. Bij 4% is dat nog maar € 456."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "Een lening van € 10.000 tegen 6,8% kost bij vijf jaar looptijd ongeveer € 197 per maand, in totaal € 11.824. Los je in drie jaar af, dan betaal je € 308 per maand en € 11.083 in totaal. De kortere looptijd scheelt dus ongeveer € 741, als het hogere maandbedrag bij je past."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "Voor een annuïteitenhypotheek van € 360.000 tegen 3,8% betaal je bij 30 jaar, in Nederland de gangbare looptijd, ongeveer € 1.677 bruto per maand. Bij 25 jaar is dat € 1.861, maar dan betaal je in totaal zo’n € 45.676 minder rente. Hypotheekrenteaftrek, kosten koper en verzekeringen zitten niet in dit bedrag.",
+    "faq": [
+      {
+        "question": "Wat is het verschil tussen een annuïteitenhypotheek en een lineaire hypotheek?",
+        "answer": "Bij een annuïteitenhypotheek blijft het bruto maandbedrag gelijk zolang de rente vaststaat. Bij een lineaire hypotheek los je elke maand hetzelfde bedrag af en dalen je lasten. Voor € 360.000 tegen 3,8% over 30 jaar begin je lineair met € 2.140 per maand, tegenover € 1.677. Deze calculator rekent met annuïteiten."
+      },
+      {
+        "question": "Hoeveel eigen geld heb ik nodig voor een huis?",
+        "answer": "Je mag hoogstens 100% van de woningwaarde lenen, met een uitzondering voor energiebesparende maatregelen. De kosten koper betaal je zelf, zoals de notaris, het advies, de taxatie en de overdrachtsbelasting. Die belasting is 2% als je er zelf gaat wonen, of 0% met de startersvrijstelling. Daarvoor moet je in 2026 onder meer 18 tot 35 jaar zijn, en de woning mag hoogstens € 555.000 waard zijn."
+      },
+      {
+        "question": "Is de hypotheekrenteaftrek meegerekend?",
+        "answer": "Nee, je ziet het bruto maandbedrag. Heb je recht op renteaftrek, dan valt het nettobedrag lager uit. Je mag de rente in 2026 aftrekken tegen hoogstens 37,56%, en voor een nieuwe hypotheek moet je binnen 30 jaar minstens annuïtair aflossen."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "De calculator schat hoe een pensioenpot groeit, zonder AOW. Bij een salaris van € 45.000, 5% eigen inleg en 3% van je werkgever gaat er € 300 per maand in. Met € 10.000 als begin en een vast rendement van 5% heb je na 25 jaar ongeveer € 214.210. Kosten, belasting en slechte beursjaren zijn niet meegerekend.",
+    "faq": [
+      {
+        "question": "Waar zie ik hoeveel pensioen ik krijg?",
+        "answer": "Op Mijnpensioenoverzicht.nl. Daar log je in met DigiD en zie je je AOW en het pensioen dat je via werkgevers hebt opgebouwd. Deze calculator kent die gegevens niet."
+      },
+      {
+        "question": "Betaal ik pensioenpremie over mijn hele salaris?",
+        "answer": "Meestal niet. Veel regelingen laten een deel van je loon buiten beschouwing omdat je later AOW krijgt. Dat deel heet de franchise. Deze calculator rekent over je hele salaris, dus trek de franchise er eerst af als je pensioenregeling die heeft."
+      },
+      {
+        "question": "Welk rendement kan ik het best invullen?",
+        "answer": "Niemand kent het rendement van de komende jaren. Reken daarom met meerdere percentages, bijvoorbeeld 2%, 4% en 6%. Dan zie je hoe sterk de uitkomst van die aanname afhangt."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "De onroerendezaakbelasting (ozb) is de WOZ-waarde maal het tarief van je gemeente. Bij een woning van € 450.000 en 0,0871%, het gemiddelde tarief voor eigenaren in 2026, betaal je € 391,95 per jaar. Het tarief staat hier eerst op nul, dus vul dat van je eigen gemeente in. Rioolheffing en afvalstoffenheffing komen er apart bij.",
+    "faq": [
+      {
+        "question": "Waar vind ik de WOZ-waarde en het ozb-tarief?",
+        "answer": "De WOZ-waarde staat op de WOZ-beschikking van je gemeente en bij woningen ook op wozwaardeloket.nl. Het tarief staat op je aanslag gemeentelijke belastingen of in de belastingverordening van je gemeente."
+      },
+      {
+        "question": "Betaal ik ozb als ik een woning huur?",
+        "answer": "Nee, voor een woning betaalt alleen de eigenaar ozb. Als huurder kun je wel een aanslag krijgen voor andere gemeentelijke lasten, zoals afvalstoffenheffing."
+      },
+      {
+        "question": "Kan ik bezwaar maken als de WOZ-waarde te hoog is?",
+        "answer": "Ja, binnen zes weken na de datum op de aanslag of beschikking. Dat doe je gratis bij je gemeente. Een lagere WOZ-waarde betekent bij hetzelfde tarief ook minder ozb."
+      }
+    ],
+    "figure": {
+      "caption": "Ozb per jaar bij € 450.000 WOZ-waarde",
+      "bars": [
+        {
+          "label": "Tarief 0,05%",
+          "value": 225,
+          "display": "€ 225,00"
+        },
+        {
+          "label": "Tarief 0,0871%",
+          "value": 391.95,
+          "display": "€ 391,95"
+        },
+        {
+          "label": "Tarief 0,15%",
+          "value": 675,
+          "display": "€ 675,00"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "Leg je 30 jaar lang € 300 per maand in, dan kan dat bij een vast rendement van 5% groeien tot ongeveer € 250.718. Daarvan heb je € 108.000 zelf betaald. Bij 2% inflatie koop je er dan evenveel voor als nu voor € 138.414. AOW en werkgeverspensioen komen daar nog bij. Kosten en belasting zijn niet meegerekend.",
+    "faq": [
+      {
+        "question": "Hoe weet ik of ik een pensioengat heb?",
+        "answer": "Schat wat je later per maand nodig hebt en trek daar je AOW en werkgeverspensioen na belasting van af. Wat overblijft, moet uit eigen spaargeld of beleggingen komen."
+      },
+      {
+        "question": "Vanaf welke leeftijd krijg ik AOW?",
+        "answer": "In 2026 en 2027 is de AOW-leeftijd 67 jaar. Vanaf 2028 is dat 67 jaar en 3 maanden. Vul je hier een lagere pensioenleeftijd in, dan moet je de jaren tot je AOW zelf overbruggen."
+      },
+      {
+        "question": "Wat betekent ‘In geld van nu’?",
+        "answer": "Dat is wat het latere bedrag waard is tegen de prijzen van vandaag. Ongeveer € 250.718 over 30 jaar is bij 2% inflatie evenveel waard als nu € 138.414."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "Met 21% btw reken je van exclusief naar inclusief door te vermenigvuldigen met 1,21: € 100 wordt € 121. Terug naar het bedrag zonder btw deel je door 1,21. Voor het lage tarief van 9%, onder meer voor boodschappen en boeken, gebruik je 1,09. Trek nooit 21% van de prijs inclusief btw af, want dan kom je te laag uit."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Deel je gewicht in kilo’s door je lengte in meters in het kwadraat. Weeg je 75 kg bij 1,75 meter, dan is je BMI ongeveer 24,5. Bij volwassenen hoort 18,5 tot 25 bij een gezond gewicht. Voor 70-plussers houdt het Voedingscentrum 22 tot 28 aan. De BMI ziet geen verschil tussen vet en spieren.",
+    "figure": {
+      "caption": "BMI bij een lengte van 1,75 meter",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 19.5918,
+          "display": "19,6"
+        },
+        {
+          "label": "70 kg",
+          "value": 22.8571,
+          "display": "22,9"
+        },
+        {
+          "label": "80 kg",
+          "value": 26.1224,
+          "display": "26,1"
+        },
+        {
+          "label": "90 kg",
+          "value": 29.3878,
+          "display": "29,4"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "BMR is je ruststofwisseling: de energie die je lichaam verbruikt als je niets doet. Voor een vrouw van 35 jaar met 68 kg en 1,70 meter schat de calculator ongeveer 1.407 kcal per dag. Lopen, werken en sporten komen daar nog bij, dus je totale behoefte ligt hoger. Het is een schatting en geen doel voor een dieet.",
+    "figure": {
+      "caption": "Ruststofwisseling: vrouw, 35 jaar, 1,70 m",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 1326.5,
+          "display": "1.327 kcal"
+        },
+        {
+          "label": "68 kg",
+          "value": 1406.5,
+          "display": "1.407 kcal"
+        },
+        {
+          "label": "76 kg",
+          "value": 1486.5,
+          "display": "1.487 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "Met een meetlint kun je thuis je vetpercentage schatten. Je hebt je lengte, nekomtrek en tailleomtrek nodig, en als vrouw ook je heupomtrek. De formule komt van de Amerikaanse marine en geeft een benadering, geen echte vetmeting. Meet steeds op dezelfde plek en op hetzelfde moment van de dag. Het verloop over weken zegt meer dan één meting."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Deel je looptijd door de afstand, dan weet je je tempo in minuten per kilometer. Loop je 10 km in 55 minuten, dan is dat gemiddeld 5:30 per kilometer, of ongeveer 10,9 km/u. Houd je dat tempo vast, dan doe je 27:30 over 5 km en ongeveer 1:56 uur over een halve marathon.",
+    "figure": {
+      "caption": "Eindtijd bij 5:30 per kilometer",
+      "bars": [
+        {
+          "label": "5 km",
+          "value": 27.5,
+          "display": "27:30 min"
+        },
+        {
+          "label": "10 km",
+          "value": 55,
+          "display": "55:00 min"
+        },
+        {
+          "label": "Halve marathon",
+          "value": 116.0363,
+          "display": "1:56 uur"
+        },
+        {
+          "label": "Marathon",
+          "value": 232.0725,
+          "display": "3:52 uur"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Je dagelijkse energiebehoefte is ongeveer je ruststofwisseling maal een factor voor beweging. Is je ruststofwisseling 1.600 kcal en ben je licht actief (factor 1,375), dan kom je op 2.200 kcal per dag. De 2.000 kcal op etiketten is een referentie voor een gemiddelde volwassene. Jouw behoefte kan daar flink van afwijken."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "De calculator gebruikt 35 ml per kilo lichaamsgewicht. Bij 70 kg is dat 2,45 liter, plus een toeslag als je sport. Het Voedingscentrum adviseert volwassenen 1,5 tot 2 liter per dag te drinken. Dat is lager, omdat je ook vocht uit eten haalt. Water, thee, koffie en melk tellen allemaal mee.",
+    "figure": {
+      "caption": "Vocht bij 35 ml per kilo",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2,1 liter"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2,45 liter"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2,8 liter"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3,15 liter"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "Bij een rechthoek reken je lengte maal breedte: een kamer van 4 bij 3,5 meter is 14 m². Bij een driehoek neem je de helft van basis maal hoogte. Een cirkel is π maal de straal in het kwadraat. Een ronde tafel van 1,2 meter doorsnee heeft dus een oppervlakte van ongeveer 1,13 m².",
+    "figure": {
+      "caption": "Oppervlakte bij 2 m breed en 2 m hoog",
+      "bars": [
+        {
+          "label": "Vierkant",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Cirkel",
+          "value": 3.1416,
+          "display": "3,14 m²"
+        },
+        {
+          "label": "Driehoek",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Bij machtsverheffen vermenigvuldig je een getal een aantal keer met zichzelf: 5³ = 5 × 5 × 5 = 125. De derdemachtswortel van 125 brengt je terug bij 5. De logaritme van 125 met grondtal 5 is 3, precies de exponent. De calculator laat de macht, de wortel en de logaritme naast elkaar zien.",
+    "figure": {
+      "caption": "Machten van 5",
+      "bars": [
+        {
+          "label": "5 tot de macht 1",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "5 tot de macht 2",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "5 tot de macht 3",
+          "value": 125,
+          "display": "125"
+        },
+        {
+          "label": "5 tot de macht 4",
+          "value": 625,
+          "display": "625"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Vul a, b en c in de abc-formule in: x = (−b ± √D) ÷ 2a, met D = b² − 4ac. Bij 2x² + 3x − 2 = 0 is D gelijk aan 25 en zijn de oplossingen x = 0,5 en x = −2. Is D positief, dan zijn er twee oplossingen. Bij nul is er één en bij een negatieve D geen reële oplossing."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Vereenvoudig een verhouding door beide getallen te delen door hun grootste gemene deler: 20 : 35 wordt 4 : 7. Wil je € 88 verdelen in de verhouding 4 : 7, tel de delen dan op tot 11. Eén deel is dan € 8 waard. De een krijgt € 32 en de ander € 56."
+  },
+  "/calculators/math/statistics": {
+    "answer": "Neem de getallen 52, 60, 60, 68 en 75. Het gemiddelde is 63, de mediaan 60, de modus ook 60 en de spreidingsbreedte 23. Was het laagste getal 20 geweest in plaats van 52, dan zakte het gemiddelde naar 56,6. De mediaan bleef 60, want die reageert nauwelijks op een uitschieter.",
+    "figure": {
+      "caption": "Uitkomsten voor 52, 60, 60, 68 en 75",
+      "bars": [
+        {
+          "label": "Gemiddelde",
+          "value": 63,
+          "display": "63"
+        },
+        {
+          "label": "Mediaan",
+          "value": 60,
+          "display": "60"
+        },
+        {
+          "label": "Spreidingsbreedte",
+          "value": 23,
+          "display": "23"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "In een rechthoekige driehoek geldt de stelling van Pythagoras: a² + b² = c². Zijn de rechthoekszijden 5 cm en 12 cm, dan is de schuine zijde √169 = 13 cm. De oppervlakte is ½ × 5 × 12 = 30 cm² en de omtrek 30 cm. Voor driehoeken zonder rechte hoek is deze calculator niet bedoeld.",
+    "figure": {
+      "caption": "Zijden van de driehoek 5-12-13",
+      "bars": [
+        {
+          "label": "Rechthoekszijde a",
+          "value": 5,
+          "display": "5 cm"
+        },
+        {
+          "label": "Rechthoekszijde b",
+          "value": 12,
+          "display": "12 cm"
+        },
+        {
+          "label": "Schuine zijde",
+          "value": 13,
+          "display": "13 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "Bij een balk vermenigvuldig je lengte, breedte en hoogte. Een aquarium van 60 bij 30 bij 35 cm heeft een inhoud van 63.000 cm³, dus 63 liter. Bij een cilinder reken je π × straal² × hoogte. Een buis met een straal van 5 cm en een lengte van 100 cm bevat ongeveer 7,85 liter. Een liter is 1.000 cm³.",
+    "figure": {
+      "caption": "Vormen van 20 cm breed en 20 cm hoog",
+      "bars": [
+        {
+          "label": "Kubus",
+          "value": 8,
+          "display": "8 liter"
+        },
+        {
+          "label": "Cilinder",
+          "value": 6.2832,
+          "display": "6,28 liter"
+        },
+        {
+          "label": "Bol",
+          "value": 4.1888,
+          "display": "4,19 liter"
+        },
+        {
+          "label": "Kegel",
+          "value": 2.0944,
+          "display": "2,09 liter"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "Een hectare is 10.000 m². Een acre is ongeveer 4.047 m², dus 0,4 hectare. Bij woningen in de Verenigde Staten of het Verenigd Koninkrijk zie je vaak square feet: een vierkante meter is ongeveer 10,76 vierkante voet. Een appartement van 75 m² is dus ongeveer 807 vierkante voet groot.",
+    "faq": [
+      {
+        "question": "Hoeveel vierkante meter is een are en een hectare?",
+        "answer": "Een are is 100 m² en een hectare is 100 are, dus 10.000 m². Een voetbalveld van 105 bij 68 meter is 7.140 m², ongeveer 0,7 hectare."
+      },
+      {
+        "question": "Hoe reken ik square feet om naar vierkante meters?",
+        "answer": "Deel door 10,76. Een appartement van 1.000 square feet is ongeveer 93 m²."
+      },
+      {
+        "question": "Waarom is een vierkante meter geen 3,28 vierkante voet?",
+        "answer": "Omdat je zowel de lengte als de breedte omrekent. 3,28 × 3,28 is ongeveer 10,76."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "Een inch is precies 2,54 cm, een voet 30,48 cm en een yard 91,44 cm. Een meter is ongeveer 39,37 inch of 3,28 voet. Een televisie van 55 inch heeft dus een beelddiagonaal van ongeveer 140 cm. In de tabel staan veelgebruikte lengtes naast elkaar.",
+    "faq": [
+      {
+        "question": "Hoeveel is 1,80 meter in voet en inch?",
+        "answer": "Ongeveer 5 voet en 11 inch. 180 gedeeld door 2,54 is 70,9 inch. Dat is 5 voet (60 inch) en bijna 11 inch."
+      },
+      {
+        "question": "Hoeveel centimeter is een monitor van 27 inch?",
+        "answer": "De beelddiagonaal is 27 × 2,54 = 68,6 cm. Die meet je schuin van hoek tot hoek, zonder de rand."
+      },
+      {
+        "question": "Zijn de waarden in de tabel exact?",
+        "answer": "De omrekenfactoren zijn precies vastgelegd. De getallen in de tabel zijn afgerond, zodat je ze makkelijk kunt lezen."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "Een bar is ongeveer 14,5 psi. Van psi naar bar deel je dus door 14,5: een bandenspanning van 36 psi is ongeveer 2,5 bar en 32 psi ongeveer 2,2 bar. Een bar is ook precies 100 kilopascal. De juiste spanning voor je auto staat in het instructieboekje of op een sticker in de auto.",
+    "faq": [
+      {
+        "question": "Hoeveel psi is 2,5 bar?",
+        "answer": "Ongeveer 36,3 psi. Vermenigvuldig het aantal bar met 14,5."
+      },
+      {
+        "question": "Hoe vaak moet ik mijn bandenspanning controleren?",
+        "answer": "Milieu Centraal adviseert om je autobanden elke twee maanden op te pompen. Meet bij koude banden, want tijdens het rijden worden ze warm en loopt de druk op."
+      },
+      {
+        "question": "Is de bandenspanning de druk boven de gewone luchtdruk?",
+        "answer": "Ja, een bandenspanningsmeter toont de overdruk. Bij een lekke band staat de meter op nul, terwijl de lucht om je heen een druk van ongeveer 1 bar heeft."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "Een mijl per uur (mph) is ongeveer 1,61 km/u. 50 km/u is dus ongeveer 31 mph en 100 km/u ongeveer 62 mph. Op Britse snelwegen mag je 70 mph rijden, dat is ongeveer 113 km/u. In de tabel vind je ook meters per seconde en knopen.",
+    "faq": [
+      {
+        "question": "Hoeveel mph is 130 km/u?",
+        "answer": "Ongeveer 81 mph. Op Nederlandse snelwegen mag je tussen 19.00 en 6.00 uur 130 rijden, tenzij er iets anders op de borden staat. Overdag is 100 km/u de norm, dat is ongeveer 62 mph."
+      },
+      {
+        "question": "Hoe reken ik km/u om naar meter per seconde?",
+        "answer": "Deel door 3,6. 50 km/u is ongeveer 13,9 m/s en 100 km/u ongeveer 27,8 m/s."
+      },
+      {
+        "question": "Hoe snel is 20 knopen?",
+        "answer": "Ongeveer 37 km/u. Een knoop is één zeemijl per uur, precies 1,852 km/u."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Trek 32 van de temperatuur in Fahrenheit af en deel door 1,8, dan heb je graden Celsius. Een Amerikaans recept met 350 °F vraagt om ongeveer 177 °C, dus zet je de oven op 175 °C. Een zomerdag van 86 °F is 30 °C. Water bevriest bij 0 °C, dat is 32 °F.",
+    "faq": [
+      {
+        "question": "Hoe reken ik Celsius snel uit mijn hoofd om naar Fahrenheit?",
+        "answer": "Verdubbel het getal en tel er 30 bij op. Van 20 °C maak je zo 70 °F, en precies is het 68 °F. Voor het weer is dat goed genoeg."
+      },
+      {
+        "question": "Vanaf welke temperatuur heb je koorts?",
+        "answer": "Bij een lichaamstemperatuur van 38 °C of hoger. Dat is 100,4 °F."
+      },
+      {
+        "question": "Wat is het absolute nulpunt?",
+        "answer": "De laagst mogelijke temperatuur: 0 kelvin, ofwel −273,15 °C."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "Een Amerikaanse gallon is ongeveer 3,785 liter, een Britse gallon ongeveer 4,546 liter. Een Amerikaanse cup is ongeveer 237 ml. Bij brandstofprijzen en recepten maakt dat veel verschil. Kijk daarom eerst uit welk land de maat komt en lees daarna de juiste kolom in de tabel af.",
+    "faq": [
+      {
+        "question": "Hoeveel cups gaan er in een liter?",
+        "answer": "Ongeveer 4,23 Amerikaanse cups. Een halve liter is iets meer dan twee cups."
+      },
+      {
+        "question": "Hoeveel liter is een kubieke meter water?",
+        "answer": "Precies 1.000 liter. Je watermeter telt in kubieke meters, dus 0,1 m³ is 100 liter."
+      },
+      {
+        "question": "Hoe reken ik een Amerikaanse benzineprijs om naar liters?",
+        "answer": "Deel de prijs per gallon door 3,785. Vier dollar per gallon is ongeveer 1,06 dollar per liter."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "Een Engels pond (lb) is ongeveer 454 gram en een ounce ongeveer 28,3 gram. 150 lb is dus ongeveer 68 kg. Verwar het niet met het Nederlandse pond, want daarmee bedoelen we 500 gram. In het Verenigd Koninkrijk hoor je lichaamsgewicht vaak in stone, en één stone is ongeveer 6,35 kg.",
+    "faq": [
+      {
+        "question": "Hoeveel kilo is 200 lb?",
+        "answer": "Ongeveer 90,7 kg. Vermenigvuldig het aantal lb met 0,4536."
+      },
+      {
+        "question": "Hoeveel gram is een ons en een pond?",
+        "answer": "In Nederland is een ons 100 gram en een pond 500 gram. Het zijn geen officiële maten meer, maar in de winkel en op de markt hoor je ze nog. Een Engelse ounce is iets anders: ongeveer 28 gram."
+      },
+      {
+        "question": "Is een ton hetzelfde als een Amerikaanse ton?",
+        "answer": "Nee. Een ton is bij ons 1.000 kg. Een Amerikaanse short ton is 2.000 lb, ongeveer 907 kg."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "Amerikaanse recepten meten in cups en lepels in plaats van grammen. Een cup is ongeveer 237 ml, een tablespoon (tbsp) ongeveer 15 ml en een teaspoon (tsp) ongeveer 5 ml. Voor een cup bloem reken je meestal 120 tot 125 gram. Suiker en boter wegen anders, dus zoek elk ingrediënt apart op.",
+    "faq": [
+      {
+        "question": "Hoeveel gram is een ‘stick of butter’?",
+        "answer": "Ongeveer 113 gram. Een stick is 8 Amerikaanse eetlepels of een halve cup."
+      },
+      {
+        "question": "Hoeveel ml is een eetlepel en een theelepel?",
+        "answer": "Met een maatlepel is een eetlepel 15 ml en een theelepel 5 ml. Een gewone theelepel uit de la is vaak kleiner, dus gebruik voor bakpoeder of gist liever een maatlepel."
+      },
+      {
+        "question": "Kan ik een gewoon kopje gebruiken als cup?",
+        "answer": "Alleen bij benadering, want kopjes verschillen in grootte. Meet liever 240 ml af in een maatbeker. Staat alles in het recept in cups, dan kun je ook steeds hetzelfde kopje gebruiken."
+      }
+    ],
+    "figure": {
+      "caption": "Amerikaanse keukenmaten in milliliter",
+      "bars": [
+        {
+          "label": "1 theelepel (tsp)",
+          "value": 4.93,
+          "display": "5 ml"
+        },
+        {
+          "label": "1 eetlepel (tbsp)",
+          "value": 14.79,
+          "display": "15 ml"
+        },
+        {
+          "label": "1/4 cup",
+          "value": 59.15,
+          "display": "59 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "A4 is 210 bij 297 mm, het gewone printpapier. Vouw je het dubbel, dan krijg je A5 van 148 bij 210 mm. Twee vellen A4 naast elkaar zijn A3, 297 bij 420 mm. Alle A-formaten hebben dezelfde verhouding, zodat je een pagina kunt vergroten of verkleinen zonder dat er iets wegvalt.",
+    "faq": [
+      {
+        "question": "Welke envelop past bij A4?",
+        "answer": "In een C4-envelop past A4 ongevouwen en in C5 één keer gevouwen. Voor een smalle DL-envelop vouw je de brief in drieën."
+      },
+      {
+        "question": "Hoe groot is A3 vergeleken met A4?",
+        "answer": "Twee keer zo groot. A3 is 297 bij 420 mm, precies twee vellen A4 naast elkaar."
+      },
+      {
+        "question": "Waarom heeft A4 zulke vreemde maten?",
+        "answer": "Alles begint bij A0, dat een oppervlakte van één vierkante meter heeft. Elk volgend formaat is de helft van het vorige. Na vier keer halveren kom je uit op A4."
+      }
+    ],
+    "figure": {
+      "caption": "Oppervlakte van A-formaten",
+      "bars": [
+        {
+          "label": "A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "A3",
+          "value": 1247.4,
+          "display": "1.247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "De resolutie zegt hoeveel pixels een beeld breed en hoog is. HD is 1280 × 720, Full HD 1920 × 1080 en 4K (UHD) 3840 × 2160 pixels. Een 4K-scherm heeft dus vier keer zoveel pixels als Full HD. Op een klein scherm of van een grote afstand zie je dat verschil nauwelijks.",
+    "faq": [
+      {
+        "question": "Wat betekent de p in 1080p?",
+        "answer": "De p staat voor ‘progressive’: elk beeld wordt in één keer helemaal opgebouwd. Bij 1080i gebeurt dat om en om met de helft van de lijnen. Het getal is het aantal beeldlijnen van boven naar beneden."
+      },
+      {
+        "question": "Hoeveel megapixel is 4K?",
+        "answer": "Ongeveer 8,3 megapixel. 3840 × 2160 is 8.294.400 pixels."
+      },
+      {
+        "question": "Is QHD hetzelfde als 4K?",
+        "answer": "Nee. QHD is 2560 × 1440 pixels, ongeveer 3,7 megapixel. Dat zit tussen Full HD en 4K in en kom je vooral bij monitoren tegen."
+      }
+    ],
+    "figure": {
+      "caption": "Beeldlijnen van boven naar beneden",
+      "bars": [
+        {
+          "label": "HD",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1.080"
+        },
+        {
+          "label": "4K (UHD)",
+          "value": 2160,
+          "display": "2.160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "In een aflossingsschema zie je per jaar hoe een lening kleiner wordt. In het voorbeeld leen je € 100.000 tegen 5% voor 20 jaar en betaal je € 659,96 per maand. In het begin gaat veel geld naar rente, later vooral naar aflossing. Na tien jaar staat daarom nog ongeveer € 62.222 open.",
+    "faq": [
+      {
+        "question": "Wat is het verschil tussen rente, aflossing en maandbedrag?",
+        "answer": "Het maandbedrag is wat je betaalt. Een deel daarvan is rente voor de bank, de rest is aflossing en verlaagt je schuld. Bij een annuïteit blijft het maandbedrag gelijk, alleen de verdeling verschuift."
+      },
+      {
+        "question": "Wat verandert er als ik extra aflos?",
+        "answer": "Je schuld daalt sneller en je betaalt minder rente. Bij hypotheken mag je vaak elk jaar minstens 10% van het oorspronkelijke bedrag zonder vergoeding extra aflossen. Kijk in je voorwaarden wat er voor jou geldt."
+      },
+      {
+        "question": "Houdt de tabel rekening met een rentevaste periode?",
+        "answer": "Nee, de tabel rekent de hele looptijd met dezelfde rente. In het echt loopt een rentevaste periode vaak eerder af. Over de restschuld betaal je dan de nieuwe rente."
+      }
+    ],
+    "figure": {
+      "caption": "Restschuld: € 100.000 tegen 5%, 20 jaar",
+      "bars": [
+        {
+          "label": "Begin",
+          "value": 100000,
+          "display": "€ 100.000"
+        },
+        {
+          "label": "Na 5 jaar",
+          "value": 83454.8632,
+          "display": "€ 83.455"
+        },
+        {
+          "label": "Na 10 jaar",
+          "value": 62221.5183,
+          "display": "€ 62.222"
+        },
+        {
+          "label": "Na 15 jaar",
+          "value": 34971.5208,
+          "display": "€ 34.972"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Elk vakje laat zien wat één euro wordt bij een vast percentage per jaar. Bij 5% en 20 jaar is dat ongeveer € 2,65. Uit € 2.000 komt dan ongeveer € 5.307. Kosten en belasting tellen niet mee. In het echt schommelen spaarrente en rendement ook nog van jaar tot jaar.",
+    "faq": [
+      {
+        "question": "Hoelang duurt het voordat geld bij 3% verdubbelt?",
+        "answer": "Ongeveer 23,4 jaar. Met de regel van 72 schat je het uit je hoofd: 72 gedeeld door 3 is 24 jaar."
+      },
+      {
+        "question": "Is de belasting in box 3 meegerekend?",
+        "answer": "Nee. In 2026 is € 59.357 vermogen per persoon vrijgesteld, en samen met een fiscale partner € 118.714. Heb je meer, dan kun je belasting in box 3 betalen en groeit je geld netto minder hard."
+      },
+      {
+        "question": "Wat blijft er over na inflatie?",
+        "answer": "Verdien je 5% en stijgen de prijzen 2%, dan groeit je koopkracht maar ongeveer 2,9% per jaar."
+      }
+    ],
+    "figure": {
+      "caption": "€ 1.000 bij 5% per jaar",
+      "bars": [
+        {
+          "label": "5 jaar",
+          "value": 1276.2816,
+          "display": "€ 1.276"
+        },
+        {
+          "label": "10 jaar",
+          "value": 1628.8946,
+          "display": "€ 1.629"
+        },
+        {
+          "label": "20 jaar",
+          "value": 2653.2977,
+          "display": "€ 2.653"
+        },
+        {
+          "label": "30 jaar",
+          "value": 4321.9424,
+          "display": "€ 4.322"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "Als de prijzen stijgen, koop je met hetzelfde geld elk jaar minder. Bij een vaste inflatie van 3% is € 100 na vijf jaar nog evenveel waard als nu € 86,26. Na tien jaar is dat € 74,41. De tabel rekent met vaste percentages en toont dus niet hoe de prijzen in Nederland echt zijn gestegen.",
+    "faq": [
+      {
+        "question": "Waarom is het na tien jaar 3% geen 30% minder?",
+        "answer": "Omdat elk jaar verdergaat met het bedrag dat al lager is. Bij 3% per jaar verlies je in tien jaar ongeveer 25,6% en geen 30%."
+      },
+      {
+        "question": "Waar vind ik het officiële inflatiecijfer?",
+        "answer": "Bij het Centraal Bureau voor de Statistiek (CBS). Dat publiceert elke maand hoeveel de consumentenprijzen in Nederland zijn gestegen."
+      },
+      {
+        "question": "Is mijn geld op een spaarrekening beschermd tegen inflatie?",
+        "answer": "Alleen als de spaarrente na belasting minstens zo hoog is als de inflatie. Bij 1% rente en 3% inflatie daalt je koopkracht met ongeveer 1,9% per jaar."
+      }
+    ],
+    "figure": {
+      "caption": "Koopkracht van € 100 na tien jaar",
+      "bars": [
+        {
+          "label": "2% inflatie",
+          "value": 82.0348,
+          "display": "€ 82,03"
+        },
+        {
+          "label": "3% inflatie",
+          "value": 74.4094,
+          "display": "€ 74,41"
+        },
+        {
+          "label": "5% inflatie",
+          "value": 61.3913,
+          "display": "€ 61,39"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Een voorvoegsel maakt een eenheid een macht van tien groter of kleiner. Een kilometer is 1.000 meter en een millimeter een duizendste meter. Let op hoofdletters: mW is milliwatt en MW is megawatt. Daar zit een factor van een miljard tussen. De tabel loopt van pico tot tera.",
+    "faq": [
+      {
+        "question": "Hoeveel microgram is een milligram?",
+        "answer": "1.000 microgram. Op potjes met vitamines staat microgram vaak als µg of mcg."
+      },
+      {
+        "question": "Waarom schrijf je kilo met een kleine k?",
+        "answer": "De hoofdletter K is het symbool voor kelvin, een eenheid van temperatuur. Daarom schrijf je kilogram altijd als kg."
+      },
+      {
+        "question": "Wat komt er na giga?",
+        "answer": "Tera, dat is een biljoen ofwel 1.000 miljard. Een terabyte is 1.000 gigabyte."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Zoek het ene getal links en het andere bovenaan. Waar de rij en de kolom elkaar kruisen, staat de uitkomst, bijvoorbeeld 6 × 9 = 54. De tabel loopt tot en met 12 × 12. Daar zitten dus alle tafels van 1 tot en met 10 in die kinderen op de basisschool leren.",
+    "faq": [
+      {
+        "question": "In welke groep leren kinderen de tafels?",
+        "answer": "Meestal beginnen ze in groep 4 en oefenen ze verder in groep 5. De precieze volgorde hangt af van de school en de rekenmethode."
+      },
+      {
+        "question": "Met welke tafels kun je het best beginnen?",
+        "answer": "Vaak met de tafels van 1, 2, 5 en 10, omdat het patroon makkelijk te zien is. Andere tafels leid je daarvan af: de tafel van 4 is het dubbele van de tafel van 2."
+      },
+      {
+        "question": "Is 7 × 8 hetzelfde als 8 × 7?",
+        "answer": "Ja, allebei is het 56. Daardoor hoef je maar ongeveer de helft van de sommen te onthouden."
+      }
+    ],
+    "figure": {
+      "caption": "Uit de tafel van 8",
+      "bars": [
+        {
+          "label": "2 × 8",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "5 × 8",
+          "value": 40,
+          "display": "40"
+        },
+        {
+          "label": "8 × 8",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "11 × 8",
+          "value": 88,
+          "display": "88"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Zet een percentage boven 100 en vereenvoudig: 40% is 40/100 en dus 2/5. Andersom deel je de teller door de noemer en vermenigvuldig je met 100. Zo wordt 7/20 precies 35%. In de tabel staan de breuken die je op school en in het dagelijks leven het vaakst tegenkomt.",
+    "faq": [
+      {
+        "question": "Wat is 12,5% als breuk?",
+        "answer": "1/8. Het is de helft van 25%, dus de helft van een kwart."
+      },
+      {
+        "question": "Hoeveel procent is twee derde?",
+        "answer": "Ongeveer 66,67%. Het decimale getal 0,666… houdt nooit op, daarom is het in de tabel afgerond."
+      },
+      {
+        "question": "Hoeveel procent is 3/5?",
+        "answer": "60%. Een vijfde is 20%, dus drie vijfde is 60%."
+      }
+    ],
+    "figure": {
+      "caption": "Bekende breuken in procenten",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "75%"
+        },
+        {
+          "label": "2/3",
+          "value": 66.6667,
+          "display": "66,7%"
+        },
+        {
+          "label": "3/5",
+          "value": 60,
+          "display": "60%"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "37,5%"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Hier staan alle 95 priemgetallen tot 500. Onder de 100 zijn het er 25, en die heb je op school het vaakst nodig. Hoe groter de getallen, hoe verder priemgetallen gemiddeld uit elkaar liggen. Toch kom je steeds weer paren met een verschil van twee tegen, zoals 461 en 463. Zulke paren heten priemtweelingen.",
+    "faq": [
+      {
+        "question": "Is 91 een priemgetal?",
+        "answer": "Nee, ook al lijkt het er wel op. 91 is 7 × 13."
+      },
+      {
+        "question": "Hoe vind je priemgetallen zonder rekenmachine?",
+        "answer": "Schrijf alle getallen vanaf 2 op en streep de veelvouden van 2, 3, 5, 7 enzovoort weg. De getallen die overblijven, zijn priemgetallen. Deze methode heet de zeef van Eratosthenes."
+      },
+      {
+        "question": "Waarom is 1 geen priemgetal?",
+        "answer": "Een priemgetal heeft precies twee delers: 1 en zichzelf. Het getal 1 heeft er maar één."
+      }
+    ],
+    "figure": {
+      "caption": "Aantal priemgetallen per honderdtal",
+      "bars": [
+        {
+          "label": "1 t/m 100",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "101 t/m 200",
+          "value": 21,
+          "display": "21"
+        },
+        {
+          "label": "201 t/m 300",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "301 t/m 400",
+          "value": 16,
+          "display": "16"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Met deze tabel lees je wijzerplaten, hoofdstuknummers en namen van vorsten. Willem III is Willem de Derde en MMXXVI is 2026. Staat een kleiner teken vóór een groter, dan trek je het af. Anders tel je op: IX is 9 en XI is 11. Een teken voor nul bestaat niet bij Romeinse cijfers.",
+    "faq": [
+      {
+        "question": "Welk jaartal is MCMLXXXIX?",
+        "answer": "1989. Reken 1000 + 900 + 80 + 9."
+      },
+      {
+        "question": "Hoe schrijf je 400 in Romeinse cijfers?",
+        "answer": "CD, dus 100 vóór 500. Voor 900 werkt het net zo, met CM."
+      },
+      {
+        "question": "Waarom staat er op sommige klokken IIII in plaats van IV?",
+        "answer": "Dat is een oude gewoonte op wijzerplaten. Volgens de gewone schrijfwijze is alleen IV goed, en zo staat het ook in deze tabel."
+      }
+    ],
+    "figure": {
+      "caption": "Waarde van de kleinere tekens",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "Een kwadraat krijg je door een getal met zichzelf te vermenigvuldigen: 15 × 15 = 225. Voor een derde macht gebruik je het getal drie keer, dus 5³ = 125. De tabel loopt van 1 tot en met 25 en toont ook de wortel van elk getal, afgerond op vier decimalen.",
+    "faq": [
+      {
+        "question": "Welke kwadraten kun je het best uit je hoofd leren?",
+        "answer": "Die van 1 tot en met 15 komen op school het vaakst voor. Ze helpen bij hoofdrekenen en bij de stelling van Pythagoras."
+      },
+      {
+        "question": "Wat is de wortel van 225?",
+        "answer": "15, want 15 × 15 is 225."
+      },
+      {
+        "question": "Wat is het verschil tussen kwadrateren en verdubbelen?",
+        "answer": "Bij verdubbelen doe je keer twee, dus 6 wordt 12. Bij kwadrateren reken je 6 × 6 en krijg je 36."
+      }
+    ],
+    "figure": {
+      "caption": "Derde machten",
+      "bars": [
+        {
+          "label": "2 tot de derde",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 tot de derde",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 tot de derde",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 tot de derde",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "De toekomstige waarde van een vaste inleg is inleg × ((1 + i)ⁿ − 1) ÷ i. Daarbij is i de rente per periode en n het aantal keren dat je inlegt. Leg je aan het einde van elke maand € 100 in tegen 5% per jaar, dan heb je na 10 jaar ongeveer € 15.528, waarvan € 12.000 eigen inleg.",
+    "faq": [
+      {
+        "question": "Kan ik dit ook in Excel uitrekenen?",
+        "answer": "Ja, met de functie TW. Voor € 250 per maand, 20 jaar lang tegen 5%, typ je =TW(0,05/12;240;-250;0;1). De uitkomst is ongeveer € 103.187. De laatste 1 betekent dat je aan het begin van de maand inlegt. Met een 0 reken je met het einde van de maand."
+      }
+    ],
+    "table": {
+      "caption": "€ 250 aan het begin van elke maand tegen 5%",
+      "columns": [
+        "Jaren",
+        "Ingelegd",
+        "Eindbedrag"
+      ],
+      "rows": [
+        [
+          "10",
+          "€ 30.000",
+          "€ 38.982"
+        ],
+        [
+          "20",
+          "€ 60.000",
+          "€ 103.187"
+        ],
+        [
+          "30",
+          "€ 90.000",
+          "€ 208.932"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Eindbedrag: € 250 per maand tegen 5%",
+      "bars": [
+        {
+          "label": "10 jaar",
+          "value": 38982.3222,
+          "display": "€ 38.982"
+        },
+        {
+          "label": "20 jaar",
+          "value": 103186.5772,
+          "display": "€ 103.187"
+        },
+        {
+          "label": "30 jaar",
+          "value": 208931.5949,
+          "display": "€ 208.932"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Vermenigvuldig je beginbedrag met (1 + rente ÷ perioden per jaar) tot de macht van het totale aantal perioden. Voorbeeld: € 1.000 tegen 5% groeit bij rente per jaar in 10 jaar naar ongeveer € 1.628,89. Daarvan is € 628,89 rente, vóór belasting en kosten.",
+    "faq": [
+      {
+        "question": "Hoe bereken ik samengestelde rente in Excel?",
+        "answer": "Voor € 10.000 tegen 6% met maandelijkse bijschrijving over 10 jaar typ je =10000*(1+0,06/12)^(12*10). De uitkomst is € 18.193,97."
+      }
+    ],
+    "table": {
+      "caption": "Zo groeit € 10.000 met rente per jaar",
+      "columns": [
+        "Jaren",
+        "2% per jaar",
+        "4% per jaar",
+        "6% per jaar"
+      ],
+      "rows": [
+        [
+          "5",
+          "€ 11.041",
+          "€ 12.167",
+          "€ 13.382"
+        ],
+        [
+          "10",
+          "€ 12.190",
+          "€ 14.802",
+          "€ 17.908"
+        ],
+        [
+          "20",
+          "€ 14.859",
+          "€ 21.911",
+          "€ 32.071"
+        ],
+        [
+          "30",
+          "€ 18.114",
+          "€ 32.434",
+          "€ 57.435"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "€ 10.000 bij 4% per jaar",
+      "bars": [
+        {
+          "label": "5 jaar",
+          "value": 12166.529,
+          "display": "€ 12.167"
+        },
+        {
+          "label": "10 jaar",
+          "value": 14802.4428,
+          "display": "€ 14.802"
+        },
+        {
+          "label": "20 jaar",
+          "value": 21911.2314,
+          "display": "€ 21.911"
+        },
+        {
+          "label": "30 jaar",
+          "value": 32433.9751,
+          "display": "€ 32.434"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Deel de jaarrente door 12 en vul die met het leenbedrag en het aantal maanden in de formule hieronder in. Voorbeeld: € 10.000 tegen 6% over 5 jaar kost ongeveer € 193,33 per maand, in totaal € 11.599,68. Kosten en verzekeringen komen daar nog bij.",
+    "faq": [
+      {
+        "question": "Hoe bereken ik het maandbedrag in Excel?",
+        "answer": "Met de functie BET. =BET(0,06/12;300;-200000) geeft € 1.288,60 voor een lening van € 200.000 tegen 6% over 25 jaar. Door het minteken voor het leenbedrag krijg je een positief maandbedrag."
+      }
+    ],
+    "table": {
+      "caption": "€ 200.000 tegen 6%: dit doet de looptijd",
+      "columns": [
+        "Looptijd",
+        "Maandbedrag",
+        "Totale rente"
+      ],
+      "rows": [
+        [
+          "15 jaar",
+          "€ 1.687,71",
+          "€ 103.788"
+        ],
+        [
+          "20 jaar",
+          "€ 1.432,86",
+          "€ 143.887"
+        ],
+        [
+          "25 jaar",
+          "€ 1.288,60",
+          "€ 186.581"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Totale rente voor € 200.000 tegen 6%",
+      "bars": [
+        {
+          "label": "15 jaar",
+          "value": 103788.4581,
+          "display": "€ 103.788"
+        },
+        {
+          "label": "20 jaar",
+          "value": 143886.9081,
+          "display": "€ 143.887"
+        },
+        {
+          "label": "25 jaar",
+          "value": 186580.8409,
+          "display": "€ 186.581"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Deel het deel door het geheel en doe dat keer 100: 30 van de 120 is 25%. Wil je een verandering weten, trek dan het oude getal van het nieuwe af, deel door het oude en doe dat keer 100. Van 80 naar 100 is een stijging van 25%.",
+    "faq": [
+      {
+        "question": "Hoe reken ik procenten uit mijn hoofd?",
+        "answer": "Bepaal eerst 10% door te delen door tien. Voor 35% van € 80 neem je drie keer € 8 en nog de helft daarvan: € 24 plus € 4 is € 28."
+      }
+    ],
+    "table": {
+      "caption": "Welke som hoort bij welke vraag",
+      "columns": [
+        "Vraag",
+        "Berekening",
+        "Uitkomst"
+      ],
+      "rows": [
+        [
+          "20% van € 45",
+          "45 × 0,2",
+          "€ 9"
+        ],
+        [
+          "18 van de 24 in procenten",
+          "18 ÷ 24 × 100",
+          "75%"
+        ],
+        [
+          "Van € 80 naar € 92",
+          "12 ÷ 80 × 100",
+          "15%"
+        ],
+        [
+          "€ 50 plus 21% btw",
+          "50 × 1,21",
+          "€ 60,50"
+        ]
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "faq": [
+      {
+        "question": "Hoe haal ik 9% btw uit een prijs?",
+        "answer": "Deel de prijs inclusief btw door 1,09. Uit € 109 haal je zo € 100 zonder btw en € 9 btw. Andersom vermenigvuldig je het bedrag zonder btw met 1,09."
+      }
+    ],
+    "table": {
+      "caption": "Prijzen met 21% btw",
+      "columns": [
+        "Exclusief btw",
+        "Btw",
+        "Inclusief btw"
+      ],
+      "rows": [
+        [
+          "€ 50,00",
+          "€ 10,50",
+          "€ 60,50"
+        ],
+        [
+          "€ 100,00",
+          "€ 21,00",
+          "€ 121,00"
+        ],
+        [
+          "€ 250,00",
+          "€ 52,50",
+          "€ 302,50"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Prijs inclusief 21% btw",
+      "bars": [
+        {
+          "label": "€ 50 exclusief",
+          "value": 60.5,
+          "display": "€ 60,50"
+        },
+        {
+          "label": "€ 100 exclusief",
+          "value": 121,
+          "display": "€ 121,00"
+        },
+        {
+          "label": "€ 250 exclusief",
+          "value": 302.5,
+          "display": "€ 302,50"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "faq": [
+      {
+        "question": "Welk percentage vergelijk ik bij een persoonlijke lening?",
+        "answer": "Het jaarlijks kostenpercentage (JKP). Daarin zitten de rente en de verplichte kosten, zodat je aanbieders eerlijk kunt vergelijken. Kies wel steeds hetzelfde bedrag en dezelfde looptijd. In 2026 mag een consumptieve lening hoogstens 12% per jaar kosten, vanaf 1 januari 2027 is dat 13%."
+      }
+    ],
+    "table": {
+      "caption": "Twee rekenvoorbeelden voor € 10.000 over 4 jaar",
+      "columns": [
+        "Voorbeeld",
+        "Maandbedrag",
+        "Rente",
+        "Extra kosten",
+        "Totale kosten"
+      ],
+      "rows": [
+        [
+          "8% zonder extra kosten",
+          "€ 244,13",
+          "€ 1.718",
+          "€ 0",
+          "€ 1.718"
+        ],
+        [
+          "7% plus € 250 kosten",
+          "€ 239,46",
+          "€ 1.494",
+          "€ 250",
+          "€ 1.744"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Totale kosten voor € 10.000 over 4 jaar",
+      "bars": [
+        {
+          "label": "8% zonder kosten",
+          "value": 1718.2027,
+          "display": "€ 1.718"
+        },
+        {
+          "label": "7% plus € 250 kosten",
+          "value": 1744.1974,
+          "display": "€ 1.744"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "faq": [
+      {
+        "question": "Hoe groot moet mijn buffer zijn?",
+        "answer": "Dat verschilt per huishouden. Het hangt onder meer af van je inkomen, je woning, je auto en of je kinderen hebt. Met de BufferBerekenaar van het Nibud krijg je een bedrag voor jouw situatie. Zet dit geld op een rekening waar je direct bij kunt."
+      }
+    ],
+    "table": {
+      "caption": "Per maand sparen voor € 12.000",
+      "columns": [
+        "Maanden",
+        "Zonder rente",
+        "Met 2% per jaar"
+      ],
+      "rows": [
+        [
+          "12",
+          "€ 1.000,00",
+          "€ 990,87"
+        ],
+        [
+          "24",
+          "€ 500,00",
+          "€ 490,48"
+        ],
+        [
+          "36",
+          "€ 333,33",
+          "€ 323,71"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Inleg per maand voor € 12.000 zonder rente",
+      "bars": [
+        {
+          "label": "12 maanden",
+          "value": 1000,
+          "display": "€ 1.000,00"
+        },
+        {
+          "label": "24 maanden",
+          "value": 500,
+          "display": "€ 500,00"
+        },
+        {
+          "label": "36 maanden",
+          "value": 333.3333,
+          "display": "€ 333,33"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "Waar vind ik het aflossingsschema van mijn hypotheek?",
+        "answer": "Vraag het op bij je geldverstrekker of kijk in je offerte en online omgeving. Je kunt ook zelf een schema maken: vul in de leningcalculator je restschuld, rente en resterende looptijd in. Doe dat per leningdeel als je er meer hebt."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "faq": [
+      {
+        "question": "Vanaf welk inkomen betaal je 49,50% belasting?",
+        "answer": "In 2026 geldt het toptarief voor het deel van je inkomen in box 1 boven € 78.426. Over alles daaronder betaal je de lagere tarieven. Van een hoger brutoloon houd je door de schijven dus nooit minder over. Dalende heffingskortingen en toeslagen kunnen je voordeel wel kleiner maken."
+      }
+    ],
+    "table": {
+      "caption": "Box 1 in 2026, onder de AOW-leeftijd en vóór heffingskortingen",
+      "columns": [
+        "Belastbaar inkomen",
+        "Belasting",
+        "Gemiddeld tarief",
+        "Tarief over de volgende euro"
+      ],
+      "rows": [
+        [
+          "€ 30.000",
+          "€ 10.725",
+          "35,8%",
+          "35,75%"
+        ],
+        [
+          "€ 50.000",
+          "€ 18.076",
+          "36,2%",
+          "37,56%"
+        ],
+        [
+          "€ 90.000",
+          "€ 34.482",
+          "38,3%",
+          "49,50%"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Belasting in box 1 vóór heffingskortingen",
+      "bars": [
+        {
+          "label": "€ 30.000",
+          "value": 10725,
+          "display": "€ 10.725"
+        },
+        {
+          "label": "€ 50.000",
+          "value": 18076.2177,
+          "display": "€ 18.076"
+        },
+        {
+          "label": "€ 90.000",
+          "value": 34482.1533,
+          "display": "€ 34.482"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "faq": [
+      {
+        "question": "Los je bij een annuïteitenhypotheek in het begin minder af?",
+        "answer": "Ja. Je betaalt elke maand hetzelfde bedrag, maar in het begin is een groter deel daarvan rente. Bij € 200.000 tegen 5% over 25 jaar los je in de eerste maand € 335,85 af. Dat deel groeit daarna elke maand. Bij een lineaire hypotheek los je juist elke maand hetzelfde bedrag af."
+      }
+    ],
+    "table": {
+      "caption": "De eerste drie betalingen: € 200.000 tegen 5% over 25 jaar",
+      "columns": [
+        "Betaling",
+        "Rente",
+        "Aflossing",
+        "Restschuld"
+      ],
+      "rows": [
+        [
+          "Maand 1",
+          "€ 833,33",
+          "€ 335,85",
+          "€ 199.664,15"
+        ],
+        [
+          "Maand 2",
+          "€ 831,93",
+          "€ 337,25",
+          "€ 199.326,91"
+        ],
+        [
+          "Maand 3",
+          "€ 830,53",
+          "€ 338,65",
+          "€ 198.988,26"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Aflossing: € 200.000 tegen 5% over 25 jaar",
+      "bars": [
+        {
+          "label": "Maand 1",
+          "value": 335.8467,
+          "display": "€ 335,85"
+        },
+        {
+          "label": "Maand 2",
+          "value": 337.2461,
+          "display": "€ 337,25"
+        },
+        {
+          "label": "Maand 3",
+          "value": 338.6513,
+          "display": "€ 338,65"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "faq": [
+      {
+        "question": "Wanneer krijg ik rente op mijn spaarrekening?",
+        "answer": "Dat bepaalt de bank. Vaak wordt de rente één keer per jaar bijgeschreven, maar het kan ook per kwartaal of per maand. Bij dezelfde rente is vaker bijschrijven iets gunstiger, omdat je eerder rente over je rente krijgt."
+      }
+    ],
+    "table": {
+      "caption": "€ 1.000 tegen 5%: enkelvoudige en samengestelde rente",
+      "columns": [
+        "Jaren",
+        "Enkelvoudige rente",
+        "Samengestelde rente"
+      ],
+      "rows": [
+        [
+          "5",
+          "€ 1.250,00",
+          "€ 1.276,28"
+        ],
+        [
+          "10",
+          "€ 1.500,00",
+          "€ 1.628,89"
+        ],
+        [
+          "20",
+          "€ 2.000,00",
+          "€ 2.653,30"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "€ 1.000 tegen 5% met samengestelde rente",
+      "bars": [
+        {
+          "label": "5 jaar",
+          "value": 1276.2816,
+          "display": "€ 1.276,28"
+        },
+        {
+          "label": "10 jaar",
+          "value": 1628.8946,
+          "display": "€ 1.628,89"
+        },
+        {
+          "label": "20 jaar",
+          "value": 2653.2977,
+          "display": "€ 2.653,30"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "faq": [
+      {
+        "question": "Wie zorgt ervoor dat de inflatie in Nederland laag blijft?",
+        "answer": "Voor de hele eurozone is dat de Europese Centrale Bank, waar De Nederlandsche Bank aan meewerkt. Het doel is 2% op de middellange termijn. Het belangrijkste middel is de rente: een hogere rente maakt lenen duurder en remt de vraag."
+      }
+    ],
+    "table": {
+      "caption": "Koopkracht van € 100 in prijzen van nu",
+      "columns": [
+        "Jaren",
+        "2% inflatie",
+        "4% inflatie",
+        "6% inflatie"
+      ],
+      "rows": [
+        [
+          "5",
+          "€ 90,57",
+          "€ 82,19",
+          "€ 74,73"
+        ],
+        [
+          "10",
+          "€ 82,03",
+          "€ 67,56",
+          "€ 55,84"
+        ],
+        [
+          "20",
+          "€ 67,30",
+          "€ 45,64",
+          "€ 31,18"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Koopkracht van € 100 bij 4% inflatie",
+      "bars": [
+        {
+          "label": "5 jaar",
+          "value": 82.1927,
+          "display": "€ 82,19"
+        },
+        {
+          "label": "10 jaar",
+          "value": 67.5564,
+          "display": "€ 67,56"
+        },
+        {
+          "label": "20 jaar",
+          "value": 45.6387,
+          "display": "€ 45,64"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "30 dagen na 1 maart 2026 is het 31 maart, één maand erna is het 1 april. Dagen en maanden zijn dus niet hetzelfde. Kijk bij een contract goed welke van de twee er staat. Kies aftrekken om terug te rekenen, bijvoorbeeld van de einddatum van je contract naar de laatste dag om op te zeggen.",
+    "faq": [
+      {
+        "question": "Hoe bereken ik de bedenktijd van 14 dagen?",
+        "answer": "Vul de dag in waarop je het pakket kreeg en tel er 14 dagen bij op. De dag van ontvangst telt niet mee. Kwam het op 3 maart 2026, dan loopt de bedenktijd tot en met 17 maart. Valt de laatste dag in het weekend of op een feestdag, dan schuift die op naar de volgende werkdag."
+      },
+      {
+        "question": "Wat is 31 januari plus één maand?",
+        "answer": "De laatste dag van februari: 28 februari, of 29 februari in een schrikkeljaar. De tool springt niet door naar maart."
+      },
+      {
+        "question": "Kan ik ook weken optellen?",
+        "answer": "Ja. Kies als eenheid dagen, weken of maanden. Zes weken zijn altijd precies 42 dagen."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "Wie op 1 september 2015 is geboren, wordt op 1 september 2026 elf jaar. De dag ervoor is dat kind nog tien. Vul een geboortedatum en een andere datum in, dan zie je de leeftijd in jaren, maanden en dagen. Handig voor een leeftijdsgrens, een inschrijving of een verjaardag.",
+    "faq": [
+      {
+        "question": "Hoe oud was ik op een bepaalde dag?",
+        "answer": "Vul je geboortedatum in en kies bij de tweede datum de dag die je bedoelt. Je ziet dan precies hoe oud je op die dag was."
+      },
+      {
+        "question": "Wanneer ben je jarig als je op 29 februari bent geboren?",
+        "answer": "Deze tool houdt in gewone jaren 28 februari aan. Veel mensen vieren het op 28 februari of 1 maart. Hangt er een officiële leeftijdsgrens van af, vraag dan bij de instantie na welke dag telt."
+      },
+      {
+        "question": "Wanneer is mijn kind leerplichtig?",
+        "answer": "Vanaf de eerste dag van de maand nadat je kind vijf jaar is geworden. De meeste kinderen gaan al naar school als ze vier zijn."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Kies een datum en de klok telt de dagen, uren en minuten af. Hij loopt tot middernacht volgens de wereldtijd (UTC). In Nederland is het dan 1 uur ’s nachts, en in de zomertijd 2 uur. Ligt de datum in het verleden, dan zie je hoeveel tijd er sindsdien voorbij is gegaan.",
+    "faq": [
+      {
+        "question": "Hoeveel nachtjes slapen is het nog tot mijn vakantie?",
+        "answer": "Vul de dag van vertrek in en lees het aantal dagen af. De uren tellen tot 0 uur UTC op die dag, dus niet tot het moment dat je vertrekt."
+      },
+      {
+        "question": "Heeft de zomertijd invloed op het aftellen?",
+        "answer": "Nee, de klok rekent steeds in wereldtijd. Alleen het verschil met de Nederlandse tijd wisselt tussen één en twee uur."
+      },
+      {
+        "question": "Kan ik zien hoelang iets geleden is?",
+        "answer": "Ja. Vul een datum uit het verleden in, bijvoorbeeld je trouwdag. De klok telt dan op in plaats van af."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "De telling begint op de dag na de eerste datum en loopt tot en met de tweede. Van 1 januari tot 24 december 2026 zijn het 357 dagen, precies 51 weken. Moet de eerste dag ook meetellen, zoals bij autohuur, tel er dan één bij op. Je ziet ook hoeveel dagen doordeweeks zijn."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "Koningsdag, 27 april, valt in 2027 op een dinsdag. Vul een datum in en je ziet de dag van de week, het weeknummer en de hoeveelste dag van het jaar het is. Zo ontdek je bijvoorbeeld op welke dag je bent geboren, of dat je verjaardag volgend jaar in het weekend valt.",
+    "faq": [
+      {
+        "question": "Op welke dag valt mijn verjaardag volgend jaar?",
+        "answer": "Meestal één weekdag later, dus dinsdag in plaats van maandag. Zit er een 29 februari tussen, dan schuift de dag twee plekken op."
+      },
+      {
+        "question": "Op welke dag vallen de feestdagen in mei 2027?",
+        "answer": "Bevrijdingsdag, 5 mei, valt op een woensdag. Hemelvaartsdag is de dag erna, donderdag 6 mei. Tweede pinksterdag is maandag 17 mei."
+      },
+      {
+        "question": "Wat betekent ‘Dag van het jaar’?",
+        "answer": "Dat telt de dagen vanaf 1 januari. 1 februari is altijd dag 32. 31 december is dag 365, of dag 366 in een schrikkeljaar."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "In Nederland begint de week op maandag en is week 1 de week waarin 4 januari valt. Daardoor kan 1 januari nog bij de laatste week van het vorige jaar horen: 1 januari 2027 valt in week 53 van 2026. Vul een datum in en je ziet het weeknummer met het jaar dat erbij hoort.",
+    "faq": [
+      {
+        "question": "Hoeveel weken heeft een jaar?",
+        "answer": "Meestal 52 en soms 53. 2026 heeft 53 weken, en de laatste loopt tot en met 3 januari 2027."
+      },
+      {
+        "question": "Waarom geeft mijn agenda een ander weeknummer?",
+        "answer": "Waarschijnlijk staat je agenda op Amerikaanse instellingen. Daar begint de week op zondag en is week 1 de week van 1 januari. Kies in de instellingen maandag als eerste dag en de Europese of ISO-telling."
+      },
+      {
+        "question": "Wanneer begint week 1 van 2027?",
+        "answer": "Op maandag 4 januari 2027. De dagen ervoor horen nog bij week 53 van 2026."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "Van maandag 5 tot en met vrijdag 9 oktober 2026 zijn er vijf werkdagen, want beide dagen tellen mee. Vul zelf in hoeveel feestdagen op een doordeweekse dag vallen, dan gaan die eraf. Of je op Goede Vrijdag of Bevrijdingsdag vrij bent, hangt af van je cao of contract.",
+    "figure": {
+      "caption": "Maandag t/m vrijdag, vóór aftrek van feestdagen",
+      "bars": [
+        {
+          "label": "Mei 2027",
+          "value": 21,
+          "display": "21 dagen"
+        },
+        {
+          "label": "Juni 2027",
+          "value": 22,
+          "display": "22 dagen"
+        },
+        {
+          "label": "Juli 2027",
+          "value": 22,
+          "display": "22 dagen"
+        },
+        {
+          "label": "Augustus 2027",
+          "value": 22,
+          "display": "22 dagen"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Delers zijn de getallen waardoor je een getal zonder rest kunt delen. Bij 48 zijn dat 1, 2, 3, 4, 6, 8, 12, 16, 24 en 48. Vul je ook een tweede getal in, dan krijg je de grootste gemene deler (ggd) en het kleinste gemene veelvoud (kgv). Voor 48 en 60 zijn dat 12 en 240.",
+    "faq": [
+      {
+        "question": "Wat is het verschil tussen de ggd en het kgv?",
+        "answer": "De ggd is het grootste getal waardoor je beide getallen kunt delen. Het kgv is het kleinste getal dat in de tafels van allebei voorkomt. Voor 8 en 12 zijn dat 4 en 24."
+      },
+      {
+        "question": "Hoe ontbind je een getal in priemfactoren?",
+        "answer": "Deel steeds door het kleinste priemgetal dat past. 60 ÷ 2 = 30, 30 ÷ 2 = 15 en 15 ÷ 3 = 5, dus 60 = 2² × 3 × 5."
+      },
+      {
+        "question": "Waar heb ik het kgv voor nodig?",
+        "answer": "Vooral om breuken met verschillende noemers op te tellen. Voor 1/6 en 1/8 maak je de noemer 24, het kgv van 6 en 8."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Deel de teller en de noemer door hun grootste gemene deler. Bij 42/56 is dat 14, dus je houdt 3/4 over. Je mag het ook in stappen doen, eerst door 2 en dan door 7. De waarde van de breuk verandert niet. De tool laat hem ook zien als decimaal getal en als percentage.",
+    "faq": [
+      {
+        "question": "Hoe vind ik de grootste gemene deler?",
+        "answer": "Schrijf de delers van beide getallen op en neem de grootste die in allebei de rijtjes staat. Voor 12 en 18 is dat 6. Bij grote getallen gaat het algoritme van Euclides sneller."
+      },
+      {
+        "question": "Hoe maak ik van een breuk een decimaal getal?",
+        "answer": "Deel de teller door de noemer. 3/8 is 3 ÷ 8 = 0,375."
+      },
+      {
+        "question": "Wanneer kun je een breuk niet verder vereenvoudigen?",
+        "answer": "Als de teller en de noemer alleen nog door 1 allebei te delen zijn. 8/15 is daar een voorbeeld van."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "1234567,5 schrijf je in Nederland als 1.234.567,50, of als bedrag € 1.234.567,50. De punt scheidt de duizendtallen en de komma de decimalen. In het Engels is dat precies omgekeerd: 1,234.50 op een Amerikaanse factuur is bij ons 1.234,50. Let daarop als je getallen naar een spreadsheet kopieert.",
+    "faq": [
+      {
+        "question": "Hoe schrijf je een miljoen in cijfers?",
+        "answer": "1.000.000, met een punt na elke drie cijfers vanaf rechts. Afgekort is het 1 mln."
+      },
+      {
+        "question": "Staat het euroteken voor of achter het bedrag?",
+        "answer": "In Nederland staat het ervoor, met een spatie ertussen: € 25,00. In Duitsland en Frankrijk staat het erachter."
+      },
+      {
+        "question": "Rekent deze tool valuta om?",
+        "answer": "Nee. De tool verandert alleen de schrijfwijze en het valutateken. Een wisselkoers wordt niet toegepast."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Deze tool schrijft getallen voluit in het Engels: 1.250 wordt ‘one thousand two hundred and fifty’. Dat is handig voor Engelse contracten, cheques of de Engelse les. Je kunt twee decimalen gebruiken, dus 12,05 wordt ‘twelve point zero five’. Nederlandse woorden voor getallen geeft de tool niet.",
+    "faq": [
+      {
+        "question": "Hoe schrijf je getallen voluit in het Nederlands?",
+        "answer": "Tot en met duizend schrijf je alles aan elkaar, bijvoorbeeld tweehonderdvijfenveertig. Na duizend komt een spatie: duizend tweehonderdvijftig. Voor en na miljoen en miljard staat ook een spatie."
+      },
+      {
+        "question": "Wat is een miljard in het Engels?",
+        "answer": "‘One billion’. Ons biljoen heet in het Engels ‘one trillion’. Bij vertalen gaat dat vaak mis."
+      },
+      {
+        "question": "Wanneer schrijf je in het Engels een streepje in een getal?",
+        "answer": "Bij de getallen van twenty-one tot en met ninety-nine die niet op nul eindigen. Forty-five krijgt dus een streepje en forty niet."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Deel het bedrag door 100 en vermenigvuldig met het percentage: 20% van € 45 is € 9. Wil je weten welk deel iets is, deel dan het deel door het geheel: 18 van de 24 punten is 75%. Voor een stijging of daling deel je het verschil door de oude waarde. De tool rekent alle drie uit.",
+    "faq": [
+      {
+        "question": "Hoe tel ik een percentage bij een prijs op?",
+        "answer": "Vermenigvuldig met 1 plus het percentage als decimaal getal. € 50 plus 21% btw is 50 × 1,21 = € 60,50."
+      },
+      {
+        "question": "Hoe bereken ik een stijging in procenten?",
+        "answer": "Trek het oude bedrag van het nieuwe af en deel door het oude. Gaat een rekening van € 80 naar € 92, dan is dat € 12 meer, dus 15%."
+      },
+      {
+        "question": "Hoe bereken ik de prijs vóór de korting?",
+        "answer": "Deel de prijs door wat er na de korting overbleef. Betaalde je € 60 na 25% korting, dan was de prijs 60 ÷ 0,75 = € 80."
+      }
+    ],
+    "figure": {
+      "caption": "Percentages van € 45",
+      "bars": [
+        {
+          "label": "10%",
+          "value": 4.5,
+          "display": "€ 4,50"
+        },
+        {
+          "label": "20%",
+          "value": 9,
+          "display": "€ 9,00"
+        },
+        {
+          "label": "25%",
+          "value": 11.25,
+          "display": "€ 11,25"
+        },
+        {
+          "label": "50%",
+          "value": 22.5,
+          "display": "€ 22,50"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "Een priemgetal kun je alleen delen door 1 en door zichzelf. Om 101 te controleren, probeer je de priemgetallen tot 10. Het is niet deelbaar door 2, 3, 5 of 7, dus 101 is een priemgetal. 51 is dat niet, want 3 × 17 = 51. Bij zo’n getal laat de tool de priemfactoren zien.",
+    "faq": [
+      {
+        "question": "Hoe zie ik snel dat een getal geen priemgetal is?",
+        "answer": "Het eindigt op een even cijfer of op 5, of de som van de cijfers is deelbaar door 3. Alleen 2, 3 en 5 zelf zijn een uitzondering."
+      },
+      {
+        "question": "Wat is het kleinste priemgetal?",
+        "answer": "2. Het is ook het enige even priemgetal, want elk ander even getal kun je door 2 delen."
+      },
+      {
+        "question": "Waar worden priemgetallen voor gebruikt?",
+        "answer": "Elk geheel getal vanaf 2 is een priemgetal of een product van priemgetallen. Heel grote priemgetallen worden gebruikt om gegevens te versleutelen, bijvoorbeeld op internet."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Romeinse cijfers bestaan uit zeven tekens: I, V, X, L, C, D en M. Je begint met het grootste en telt op. Staat een kleiner teken vóór een groter, dan trek je het af: IX is 9 en XI is 11. Het jaar 2026 schrijf je als MMXXVI. De tool rekent beide kanten op.",
+    "faq": [
+      {
+        "question": "Hoe lees ik een jaartal op een gevel?",
+        "answer": "Verdeel de tekens in groepjes en tel ze op. MDCCCLXXXVII is 1000 + 800 + 80 + 7, dus 1887."
+      },
+      {
+        "question": "Wat is het grootste getal in Romeinse cijfers?",
+        "answer": "Met de gewone tekens is dat 3.999, ofwel MMMCMXCIX. Voor grotere getallen zette men een streep boven de tekens, maar dat kan deze tool niet lezen."
+      },
+      {
+        "question": "Mag je 99 schrijven als IC?",
+        "answer": "Nee. Een I mag alleen voor een V of X staan. Goed is XCIX, dus 90 en 9."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Typ een getal in Engelse woorden, bijvoorbeeld ‘two hundred and forty-five’, en je krijgt 245. Dat helpt bij het lezen van Engelse contracten en cheques. Ook ‘minus’ en ‘point’ worden herkend en ‘and’ mag je weglaten. Nederlandse woorden zoals tweehonderdvijfenveertig begrijpt de tool niet.",
+    "faq": [
+      {
+        "question": "Kan ik bedragen met dollars en centen invullen?",
+        "answer": "Laat de valuta weg. Zet eerst de hele dollars om en daarna de centen, of typ ‘twelve point five’."
+      },
+      {
+        "question": "Moet ik het streepje typen?",
+        "answer": "Nee. ‘Forty-five’ en ‘forty five’ worden hetzelfde gelezen."
+      },
+      {
+        "question": "Welk getal is ‘one billion’?",
+        "answer": "1.000.000.000, in het Nederlands een miljard. Een biljoen heet in het Engels ‘one trillion’."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Met € 2.800 netto per maand geeft de 50/30/20-regel € 1.400 voor vaste lasten en noodzakelijke uitgaven, € 840 voor leuke dingen en € 560 om te sparen. Bij noodzakelijk horen huur of hypotheek, energie, zorgverzekering en boodschappen. Heb je daar meer voor nodig, pas dan de percentages aan. Samen moeten ze 100% zijn.",
+    "faq": [
+      {
+        "question": "Is de 50/30/20-regel haalbaar?",
+        "answer": "Niet voor iedereen. Met een hoge huur of een lager inkomen gaat vaak meer dan de helft op aan noodzakelijke uitgaven. Zie de regel als een beginpunt, niet als een norm."
+      },
+      {
+        "question": "Hoe neem ik rekeningen mee die één keer per jaar komen?",
+        "answer": "Deel het jaarbedrag door 12 en tel het op bij je noodzakelijke uitgaven. Denk aan gemeentelijke belastingen, je eigen risico, schoolkosten en onderhoud aan je auto of fiets."
+      },
+      {
+        "question": "Tel ik vakantiegeld en toeslagen mee als inkomen?",
+        "answer": "Toeslagen tel je mee, want die krijg je elke maand. Vakantiegeld komt meestal één keer per jaar. Je kunt het apart houden voor grote uitgaven, of het door 12 delen als je het wel wilt meerekenen."
+      }
+    ],
+    "figure": {
+      "caption": "50/30/20-regel bij € 2.800",
+      "bars": [
+        {
+          "label": "Noodzakelijk",
+          "value": 1400,
+          "display": "€ 1.400"
+        },
+        {
+          "label": "Leuke dingen",
+          "value": 840,
+          "display": "€ 840"
+        },
+        {
+          "label": "Sparen",
+          "value": 560,
+          "display": "€ 560"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Een schuld van € 2.000 tegen 12% rente los je met € 100 per maand af in 23 maanden. Je betaalt dan ongeveer € 243 rente. Met € 150 ben je in 15 maanden klaar en kost het € 157. Dat klopt alleen als er geen nieuwe schulden bij komen. Probeer welk bedrag bij je past.",
+    "faq": [
+      {
+        "question": "Welke rekeningen moet ik als eerste betalen?",
+        "answer": "Huur of hypotheek, energie, water en je zorgverzekering gaan voor, omdat een achterstand daar grote gevolgen heeft. Daarna bespaar je de meeste rente door de duurste schuld eerst af te lossen."
+      },
+      {
+        "question": "Is een lening goedkoper dan rood staan?",
+        "answer": "Dat kan, want de rente voor rood staan is vaak hoog. Vergelijk de rente en de totale kosten. In 2026 mag een krediet hoogstens 12% per jaar kosten, vanaf 1 januari 2027 is dat 13%. Ga na het oversluiten niet opnieuw rood staan."
+      },
+      {
+        "question": "Waar krijg ik gratis hulp bij schulden?",
+        "answer": "Bij je gemeente. Die is verplicht om inwoners met schulden te helpen. Je kunt ook eerst anoniem praten met Geldfit. Wacht niet te lang, want met een kleine achterstand is er meer mogelijk."
+      }
+    ],
+    "figure": {
+      "caption": "Rente over € 2.000 tegen 12%",
+      "bars": [
+        {
+          "label": "€ 75 per maand",
+          "value": 337.8263,
+          "display": "€ 338"
+        },
+        {
+          "label": "€ 100 per maand",
+          "value": 242.6959,
+          "display": "€ 243"
+        },
+        {
+          "label": "€ 150 per maand",
+          "value": 157.4036,
+          "display": "€ 157"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "Voor € 10.000 in drie jaar moet je zonder rente ongeveer € 278 per maand opzijzetten. Heb je al € 1.000, dan is € 250 genoeg. Pas het doel of de termijn aan tot het bedrag in je budget past. Rente helpt een beetje mee, maar bij een korte periode maakt die weinig verschil.",
+    "faq": [
+      {
+        "question": "Hoelang duurt het om de kosten koper bij elkaar te sparen?",
+        "answer": "Deel wat je nog mist door wat je per maand spaart. Voor € 18.000 heb je met € 500 per maand 36 maanden nodig, dus drie jaar zonder rente."
+      },
+      {
+        "question": "Moet ik belasting betalen over mijn spaargeld?",
+        "answer": "In 2026 is € 59.357 aan vermogen per persoon vrijgesteld in box 3, en met een fiscale partner € 118.714. Boven dat bedrag kun je belasting betalen. De planner rekent daar niet mee."
+      },
+      {
+        "question": "Wat doe ik als ik een maand niet kan sparen?",
+        "answer": "Vul in hoeveel je nu hebt en hoeveel maanden er nog over zijn. Je ziet dan meteen hoeveel je vanaf nu per maand nodig hebt."
+      }
+    ],
+    "figure": {
+      "caption": "Per maand sparen voor € 10.000 zonder rente",
+      "bars": [
+        {
+          "label": "In 2 jaar",
+          "value": 416.6667,
+          "display": "€ 417"
+        },
+        {
+          "label": "In 3 jaar",
+          "value": 277.7778,
+          "display": "€ 278"
+        },
+        {
+          "label": "In 5 jaar",
+          "value": 166.6667,
+          "display": "€ 167"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Gooi online een munt op als jullie er samen niet uitkomen. Kop en munt hebben allebei 50% kans. Drie keer achter elkaar kop is niet bijzonder: bij drie worpen gebeurt dat gemiddeld één op de acht keer. Je kunt ook veel munten tegelijk gooien en zien hoe vaak elke kant boven kwam.",
+    "faq": [
+      {
+        "question": "Komt kop vaker voor dan munt?",
+        "answer": "Nee, hier hebben beide kanten evenveel kans. De uitkomst komt uit de toevalsgenerator van je browser."
+      },
+      {
+        "question": "Hoe groot is de kans op twee keer kop?",
+        "answer": "Een kwart, dus 25%. Er zijn vier uitkomsten met evenveel kans: kop-kop, kop-munt, munt-kop en munt-munt."
+      },
+      {
+        "question": "Is na vijf keer kop de kans op munt groter?",
+        "answer": "Nee. De munt onthoudt niets, dus bij de volgende worp is het weer 50/50."
+      }
+    ],
+    "figure": {
+      "caption": "Hoe vaak kop bij drie worpen",
+      "bars": [
+        {
+          "label": "Nul keer",
+          "value": 1,
+          "display": "1 op 8"
+        },
+        {
+          "label": "Eén keer",
+          "value": 3,
+          "display": "3 op 8"
+        },
+        {
+          "label": "Twee keer",
+          "value": 3,
+          "display": "3 op 8"
+        },
+        {
+          "label": "Drie keer",
+          "value": 1,
+          "display": "1 op 8"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Dobbelsteen kwijt? Hier gooi je online, van een d4 met vier zijden tot een d100. Met twee gewone dobbelstenen gooi je gemiddeld één op de zes keer dubbel, en dubbel zes maar één op de 36 keer. Kies hoeveel dobbelstenen en zijden je wilt. Je ziet elke worp apart en het totaal.",
+    "faq": [
+      {
+        "question": "Kan ik hiermee Yahtzee spelen?",
+        "answer": "Voor de eerste worp wel: kies vijf dobbelstenen met zes zijden. Voor de tweede en derde worp kies je alleen het aantal dat je opnieuw wilt gooien. De andere schrijf je zelf op."
+      },
+      {
+        "question": "Hoe groot is de kans op een zes in drie worpen?",
+        "answer": "Ongeveer 42%. Bij één worp is het 1 op 6, dus ongeveer 17%."
+      },
+      {
+        "question": "Wat is een d20?",
+        "answer": "Een dobbelsteen met 20 zijden. Die wordt veel gebruikt in rollenspellen zoals Dungeons & Dragons."
+      }
+    ],
+    "figure": {
+      "caption": "Kans op een 6 met één dobbelsteen",
+      "bars": [
+        {
+          "label": "Een d6",
+          "value": 16.6667,
+          "display": "1 op 6"
+        },
+        {
+          "label": "Een d8",
+          "value": 12.5,
+          "display": "1 op 8"
+        },
+        {
+          "label": "Een d10",
+          "value": 10,
+          "display": "1 op 10"
+        },
+        {
+          "label": "Een d20",
+          "value": 5,
+          "display": "1 op 20"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "Een goed wachtwoord is lang, willekeurig en gebruik je maar op één plek. Veiliginternetten.nl raadt minstens 12 tekens aan, en langer is beter. Deze tool maakt het wachtwoord in je eigen browser en verstuurt het nergens heen. Bewaar het in een wachtwoordmanager, dan hoef je het niet te onthouden.",
+    "faq": [
+      {
+        "question": "Hoe lang moet een sterk wachtwoord zijn?",
+        "answer": "Minstens 12 tekens, volgens Veiliginternetten.nl. Moet je het zelf onthouden, dan werkt een zin van vier of meer losse woorden goed. Met een wachtwoordmanager kun je zonder moeite 16 of 20 tekens nemen."
+      },
+      {
+        "question": "Kan iemand anders dit wachtwoord zien?",
+        "answer": "Niet via deze website. Het wachtwoord ontstaat op je eigen apparaat en wordt niet opgeslagen of verstuurd. Kopieer je het, dan staat het wel tijdelijk op het klembord van je apparaat."
+      },
+      {
+        "question": "Waarom ontbreken tekens zoals de l en de 0?",
+        "answer": "Een kleine l, een hoofdletter I en het cijfer 1 lijken erg op elkaar, net als de O en de 0. De tool laat ze weg, zodat je het wachtwoord zonder fouten kunt overtypen."
+      }
+    ],
+    "figure": {
+      "caption": "Willekeur in bits met alle tekensoorten",
+      "bars": [
+        {
+          "label": "8 tekens",
+          "value": 49.0343,
+          "display": "49 bits"
+        },
+        {
+          "label": "12 tekens",
+          "value": 73.5514,
+          "display": "74 bits"
+        },
+        {
+          "label": "16 tekens",
+          "value": 98.0685,
+          "display": "98 bits"
+        },
+        {
+          "label": "20 tekens",
+          "value": 122.5857,
+          "display": "123 bits"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Kies het bereik en hoeveel getallen je wilt trekken. Voor een loterij met 250 loten kies je 1 tot en met 250, vul je het aantal prijzen in en zet je ‘Geen herhalingen’ aan. Elk lot heeft dan evenveel kans en kan maar één keer winnen. De getallen ontstaan in je browser en worden niet bewaard.",
+    "faq": [
+      {
+        "question": "Is dit eerlijk voor een verloting?",
+        "answer": "Elk getal in het bereik heeft evenveel kans. Noteer bij een openbare verloting vooraf de instellingen en trek de getallen waar anderen bij zijn."
+      },
+      {
+        "question": "Kan ik hiermee lottogetallen kiezen?",
+        "answer": "Ja. Kies voor Lotto 1 tot en met 45, zes getallen en geen herhalingen. Je kans om te winnen wordt daar niet groter van."
+      },
+      {
+        "question": "Kan hetzelfde getal twee keer voorkomen?",
+        "answer": "Alleen als herhalingen zijn toegestaan. Zet je ‘Geen herhalingen’ aan, dan zijn alle getallen verschillend."
+      }
+    ],
+    "figure": {
+      "caption": "Winkans met één lot en één prijs",
+      "bars": [
+        {
+          "label": "50 loten",
+          "value": 2,
+          "display": "1 op 50"
+        },
+        {
+          "label": "100 loten",
+          "value": 1,
+          "display": "1 op 100"
+        },
+        {
+          "label": "250 loten",
+          "value": 0.4,
+          "display": "1 op 250"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Vul namen in en laat er één kiezen, zet ze in een willekeurige volgorde of maak teams. Handig voor de klas, een sportclub of een verloting. Verdeel je 30 kinderen over 7 groepen, dan krijg je twee groepen van vijf en vijf groepen van vier. Elke naam heeft evenveel kans.",
+    "faq": [
+      {
+        "question": "Kan ik dit in de klas gebruiken?",
+        "answer": "Ja. Plak de namen van je leerlingen erin om er één te kiezen of groepjes te maken. De namen blijven in je browser en worden niet geüpload."
+      },
+      {
+        "question": "Hoe trek ik lootjes voor Sinterklaas?",
+        "answer": "Schud de namen in een willekeurige volgorde. Iedereen koopt iets voor de volgende op de lijst en de laatste koopt voor de eerste. Zo trekt niemand zichzelf. Wie de lijst maakt, weet wel wie wie heeft."
+      },
+      {
+        "question": "Zijn de teams even groot?",
+        "answer": "Zo gelijk mogelijk. Komt het niet precies uit, dan is het verschil tussen teams hoogstens één persoon."
+      }
+    ]
+  },
+  "/countries/nl/salary": {
+    "answer": "Van € 45.000 bruto per jaar houd je in 2026 ongeveer € 36.614 over na inkomstenbelasting. Dat is € 3.051 per maand. Er gaat € 8.386 belasting af. Dit geldt als je de AOW-leeftijd nog niet hebt en één werkgever hebt. Pensioenpremie en zorgpremie zijn niet afgetrokken, dus op je loonstrook staat meestal minder.",
+    "method": "De calculator maakt van je brutosalaris een jaarbedrag en past de tarieven van box 1 voor 2026 toe: 35,75% tot en met € 38.883, daarna 37,56% en boven € 78.426 49,50%. In die tarieven zitten ook de premies volksverzekeringen, daarom staat er bij sociale premies nul. Van de belasting gaan de algemene heffingskorting en de arbeidskorting af. Wat overblijft, wordt van je brutoloon afgetrokken en door twaalf gedeeld.",
+    "faq": [
+      {
+        "question": "Moet ik mijn vakantiegeld meetellen?",
+        "answer": "Ja, vakantiegeld is ook loon. Vul je brutojaarbedrag in inclusief 8% vakantiegeld en een eventuele dertiende maand. Bij € 3.000 bruto per maand plus vakantiegeld is dat € 38.880."
+      },
+      {
+        "question": "Waarom staat er op mijn loonstrook een lager nettoloon?",
+        "answer": "Vooral door je eigen bijdrage aan het pensioen, die deze calculator niet kent. Ook andere inhoudingen kunnen verschil maken. Bovendien rekent je werkgever per maand en over vakantiegeld met een aparte tabel, terwijl je hier het gemiddelde over het hele jaar ziet."
+      },
+      {
+        "question": "Is mijn zorgverzekering al betaald van dit nettobedrag?",
+        "answer": "Nee. De premie voor je basisverzekering betaal je zelf uit je nettoloon. De inkomensafhankelijke bijdrage voor de zorg betaalt je werkgever, die gaat bij gewoon loon niet van je brutosalaris af."
+      }
+    ]
+  },
+  "/countries/nl/income-tax": {
+    "answer": "Over € 45.000 loon betaal je in 2026 ongeveer € 8.386 inkomstenbelasting, ofwel 18,6%. Volgens de tarieven is het € 16.198, maar daar gaat € 7.812 aan heffingskortingen af. Dit geldt voor inwoners van Nederland onder de AOW-leeftijd met één baan en zonder andere inkomsten, aftrekposten of toeslagen.",
+    "method": "Je loon tot en met € 38.883 wordt belast met 35,75%, het deel daarboven met 37,56% en alles boven € 78.426 met 49,50%. Daarna trekt de calculator twee kortingen af. Bij € 45.000 is de algemene heffingskorting € 2.138 en de arbeidskorting € 5.674. Boven € 45.592 loon dalen ze allebei. Hypotheekrenteaftrek, box 2 en box 3 doen niet mee.",
+    "faq": [
+      {
+        "question": "Hoeveel houd ik over van € 1.000 loonsverhoging?",
+        "answer": "Ga je van € 45.000 naar € 46.000 bruto per jaar, dan betaal je € 455 meer belasting en houd je € 545 over. Dat is meer belasting dan het tarief van 37,56%, omdat je heffingskorting ook daalt. Een lagere toeslag is niet meegerekend."
+      },
+      {
+        "question": "Wat is het verschil tussen loonheffing en inkomstenbelasting?",
+        "answer": "Loonheffing houdt je werkgever elke maand in als voorschot. De inkomstenbelasting is het definitieve bedrag over het hele jaar. Na je aangifte krijg je het verschil terug of betaal je bij."
+      },
+      {
+        "question": "Geldt deze berekening ook als ik AOW krijg?",
+        "answer": "Nee. Vanaf de AOW-leeftijd betaal je geen AOW-premie meer, waardoor het tarief in de eerste schijf lager is. Ook de heffingskortingen zijn dan anders. Deze calculator is alleen voor mensen onder de AOW-leeftijd."
+      }
+    ]
+  },
+  "/countries/be/income-tax": {
+    "answer": "Van € 60.000 bruto per jaar houdt een alleenstaande bediende in België in 2026 ongeveer € 36.724 over, gemiddeld € 3.060 per maand. Er gaat € 14.839 personenbelasting af, inclusief 7% gemeentebelasting, en € 8.436 aan sociale bijdragen. Dit geldt zonder kinderen of andere personen ten laste en zonder ander inkomen.",
+    "method": "Van € 60.000 bruto gaat eerst 13,07% RSZ af, € 7.842, en daarna het forfait voor beroepskosten van € 6.070. Over de overige € 46.088 betaal je 25% tot € 16.720, 40% tot € 29.510 en 45% tot € 51.070. Daarboven is het 50%. De belastingvrije som van € 11.550 levert een korting van € 2.887,50 op. Over de € 13.868,60 die overblijft, komt nog de gemeentebelasting. Tot slot gaat de bijzondere bijdrage voor de sociale zekerheid van je loon af, in dit voorbeeld € 594,12.",
+    "faq": [
+      {
+        "question": "Hoe werkt de gemeentebelasting in België?",
+        "answer": "De gemeentebelasting is een percentage van je belasting, niet van je loon. Bij 7% over € 13.868,60 betaal je € 970,80. Elke gemeente kiest haar eigen percentage. Vul dus het tarief van je woonplaats in."
+      },
+      {
+        "question": "Hoe hoog is de bijzondere bijdrage voor de sociale zekerheid?",
+        "answer": "Bij een alleenstaande met € 15.000 bruto per kwartaal houdt de werkgever € 148,53 in, dus € 594,12 per jaar. Het maximum is € 731,28 per jaar. Die inhouding is een voorschot: het definitieve bedrag volgt met je belastingaanslag."
+      },
+      {
+        "question": "Hoeveel houd ik in België over van € 1.000 opslag?",
+        "answer": "Ga je van € 60.000 naar € 61.000 bruto, dan gaat er € 130,70 RSZ en ongeveer € 419 belasting af. Je houdt dus zo’n € 451 over, bij 7% gemeentebelasting. Is je bijzondere bijdrage daardoor ook hoger, dan blijft er iets minder over."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Deel het aantal liters door 3,785 voor Amerikaanse gallons: een tank van 50 liter is ongeveer 13,2 gallon. Uit je hoofd deel je door 4 en tel je er 5% bij op. Dit is de gallon die je in Amerika aan de pomp ziet. De Britse is zo'n 20% groter."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Deel het aantal liters door 4,546: 50 liter is ongeveer 11 Britse gallons. Handig als een Britse autotest het verbruik in mpg geeft. Tanken doe je daar gewoon per liter. Komt de tekst uit Amerika, reken dan met de kleinere Amerikaanse gallon."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Vermenigvuldig de kilo's met 2,2046: 70 kg is ongeveer 154 lb. Uit je hoofd verdubbel je het getal en tel je er 10% bij op. Let op: bij ons is een pond 500 gram, een Engels pond is 454 gram. Een koffer van 23 kg weegt ongeveer 51 lb."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Vermenigvuldig de Engelse ponden met 0,4536: 150 lb is ongeveer 68 kg. Uit je hoofd neem je de helft en trek je er 10% af. Handig bij halters en gewichten uit Amerikaanse video's. Bij de slager is een pond gewoon 500 gram."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Deel de centimeters door 2,54: 140 cm is ongeveer 55 inch. Bij een tv meet je de schermdiagonaal, zonder de rand. Bij een spijkerbroek is een taille van 81 cm bijna 32 inch. Rond pas aan het einde af."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Doe het aantal graden keer 1,8 en tel er 32 bij op: 20 °C is 68 °F. Een oven van 180 °C is 356 °F, in Amerikaanse recepten staat dan 350 °F. Voor het weer verdubbel je en tel je er 30 bij op: 25 °C wordt 80, precies is het 77 °F."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Trek er 32 af en deel door 1,8. Staat er 350 °F in het recept, dan is dat ongeveer 177 °C. Zet de oven dus op 180 °C. Voor het weer trek je er 30 af en neem je de helft: 80 °F wordt 25, precies is het 26,7 °C."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Vermenigvuldig de kilometers met 0,6214: 10 km is 6,2 mijl en een marathon 26,2 mijl. Onderweg reken je met 60%: 100 km is iets meer dan 60 mijl. Rijd je in Engeland, dan is 100 km/u ongeveer 62 mph. Een zeemijl is langer, namelijk 1,852 km."
+  }
+}

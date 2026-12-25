@@ -14,11 +14,12 @@ import { COUNTRIES, type CountryCode } from "@/config/countries";
 import type { LanguageCode } from "@/config/languages";
 import type { LocaleCode } from "@/config/locales";
 import { calculatorCopy } from "@/lib/calculator-copy";
-import { calculatorReviewPeriod, calculatorSearchCopy } from "@/lib/calculator-search-copy";
-import { createFormatter } from "@/lib/format";
+import { calculatorReviewPeriod, calculatorRuleYear, calculatorSearchCopy } from "@/lib/calculator-search-copy";
+import { createFormatter, longDate } from "@/lib/format";
 import { guideLinksFor } from "@/lib/guide-links";
 import { createTranslator } from "@/lib/i18n";
 import { calculatorPath, categoryPath, countryToolPath } from "@/lib/routes";
+import { calculatorLocales } from "@/lib/seo";
 import { itemVisual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
 import { healthReferences, reviewScopeKey, ruleReview } from "@/config/calculators/provenance";
@@ -27,8 +28,10 @@ import { canonicalCountryToolSlug, isCalculatorPublished } from "@/config/calcul
 import { LoanComparison } from "@/components/calculator/LoanComparison";
 import { RetirementComparison } from "@/components/calculator/RetirementComparison";
 import { reviewedCalculator } from "@/config/calculators/reviewed";
-import { sourceLabel } from "@/lib/source-label";
+import { sourceFor, sourceLabel } from "@/lib/source-label";
 import { countryReviewFaqs } from "@/lib/country-review-faq";
+import { calculatorAnswer } from "@/lib/calculator-answer";
+import { hasAnswers, hasLocalSources, pageAnswer } from "@/config/page-answers";
 
 /** schema.org application categories for the calculator subjects. */
 const APP_CATEGORY: Record<string, string> = {
@@ -65,24 +68,34 @@ export function CalculatorPageBody({
   const ctx: CalcContext = { countryCode: country, country: COUNTRIES[country], t, fmt };
   const params = calculator.params?.(ctx);
   const relevance = countryRelevanceOf(calculator);
-  const review = ruleReview(calculator.slug, country);
+  const rules = ruleReview(calculator.slug, country);
+  const review = rules && { ...rules, sources: rules.sources.map((href) => sourceFor(href, language)) };
   const displayedPeriod = calculatorReviewPeriod(review?.period, t);
+  const ruleYear = calculatorRuleYear(review?.period, t);
   const searchCopy = calculatorSearchCopy(locale, calculator.slug, country, review?.period);
   const replacement = reviewedCalculator(calculator.slug, country);
   // The reviewed scope already appears beside the inputs/results and in the
   // source panel. Use this section for worked arithmetic, not another copy.
   const explanationKeys = replacement || hasInterpretation(calculator.slug) ? [] : calculator.explainerKeys;
   const explanationFormula = replacement ? undefined : calculator.formula;
-  const health = healthReferences(calculator.slug);
+  const pagePath = trail[trail.length - 1]?.path ?? "/";
+  const written = pageAnswer(locale, pagePath);
+  const method = written?.method;
+  const references = healthReferences(calculator.slug);
+  // The BMI categories are international; readers get their own authorities where listed.
+  const health = references && calculator.slug === "bmi" && hasLocalSources(locale, pagePath) ? { ...references, sources: [] } : references;
+  // A formula has no national rules, so its reading list can follow the reader's language.
+  const reviewSources = review?.kind === "formula" && hasLocalSources(locale, pagePath) ? [] : review?.sources ?? [];
   const faqItems = [
     ...(lockCountry && review && review.kind !== "formula" ? countryReviewFaqs({
       t,
       country: t(`country.${country}`),
       calculator: t(calculator.titleKey, params),
-      period: displayedPeriod,
+      period: ruleYear,
       scope: t(reviewScopeKey(calculator.slug, country)),
       sources: review.sources,
-    }) : []),
+    // Written questions cover the scope; the full text is already beside the result.
+    }).filter(item => !written?.faq || item.id !== "review-scope") : []),
     ...(calculator.faqKeys ?? []).map(key => ({
       id: key,
       question: t(`${key}.q`, params),
@@ -91,6 +104,8 @@ export function CalculatorPageBody({
   ];
 
   const related = relatedTo(calculator, country, lockCountry)
+    // A tool this language version does not list is noindexed there.
+    .filter((item) => item.isCountrySpecific || calculatorLocales(item).includes(locale))
     .filter((item) => !item.isCountrySpecific || canonicalCountryToolSlug(item.slug, country) === item.slug)
     .filter((item) => calculatorPath(locale, item, country) !== calculatorPath(locale, calculator, country))
     .slice(0, 6)
@@ -119,9 +134,10 @@ export function CalculatorPageBody({
     <DetailPage
       trail={trail}
       locale={locale}
+      quickAnswer={hasAnswers(locale) ? calculatorAnswer(calculator, ctx, locale, lockCountry ? ruleYear ?? COUNTRIES[country].fiscalYear.label : undefined) : undefined}
       canonicalPath={lockCountry ? countryToolPath(locale, country, canonicalCountryToolSlug(calculator.slug, country)) : undefined}
       appCategory={APP_CATEGORY[calculator.category] ?? "UtilitiesApplication"}
-      sources={[...(review?.sources ?? []), ...(health?.sources ?? [])]}
+      sources={[...reviewSources, ...(health?.sources ?? [])]}
       breadcrumbLabel={t("a11y.breadcrumb")}
       header={{
         visual: itemVisual("calculators", calculator.category, calculator.slug),
@@ -135,8 +151,7 @@ export function CalculatorPageBody({
             // Say what the country actually changes here. Claiming a BMI
             // follows a country's rules for a tax year would be simply untrue.
             <>
-              <CalculatorCountryNote relevance={relevance} lockedCountry={lockCountry ? country : undefined} supportedCountries={calculator.countries} year={review?.kind !== "formula" ? displayedPeriod : undefined} />
-              {review && review.kind !== "formula" ? <div className="max-w-3xl text-on-navy-muted"><ScopeList text={t(reviewScopeKey(calculator.slug, country))} language={language} /></div> : null}
+              <CalculatorCountryNote relevance={relevance} lockedCountry={lockCountry ? country : undefined} supportedCountries={calculator.countries} year={review?.kind !== "formula" ? ruleYear : undefined} />
             </>
           ),
       }}
@@ -146,6 +161,7 @@ export function CalculatorPageBody({
               title: t("calc.howItWorks"),
               body: (
                 <div className="space-y-3">
+                  {method ? <p className="text-sm leading-relaxed text-muted">{method}</p> : null}
                   {replacement?.country === "it" && ["income-tax", "salary"].includes(calculator.slug) ? (
                     <ol className="list-decimal space-y-3 ps-5 text-sm leading-relaxed text-muted">
                       {[1, 2, 3].map(step => <li key={step}>{t(`review.method.it.${step}`)}</li>)}
@@ -183,9 +199,9 @@ export function CalculatorPageBody({
                   {relevance === "rules" && !review ? <p className="rounded-md border border-border p-4 text-sm text-muted">{t("quality.unreviewed")}</p> : null}
                   {review ? <aside id="rule-sources" className="scroll-mt-28 rounded-md border border-border p-4">
                     <h3 className="font-semibold">{t("calc.sources")}</h3>
-                    {review.kind !== "formula" ? <p className="mt-1 text-sm text-muted">{t("calc.ruleReview", { period: displayedPeriod ?? review.period, revision: review.revision, date: review.reviewed })}</p> : null}
+                    {review.kind !== "formula" ? <p className="mt-1 text-sm text-muted">{t("calc.ruleReview", { period: displayedPeriod ?? review.period, revision: review.revision, date: longDate(locale, review.reviewed) })}</p> : null}
                     <div className="text-muted"><h4 className="mt-3 font-semibold">{t("quality.limits")}</h4><ScopeList text={t(reviewScopeKey(calculator.slug, country))} language={language} /></div>
-                    <ul className="mt-3 space-y-2 text-sm">{review.sources.map(source => <li key={source}><a className="text-primary underline underline-offset-4 [overflow-wrap:anywhere]" href={source} target="_blank" rel="noreferrer">{sourceLabel(source)}</a></li>)}</ul>
+                    <ul className="mt-3 space-y-2 text-sm">{reviewSources.map(source => <li key={source}><a className="text-primary underline underline-offset-4 [overflow-wrap:anywhere]" href={source} target="_blank" rel="noreferrer">{sourceLabel(source)}</a></li>)}</ul>
                   </aside> : null}
                   {health ? <aside className="rounded-md border border-border p-4">
                     <h3 className="font-semibold">{t("calc.sources")}</h3>

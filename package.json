@@ -15,11 +15,12 @@
     "postbuild": "node scripts/trim-build-cache.cjs && node scripts/deduplicate-build.cjs",
     "build:release": "node scripts/build.cjs --standalone",
     "postbuild:release": "node scripts/trim-build-cache.cjs",
-    "storage:audit": "node scripts/storage-audit.cjs"
+    "storage:audit": "node scripts/storage-audit.cjs",
+    "indexnow": "node scripts/indexnow.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",
-    "next": "16.5.2",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -29,8 +30,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.5.2",
-    "jsdom": "^26.1.0",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

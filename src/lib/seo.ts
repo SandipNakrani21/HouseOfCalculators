@@ -9,9 +9,11 @@ import {
 import { COUNTRIES, type CountryCode } from "@/config/countries";
 import { LANGUAGES, type LanguageCode } from "@/config/languages";
 import { OPERATOR, OPERATOR_ENTITY_TYPE, OPERATOR_PROFILE_URLS } from "@/config/legal/definitions";
+import { reviewerFor } from "@/config/reviewers";
 import { SOCIAL_LINKS } from "@/config/site";
 import { isLanguageReady } from "@/lib/i18n";
 import { absoluteUrl, swapLocale } from "@/lib/routes";
+import { TITLE_WIDTH, searchTitle, textWidth } from "@/lib/search-copy";
 import { sourceLabel } from "@/lib/source-label";
 
 /**
@@ -40,7 +42,6 @@ export const SITE_NAME = "The Calculators House";
 
 /** Optional branding budget; search snippets are measured in pixels, not characters. */
 const BRAND_SUFFIX = ` | ${SITE_NAME}`;
-const MAX_TITLE = 60;
 
 /** The generated share card. Next serves it from this root-level route. */
 const OG_IMAGE = absoluteUrl("/opengraph-image");
@@ -49,7 +50,10 @@ type MetaInput = {
   locale: LocaleCode;
   /** Path within the locale, e.g. `/en-us/calculators/finance/mortgage`. */
   path: string;
+  /** Used unless lib/search-titles has a title written for this page. */
   title: string;
+  /** The local name of the consumption tax, for titles that mention it. */
+  taxName?: string;
   description: string;
   /** Locales this page exists in. Defaults to every ready locale. */
   availableIn?: LocaleCode[];
@@ -72,7 +76,8 @@ type MetaInput = {
 export function buildMetadata({
   locale,
   path,
-  title,
+  title: pageTitle,
+  taxName,
   description,
   availableIn,
   noindex,
@@ -84,6 +89,7 @@ export function buildMetadata({
   const languages = hreflangAlternates(path, alternates);
 
   const canonical = absoluteUrl(path);
+  const title = searchTitle(locale, path, taxName) ?? pageTitle;
 
   // Use the page's own summary. Search engines have no minimum description
   // length; padding a short summary with site-wide promises adds no detail.
@@ -92,7 +98,7 @@ export function buildMetadata({
   return {
     // Preserve the full topic. Omit optional branding when it would exceed
     // our editorial budget; this is not a search-engine character limit.
-    title: title.length + BRAND_SUFFIX.length > MAX_TITLE ? { absolute: title } : title,
+    title: textWidth(title) + BRAND_SUFFIX.length > TITLE_WIDTH ? { absolute: title } : title,
     description: fullDescription,
     alternates: { canonical, languages },
     robots: noindex
@@ -262,12 +268,16 @@ export function webPageSchema({
   description,
   path,
   locale,
+  dateModified,
+  sources = [],
 }: {
   type?: "WebPage" | "AboutPage" | "ContactPage";
   name: string;
   description: string;
   path: string;
   locale: LocaleCode;
+  dateModified?: string;
+  sources?: readonly string[];
 }): Record<string, unknown> {
   const operator = type === "AboutPage" ? operatorSchema() : undefined;
   return {
@@ -279,6 +289,8 @@ export function webPageSchema({
     inLanguage: locale,
     isPartOf: { "@id": websiteId(locale) },
     publisher: publisherRef(),
+    ...maintained(locale, path, dateModified),
+    ...citations(sources),
     ...(type === "AboutPage" ? { about: [publisherRef(), ...(operator ? [operator] : [])] } : {}),
   };
 }
@@ -371,11 +383,14 @@ export function webApplicationSchema({
   locale,
   category = "UtilitiesApplication",
   sources = [],
+  dateModified,
 }: {
   name: string;
   description: string;
   path: string;
   locale: LocaleCode;
+  /** The date shown on the page, where it shows one. */
+  dateModified?: string;
   /** A schema.org application category, e.g. "FinanceApplication". */
   category?: string;
   /** The same source links displayed beside the calculator's explanation. */
@@ -398,6 +413,34 @@ export function webApplicationSchema({
     offers: { "@type": "Offer", price: "0", priceCurrency: COUNTRIES[LOCALES[locale].defaultCountry].currency.code },
     isPartOf: { "@id": websiteId(locale) },
     publisher: publisherRef(),
-    ...(sources.length ? { citation: [...new Set(sources)].map((url) => ({ "@type": "WebPage", name: sourceLabel(url), url })) } : {}),
+    ...maintained(locale, path, dateModified),
+    ...citations(sources),
+  };
+}
+
+function citations(sources: readonly string[]): Record<string, unknown> {
+  return sources.length
+    ? { citation: [...new Set(sources)].map((url) => ({ "@type": "WebPage", name: sourceLabel(url), url })) }
+    : {};
+}
+
+/** The update date and named maintainer, both visible beside the quick answer. */
+function maintained(locale: LocaleCode, path: string, dateModified: string | undefined): Record<string, unknown> {
+  if (!dateModified) return {};
+  const operator = operatorSchema();
+  const reviewer = reviewerFor(locale, path);
+  return {
+    dateModified,
+    ...(operator ? { maintainer: operator } : {}),
+    ...(reviewer
+      ? {
+          review: {
+            "@type": "Review",
+            reviewAspect: "Content accuracy",
+            datePublished: reviewer.reviewed,
+            author: { "@type": "Person", name: reviewer.name, jobTitle: reviewer.qualification, sameAs: reviewer.profile },
+          },
+        }
+      : {}),
   };
 }

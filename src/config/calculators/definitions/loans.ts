@@ -1,3 +1,4 @@
+import type { CountryCode } from "@/config/countries";
 import { MONEY_SCALE } from "@/config/calculators/scale";
 import {
   num,
@@ -113,7 +114,7 @@ const DEFAULT_MORTGAGE_RATE: Record<string, number> = {
   fr: 3.3,
   be: 3.3,
   nl: 3.8,
-  jp: 1.5,
+  jp: 3.85,
   es: 3.2,
   mx: 11,
   it: 3.4,
@@ -122,12 +123,19 @@ const DEFAULT_MORTGAGE_RATE: Record<string, number> = {
   pl: 7.5,
   tr: 40,
   ae: 4.5,
-  ru: 22,
+  ru: 18.75,
   cn: 3.1,
 };
 
 function mortgageRate(country: string): number {
   return DEFAULT_MORTGAGE_RATE[country] ?? 5;
+}
+
+/** Car and personal loans are priced above this, except where mortgages move on their own. */
+const CONSUMER_RATE_BASE: Record<string, number> = { jp: 1.5, ru: 22 };
+
+function consumerRate(country: string): number {
+  return CONSUMER_RATE_BASE[country] ?? mortgageRate(country);
 }
 
 const ALL = [
@@ -154,6 +162,9 @@ const ALL = [
   "ru",
   "cn",
 ] as const;
+
+/** Usual terms where 25 years would be an odd starting point. */
+const MORTGAGE_YEARS: Partial<Record<CountryCode, number>> = { jp: 35, nl: 30, tr: 10, us: 30 };
 
 export const mortgageCalculator: CalculatorDef = {
   slug: "mortgage",
@@ -200,7 +211,7 @@ export const mortgageCalculator: CalculatorDef = {
         min: 1,
         max: 40,
         step: 1,
-        default: 25,
+        default: MORTGAGE_YEARS[countryCode] ?? 25,
       },
     ];
   },
@@ -223,6 +234,7 @@ export const mortgageCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.mortgage.explain", "calc.mortgage.costs", "calc.loan.rateAssumption"],
+  relatedCalculators: ["stamp-duty", "property-tax", "loan", "income-tax", "salary", "retirement"],
   formula: {
     expression: "A = V × (1 − d ÷ 100); P = A × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)",
     variables: [
@@ -272,7 +284,7 @@ export const autoLoanCalculator: CalculatorDef = {
         min: 0.5,
         max: 60,
         step: 0.1,
-        default: mortgageRate(countryCode) + 2,
+        default: consumerRate(countryCode) + 2,
       },
       {
         id: "years",
@@ -292,6 +304,7 @@ export const autoLoanCalculator: CalculatorDef = {
       num(values, "years"),
     ),
   explainerKeys: ["calc.auto-loan.explain", "calc.loan.rateAssumption"],
+  relatedCalculators: ["loan", "fuel-cost", "vat", "mortgage"],
 };
 
 export const personalLoanCalculator: CalculatorDef = {
@@ -309,10 +322,13 @@ export const personalLoanCalculator: CalculatorDef = {
         id: "principal",
         labelKey: "field.loanAmount",
         kind: "currency",
-        min: scale.loanMin,
+        // A personal loan, not a mortgage: starts near 10,000 euros' worth.
+        min: scale.lumpStep,
         max: scale.loanMax,
-        step: scale.loanStep,
-        default: scale.defaults.loan,
+        step: scale.lumpStep,
+        // Turkish rules cap a consumer loan above 250,000 lira at 24 months
+        // (BDDK decision 11620, December 2026), so its example is smaller and shorter.
+        default: countryCode === "tr" ? 100_000 : scale.defaults.lump,
       },
       {
         id: "rate",
@@ -321,7 +337,7 @@ export const personalLoanCalculator: CalculatorDef = {
         min: 0,
         max: 60,
         step: 0.05,
-        default: mortgageRate(countryCode) + 3,
+        default: consumerRate(countryCode) + 3,
       },
       {
         id: "years",
@@ -330,7 +346,7 @@ export const personalLoanCalculator: CalculatorDef = {
         min: 1,
         max: 30,
         step: 1,
-        default: 5,
+        default: countryCode === "tr" ? 3 : 5,
       },
     ];
   },
@@ -355,7 +371,7 @@ export const personalLoanCalculator: CalculatorDef = {
     "calc.loan.faq.1",
     "calc.loan.faq.2",
   ],
-  relatedCalculators: ["mortgage", "auto-loan", "income-tax", "salary", "vat", "retirement"],
+  relatedCalculators: ["mortgage", "auto-loan", "student-loan", "income-tax", "salary", "vat"],
   splitEarly: true,
 };
 
@@ -411,4 +427,5 @@ export const studentLoanCalculator: CalculatorDef = {
         : [{ key: "calc.student-loan.note.generic" }],
   }),
   explainerKeys: ["calc.student-loan.explain", "calc.loan.rateAssumption"],
+  relatedCalculators: ["loan", "salary", "income-tax"],
 };

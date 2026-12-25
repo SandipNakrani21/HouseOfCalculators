@@ -424,7 +424,7 @@ export function BudgetPlannerTool() {
       <ToolFacts
         items={[
           ...CATEGORY_KEYS.map((key, index) => ({
-            label: `${t(key)} — ${fmt.number(split[index])}%`,
+            label: `${t(key)} — ${fmt.percent(split[index], { decimals: 0 })}`,
             value: fmt.currency((income * split[index]) / 100),
           })),
           {

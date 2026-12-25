@@ -10,6 +10,9 @@ import { ReferenceTable } from "@/components/charts/ReferenceTable";
 import { categoryKey } from "@/config/categories";
 import { CHARTS, chartsIn, getChart } from "@/config/charts/definitions";
 import { LOCALES, localeFromPath } from "@/config/locales";
+import { converterAnswer } from "@/config/converters/answers";
+import { CONVERTERS } from "@/config/converters/definitions";
+import { hasAnswers } from "@/config/page-answers";
 import { createFormatter } from "@/lib/format";
 import { guideLinksFor } from "@/lib/guide-links";
 import { createTranslator } from "@/lib/i18n";
@@ -19,6 +22,7 @@ import {
   localeHome,
   sectionPath,
 } from "@/lib/routes";
+import { describeWith } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 import { calculatorsCta } from "@/lib/cta";
 
@@ -49,7 +53,7 @@ export async function generateMetadata({
     locale: locale.code,
     path: contentPath(locale.code, "charts", category, slug),
     title: t(chart.titleKey),
-    description: t(chart.descKey),
+    description: describeWith(t(chart.descKey), t(chart.explainerKey)),
   });
 }
 
@@ -71,12 +75,15 @@ export default async function ChartPage({
   const table = chart.build({ t, fmt });
   const title = t(chart.titleKey);
 
+  // "length-conversion-table" charts the length converter's own examples.
+  const converter = CONVERTERS.find((item) => slug === `${item.slug}-conversion-table`);
   const related = chartsIn(chart.category).filter((item) => item.slug !== slug);
 
   return (
     <DetailPage
       locale={code}
       schema="page"
+      quickAnswer={converter && hasAnswers(code) ? { figure: converterAnswer(converter, t, fmt, code).figure } : undefined}
       sources={slug === "metric-prefixes" ? PREFIX_SOURCES : CONVERSION_CONTEXT_SLUGS.includes(slug) ? [CONVERSION_REFERENCE] : undefined}
       breadcrumbLabel={t("a11y.breadcrumb")}
       trail={[

@@ -1,4 +1,5 @@
-import { MONEY_SCALE } from "@/config/calculators/scale";
+import type { CountryCode } from "@/config/countries";
+import { MONEY_SCALE, UNIT_PRICE } from "@/config/calculators/scale";
 import { COUNTRY_CODES } from "@/config/countries";
 import { num, str, type CalculatorDef } from "@/config/calculators/types";
 import {
@@ -565,6 +566,9 @@ export const discountCalculator: CalculatorDef = {
   faqKeys: ["calc.discount.faq.1", "calc.discount.faq.2"],
 };
 
+/** Where drivers quote kilometres per litre rather than litres per 100 km. */
+const KM_PER_LITRE = new Set<CountryCode>(["jp", "br", "in"]);
+
 export const fuelCostCalculator: CalculatorDef = {
   slug: "fuel-cost",
   icon: "⛽",
@@ -575,16 +579,15 @@ export const fuelCostCalculator: CalculatorDef = {
   countries: EVERYWHERE,
   countryRelevance: "units",
   relatedCalculators: ["electricity-cost", "discount"],
-  fields: ({ country, countryCode }) => {
+  fields: ({ countryCode }) => {
     const scale = MONEY_SCALE[countryCode];
-    const imperial = country.measurementSystem === "us-customary";
+    const style = countryCode === "us" || countryCode === "gb" ? "mpg" : KM_PER_LITRE.has(countryCode) ? "kmPerL" : "per100";
     return [
       {
         id: "style",
         labelKey: "field.economyStyle",
         kind: "select",
-        // The US quotes miles per gallon; most of Europe quotes L/100 km.
-        default: imperial ? "mpg" : country.measurementSystem === "mixed" ? "mpg" : "per100",
+        default: style,
         options: [
           { value: "per100", labelKey: "option.litresPer100" },
           { value: "kmPerL", labelKey: "option.kmPerLitre" },
@@ -607,7 +610,7 @@ export const fuelCostCalculator: CalculatorDef = {
         min: 1,
         max: 100,
         step: 0.5,
-        default: 7,
+        default: { per100: 7, kmPerL: 14, mpg: countryCode === "gb" ? 40 : 30 }[style],
       },
       {
         id: "price",
@@ -615,9 +618,9 @@ export const fuelCostCalculator: CalculatorDef = {
         kind: "currency",
         min: 0,
         max: Math.max(scale.monthlyStep * 40, 100),
-        step: scale.monthlyStep / 25 || 0.01,
+        step: 0.01,
         slider: false,
-        default: Math.max(Math.round(scale.defaults.monthly / 200), 1),
+        default: UNIT_PRICE[countryCode].fuel,
       },
     ];
   },
@@ -691,9 +694,9 @@ export const electricityCostCalculator: CalculatorDef = {
         kind: "currency",
         min: 0,
         max: Math.max(scale.monthlyStep * 40, 100),
-        step: scale.monthlyStep / 25 || 0.01,
+        step: 0.01,
         slider: false,
-        default: Math.max(Math.round(scale.defaults.monthly / 1000), 1),
+        default: UNIT_PRICE[countryCode].electricity,
       },
       {
         id: "days",

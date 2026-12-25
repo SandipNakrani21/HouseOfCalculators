@@ -171,7 +171,7 @@ export function CoinFlipTool() {
                 { label: t("tool.result.tails"), value: fmt.number(result.tails) },
                 {
                   label: t("tool.result.headsShare"),
-                  value: `${fmt.number((result.heads / result.flips.length) * 100, { decimals: 1 })}%`,
+                  value: fmt.percent((result.heads / result.flips.length) * 100, { decimals: 1 }),
                 },
               ]}
             />

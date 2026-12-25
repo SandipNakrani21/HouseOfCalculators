@@ -10,12 +10,15 @@ import {
   pairSlug,
   parsePairSlug,
 } from "@/config/converters/definitions";
-import { findUnit, conversionFormula, convert } from "@/config/converters/units";
-import { conversionExamples, CONVERSION_SOURCES } from "@/config/converters/examples";
+import { findUnit, convert } from "@/config/converters/units";
+import { conversionEquation, conversionExamples, CONVERSION_SOURCES, unitLabel, writtenUnit } from "@/config/converters/examples";
+import { displayFormula, inSentence, pairAnswer } from "@/config/converters/answers";
+import { hasAnswers } from "@/config/page-answers";
 import { createFormatter } from "@/lib/format";
-import { LOCALES, localeFromPath } from "@/config/locales";
+import { LOCALES, localeFromPath, type LocaleCode } from "@/config/locales";
 import { createTranslator, unitName } from "@/lib/i18n";
 import { categoryPath, contentPath, localeHome, sectionPath } from "@/lib/routes";
+import { describeWithNames, titleWithDetail } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 import { categoryVisual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
@@ -47,6 +50,18 @@ function resolve(category: string, slug: string) {
   return pair ? { converter, pair } : null;
 }
 
+/** The caution is about gallons, data prefixes and temperature differences. */
+const CAUTION_CATEGORIES = new Set(["volume", "data", "temperature", "fuel-economy"]);
+
+/** Unit names as they read inside a title: French and Spanish write them in lower case. */
+function pairNames(t: ReturnType<typeof createTranslator>, locale: LocaleCode, from: string, to: string) {
+  const name = (key: string) => {
+    const label = unitName(t, key, true);
+    return locale === "fr-FR" || locale === "es-ES" ? inSentence(label, locale) : label;
+  };
+  return { from: name(from), to: name(to) };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -59,15 +74,24 @@ export async function generateMetadata({
 
   const t = createTranslator(locale.language, locale.code);
   const { converter, pair } = resolved;
-  const names = {
-    from: unitName(t, findUnit(converter, pair[0])!.labelKey, true),
-    to: unitName(t, findUnit(converter, pair[1])!.labelKey, true),
-  };
+  const names = pairNames(t, locale.code, findUnit(converter, pair[0])!.labelKey, findUnit(converter, pair[1])!.labelKey);
+  const fmt = createFormatter(locale.defaultCountry, locale.language, t);
+  const equation = (value: number) =>
+    conversionEquation(converter, value, pair[0], pair[1], (number, decimals) => fmt.number(number, { decimals }), locale.language);
+  // One degree or one litre per 100 km is not a value anyone looks up.
+  const start = ["temperature", "fuel-economy"].includes(converter.category) ? 10 : 1;
+  const title = t("conv.pair.title", names);
+  const withEquation = titleWithDetail(locale.code, title, equation(start));
+  const symbols = pair.map((id) => findUnit(converter, id)!.symbol).join(" → ");
   return buildMetadata({
     locale: locale.code,
     path: contentPath(locale.code, "converters", category, slug),
-    title: t("conv.pair.title", names),
-    description: t("conv.pair.desc", names),
+    title: withEquation === title ? titleWithDetail(locale.code, title, symbols) : withEquation,
+    description: describeWithNames(
+      t("conv.pair.desc", names),
+      [1, 2, 5, 10].map((step) => equation(start * step)),
+      "; ",
+    ),
   });
 }
 
@@ -89,15 +113,14 @@ export default async function ConverterPage({
   const toUnit = findUnit(converter, pair[1]);
   if (!fromUnit || !toUnit) notFound();
 
-  const names = {
-    from: unitName(t, fromUnit.labelKey, true),
-    to: unitName(t, toUnit.labelKey, true),
-  };
+  const names = pairNames(t, code, fromUnit.labelKey, toUnit.labelKey);
   const title = t("conv.pair.title", names);
   const description = t("conv.pair.desc", names);
   const fmt = createFormatter(locale.defaultCountry, locale.language, t);
   const examples = conversionExamples(converter, pair[0], pair[1]);
-  const example = { input: fmt.number(examples[1], { decimals: 6 }), output: fmt.number(convert(converter, examples[1], pair[0], pair[1]), { decimals: 6 }), from: fromUnit.symbol, to: toUnit.symbol };
+  const converted = convert(converter, examples[1], pair[0], pair[1]);
+  const isExact = Math.abs(converted - Number(converted.toFixed(6))) < 1e-9;
+  const example = { input: fmt.compact(examples[1]), output: fmt.compact(convert(converter, examples[1], pair[0], pair[1])), from: writtenUnit(converter, pair[0], locale.language, examples[1]), to: writtenUnit(converter, pair[1], locale.language, converted) };
 
   const related = converter.featuredPairs
     .filter(([from, to]) => pairSlug(converter, from, to) !== slug)
@@ -118,6 +141,7 @@ export default async function ConverterPage({
   return (
     <DetailPage
       locale={code}
+      quickAnswer={hasAnswers(code) ? pairAnswer(converter, pair[0], pair[1], t, fmt, code) : undefined}
       breadcrumbLabel={t("a11y.breadcrumb")}
       trail={[
         { name: t("nav.home"), path: localeHome(code) },
@@ -132,7 +156,7 @@ export default async function ConverterPage({
         description,
         note: (
           <p className="tabular mt-3 text-sm font-semibold" dir="ltr">
-            {example.input} {example.from} ≈ {example.output} {example.to}
+            {example.input} {example.from} {isExact ? "=" : "≈"} {example.output} {example.to}
           </p>
         ),
       }}
@@ -144,7 +168,7 @@ export default async function ConverterPage({
             <p className="text-sm leading-relaxed text-muted">{t(converter.explainerKey)}</p>
             <p className="tabular mt-4 rounded-md bg-bg-soft px-4 py-3 text-sm font-semibold text-heading">
               <span className="me-2 text-primary">{t("calc.formula")}:</span>
-              {conversionFormula(converter, pair[0], pair[1])}
+              {displayFormula(converter, pair[0], pair[1], fmt)}
             </p>
             <h3 className="mt-6 text-base font-semibold">{t("conv.pair.examples")}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{t("conv.pair.example", example)}</p>
@@ -155,13 +179,13 @@ export default async function ConverterPage({
             </ol>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-sm"><caption className="sr-only">{t("conv.pair.examples")}</caption>
-                <thead><tr><th scope="col" className="p-3 text-start">{names.from} ({fromUnit.symbol})</th><th scope="col" className="p-3 text-start">{names.to} ({toUnit.symbol})</th></tr></thead>
-                <tbody>{examples.map(input => <tr key={input} className="border-t border-border"><th scope="row" className="p-3 text-start font-normal">{fmt.number(input, { decimals: 6 })}</th><td className="p-3">{fmt.number(convert(converter, input, pair[0], pair[1]), { decimals: 6 })}</td></tr>)}</tbody>
+                <thead><tr><th scope="col" className="p-3 text-start">{unitLabel(names.from, fromUnit.symbol, locale.language)}</th><th scope="col" className="p-3 text-start">{unitLabel(names.to, toUnit.symbol, locale.language)}</th></tr></thead>
+                <tbody>{examples.map(input => <tr key={input} className="border-t border-border"><th scope="row" className="p-3 text-start font-normal">{fmt.compact(input)}</th><td className="p-3">{fmt.compact(convert(converter, input, pair[0], pair[1]))}</td></tr>)}</tbody>
               </table>
             </div>
             <PairContext slug={slug} category={category} t={t} />
             <p className="mt-4 text-sm leading-relaxed text-muted">{t("conv.pair.precision")}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{t("conv.pair.unitsCaution")}</p>
+            {CAUTION_CATEGORIES.has(category) ? <p className="mt-3 text-sm leading-relaxed text-muted">{t("conv.pair.unitsCaution")}</p> : null}
             <h3 className="mt-5 font-semibold">{t("calc.sources")}</h3>
             <ul className="mt-2 space-y-2 text-sm">{CONVERSION_SOURCES.map(source => <li key={source.href}><a className="text-primary underline" href={source.href} target="_blank" rel="noreferrer">{source.name}</a></li>)}</ul>
           </>

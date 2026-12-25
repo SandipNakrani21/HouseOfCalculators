@@ -1,0 +1,2504 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Teilen Sie die Fixkosten durch den Betrag, der von jedem Verkauf übrig bleibt. Ein Marktstand kostet 300 € Standgebühr. Verkauft wird für 8 € pro Portion, die Zutaten kosten 3 €. Es bleiben also 5 € pro Verkauf, und nach 60 Portionen ist die Gewinnschwelle erreicht. Ab der 61. Portion machen Sie Gewinn."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Ziehen Sie den alten Wert vom neuen ab und teilen Sie das Ergebnis durch den alten Wert. Steigt der Umsatz von 120.000 € auf 150.000 €, sind das 25 % Wachstum. Verteilt auf drei Jahre entspricht das rund 7,7 % pro Jahr (CAGR). Das ist weniger als 25 geteilt durch 3, weil sich das Wachstum aufbaut.",
+    "figure": {
+      "caption": "120.000 € mit rund 7,7 % Wachstum pro Jahr",
+      "bars": [
+        {
+          "label": "Start",
+          "value": 120000,
+          "display": "120.000 €"
+        },
+        {
+          "label": "Nach 1 Jahr",
+          "value": 129266.0814,
+          "display": "129.266 €"
+        },
+        {
+          "label": "Nach 2 Jahren",
+          "value": 139247.665,
+          "display": "139.248 €"
+        },
+        {
+          "label": "Nach 3 Jahren",
+          "value": 150000,
+          "display": "150.000 €"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Der Aufschlag bezieht sich auf den Einkaufspreis, die Marge auf den Verkaufspreis. Bei 20 € Einkaufspreis und 30 % Aufschlag rechnen Sie 20 × 1,3 und verlangen 26 €. Sollen dagegen 30 % Marge übrig bleiben, teilen Sie durch 0,7 und kommen auf rund 28,57 €. Beide Werte sind Nettopreise, die Mehrwertsteuer kommt noch dazu."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Ziehen Sie die Kosten vom Verkaufspreis ab und teilen Sie den Gewinn durch den Verkaufspreis. Ein Artikel, der 15 € kostet und für 25 € verkauft wird, bringt 10 € Gewinn und damit eine Marge von 40 %. Rechnen Sie mit Nettopreisen. Mit eingerechneter Mehrwertsteuer sähe die Marge höher aus, als sie ist."
+  },
+  "/calculators/business/roas": {
+    "answer": "Der ROAS (Return on Ad Spend) ist der Umsatz aus Werbung geteilt durch die Werbekosten. Bringen Anzeigen für 300 € einen Umsatz von 1.500 €, liegt der ROAS bei 5. Kostendeckend arbeiten Sie ab 1 geteilt durch Ihre Marge. Bei 40 % Marge brauchen Sie also mindestens einen ROAS von 2,5."
+  },
+  "/calculators/business/roi": {
+    "answer": "Der ROI zeigt den Gewinn im Verhältnis zum eingesetzten Geld. Aus 5.000 € werden 6.500 €: Das sind 1.500 € Gewinn und ein ROI von 30 %. Hat das zwei Jahre gedauert, entspricht es rund 14,0 % pro Jahr. Für den Vergleich mit anderen Anlagen ist dieser Jahreswert aussagekräftiger."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Rechnen Sie Länge mal Breite mal Dicke, alles in Metern. Eine Bodenplatte von 5 m × 3 m mit 10 cm Dicke braucht 1,5 m³ Beton. Mit 10 % Reserve sind es 1,65 m³. Vergleichen Sie bei solchen Mengen den Preis für Transportbeton mit dem Aufwand, viele Säcke selbst anzumischen."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Messen Sie den Umfang des Raums und multiplizieren Sie ihn mit der Wandhöhe. Ein Zimmer von 4 m × 3,5 m mit 2,4 m Höhe hat 36 m² Wandfläche. Reicht ein Liter für 12 m², brauchen Sie für zwei Anstriche 6 Liter. Türen und Fenster können Sie abziehen. Die Ergiebigkeit steht auf dem Eimer.",
+    "figure": {
+      "caption": "Farbe für 36 m² bei 12 m² pro Liter",
+      "bars": [
+        {
+          "label": "1 Anstrich",
+          "value": 3,
+          "display": "3 Liter"
+        },
+        {
+          "label": "2 Anstriche",
+          "value": 6,
+          "display": "6 Liter"
+        },
+        {
+          "label": "3 Anstriche",
+          "value": 9,
+          "display": "9 Liter"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Nehmen Sie die Grundfläche einschließlich Dachüberstand und teilen Sie sie durch den Kosinus der Dachneigung. Bei 35° ist das rund 0,819. Aus 60 m² Grundfläche werden so etwa 73,2 m² Dachfläche. Das passt für ein einfaches Satteldach. Walme, Kehlen und Gauben müssen Sie gesondert ausmessen.",
+    "figure": {
+      "caption": "Dachfläche über 60 m² Grundfläche",
+      "bars": [
+        {
+          "label": "20° Neigung",
+          "value": 63.8507,
+          "display": "63,9 m²"
+        },
+        {
+          "label": "30° Neigung",
+          "value": 69.282,
+          "display": "69,3 m²"
+        },
+        {
+          "label": "35° Neigung",
+          "value": 73.2465,
+          "display": "73,2 m²"
+        },
+        {
+          "label": "45° Neigung",
+          "value": 84.8528,
+          "display": "84,9 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Teilen Sie die Fläche durch die Größe einer Fliese und runden Sie auf. Für 6 m² Badezimmerwand brauchen Sie bei Fliesen von 30 × 60 cm 34 Stück, mit 10 % Verschnitt 37. Kaufen Sie alles auf einmal und achten Sie auf dieselbe Chargennummer, damit der Farbton übereinstimmt.",
+    "figure": {
+      "caption": "Fliesen 30 × 60 cm mit 10 % Verschnitt",
+      "bars": [
+        {
+          "label": "4 m²",
+          "value": 25,
+          "display": "25 Stück"
+        },
+        {
+          "label": "6 m²",
+          "value": 37,
+          "display": "37 Stück"
+        },
+        {
+          "label": "10 m²",
+          "value": 62,
+          "display": "62 Stück"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Der Rechner arbeitet mit Prozentpunkten, nicht mit Schulnoten von 1 bis 6. Mit durchschnittlich 62 % in 60 % der Wertung haben Sie 37,2 Punkte sicher. Für ein Gesamtergebnis von 65 % fehlen 27,8 Punkte. Diese müssen aus den restlichen 40 % kommen, dort brauchen Sie also 69,5 %.",
+    "figure": {
+      "caption": "Nötiges Ergebnis in den letzten 40 %",
+      "bars": [
+        {
+          "label": "Ziel 60 %",
+          "value": 57,
+          "display": "57 %"
+        },
+        {
+          "label": "Ziel 62 %",
+          "value": 62,
+          "display": "62 %"
+        },
+        {
+          "label": "Ziel 65 %",
+          "value": 69.5,
+          "display": "69,5 %"
+        },
+        {
+          "label": "Ziel 70 %",
+          "value": 82,
+          "display": "82 %"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "Der GPA ist der amerikanische Notendurchschnitt, und 4,0 ist dabei die beste Note. Ein A und ein C in zwei Kursen mit je 3 Credits ergeben (12 + 6) ÷ 6 = 3,0. In Deutschland ist es umgekehrt: Hier ist 1 die beste Note. Eine verbindliche Umrechnung gibt es nicht, fragen Sie bei Bewerbungen die Hochschule.",
+    "figure": {
+      "caption": "Zwei Kurse mit je 3 Credits",
+      "bars": [
+        {
+          "label": "A und A",
+          "value": 4,
+          "display": "4,0"
+        },
+        {
+          "label": "A und B",
+          "value": 3.5,
+          "display": "3,5"
+        },
+        {
+          "label": "A und C",
+          "value": 3,
+          "display": "3,0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Multiplizieren Sie jede Note mit ihrer Gewichtung und addieren Sie die Ergebnisse. Eine 2,0 in der Klausur (60 %) und eine 3,0 mündlich (40 %) ergeben 1,2 + 1,2 = 2,4. Das klappt mit Schulnoten, Punkten und Prozentwerten, solange Sie eine Skala beibehalten. Das Prozentzeichen im Rechner können Sie bei Noten ignorieren.",
+    "figure": {
+      "caption": "Prozentbeispiel: Weg zu 59 % insgesamt",
+      "bars": [
+        {
+          "label": "Klausur: 55 %, zählt 60 %",
+          "value": 33,
+          "display": "33 Punkte"
+        },
+        {
+          "label": "Referat: 65 %, zählt 40 %",
+          "value": 26,
+          "display": "26 Punkte"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Kraft ist Masse mal Beschleunigung: F = m × a. Ein Auto mit 1.200 kg, das mit 3 m/s² beschleunigt, braucht dafür eine resultierende Kraft von 3.600 N. Der Motor muss in der Praxis mehr leisten, weil Rollwiderstand und Luftwiderstand dazukommen. Geben Sie die Masse in Kilogramm ein, dann stimmt das Ergebnis in Newton.",
+    "figure": {
+      "caption": "Resultierende Kraft bei 1.200 kg",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1200,
+          "display": "1.200 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2400,
+          "display": "2.400 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3600,
+          "display": "3.600 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "Der Strom ist die Spannung geteilt durch den Widerstand: I = U ÷ R. Ein Heizelement mit 46 Ω an 230 V nimmt 5 A auf und leistet 230 × 5 = 1.150 W. Das gilt für einfache ohmsche Verbraucher. Arbeiten an der festen Hausinstallation gehören in die Hände einer Elektrofachkraft.",
+    "figure": {
+      "caption": "Strom bei 230 V",
+      "bars": [
+        {
+          "label": "46 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "92 Ω",
+          "value": 2.5,
+          "display": "2,5 A"
+        },
+        {
+          "label": "230 Ω",
+          "value": 1,
+          "display": "1 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Drehmoment ist Kraft mal Hebelarm. Ziehen Sie mit 200 N am Ende eines 0,5 m langen Radkreuzes, wirken 100 Nm. Das gilt, wenn Sie im rechten Winkel ziehen. Bei einem Winkel von 60° zum Hebel sind es nur noch rund 86,6 Nm, weil dann nur ein Teil der Kraft dreht.",
+    "figure": {
+      "caption": "Drehmoment bei 200 N",
+      "bars": [
+        {
+          "label": "0,25 m Hebel",
+          "value": 50,
+          "display": "50 Nm"
+        },
+        {
+          "label": "0,5 m Hebel",
+          "value": 100,
+          "display": "100 Nm"
+        },
+        {
+          "label": "0,75 m Hebel",
+          "value": 150,
+          "display": "150 Nm"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "Ziehen Sie den Prozentsatz vom ursprünglichen Preis ab. Schuhe für 90 € kosten mit 25 % Rabatt noch 67,50 €, Sie sparen 22,50 €. Kommen danach weitere 10 % auf den reduzierten Preis dazu, zahlen Sie 60,75 €. Das sind insgesamt 32,5 % Nachlass und nicht 35 %, weil der zweite Rabatt auf einen kleineren Betrag gerechnet wird."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Rechnen Sie Watt mal Stunden geteilt durch 1.000, das ergibt Kilowattstunden. Ein Heizlüfter mit 2.000 W verbraucht in drei Stunden 6 kWh. Bei angenommenen 38 Cent pro kWh kostet das 2,28 € am Tag oder 68,40 € in 30 Tagen. Den Grundpreis rechnen Sie extra. Ihren Arbeitspreis finden Sie auf der Stromrechnung."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Teilen Sie die Strecke durch 100 und multiplizieren Sie mit dem Verbrauch und dem Preis pro Liter. Für 300 km bei 6,5 l/100 km brauchen Sie 19,5 Liter. Kostet der Liter 1,80 €, sind das 35,10 €. Zu dritt im Auto zahlt jeder 11,70 €. Verschleiß und Maut sind nicht enthalten."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Teilen Sie die gewünschte Personenzahl durch die Personenzahl im Rezept. Für 6 Personen und ein Rezept für 4 ist der Faktor 1,5, aus 200 g Mehl werden also 300 g. Behalten Sie den Ofen im Blick: Backzeit und Temperatur ändern sich nicht im gleichen Verhältnis wie die Zutaten.",
+    "figure": {
+      "caption": "200 g für 4 Personen, umgerechnet",
+      "bars": [
+        {
+          "label": "2 Personen",
+          "value": 100,
+          "display": "100 g"
+        },
+        {
+          "label": "4 Personen",
+          "value": 200,
+          "display": "200 g"
+        },
+        {
+          "label": "6 Personen",
+          "value": 300,
+          "display": "300 g"
+        },
+        {
+          "label": "8 Personen",
+          "value": 400,
+          "display": "400 g"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "Für 15.000 € zu 6 % über vier Jahre zahlen Sie rund 352 € im Monat und insgesamt etwa 1.909 € Zinsen. Der Rechner geht von gleich hohen Raten bis zum Schluss aus. Eine Ballonfinanzierung funktioniert anders: Dort sind die Monatsraten niedriger, am Ende wird aber eine hohe Schlussrate fällig.",
+    "faq": [
+      {
+        "question": "Was ist der Unterschied zwischen Ratenkredit und Ballonfinanzierung?",
+        "answer": "Beim Ratenkredit ist das Auto mit der letzten normalen Rate bezahlt. Bei der Ballonfinanzierung bleibt eine große Schlussrate offen, die Sie auf einmal zahlen oder neu finanzieren müssen."
+      },
+      {
+        "question": "Wie viel bringt eine höhere Anzahlung?",
+        "answer": "Sie senkt den Kreditbetrag. Mit 3.000 € Anzahlung auf ein Auto für 15.000 € finanzieren Sie nur 12.000 €. Bei 6 % über vier Jahre sind das rund 282 € statt 352 € im Monat."
+      },
+      {
+        "question": "Kann ich den Autokredit vorzeitig ablösen?",
+        "answer": "Bei einem Verbraucherkredit geht das in der Regel jederzeit. Bei festem Sollzins darf die Bank eine Entschädigung verlangen, höchstens 1 % der vorzeitig gezahlten Summe und höchstens 0,5 %, wenn die Restlaufzeit ein Jahr nicht übersteigt."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "Steigen die Preise jedes Jahr um 2 %, kostet ein Einkauf für 100 € in zehn Jahren rund 122 €. Bei 4 % wären es etwa 148 €. Zwei Prozent sind das mittelfristige Ziel der Europäischen Zentralbank. Probieren Sie verschiedene Raten aus, um zu sehen, was Ihr Erspartes später noch wert ist.",
+    "faq": [
+      {
+        "question": "Rechnet dieser Rechner mit der amtlichen Inflationsrate?",
+        "answer": "Nein, Sie geben die Rate selbst ein. Die amtliche Zahl für Deutschland veröffentlicht das Statistische Bundesamt jeden Monat. Im November 2026 lag sie bei 2,6 %."
+      },
+      {
+        "question": "Warum fühlt sich die Inflation höher an als der amtliche Wert?",
+        "answer": "Der Verbraucherpreisindex beschreibt einen durchschnittlichen Warenkorb. Wenn Sie einen größeren Teil Ihres Geldes für Miete, Energie oder Lebensmittel ausgeben, kann Ihre persönliche Rate davon abweichen."
+      },
+      {
+        "question": "Was sind 1.000 € in 20 Jahren noch wert?",
+        "answer": "Das hängt von der Rate ab. Bei 2 % im Jahr kaufen Sie dafür so viel wie heute für etwa 673 €. Bei 4 % sind es nur noch rund 456 €."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "Ein Kredit über 10.000 € zu 7 % kostet bei fünf Jahren Laufzeit rund 198 € im Monat, insgesamt 11.881 €. Bei drei Jahren sind es rund 309 € im Monat und 11.116 € insgesamt. Die kürzere Laufzeit spart also etwa 765 €, sofern die höhere Rate in Ihr Budget passt."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "Bei 400.000 € Kaufpreis und 20 % Eigenkapital leihen Sie 320.000 €. Zu 3,7 % Zins über 25 Jahre sind das rund 1.637 € im Monat. Die anfängliche Tilgung beträgt dann etwa 2,4 %. Nach zehn Jahren Zinsbindung wären noch rund 225.800 € offen. Grunderwerbsteuer, Notar, Grundbuch und eine mögliche Maklerprovision kommen hinzu.",
+    "faq": [
+      {
+        "question": "Was passiert mit der Restschuld nach zehn Jahren Zinsbindung?",
+        "answer": "Sie brauchen dafür eine Anschlussfinanzierung oder zahlen den Rest zurück. Im Beispiel sind noch rund 225.800 € offen. Bei einem neuen Zins von 5,7 % statt 3,7 % stiege die Rate für die restlichen 15 Jahre von 1.637 € auf etwa 1.869 €."
+      },
+      {
+        "question": "Wie hoch sollte die anfängliche Tilgung sein?",
+        "answer": "Je höher sie ist, desto schneller sind Sie schuldenfrei und desto weniger Zinsen zahlen Sie. Bei 320.000 € zu 3,7 % entsprechen 25 Jahre Laufzeit etwa 2,4 % Tilgung. Bei 30 Jahren sind es nur 1,8 %: Die Rate sinkt auf 1.473 €, dafür zahlen Sie rund 39.300 € mehr Zinsen."
+      },
+      {
+        "question": "Wie viel Eigenkapital brauche ich für ein Haus?",
+        "answer": "Laut Verbraucherzentrale verlangen Banken oft 20 % der Gesamtkosten aus eigenen Mitteln. Mit weniger Eigenkapital zahlen Sie meist höhere Zinsen und brauchen länger, bis das Haus schuldenfrei ist."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "Der Rechner schätzt privates oder betriebliches Vorsorgekapital, nicht Ihre gesetzliche Rente. Bei 48.000 € Bruttogehalt ergeben 4 % eigener Beitrag und 2 % vom Arbeitgeber zusammen 2.880 € im Jahr. Nach 30 Jahren mit konstant 5 % Rendite wären das rund 200.600 €. Kosten, Steuern und schwankende Renditen sind nicht berücksichtigt.",
+    "faq": [
+      {
+        "question": "Wie hoch ist meine gesetzliche Rente?",
+        "answer": "Das steht in Ihrer Renteninformation. Die Deutsche Rentenversicherung schickt sie jährlich an alle Versicherten ab 27 Jahren, die mindestens 60 Monate eingezahlt haben. Dieser Rechner berechnet sie nicht."
+      },
+      {
+        "question": "Muss der Arbeitgeber zur Betriebsrente etwas dazugeben?",
+        "answer": "Bei einer Entgeltumwandlung über Pensionsfonds, Pensionskasse oder Direktversicherung muss er 15 % des umgewandelten Betrags zuschießen, soweit er dadurch Sozialabgaben spart. Manche Arbeitgeber und Tarifverträge sehen mehr vor."
+      },
+      {
+        "question": "Welche Rendite sollte ich eintragen?",
+        "answer": "Es gibt keinen richtigen Wert, weil niemand künftige Renditen kennt. Rechnen Sie mit mehreren Annahmen, zum Beispiel 2 %, 4 % und 6 %. Dann sehen Sie, wie stark das Ergebnis davon abhängt."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "Dieser Rechner multipliziert einen Wert mit einem Prozentsatz: 1 % von 250.000 € sind 2.500 €. Die deutsche Grundsteuer wird so nicht festgesetzt. Hier gilt im Bundesmodell Grundsteuerwert × Steuermesszahl × Hebesatz. Bei 250.000 € Grundsteuerwert, 0,31 Promille und 500 % Hebesatz sind das 387,50 € im Jahr. Maßgeblich ist Ihr Grundsteuerbescheid.",
+    "faq": [
+      {
+        "question": "Wie berechne ich die Grundsteuer in Deutschland?",
+        "answer": "Im Bundesmodell ergibt der Grundsteuerwert mal Steuermesszahl den Grundsteuermessbetrag. Für Wohngrundstücke beträgt die Messzahl in der Regel 0,31 Promille, bei 250.000 € also 77,50 €. Diesen Betrag multipliziert die Gemeinde mit ihrem Hebesatz."
+      },
+      {
+        "question": "Gilt die Formel in jedem Bundesland?",
+        "answer": "Nein. Baden-Württemberg, Bayern, Hamburg, Hessen und Niedersachsen haben eigene Modelle. Einige andere Länder nutzen das Bundesmodell mit abweichenden Messzahlen."
+      },
+      {
+        "question": "Wo finde ich Messbetrag und Hebesatz?",
+        "answer": "Der Messbetrag steht im Grundsteuermessbescheid des Finanzamts. Den Hebesatz legt die Gemeinde fest, er steht im Grundsteuerbescheid und meist auch auf der Website der Gemeinde."
+      }
+    ],
+    "figure": {
+      "caption": "Bundesmodell: 250.000 €, 0,31 Promille",
+      "bars": [
+        {
+          "label": "Hebesatz 400 %",
+          "value": 310,
+          "display": "310,00 €"
+        },
+        {
+          "label": "Hebesatz 500 %",
+          "value": 387.5,
+          "display": "387,50 €"
+        },
+        {
+          "label": "Hebesatz 600 %",
+          "value": 465,
+          "display": "465,00 €"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "Legen Sie 30 Jahre lang jeden Monat 300 € zurück, könnten daraus bei konstant 5 % rund 250.700 € werden. Eingezahlt haben Sie davon 108.000 €. Bei 2,5 % Inflation entspricht das einer heutigen Kaufkraft von etwa 119.500 €. Die gesetzliche Rente käme noch dazu. Kosten und Steuern sind nicht eingerechnet.",
+    "faq": [
+      {
+        "question": "Wie groß ist meine Rentenlücke?",
+        "answer": "Schätzen Sie, was Sie im Alter monatlich brauchen, und ziehen Sie die erwartete gesetzliche Rente nach Steuern und Krankenversicherung ab. Der Rest ist die Lücke, die Betriebsrente und eigenes Vermögen schließen müssten."
+      },
+      {
+        "question": "Ist die gesetzliche Rente im Ergebnis enthalten?",
+        "answer": "Nein. Der Rechner zeigt nur, was aus Ihrem Ersparten werden könnte. Die erwartete Rente finden Sie in der Renteninformation der Deutschen Rentenversicherung."
+      },
+      {
+        "question": "Was bedeutet „in heutigem Geld“?",
+        "answer": "Es zeigt, was der spätere Betrag nach heutigen Preisen wert ist. Rund 250.700 € in 30 Jahren kaufen bei 2,5 % Inflation so viel wie heute etwa 119.500 €."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "Aus netto wird brutto, wenn Sie bei 19 % Mehrwertsteuer mit 1,19 multiplizieren: 100 € werden zu 119 €. Zurück zum Nettobetrag teilen Sie durch 1,19. Beim ermäßigten Satz von 7 %, etwa für Bücher und die meisten Lebensmittel, rechnen Sie mit 1,07. Im Gesetz und auf vielen Rechnungen heißt die Mehrwertsteuer Umsatzsteuer (USt.)."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Teilen Sie Ihr Gewicht in Kilogramm durch die Körpergröße in Metern zum Quadrat. Bei 75 kg und 1,75 m ergibt das einen BMI von rund 24,5. Nach der Einteilung der Weltgesundheitsorganisation (WHO) gilt bei Erwachsenen ein BMI von 18,5 bis unter 25 als Normalgewicht. Der BMI unterscheidet nicht zwischen Fett und Muskeln.",
+    "figure": {
+      "caption": "BMI bei 1,75 m Körpergröße",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 19.5918,
+          "display": "19,6"
+        },
+        {
+          "label": "70 kg",
+          "value": 22.8571,
+          "display": "22,9"
+        },
+        {
+          "label": "80 kg",
+          "value": 26.1224,
+          "display": "26,1"
+        },
+        {
+          "label": "90 kg",
+          "value": 29.3878,
+          "display": "29,4"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "Der Grundumsatz ist die Energie, die Ihr Körper in völliger Ruhe verbraucht. Für einen 40-jährigen Mann mit 80 kg und 1,78 m schätzt der Rechner rund 1.718 kcal am Tag. Bewegung, Arbeit und Sport kommen noch dazu, der gesamte Bedarf liegt also höher. Der Wert ist eine Schätzung und kein Ziel für eine Diät.",
+    "figure": {
+      "caption": "Grundumsatz: Mann, 40 Jahre, 1,78 m",
+      "bars": [
+        {
+          "label": "70 kg",
+          "value": 1617.5,
+          "display": "1.618 kcal"
+        },
+        {
+          "label": "80 kg",
+          "value": 1717.5,
+          "display": "1.718 kcal"
+        },
+        {
+          "label": "90 kg",
+          "value": 1817.5,
+          "display": "1.818 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "Mit einem Maßband können Sie Ihren Körperfettanteil zu Hause schätzen. Sie brauchen Körpergröße, Halsumfang und Bauchumfang, Frauen zusätzlich den Hüftumfang. Die Formel stammt von der US-Marine und liefert nur einen Näherungswert. Messen Sie immer an denselben Stellen und zur gleichen Tageszeit. Die Entwicklung über Wochen sagt mehr aus als eine einzelne Messung."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Teilen Sie Ihre Laufzeit durch die Strecke, dann haben Sie die Pace in Minuten pro Kilometer. Wer 10 km in 55 Minuten läuft, braucht im Schnitt 5:30 Minuten pro Kilometer. Das entspricht einer Geschwindigkeit von rund 10,9 km/h. Im selben Tempo dauern 5 km 27:30 Minuten und ein Halbmarathon etwa 1:56 Stunden.",
+    "figure": {
+      "caption": "Zielzeit bei 5:30 Minuten pro km",
+      "bars": [
+        {
+          "label": "5 km",
+          "value": 27.5,
+          "display": "27:30 Min."
+        },
+        {
+          "label": "10 km",
+          "value": 55,
+          "display": "55:00 Min."
+        },
+        {
+          "label": "Halbmarathon",
+          "value": 116.0362,
+          "display": "1:56 Std."
+        },
+        {
+          "label": "Marathon",
+          "value": 232.0725,
+          "display": "3:52 Std."
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Ihr täglicher Kalorienbedarf ist ungefähr der Grundumsatz mal ein Faktor für die Aktivität. Bei 1.600 kcal Grundumsatz und leichter Aktivität (Faktor 1,375) kommen Sie auf rund 2.200 kcal am Tag. Die 2.000 kcal auf Lebensmittelpackungen sind nur ein Referenzwert für einen durchschnittlichen Erwachsenen. Ihr eigener Bedarf kann höher oder niedriger sein."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "Der Rechner nimmt 35 ml pro Kilogramm Körpergewicht an, bei 70 kg also 2,45 Liter, plus einen Zuschlag für Sport. Die Deutsche Gesellschaft für Ernährung nennt denselben Richtwert für Erwachsene von 25 bis 50 Jahren, zählt dabei aber das Wasser im Essen mit. Über Getränke sind es laut DGE rund 1,4 Liter.",
+    "figure": {
+      "caption": "Flüssigkeit bei 35 ml pro Kilogramm",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2,1 Liter"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2,45 Liter"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2,8 Liter"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3,15 Liter"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "Beim Rechteck rechnen Sie Länge mal Breite: Ein Zimmer von 4 m × 3,5 m hat 14 m². Beim Dreieck nehmen Sie die halbe Grundseite mal Höhe. Der Kreis ist π mal Radius zum Quadrat, ein runder Tisch mit 1,2 m Durchmesser hat also rund 1,13 m² Fläche.",
+    "figure": {
+      "caption": "Flächen bei 2 m Breite und Höhe",
+      "bars": [
+        {
+          "label": "Quadrat",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Kreis",
+          "value": 3.1416,
+          "display": "3,14 m²"
+        },
+        {
+          "label": "Dreieck",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Eine Potenz bedeutet, dass eine Zahl mehrfach mit sich selbst multipliziert wird: 5³ = 5 × 5 × 5 = 125. Die dritte Wurzel aus 125 führt zurück zur 5. Der Logarithmus von 125 zur Basis 5 ist 3, also genau der Exponent. Der Rechner zeigt Potenz, Wurzel und Logarithmus gemeinsam an.",
+    "figure": {
+      "caption": "Potenzen von 5",
+      "bars": [
+        {
+          "label": "5 hoch 1",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "5 hoch 2",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "5 hoch 3",
+          "value": 125,
+          "display": "125"
+        },
+        {
+          "label": "5 hoch 4",
+          "value": 625,
+          "display": "625"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Setzen Sie a, b und c in die Mitternachtsformel ein. Bei 2x² + 3x − 2 = 0 ist die Diskriminante 25, die Lösungen sind x = 0,5 und x = −2. Ist die Diskriminante größer als null, gibt es zwei reelle Lösungen, bei null genau eine und bei einem negativen Wert keine."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Zum Kürzen teilen Sie beide Seiten durch ihren größten gemeinsamen Teiler: Aus 20 : 35 wird 4 : 7. Wollen Sie 88 € im Verhältnis 4 : 7 aufteilen, addieren Sie die Anteile zu 11. Ein Anteil ist dann 8 € wert. Die eine Seite erhält 32 €, die andere 56 €."
+  },
+  "/calculators/math/statistics": {
+    "answer": "Nehmen Sie die Werte 52, 60, 60, 68 und 75. Der Durchschnitt (arithmetisches Mittel) ist 63, der Median 60, der häufigste Wert ebenfalls 60 und die Spannweite 23. Wäre der kleinste Wert 20 statt 52, fiele der Durchschnitt auf 56,6. Der Median bliebe bei 60, denn er reagiert kaum auf Ausreißer.",
+    "figure": {
+      "caption": "Kennzahlen für 52, 60, 60, 68 und 75",
+      "bars": [
+        {
+          "label": "Durchschnitt",
+          "value": 63,
+          "display": "63"
+        },
+        {
+          "label": "Median",
+          "value": 60,
+          "display": "60"
+        },
+        {
+          "label": "Spannweite",
+          "value": 23,
+          "display": "23"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "Im rechtwinkligen Dreieck gilt der Satz des Pythagoras: a² + b² = c². Sind die Katheten 5 cm und 12 cm lang, misst die Hypotenuse √169 = 13 cm. Die Fläche beträgt ½ × 5 × 12 = 30 cm², der Umfang 30 cm. Für Dreiecke ohne rechten Winkel ist dieser Rechner nicht gedacht.",
+    "figure": {
+      "caption": "Seiten des Dreiecks 5-12-13",
+      "bars": [
+        {
+          "label": "Kathete a",
+          "value": 5,
+          "display": "5 cm"
+        },
+        {
+          "label": "Kathete b",
+          "value": 12,
+          "display": "12 cm"
+        },
+        {
+          "label": "Hypotenuse",
+          "value": 13,
+          "display": "13 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "Beim Quader multiplizieren Sie Länge, Breite und Höhe. Ein Aquarium von 60 × 30 × 35 cm fasst 63.000 cm³, das sind 63 Liter. Beim Zylinder rechnen Sie π × Radius² × Höhe: Ein Rohr mit 5 cm Radius und 100 cm Länge fasst rund 7,85 Liter. 1.000 cm³ sind ein Liter.",
+    "figure": {
+      "caption": "Körper mit 20 cm Breite und Höhe",
+      "bars": [
+        {
+          "label": "Würfel",
+          "value": 8,
+          "display": "8 Liter"
+        },
+        {
+          "label": "Zylinder",
+          "value": 6.2832,
+          "display": "6,28 Liter"
+        },
+        {
+          "label": "Kugel",
+          "value": 4.1888,
+          "display": "4,19 Liter"
+        },
+        {
+          "label": "Kegel",
+          "value": 2.0944,
+          "display": "2,09 Liter"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "Ein Hektar hat 10.000 m², ein Acre rund 4.047 m² und damit etwa 0,4 Hektar. Bei Immobilien aus den USA oder Großbritannien steht oft square feet: Ein Quadratmeter sind rund 10,76 Quadratfuß. Eine Wohnung mit 75 m² hat also etwa 807 Quadratfuß.",
+    "faq": [
+      {
+        "question": "Wie viele Quadratmeter sind ein Ar und ein Hektar?",
+        "answer": "Ein Ar sind 100 m², ein Hektar sind 100 Ar oder 10.000 m². Ein Fußballfeld von 105 m × 68 m hat 7.140 m², also rund 0,7 Hektar."
+      },
+      {
+        "question": "Wie rechne ich Quadratfuß in Quadratmeter um?",
+        "answer": "Teilen Sie durch 10,76. Ein Apartment mit 1.000 Quadratfuß hat rund 93 m²."
+      },
+      {
+        "question": "Warum ist ein Quadratmeter nicht 3,28 Quadratfuß?",
+        "answer": "Weil Länge und Breite umgerechnet werden müssen. 3,28 × 3,28 ergibt rund 10,76."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "Ein Zoll ist genau 2,54 cm lang, ein Fuß 30,48 cm und ein Yard 91,44 cm. Ein Meter entspricht rund 39,37 Zoll oder 3,28 Fuß. Ein Fernseher mit 55 Zoll hat also eine Bilddiagonale von etwa 140 cm. Die Tabelle stellt gängige Längen direkt nebeneinander.",
+    "faq": [
+      {
+        "question": "Wie viel sind 180 cm in Fuß und Zoll?",
+        "answer": "Rund 5 Fuß 11 Zoll. 180 geteilt durch 2,54 sind 70,9 Zoll, das sind 5 Fuß (60 Zoll) und knapp 11 Zoll."
+      },
+      {
+        "question": "Wie viele Zentimeter hat ein 27-Zoll-Monitor?",
+        "answer": "Die Bilddiagonale beträgt 27 × 2,54 = 68,6 cm. Gemessen wird schräg von Ecke zu Ecke, ohne Rahmen."
+      },
+      {
+        "question": "Sind die Werte in der Tabelle exakt?",
+        "answer": "Die Umrechnungsfaktoren sind exakt festgelegt. Die angezeigten Zahlen sind gerundet, damit die Tabelle lesbar bleibt."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "Ein Bar entspricht rund 14,5 psi. Für die Umrechnung von psi in bar teilen Sie also durch 14,5: Ein Reifendruck von 36 psi sind etwa 2,5 bar, 32 psi rund 2,2 bar. Ein Bar sind außerdem genau 100 Kilopascal. Den richtigen Druck für Ihr Auto nennt die Betriebsanleitung.",
+    "faq": [
+      {
+        "question": "Wie viel psi sind 2,5 bar?",
+        "answer": "Rund 36,3 psi. Multiplizieren Sie den Wert in bar mit 14,5."
+      },
+      {
+        "question": "Wie oft sollte ich den Reifendruck prüfen?",
+        "answer": "Der ADAC empfiehlt, etwa alle zwei Wochen nachzusehen. Messen Sie bei kalten Reifen, denn beim Fahren erwärmen sie sich und der Druck steigt."
+      },
+      {
+        "question": "Zeigt das Manometer Überdruck oder absoluten Druck?",
+        "answer": "Reifendruckprüfer zeigen den Überdruck. Bei einem platten Reifen steht dort null, obwohl der Luftdruck der Umgebung rund 1 bar beträgt."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "Eine Meile pro Stunde (mph) sind rund 1,61 km/h. Tempo 50 entspricht also etwa 31 mph, 100 km/h sind rund 62 mph. In Großbritannien gelten auf Autobahnen 70 mph, das sind etwa 113 km/h. Die Tabelle zeigt auch Meter pro Sekunde und Knoten.",
+    "faq": [
+      {
+        "question": "Wie viel mph sind 130 km/h?",
+        "answer": "Rund 81 mph. 130 km/h ist die Richtgeschwindigkeit auf deutschen Autobahnen."
+      },
+      {
+        "question": "Wie rechne ich km/h in Meter pro Sekunde um?",
+        "answer": "Teilen Sie durch 3,6. 50 km/h sind rund 13,9 m/s, 100 km/h rund 27,8 m/s."
+      },
+      {
+        "question": "Wie schnell sind 20 Knoten?",
+        "answer": "Rund 37 km/h. Ein Knoten ist eine Seemeile pro Stunde, also genau 1,852 km/h."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Ziehen Sie von der Fahrenheit-Temperatur 32 ab und teilen Sie durch 1,8, dann haben Sie Grad Celsius. Ein amerikanisches Rezept mit 350 °F braucht rund 177 °C, am Herd stellen Sie etwa 175 °C ein. 86 °F an einem Sommertag sind 30 °C. Null Grad Celsius entsprechen 32 °F.",
+    "faq": [
+      {
+        "question": "Wie rechne ich Celsius schnell im Kopf in Fahrenheit um?",
+        "answer": "Verdoppeln Sie den Wert und addieren Sie 30. Aus 20 °C werden so 70 °F, genau sind es 68 °F. Für den Wetterbericht reicht das."
+      },
+      {
+        "question": "Ab wann spricht man von Fieber?",
+        "answer": "Bei Erwachsenen gilt eine Körpertemperatur ab 38 °C als Fieber. Das sind 100,4 °F."
+      },
+      {
+        "question": "Was ist der absolute Nullpunkt?",
+        "answer": "Die tiefste mögliche Temperatur: 0 Kelvin oder −273,15 °C."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "Eine US-Gallone fasst rund 3,785 Liter, die britische Gallone rund 4,546 Liter. Ein US-Cup sind etwa 237 ml. Vor allem bei Benzinpreisen und Rezepten macht der Unterschied viel aus. Schauen Sie deshalb zuerst, aus welchem Land die Angabe stammt, und lesen Sie dann in der passenden Spalte ab.",
+    "faq": [
+      {
+        "question": "Wie viele Cups sind ein Liter?",
+        "answer": "Rund 4,23 US-Cups. Ein halber Liter sind etwas mehr als zwei Cups."
+      },
+      {
+        "question": "Wie viel Liter hat ein Kubikmeter?",
+        "answer": "Genau 1.000 Liter. Wasserzähler zeigen den Verbrauch in Kubikmetern, 0,1 m³ sind also 100 Liter."
+      },
+      {
+        "question": "Wie rechne ich einen Benzinpreis pro US-Gallone um?",
+        "answer": "Teilen Sie den Preis durch 3,785. Vier Dollar pro Gallone sind rund 1,06 Dollar pro Liter."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "Ein angloamerikanisches Pfund (lb) wiegt rund 454 g, eine Unze rund 28,3 g. 150 lb sind also etwa 68 kg. Verwechseln Sie das nicht mit dem deutschen Pfund: Damit sind im Alltag 500 g gemeint. In Großbritannien wird das Körpergewicht oft in Stone angegeben, ein Stone sind rund 6,35 kg.",
+    "faq": [
+      {
+        "question": "Wie viel Kilogramm sind 200 lb?",
+        "answer": "Rund 90,7 kg. Multiplizieren Sie die Pfund mit 0,4536."
+      },
+      {
+        "question": "Wie viel ist ein Zentner?",
+        "answer": "In Deutschland sind damit 50 kg gemeint, in Österreich und der Schweiz 100 kg. In amtlichen Angaben steht deshalb Kilogramm oder Tonne."
+      },
+      {
+        "question": "Ist eine Tonne dasselbe wie eine amerikanische ton?",
+        "answer": "Nein. Eine Tonne sind 1.000 kg. Eine US-Tonne (short ton) hat 2.000 lb, das sind rund 907 kg."
+      },
+      {
+        "question": "Wie rechne ich Unzen in Gramm um?",
+        "answer": "Multiplizieren Sie mit 28,35. 8 Unzen sind also rund 227 g, 12 Unzen rund 340 g. Bei Gold und Silber gilt die Feinunze mit rund 31,1 g."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "Amerikanische Rezepte messen in Cups und Löffeln statt in Gramm. Ein US-Cup sind rund 237 ml, ein Esslöffel (tbsp) etwa 15 ml und ein Teelöffel (tsp) etwa 5 ml. Ein Cup Mehl wird meist mit 120 bis 125 g angesetzt. Bei Zucker oder Butter ist das Gewicht anders, prüfen Sie deshalb jede Zutat einzeln.",
+    "faq": [
+      {
+        "question": "Wie viel Gramm hat ein „stick of butter“?",
+        "answer": "Rund 113 g. Ein Stick entspricht 8 amerikanischen Esslöffeln oder einem halben Cup."
+      },
+      {
+        "question": "Wie viel Milliliter sind ein EL und ein TL?",
+        "answer": "Üblich sind 15 ml für den Esslöffel und 5 ml für den Teelöffel. Bestecklöffel fallen unterschiedlich groß aus, genauer ist ein Messlöffel."
+      },
+      {
+        "question": "Kann ich statt eines Cups eine Tasse nehmen?",
+        "answer": "Nur ungefähr, denn Tassen sind verschieden groß. Messen Sie lieber 240 ml im Messbecher ab. Wenn im Rezept alles in Cups steht, können Sie auch durchgehend dieselbe Tasse verwenden."
+      }
+    ],
+    "figure": {
+      "caption": "Amerikanische Küchenmaße in Milliliter",
+      "bars": [
+        {
+          "label": "1 Teelöffel (tsp)",
+          "value": 4.93,
+          "display": "5 ml"
+        },
+        {
+          "label": "1 Esslöffel (tbsp)",
+          "value": 14.79,
+          "display": "15 ml"
+        },
+        {
+          "label": "1/4 Cup",
+          "value": 59.15,
+          "display": "59 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "DIN A4 misst 210 × 297 mm. Einmal gefaltet ergibt es DIN A5 mit 148 × 210 mm, zwei Blätter nebeneinander sind DIN A3 mit 297 × 420 mm. Alle A-Formate haben dasselbe Seitenverhältnis. Deshalb können Sie eine Seite vergrößern oder verkleinern, ohne dass etwas abgeschnitten wird.",
+    "faq": [
+      {
+        "question": "Welcher Umschlag passt für DIN A4?",
+        "answer": "In C4 passt das Blatt ungefaltet, in C5 einmal gefaltet. Für den üblichen DIN-lang-Umschlag falten Sie den Brief zweimal."
+      },
+      {
+        "question": "Wie groß ist DIN A3 im Vergleich zu A4?",
+        "answer": "Doppelt so groß. DIN A3 misst 297 × 420 mm, das entspricht zwei A4-Blättern nebeneinander."
+      },
+      {
+        "question": "Warum hat A4 so krumme Maße?",
+        "answer": "Ausgangspunkt ist A0 mit einer Fläche von einem Quadratmeter. Jedes kleinere Format ist die Hälfte des vorherigen, nach vier Halbierungen landet man bei A4."
+      }
+    ],
+    "figure": {
+      "caption": "Fläche der DIN-A-Formate",
+      "bars": [
+        {
+          "label": "DIN A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "DIN A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "DIN A3",
+          "value": 1247.4,
+          "display": "1.247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "Die Auflösung gibt an, wie viele Pixel ein Bild in der Breite und Höhe hat. HD ready sind 1280 × 720, Full HD sind 1920 × 1080 und 4K (UHD) sind 3840 × 2160 Pixel. 4K hat damit viermal so viele Pixel wie Full HD. Bei kleinem Bildschirm und großem Abstand fällt der Unterschied kaum auf.",
+    "faq": [
+      {
+        "question": "Was bedeutet das p in 1080p?",
+        "answer": "Es steht für „progressive“: Jedes Bild wird vollständig aufgebaut, nicht nur jede zweite Zeile wie bei 1080i. Die Zahl nennt die Bildzeilen von oben nach unten."
+      },
+      {
+        "question": "Wie viel Megapixel hat 4K?",
+        "answer": "Rund 8,3 Megapixel. 3840 × 2160 ergibt 8.294.400 Pixel."
+      },
+      {
+        "question": "Ist WQHD dasselbe wie 4K?",
+        "answer": "Nein. WQHD hat 2560 × 1440 Pixel, also rund 3,7 Megapixel. Das liegt zwischen Full HD und 4K und ist bei Monitoren verbreitet."
+      }
+    ],
+    "figure": {
+      "caption": "Bildzeilen von oben nach unten",
+      "bars": [
+        {
+          "label": "HD ready",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1.080"
+        },
+        {
+          "label": "4K (UHD)",
+          "value": 2160,
+          "display": "2.160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Der Tilgungsplan zeigt Jahr für Jahr, wie ein Kredit kleiner wird. Im Beispiel sind es 100.000 € zu 5 % über 20 Jahre mit 659,96 € im Monat. Am Anfang fließt viel Geld in die Zinsen, später geht der größte Teil in die Tilgung. Nach zehn Jahren sind deshalb noch rund 62.222 € offen.",
+    "faq": [
+      {
+        "question": "Was ist der Unterschied zwischen Rate, Zins und Tilgung?",
+        "answer": "Die Rate ist Ihre monatliche Zahlung. Ein Teil davon sind Zinsen für die Bank, der Rest ist Tilgung und verringert die Schuld. Bei einem Annuitätendarlehen bleibt die Rate gleich, nur die Aufteilung verschiebt sich."
+      },
+      {
+        "question": "Was ändert eine Sondertilgung am Plan?",
+        "answer": "Die Restschuld sinkt schneller, und Sie zahlen weniger Zinsen. Bei Baukrediten steht im Vertrag, wie viel Sie pro Jahr ohne Zusatzkosten extra tilgen dürfen."
+      },
+      {
+        "question": "Enthält die Tabelle auch die Zinsbindung?",
+        "answer": "Nein. Sie rechnet über die ganze Laufzeit mit demselben Zinssatz. In der Praxis endet die Zinsbindung oft früher, und für die Restschuld gilt dann ein neuer Zins."
+      }
+    ],
+    "figure": {
+      "caption": "Restschuld: 100.000 € zu 5 % über 20 Jahre",
+      "bars": [
+        {
+          "label": "Start",
+          "value": 100000,
+          "display": "100.000 €"
+        },
+        {
+          "label": "Nach 5 Jahren",
+          "value": 83454.8632,
+          "display": "83.455 €"
+        },
+        {
+          "label": "Nach 10 Jahren",
+          "value": 62221.5183,
+          "display": "62.222 €"
+        },
+        {
+          "label": "Nach 15 Jahren",
+          "value": 34971.5208,
+          "display": "34.972 €"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Jede Zelle zeigt, was aus einem Euro bei gleichbleibendem Jahreszins wird. Bei 5 % und 20 Jahren sind es rund 2,65 €. Aus 2.000 € würden so etwa 5.307 €. Die Tabelle rechnet ohne Kosten und ohne Steuern. In der Praxis schwanken Zinsen und Renditen außerdem von Jahr zu Jahr.",
+    "faq": [
+      {
+        "question": "Wie lange dauert es, bis sich Geld bei 3 % verdoppelt?",
+        "answer": "Rund 23,4 Jahre. Mit der 72er-Regel geht es im Kopf: 72 geteilt durch 3 sind 24 Jahre, das ist nah dran."
+      },
+      {
+        "question": "Berücksichtigt die Tabelle die Abgeltungsteuer?",
+        "answer": "Nein. Kapitalerträge über dem Sparer-Pauschbetrag von 1.000 € pro Person (Stand 2026) werden in der Regel mit 25 % plus Solidaritätszuschlag besteuert. Nach Steuern wächst das Geld also langsamer."
+      },
+      {
+        "question": "Was bleibt nach Abzug der Inflation?",
+        "answer": "Verdienen Sie 5 % und steigen die Preise um 2 %, wächst Ihre Kaufkraft nur um rund 2,9 % im Jahr."
+      }
+    ],
+    "figure": {
+      "caption": "1.000 € bei 5 % im Jahr",
+      "bars": [
+        {
+          "label": "5 Jahre",
+          "value": 1276.2816,
+          "display": "1.276 €"
+        },
+        {
+          "label": "10 Jahre",
+          "value": 1628.8946,
+          "display": "1.629 €"
+        },
+        {
+          "label": "20 Jahre",
+          "value": 2653.2977,
+          "display": "2.653 €"
+        },
+        {
+          "label": "30 Jahre",
+          "value": 4321.9424,
+          "display": "4.322 €"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "Bargeld verliert jedes Jahr an Kaufkraft, wenn die Preise steigen. Bei konstant 3 % Inflation bekommen Sie für 100 € nach fünf Jahren nur noch so viel wie heute für 86,26 €, nach zehn Jahren so viel wie für 74,41 €. Die Tabelle rechnet mit festen Raten und zeigt keine tatsächlichen Preissteigerungen aus der Vergangenheit.",
+    "faq": [
+      {
+        "question": "Warum sind es nach zehn Jahren nicht einfach 30 % weniger?",
+        "answer": "Weil jedes Jahr vom bereits gesunkenen Wert ausgeht. Bei 3 % verlieren Sie in zehn Jahren rund 25,6 % und nicht 30 %."
+      },
+      {
+        "question": "Wo finde ich die amtliche Inflationsrate?",
+        "answer": "Beim Statistischen Bundesamt (Destatis). Es veröffentlicht den Verbraucherpreisindex und die Inflationsrate für Deutschland jeden Monat."
+      },
+      {
+        "question": "Schützt ein Tagesgeldkonto vor Inflation?",
+        "answer": "Nur wenn der Zins nach Steuern mindestens so hoch ist wie die Inflation. Bei 1 % Zinsen und 3 % Inflation sinkt die Kaufkraft um rund 1,9 % im Jahr."
+      }
+    ],
+    "figure": {
+      "caption": "Kaufkraft von 100 € nach zehn Jahren",
+      "bars": [
+        {
+          "label": "2 % Inflation",
+          "value": 82.0348,
+          "display": "82,03 €"
+        },
+        {
+          "label": "3 % Inflation",
+          "value": 74.4094,
+          "display": "74,41 €"
+        },
+        {
+          "label": "5 % Inflation",
+          "value": 61.3913,
+          "display": "61,39 €"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Präfixe machen Einheiten um Zehnerpotenzen größer oder kleiner. Ein Kilometer sind 1.000 Meter, ein Millimeter ist ein tausendstel Meter. Achten Sie auf Groß- und Kleinschreibung: mW steht für Milliwatt, MW für Megawatt. Dazwischen liegt der Faktor eine Milliarde. Die Tabelle reicht von Piko bis Tera.",
+    "faq": [
+      {
+        "question": "Wie viel Mikrogramm sind ein Milligramm?",
+        "answer": "1.000 Mikrogramm. Auf Vitaminpräparaten steht dafür oft das Zeichen µg."
+      },
+      {
+        "question": "Warum wird Kilo mit kleinem k geschrieben?",
+        "answer": "Das große K ist das Zeichen für die Temperatureinheit Kelvin. Kilogramm werden deshalb immer kg abgekürzt."
+      },
+      {
+        "question": "Was kommt nach Giga?",
+        "answer": "Tera, das sind eine Billion oder 1.000 Milliarden. Ein Terabyte hat 1.000 Gigabyte."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Suchen Sie den einen Faktor links und den anderen oben. Wo sich Zeile und Spalte treffen, steht das Ergebnis, zum Beispiel 6 × 9 = 54. Die Tabelle geht bis 12 × 12 und enthält damit das ganze kleine Einmaleins bis 10 × 10. Das große Einmaleins reicht noch weiter, nämlich bis 20 × 20.",
+    "faq": [
+      {
+        "question": "Wann lernen Kinder das kleine Einmaleins?",
+        "answer": "In der Grundschule, meist ab der zweiten Klasse. Der genaue Zeitplan hängt vom Lehrplan des Bundeslands ab."
+      },
+      {
+        "question": "In welcher Reihenfolge lernt man die Reihen am besten?",
+        "answer": "Viele beginnen mit den Reihen von 2, 5 und 10, weil das Muster leicht zu erkennen ist. Daraus lassen sich andere ableiten: Die Viererreihe ist das Doppelte der Zweierreihe."
+      },
+      {
+        "question": "Ist 7 × 8 dasselbe wie 8 × 7?",
+        "answer": "Ja, beides ergibt 56. Dadurch müssen Sie sich nur etwa die Hälfte der Aufgaben merken."
+      }
+    ],
+    "figure": {
+      "caption": "Aus der Achterreihe",
+      "bars": [
+        {
+          "label": "8 × 2",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "8 × 5",
+          "value": 40,
+          "display": "40"
+        },
+        {
+          "label": "8 × 8",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "8 × 11",
+          "value": 88,
+          "display": "88"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Um Prozent in einen Bruch umzuwandeln, schreiben Sie die Zahl über 100 und kürzen: 40 % sind 40/100 und damit 2/5. Umgekehrt teilen Sie den Zähler durch den Nenner und multiplizieren mit 100, so werden aus 7/20 genau 35 %. Die Tabelle enthält die Brüche, die in Schule und Alltag am häufigsten vorkommen.",
+    "faq": [
+      {
+        "question": "Wie viel sind 12,5 % als Bruch?",
+        "answer": "1/8. Das ist die Hälfte von 25 %, also die Hälfte eines Viertels."
+      },
+      {
+        "question": "Wie viel Prozent sind zwei Drittel?",
+        "answer": "Rund 66,67 %. Der Dezimalbruch 0,666… hört nie auf, deshalb wird er in der Tabelle gerundet."
+      },
+      {
+        "question": "Wie viel Prozent sind 3/5?",
+        "answer": "60 %. Ein Fünftel sind 20 %, drei Fünftel also 60 %."
+      }
+    ],
+    "figure": {
+      "caption": "Häufige Brüche in Prozent",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "75 %"
+        },
+        {
+          "label": "2/3",
+          "value": 66.67,
+          "display": "66,7 %"
+        },
+        {
+          "label": "3/5",
+          "value": 60,
+          "display": "60 %"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "37,5 %"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Hier stehen alle 95 Primzahlen bis 500. Unter 100 gibt es 25, sie werden in der Schule am häufigsten gebraucht. Je größer die Zahlen werden, desto weiter liegen Primzahlen im Schnitt auseinander. Trotzdem tauchen immer wieder Paare mit dem Abstand zwei auf, zum Beispiel 461 und 463. Solche Paare heißen Primzahlzwillinge.",
+    "faq": [
+      {
+        "question": "Ist 91 eine Primzahl?",
+        "answer": "Nein, auch wenn sie so aussieht. 91 ist 7 × 13."
+      },
+      {
+        "question": "Wie finde ich Primzahlen ohne Rechner?",
+        "answer": "Schreiben Sie alle Zahlen ab 2 auf und streichen Sie nacheinander die Vielfachen von 2, 3, 5, 7 und so weiter. Übrig bleiben die Primzahlen. Das Verfahren heißt Sieb des Eratosthenes."
+      },
+      {
+        "question": "Warum ist die 1 keine Primzahl?",
+        "answer": "Eine Primzahl hat genau zwei Teiler: die 1 und sich selbst. Die 1 hat nur einen einzigen Teiler."
+      }
+    ],
+    "figure": {
+      "caption": "Primzahlen je Hunderter",
+      "bars": [
+        {
+          "label": "1 bis 100",
+          "value": 25,
+          "display": "25 Primzahlen"
+        },
+        {
+          "label": "101 bis 200",
+          "value": 21,
+          "display": "21 Primzahlen"
+        },
+        {
+          "label": "201 bis 300",
+          "value": 16,
+          "display": "16 Primzahlen"
+        },
+        {
+          "label": "301 bis 400",
+          "value": 16,
+          "display": "16 Primzahlen"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Mit der Tabelle lesen Sie Zifferblätter, Kapitelnummern und die Namen von Herrschern. Ludwig XIV. ist der Vierzehnte, und MMXXVI steht für 2026. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen, sonst wird addiert: IX ist 9, XI ist 11. Eine Null gibt es bei römischen Zahlen nicht.",
+    "faq": [
+      {
+        "question": "Welche Jahreszahl ist MCMLXXXIX?",
+        "answer": "1989. Rechnen Sie 1000 + 900 + 80 + 9."
+      },
+      {
+        "question": "Wie schreibt man 400 in römischen Zahlen?",
+        "answer": "CD, also 100 vor 500. Für 900 gilt das gleiche Prinzip mit CM."
+      },
+      {
+        "question": "Warum steht auf manchen Uhren IIII statt IV?",
+        "answer": "Das ist eine alte Gewohnheit bei Zifferblättern. Nach der üblichen Schreibweise ist nur IV richtig, und so steht es auch in dieser Tabelle."
+      },
+      {
+        "question": "Wie lese ich eine lange römische Zahl?",
+        "answer": "Teilen Sie sie von links in Tausender, Hunderter, Zehner und Einer. MDCCXLIV ist 1000 + 700 + 40 + 4, also 1744."
+      }
+    ],
+    "figure": {
+      "caption": "Werte der kleineren Zeichen",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "Eine Quadratzahl entsteht, wenn Sie eine Zahl mit sich selbst multiplizieren: 15 × 15 = 225. Für die Kubikzahl nehmen Sie die Zahl dreimal als Faktor, also 5³ = 125. Die Tabelle reicht von 1 bis 25 und zeigt zusätzlich die Quadratwurzel jeder Zahl, auf vier Nachkommastellen gerundet.",
+    "faq": [
+      {
+        "question": "Welche Quadratzahlen sollte man auswendig kennen?",
+        "answer": "In der Schule werden oft die Quadratzahlen bis 20² = 400 verlangt. Sie helfen beim Kopfrechnen und beim Satz des Pythagoras."
+      },
+      {
+        "question": "Was ist die Wurzel aus 225?",
+        "answer": "15, denn 15 × 15 ergibt 225."
+      },
+      {
+        "question": "Was ist der Unterschied zwischen quadrieren und verdoppeln?",
+        "answer": "Beim Verdoppeln rechnen Sie mal zwei, aus 6 wird 12. Beim Quadrieren rechnen Sie 6 × 6 und erhalten 36."
+      }
+    ],
+    "figure": {
+      "caption": "Kubikzahlen",
+      "bars": [
+        {
+          "label": "2 hoch 3",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 hoch 3",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 hoch 3",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 hoch 3",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "Der Endwert regelmäßiger Einzahlungen ist Rate × ((1 + i)ⁿ − 1) ÷ i. Dabei ist i der Zinssatz je Periode und n die Zahl der Einzahlungen. Beispiel: 100 € am Ende jedes Monats bei 5 % im Jahr ergeben nach 10 Jahren rund 15.528 €, davon 12.000 € selbst eingezahlt.",
+    "faq": [
+      {
+        "question": "Kann ich das auch in Excel rechnen?",
+        "answer": "Ja, mit der Funktion ZW. Für 250 € im Monat über 20 Jahre zu 5 % geben Sie =ZW(0,05/12;240;-250;0;1) ein und erhalten rund 103.187 €. Die letzte 1 steht für Einzahlungen am Monatsanfang, mit 0 rechnen Sie zum Monatsende."
+      }
+    ],
+    "table": {
+      "caption": "250 € an jedem Monatsanfang zu 5 %",
+      "columns": [
+        "Jahre",
+        "Eingezahlt",
+        "Endwert"
+      ],
+      "rows": [
+        [
+          "10",
+          "30.000 €",
+          "38.982 €"
+        ],
+        [
+          "20",
+          "60.000 €",
+          "103.187 €"
+        ],
+        [
+          "30",
+          "90.000 €",
+          "208.932 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Endwert: 250 € an jedem Monatsanfang zu 5 %",
+      "bars": [
+        {
+          "label": "10 Jahre",
+          "value": 38982.3222,
+          "display": "38.982 €"
+        },
+        {
+          "label": "20 Jahre",
+          "value": 103186.5772,
+          "display": "103.187 €"
+        },
+        {
+          "label": "30 Jahre",
+          "value": 208931.5949,
+          "display": "208.932 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Multiplizieren Sie das Anfangskapital mit (1 + Zinssatz ÷ Zinsperioden pro Jahr), hoch die Zahl aller Perioden. Beispiel: 1.000 € zu 5 % wachsen bei jährlicher Verzinsung in 10 Jahren auf rund 1.628,89 €. Davon sind 628,89 € Zinsen, vor Steuern und Gebühren.",
+    "faq": [
+      {
+        "question": "Wie lautet die Zinseszins-Formel in Excel?",
+        "answer": "Für 10.000 € zu 6 % mit monatlicher Verzinsung über 10 Jahre geben Sie =10000*(1+0,06/12)^(12*10) ein. Das Ergebnis ist 18.193,97 €."
+      }
+    ],
+    "table": {
+      "caption": "So wachsen 10.000 € bei jährlicher Verzinsung",
+      "columns": [
+        "Jahre",
+        "2 % im Jahr",
+        "4 % im Jahr",
+        "6 % im Jahr"
+      ],
+      "rows": [
+        [
+          "5",
+          "11.041 €",
+          "12.167 €",
+          "13.382 €"
+        ],
+        [
+          "10",
+          "12.190 €",
+          "14.802 €",
+          "17.908 €"
+        ],
+        [
+          "20",
+          "14.859 €",
+          "21.911 €",
+          "32.071 €"
+        ],
+        [
+          "30",
+          "18.114 €",
+          "32.434 €",
+          "57.435 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "10.000 € bei 4 % im Jahr",
+      "bars": [
+        {
+          "label": "5 Jahre",
+          "value": 12166.529,
+          "display": "12.167 €"
+        },
+        {
+          "label": "10 Jahre",
+          "value": 14802.4428,
+          "display": "14.802 €"
+        },
+        {
+          "label": "20 Jahre",
+          "value": 21911.2314,
+          "display": "21.911 €"
+        },
+        {
+          "label": "30 Jahre",
+          "value": 32433.9751,
+          "display": "32.434 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Teilen Sie den Jahreszins durch 12 und setzen Sie ihn mit Kreditbetrag und Zahl der Monate in die Formel unten ein. Beispiel: 10.000 € zu 6 % über 5 Jahre kosten rund 193,33 € im Monat, insgesamt 11.599,68 €. Gebühren und Versicherungen kommen hinzu.",
+    "faq": [
+      {
+        "question": "Wie berechne ich die Kreditrate in Excel?",
+        "answer": "Mit der Funktion RMZ. =RMZ(0,06/12;300;-200000) ergibt 1.288,60 € für 200.000 € zu 6 % über 25 Jahre. Das Minus vor dem Kreditbetrag sorgt dafür, dass die Rate positiv angezeigt wird."
+      }
+    ],
+    "table": {
+      "caption": "200.000 € zu 6 %: So wirkt die Laufzeit",
+      "columns": [
+        "Laufzeit",
+        "Monatsrate",
+        "Zinsen insgesamt"
+      ],
+      "rows": [
+        [
+          "15 Jahre",
+          "1.687,71 €",
+          "103.788 €"
+        ],
+        [
+          "20 Jahre",
+          "1.432,86 €",
+          "143.887 €"
+        ],
+        [
+          "25 Jahre",
+          "1.288,60 €",
+          "186.581 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Zinsen insgesamt für 200.000 € zu 6 %",
+      "bars": [
+        {
+          "label": "15 Jahre",
+          "value": 103788.4581,
+          "display": "103.788 €"
+        },
+        {
+          "label": "20 Jahre",
+          "value": 143886.9081,
+          "display": "143.887 €"
+        },
+        {
+          "label": "25 Jahre",
+          "value": 186580.8409,
+          "display": "186.581 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Teilen Sie den Anteil durch das Ganze und nehmen Sie das Ergebnis mal 100: 30 von 120 sind 25 %. Für eine Veränderung ziehen Sie den alten Wert vom neuen ab, teilen durch den alten Wert und nehmen mal 100. Von 80 auf 100 sind es 25 % mehr.",
+    "faq": [
+      {
+        "question": "Wie rechne ich Prozente im Kopf?",
+        "answer": "Bestimmen Sie zuerst 10 %, indem Sie durch zehn teilen. Für 35 % von 80 € nehmen Sie dreimal 8 € und noch die Hälfte davon: 24 € plus 4 € sind 28 €."
+      }
+    ],
+    "table": {
+      "caption": "Welche Rechnung zu welcher Frage passt",
+      "columns": [
+        "Frage",
+        "Rechnung",
+        "Ergebnis"
+      ],
+      "rows": [
+        [
+          "20 % von 45 €",
+          "45 × 0,2",
+          "9 €"
+        ],
+        [
+          "18 von 24 in Prozent",
+          "18 ÷ 24 × 100",
+          "75 %"
+        ],
+        [
+          "Anstieg von 80 € auf 92 €",
+          "12 ÷ 80 × 100",
+          "15 %"
+        ],
+        [
+          "50 € plus 19 % Mehrwertsteuer",
+          "50 × 1,19",
+          "59,50 €"
+        ]
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "faq": [
+      {
+        "question": "Wie rechne ich 7 % Mehrwertsteuer heraus?",
+        "answer": "Teilen Sie den Bruttobetrag durch 1,07. Aus 107 € brutto werden 100 € netto, die Steuer beträgt 7 €. Zum Aufschlagen multiplizieren Sie den Nettobetrag mit 1,07."
+      }
+    ],
+    "table": {
+      "caption": "Preise mit dem Regelsatz von 19 %",
+      "columns": [
+        "Nettobetrag",
+        "Mehrwertsteuer",
+        "Bruttobetrag"
+      ],
+      "rows": [
+        [
+          "50,00 €",
+          "9,50 €",
+          "59,50 €"
+        ],
+        [
+          "100,00 €",
+          "19,00 €",
+          "119,00 €"
+        ],
+        [
+          "250,00 €",
+          "47,50 €",
+          "297,50 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Bruttobetrag bei 19 % Mehrwertsteuer",
+      "bars": [
+        {
+          "label": "50 € netto",
+          "value": 59.5,
+          "display": "59,50 €"
+        },
+        {
+          "label": "100 € netto",
+          "value": 119,
+          "display": "119,00 €"
+        },
+        {
+          "label": "250 € netto",
+          "value": 297.5,
+          "display": "297,50 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "faq": [
+      {
+        "question": "Verschlechtert ein Kreditvergleich meinen Schufa-Score?",
+        "answer": "Eine reine Anfrage nach Kreditkonditionen gilt als schufaneutral. Bitten Sie die Bank ausdrücklich darum, solange Sie nur vergleichen. Einen verbindlichen Antrag stellen Sie erst für das Angebot, das Sie wirklich nehmen wollen."
+      }
+    ],
+    "table": {
+      "caption": "Zwei Angebote für 10.000 € über 4 Jahre",
+      "columns": [
+        "Angebot",
+        "Monatsrate",
+        "Zinsen",
+        "Zusatzkosten",
+        "Gesamtkosten"
+      ],
+      "rows": [
+        [
+          "6,5 % ohne Zusatzkosten",
+          "237,15 €",
+          "1.383 €",
+          "0 €",
+          "1.383 €"
+        ],
+        [
+          "5,5 % plus 250 € Kosten",
+          "232,56 €",
+          "1.163 €",
+          "250 €",
+          "1.413 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Gesamtkosten für 10.000 € über 4 Jahre",
+      "bars": [
+        {
+          "label": "6,5 % ohne Zusatzkosten",
+          "value": 1383.1774,
+          "display": "1.383 €"
+        },
+        {
+          "label": "5,5 % plus 250 € Kosten",
+          "value": 1413.1081,
+          "display": "1.413 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "faq": [
+      {
+        "question": "Wie groß sollte der Notgroschen sein?",
+        "answer": "Als Faustregel gelten zwei bis drei Monatsgehälter netto. Das Geld sollte schnell verfügbar sein, zum Beispiel auf einem Tagesgeldkonto, damit eine kaputte Waschmaschine nicht das Girokonto ins Minus bringt."
+      }
+    ],
+    "table": {
+      "caption": "Monatliche Sparrate für 12.000 €",
+      "columns": [
+        "Monate",
+        "Ohne Zinsen",
+        "Mit 2 % im Jahr"
+      ],
+      "rows": [
+        [
+          "12",
+          "1.000,00 €",
+          "990,87 €"
+        ],
+        [
+          "24",
+          "500,00 €",
+          "490,48 €"
+        ],
+        [
+          "36",
+          "333,33 €",
+          "323,71 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Sparrate für 12.000 € ohne Zinsen",
+      "bars": [
+        {
+          "label": "12 Monate",
+          "value": 1000,
+          "display": "1.000,00 €"
+        },
+        {
+          "label": "24 Monate",
+          "value": 500,
+          "display": "500,00 €"
+        },
+        {
+          "label": "36 Monate",
+          "value": 333.3333,
+          "display": "333,33 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "Wie bekomme ich den Tilgungsplan für meinen Baukredit?",
+        "answer": "Fordern Sie ihn bei Ihrer Bank an oder sehen Sie in den Vertragsunterlagen nach. Einen eigenen Plan erstellt der Kreditrechner, wenn Sie Restschuld, Zinssatz und Restlaufzeit eingeben."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "faq": [
+      {
+        "question": "Ab wann gilt der Spitzensteuersatz von 42 %?",
+        "answer": "2026 beginnt er bei einem zu versteuernden Einkommen von 69.879 € für Alleinstehende. Er gilt nur für den Teil darüber. Ab 277.826 € sind es 45 %. Das zu versteuernde Einkommen ist niedriger als das Bruttogehalt, weil Freibeträge und Abzüge schon berücksichtigt sind."
+      }
+    ],
+    "table": {
+      "caption": "Einkommensteuer 2026, Grundtarif, ohne Soli und Kirchensteuer",
+      "columns": [
+        "Zu versteuerndes Einkommen",
+        "Einkommensteuer",
+        "Durchschnittssteuersatz",
+        "Grenzsteuersatz"
+      ],
+      "rows": [
+        [
+          "30.000 €",
+          "4.217 €",
+          "14,1 %",
+          "28,2 %"
+        ],
+        [
+          "50.000 €",
+          "10.548 €",
+          "21,1 %",
+          "35,1 %"
+        ],
+        [
+          "80.000 €",
+          "22.464 €",
+          "28,1 %",
+          "42,0 %"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Einkommensteuer 2026 nach Grundtarif",
+      "bars": [
+        {
+          "label": "30.000 €",
+          "value": 4217,
+          "display": "4.217 €"
+        },
+        {
+          "label": "50.000 €",
+          "value": 10548,
+          "display": "10.548 €"
+        },
+        {
+          "label": "80.000 €",
+          "value": 22464,
+          "display": "22.464 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "faq": [
+      {
+        "question": "Was ist die anfängliche Tilgung?",
+        "answer": "So heißt der Anteil des Kredits, den Sie im ersten Jahr zurückzahlen, angegeben in Prozent. Bei 200.000 € und 2 % anfänglicher Tilgung sind das rund 4.000 €. Bei gleicher Rate steigt der Tilgungsanteil danach von Monat zu Monat."
+      }
+    ],
+    "table": {
+      "caption": "Die ersten drei Raten: 200.000 € zu 5 % über 25 Jahre",
+      "columns": [
+        "Rate",
+        "Zinsen",
+        "Tilgung",
+        "Restschuld"
+      ],
+      "rows": [
+        [
+          "Rate 1",
+          "833,33 €",
+          "335,85 €",
+          "199.664,15 €"
+        ],
+        [
+          "Rate 2",
+          "831,93 €",
+          "337,25 €",
+          "199.326,91 €"
+        ],
+        [
+          "Rate 3",
+          "830,53 €",
+          "338,65 €",
+          "198.988,26 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Tilgung: 200.000 € zu 5 % über 25 Jahre",
+      "bars": [
+        {
+          "label": "Rate 1",
+          "value": 335.8467,
+          "display": "335,85 €"
+        },
+        {
+          "label": "Rate 2",
+          "value": 337.2461,
+          "display": "337,25 €"
+        },
+        {
+          "label": "Rate 3",
+          "value": 338.6513,
+          "display": "338,65 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "faq": [
+      {
+        "question": "Wie oft werden Zinsen auf dem Tagesgeldkonto gutgeschrieben?",
+        "answer": "Das legt die Bank fest, üblich sind monatlich, vierteljährlich oder jährlich. Bei gleichem Zinssatz ist eine häufigere Gutschrift etwas besser, weil die Zinsen früher selbst Zinsen bringen."
+      }
+    ],
+    "table": {
+      "caption": "1.000 € zu 5 %: einfache Zinsen und Zinseszins",
+      "columns": [
+        "Jahre",
+        "Einfache Zinsen",
+        "Mit Zinseszins"
+      ],
+      "rows": [
+        [
+          "5",
+          "1.250,00 €",
+          "1.276,28 €"
+        ],
+        [
+          "10",
+          "1.500,00 €",
+          "1.628,89 €"
+        ],
+        [
+          "20",
+          "2.000,00 €",
+          "2.653,30 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "1.000 € zu 5 % mit Zinseszins",
+      "bars": [
+        {
+          "label": "5 Jahre",
+          "value": 1276.2816,
+          "display": "1.276,28 €"
+        },
+        {
+          "label": "10 Jahre",
+          "value": 1628.8946,
+          "display": "1.628,89 €"
+        },
+        {
+          "label": "20 Jahre",
+          "value": 2653.2977,
+          "display": "2.653,30 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "faq": [
+      {
+        "question": "Wer ist für die Inflation in Deutschland zuständig?",
+        "answer": "Für den Euroraum sorgt die Europäische Zentralbank für stabile Preise, die Bundesbank wirkt daran mit. Das Ziel sind mittelfristig 2 %. Wichtigstes Mittel sind die Leitzinsen: Höhere Zinsen machen Kredite teurer und bremsen die Nachfrage."
+      }
+    ],
+    "table": {
+      "caption": "Kaufkraft von 100 € in heutigen Preisen",
+      "columns": [
+        "Jahre",
+        "2 % Inflation",
+        "4 % Inflation",
+        "6 % Inflation"
+      ],
+      "rows": [
+        [
+          "5",
+          "90,57 €",
+          "82,19 €",
+          "74,73 €"
+        ],
+        [
+          "10",
+          "82,03 €",
+          "67,56 €",
+          "55,84 €"
+        ],
+        [
+          "20",
+          "67,30 €",
+          "45,64 €",
+          "31,18 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Kaufkraft von 100 € bei 4 % Inflation",
+      "bars": [
+        {
+          "label": "5 Jahre",
+          "value": 82.1927,
+          "display": "82,19 €"
+        },
+        {
+          "label": "10 Jahre",
+          "value": 67.5564,
+          "display": "67,56 €"
+        },
+        {
+          "label": "20 Jahre",
+          "value": 45.6387,
+          "display": "45,64 €"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "30 Tage nach dem 1. März 2026 ist der 31. März, einen Monat danach ist der 1. April. Tage und Monate sind also nicht dasselbe. Prüfen Sie bei Verträgen genau, was dort steht. Mit einer negativen Zahl rechnen Sie rückwärts, zum Beispiel vom Vertragsende zum letzten Kündigungstag.",
+    "faq": [
+      {
+        "question": "Wie berechne ich eine Frist von 14 Tagen?",
+        "answer": "Geben Sie den Tag ein, an dem das Ereignis stattfand, und addieren Sie 14 Tage. Nach dem Bürgerlichen Gesetzbuch zählt der Tag des Ereignisses in der Regel nicht mit. Vom 3. März 2026 aus endet die Frist also am 17. März."
+      },
+      {
+        "question": "Was ergibt der 31. Januar plus einen Monat?",
+        "answer": "Den letzten Tag im Februar, also den 28. oder im Schaltjahr den 29. Februar. Das Werkzeug springt nicht in den März."
+      },
+      {
+        "question": "Kann ich auch Wochen addieren?",
+        "answer": "Ja. Wählen Sie als Einheit Tage, Wochen oder Monate. Sechs Wochen sind immer genau 42 Tage."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "Wer am 1. September 2015 geboren ist, wird am 1. September 2026 elf Jahre alt. Am Tag davor ist das Kind noch zehn. Geben Sie das Geburtsdatum und einen beliebigen Stichtag ein, dann sehen Sie das Alter in Jahren, Monaten und Tagen. Das hilft etwa bei Einschulung, Altersgrenzen oder Anträgen.",
+    "faq": [
+      {
+        "question": "Wie alt war ich an einem bestimmten Tag?",
+        "answer": "Tragen Sie Ihr Geburtsdatum ein und wählen Sie als zweites Datum den gewünschten Tag. Sie erhalten das genaue Alter an diesem Tag."
+      },
+      {
+        "question": "Wann hat man Geburtstag, wenn man am 29. Februar geboren ist?",
+        "answer": "Dieses Werkzeug nimmt in normalen Jahren den 28. Februar. Rechtlich endet das Lebensjahr mit Ablauf des 28. Februar, das neue Alter gilt also ab dem 1. März."
+      },
+      {
+        "question": "Welcher Stichtag gilt für die Einschulung?",
+        "answer": "Das regelt jedes Bundesland selbst. Fragen Sie bei der Grundschule oder der Schulbehörde nach und geben Sie den Stichtag dann hier ein."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Wählen Sie ein Datum, und der Zähler zeigt die Tage, Stunden und Minuten bis dahin. Er läuft bis Mitternacht nach Weltzeit (UTC). In Deutschland ist das 1 Uhr nachts, während der Sommerzeit 2 Uhr. Liegt das Datum in der Vergangenheit, sehen Sie stattdessen, wie viel Zeit seitdem vergangen ist.",
+    "faq": [
+      {
+        "question": "Wie viele Tage sind es noch bis zu meinem Urlaub?",
+        "answer": "Geben Sie den Abreisetag ein und lesen Sie die Tage ab. Die Stunden zählen bis 0 Uhr UTC an diesem Tag und nicht bis zu Ihrer Abfahrt."
+      },
+      {
+        "question": "Verändert die Zeitumstellung das Ergebnis?",
+        "answer": "Nein, der Countdown rechnet durchgehend in Weltzeit. Nur der Unterschied zur deutschen Uhrzeit wechselt zwischen einer und zwei Stunden."
+      },
+      {
+        "question": "Kann ich sehen, wie lange etwas her ist?",
+        "answer": "Ja. Geben Sie ein vergangenes Datum ein, zum Beispiel den Hochzeitstag. Der Zähler läuft dann vorwärts."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Gezählt wird ab dem Tag nach dem ersten Datum bis einschließlich zum zweiten. Vom 1. Januar bis zum 24. Dezember 2026 sind es 357 Tage, also genau 51 Wochen. Soll der erste Tag mitzählen, etwa bei einer Mietdauer, addieren Sie eins. Das Werkzeug zeigt außerdem, wie viele Tage davon von Montag bis Freitag liegen."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "Der Tag der Deutschen Einheit am 3. Oktober 2027 fällt auf einen Sonntag. Geben Sie ein beliebiges Datum ein, und Sie sehen Wochentag, Kalenderwoche und die Nummer des Tages im Jahr. So finden Sie zum Beispiel heraus, an welchem Wochentag Sie geboren sind oder ob ein Geburtstag aufs Wochenende fällt.",
+    "faq": [
+      {
+        "question": "Auf welchen Wochentag fällt mein Geburtstag nächstes Jahr?",
+        "answer": "Meist auf den folgenden Wochentag, zum Beispiel Dienstag statt Montag. Liegt ein 29. Februar dazwischen, rückt er um zwei Tage weiter."
+      },
+      {
+        "question": "Ist der 1. Januar 2027 ein Brückentag?",
+        "answer": "Nein, er ist Neujahr und damit in ganz Deutschland Feiertag. 2027 fällt er auf einen Freitag, das ergibt ein langes Wochenende."
+      },
+      {
+        "question": "Was bedeutet die Tagesnummer?",
+        "answer": "Sie zählt die Tage seit Jahresbeginn. Der 1. Februar ist immer Tag 32, der 31. Dezember ist Tag 365 oder im Schaltjahr Tag 366."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "In Deutschland beginnt die Kalenderwoche am Montag, und KW 1 ist die Woche mit dem 4. Januar. Der 1. Januar kann deshalb noch zur letzten Woche des Vorjahres gehören: Der 1. Januar 2027 liegt in KW 53 von 2026. Geben Sie ein Datum ein, und Sie sehen die passende KW samt Jahr.",
+    "faq": [
+      {
+        "question": "Wie viele Kalenderwochen hat ein Jahr?",
+        "answer": "Meist 52, manchmal 53. Das Jahr 2026 hat 53 Kalenderwochen, die letzte reicht bis zum 3. Januar 2027."
+      },
+      {
+        "question": "Warum zeigt mein Kalender eine andere KW?",
+        "answer": "In den USA beginnt die Woche am Sonntag, und KW 1 ist die Woche mit dem 1. Januar. Stellen Sie im Kalenderprogramm Montag als ersten Tag und die ISO-Zählung ein."
+      },
+      {
+        "question": "Wann beginnt KW 1 im Jahr 2027?",
+        "answer": "Am Montag, dem 4. Januar 2027. Die Tage davor gehören noch zu KW 53 von 2026."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "Von Montag, dem 5., bis Freitag, dem 9. Oktober 2026 sind es fünf Arbeitstage, wenn beide Tage mitzählen. Feiertage unter der Woche ziehen Sie selbst ab. Sie unterscheiden sich je nach Bundesland: Fronleichnam ist etwa in Bayern und Nordrhein-Westfalen frei, in Berlin nicht. Der Samstag zählt hier nicht mit, obwohl er rechtlich oft als Werktag gilt.",
+    "figure": {
+      "caption": "Montag bis Freitag, vor Abzug der Feiertage",
+      "bars": [
+        {
+          "label": "Mai 2027",
+          "value": 21,
+          "display": "21 Tage"
+        },
+        {
+          "label": "Juni 2027",
+          "value": 22,
+          "display": "22 Tage"
+        },
+        {
+          "label": "Juli 2027",
+          "value": 22,
+          "display": "22 Tage"
+        },
+        {
+          "label": "August 2027",
+          "value": 22,
+          "display": "22 Tage"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Teiler sind die Zahlen, durch die sich eine Zahl ohne Rest teilen lässt. Bei 48 sind das 1, 2, 3, 4, 6, 8, 12, 16, 24 und 48. Mit einer zweiten Zahl erhalten Sie den größten gemeinsamen Teiler (ggT) und das kleinste gemeinsame Vielfache (kgV). Für 48 und 60 sind das 12 und 240.",
+    "faq": [
+      {
+        "question": "Was ist der Unterschied zwischen ggT und kgV?",
+        "answer": "Der ggT ist die größte Zahl, die beide Zahlen teilt. Das kgV ist die kleinste Zahl, in der beide aufgehen. Für 8 und 12 sind das 4 und 24."
+      },
+      {
+        "question": "Wie funktioniert die Primfaktorzerlegung?",
+        "answer": "Teilen Sie immer wieder durch die kleinste passende Primzahl. 60 ÷ 2 = 30, 30 ÷ 2 = 15 und 15 ÷ 3 = 5, also ist 60 = 2² × 3 × 5."
+      },
+      {
+        "question": "Wozu brauche ich das kgV?",
+        "answer": "Vor allem, um Brüche mit verschiedenen Nennern zu addieren. Für 1/6 und 1/8 ist der Hauptnenner das kgV, nämlich 24."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Teilen Sie Zähler und Nenner durch ihren größten gemeinsamen Teiler (ggT). Bei 42/56 ist das 14, gekürzt bleibt 3/4. Sie können auch in Schritten kürzen, erst durch 2 und dann durch 7, das Ergebnis ist dasselbe. Der Wert des Bruchs ändert sich dabei nicht. Das Werkzeug zeigt ihn auch als Dezimalzahl und in Prozent.",
+    "faq": [
+      {
+        "question": "Wie finde ich den ggT?",
+        "answer": "Schreiben Sie die Teiler beider Zahlen auf und nehmen Sie den größten gemeinsamen. Für 12 und 18 ist das 6. Bei großen Zahlen geht es mit dem euklidischen Algorithmus schneller."
+      },
+      {
+        "question": "Wie wandle ich einen Bruch in eine Dezimalzahl um?",
+        "answer": "Teilen Sie den Zähler durch den Nenner. 3/8 sind 3 ÷ 8 = 0,375."
+      },
+      {
+        "question": "Wann ist ein Bruch vollständig gekürzt?",
+        "answer": "Wenn Zähler und Nenner außer der 1 keinen gemeinsamen Teiler mehr haben. 8/15 lässt sich zum Beispiel nicht weiter kürzen."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "Aus 1234567,5 wird in deutscher Schreibweise 1.234.567,50 oder als Betrag 1.234.567,50 €. In Deutschland trennt der Punkt die Tausender und das Komma die Nachkommastellen. Im Englischen ist es umgekehrt: 1,234.50 auf einer amerikanischen Rechnung bedeutet also 1.234,50. Achten Sie darauf beim Kopieren von Zahlen in eine Tabelle.",
+    "faq": [
+      {
+        "question": "Wie schreibt man eine Million in Ziffern?",
+        "answer": "1.000.000, mit einem Punkt nach jeweils drei Stellen von rechts. Üblich ist auch ein schmaler Zwischenraum statt des Punkts. Abgekürzt schreibt man 1 Mio."
+      },
+      {
+        "question": "Wie sieht ein Betrag in Schweizer Schreibweise aus?",
+        "answer": "In der Schweiz steht ein Apostroph als Tausendertrennzeichen und bei Geldbeträgen ein Punkt vor den Rappen, also CHF 1’234.50."
+      },
+      {
+        "question": "Rechnet das Werkzeug Währungen um?",
+        "answer": "Nein. Es ändert nur die Schreibweise und das Währungszeichen. Ein Wechselkurs wird nicht angewendet."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Dieses Werkzeug schreibt Zahlen auf Englisch aus: 1.250 wird zu „one thousand two hundred and fifty“. Das ist praktisch für englische Verträge, Schecks oder den Unterricht. Bis zu zwei Nachkommastellen sind möglich, aus 12,05 wird „twelve point zero five“. Deutsche Zahlwörter gibt das Werkzeug nicht aus.",
+    "faq": [
+      {
+        "question": "Wie schreibt man Zahlen auf Deutsch aus?",
+        "answer": "Zahlen unter einer Million schreibt man klein und in einem Wort, zum Beispiel zweihundertfünfundvierzig. Ab einer Million wird getrennt: zwei Millionen dreihunderttausend."
+      },
+      {
+        "question": "Was heißt eine Milliarde auf Englisch?",
+        "answer": "„One billion“. Eine deutsche Billion heißt dagegen „one trillion“. Diese beiden Wörter werden beim Übersetzen besonders oft verwechselt."
+      },
+      {
+        "question": "Wann steht im Englischen ein Bindestrich?",
+        "answer": "Bei den Zahlen von twenty-one bis ninety-nine, wenn sie nicht auf null enden. Forty-five hat einen Bindestrich, forty nicht."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Teilen Sie den Grundwert durch 100 und multiplizieren Sie mit dem Prozentsatz: 20 % von 45 € sind 9 €. Für einen Anteil teilen Sie den Teil durch das Ganze, 18 von 24 Punkten sind also 75 %. Bei einer Veränderung teilen Sie den Unterschied durch den Ausgangswert. Alle drei Fragen beantwortet der Prozentrechner.",
+    "faq": [
+      {
+        "question": "Wie rechne ich einen Prozentsatz auf einen Preis drauf?",
+        "answer": "Multiplizieren Sie mit 1 plus dem Prozentsatz als Dezimalzahl. 50 € plus 19 % Mehrwertsteuer sind 50 × 1,19 = 59,50 €."
+      },
+      {
+        "question": "Wie berechne ich eine prozentuale Erhöhung?",
+        "answer": "Ziehen Sie den alten Wert vom neuen ab und teilen Sie durch den alten. Steigt eine Rechnung von 80 € auf 92 €, sind das 12 € mehr, also 15 %."
+      },
+      {
+        "question": "Was sind Grundwert, Prozentwert und Prozentsatz?",
+        "answer": "Der Grundwert ist das Ganze, der Prozentsatz die Prozentzahl und der Prozentwert das Ergebnis. Bei 20 % von 45 € ist 45 der Grundwert, 20 % der Prozentsatz und 9 € der Prozentwert."
+      }
+    ],
+    "figure": {
+      "caption": "Prozentwerte von 45 €",
+      "bars": [
+        {
+          "label": "10 %",
+          "value": 4.5,
+          "display": "4,50 €"
+        },
+        {
+          "label": "20 %",
+          "value": 9,
+          "display": "9,00 €"
+        },
+        {
+          "label": "25 %",
+          "value": 11.25,
+          "display": "11,25 €"
+        },
+        {
+          "label": "50 %",
+          "value": 22.5,
+          "display": "22,50 €"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "Eine Primzahl ist nur durch 1 und durch sich selbst teilbar. Um 101 zu prüfen, testen Sie die Primzahlen bis 10. Weder 2 noch 3, 5 oder 7 geht ohne Rest auf, also ist 101 eine Primzahl. 51 ist keine, denn 3 × 17 ergibt 51. Bei zerlegbaren Zahlen zeigt das Werkzeug die Primfaktoren.",
+    "faq": [
+      {
+        "question": "Woran erkenne ich schnell, dass eine Zahl keine Primzahl ist?",
+        "answer": "Sie endet auf eine gerade Ziffer oder auf 5, oder ihre Quersumme ist durch 3 teilbar. Ausgenommen sind nur die 2, die 3 und die 5 selbst."
+      },
+      {
+        "question": "Welche Zahl ist die kleinste Primzahl?",
+        "answer": "Die 2. Sie ist zugleich die einzige gerade Primzahl, denn jede andere gerade Zahl ist durch 2 teilbar."
+      },
+      {
+        "question": "Wofür braucht man Primzahlen?",
+        "answer": "Aus ihnen lassen sich alle ganzen Zahlen ab 2 zusammensetzen. Sehr große Primzahlen stecken außerdem in Verschlüsselungsverfahren, zum Beispiel beim Onlinebanking."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Römische Zahlen bestehen aus sieben Zeichen: I, V, X, L, C, D und M. Größere stehen vorn und werden addiert. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen: IX ist 9, XI ist 11. Das Jahr 2026 schreibt man MMXXVI. Das Werkzeug rechnet in beide Richtungen.",
+    "faq": [
+      {
+        "question": "Wie lese ich eine Jahreszahl an einem Gebäude?",
+        "answer": "Zerlegen Sie die Zeichen in Gruppen und addieren Sie. MDCCCLXXXVII ist 1000 + 800 + 80 + 7, also 1887."
+      },
+      {
+        "question": "Was ist die größte römische Zahl?",
+        "answer": "Mit den üblichen Zeichen ist bei 3.999 Schluss, das ist MMMCMXCIX. Für größere Zahlen setzte man einen Strich über die Zeichen, das unterstützt dieses Werkzeug nicht."
+      },
+      {
+        "question": "Darf man 99 als IC schreiben?",
+        "answer": "Nein. Ein I darf nur vor V oder X stehen. Richtig ist XCIX, also 90 und 9."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Geben Sie ein englisches Zahlwort ein, zum Beispiel „two hundred and forty-five“, und Sie erhalten 245. Das hilft beim Lesen englischer Verträge und Schecks. Auch „minus“ und „point“ werden erkannt, das „and“ können Sie weglassen. Deutsche Zahlwörter wie zweihundertfünfundvierzig versteht das Werkzeug nicht.",
+    "faq": [
+      {
+        "question": "Kann ich Beträge mit Dollar und Cent eingeben?",
+        "answer": "Lassen Sie die Währung weg. Wandeln Sie erst den vollen Betrag und dann die Cent um, oder schreiben Sie „twelve point five“."
+      },
+      {
+        "question": "Muss ich den Bindestrich setzen?",
+        "answer": "Nein. „Forty-five“ und „forty five“ werden gleich gelesen."
+      },
+      {
+        "question": "Welche Zahl ist „one billion“?",
+        "answer": "1.000.000.000, auf Deutsch eine Milliarde. Eine deutsche Billion heißt auf Englisch „one trillion“."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Bei 2.600 € netto im Monat ergibt die 50-30-20-Regel 1.300 € für den Grundbedarf, 780 € für Wünsche und 520 € zum Sparen. Zum Grundbedarf zählen Miete, Strom, Versicherungen, Lebensmittel und Fahrkosten. Brauchen Sie dafür mehr als die Hälfte, passen Sie die Prozentsätze an. Zusammen müssen sie 100 % ergeben.",
+    "faq": [
+      {
+        "question": "Ist die 50-30-20-Regel realistisch?",
+        "answer": "Nicht für jeden Haushalt. In Städten mit hohen Mieten kostet der Grundbedarf oft mehr als die Hälfte des Einkommens. Nehmen Sie die Regel als Ausgangspunkt und nicht als Prüfung."
+      },
+      {
+        "question": "Wie plane ich jährliche Rechnungen ein?",
+        "answer": "Teilen Sie den Betrag durch 12 und rechnen Sie ihn zum Grundbedarf. Vergessen werden oft Kfz-Versicherung, Rundfunkbeitrag und die Nachzahlung für Nebenkosten."
+      },
+      {
+        "question": "Zählen vermögenswirksame Leistungen zum Sparen?",
+        "answer": "Ja, auch wenn der Arbeitgeber sie direkt in den Vertrag einzahlt. Fließen sie nicht über Ihr Konto, sind sie in Ihrem Nettobetrag aber schon abgezogen und werden hier nicht noch einmal eingetragen."
+      }
+    ],
+    "figure": {
+      "caption": "50-30-20-Regel bei 2.600 €",
+      "bars": [
+        {
+          "label": "Grundbedarf",
+          "value": 1300,
+          "display": "1.300 €"
+        },
+        {
+          "label": "Wünsche",
+          "value": 780,
+          "display": "780 €"
+        },
+        {
+          "label": "Sparen",
+          "value": 520,
+          "display": "520 €"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Ein Dispokredit von 2.000 € zu 12 % ist bei 100 € im Monat nach 23 Monaten abbezahlt und kostet rund 243 € Zinsen. Mit 150 € sind es 15 Monate und etwa 157 €. Die Rechnung gilt, wenn keine neuen Schulden dazukommen. Probieren Sie aus, welche Rate in Ihr Budget passt.",
+    "faq": [
+      {
+        "question": "Welche Schulden sollte ich zuerst bezahlen?",
+        "answer": "Miete, Strom und Heizung haben Vorrang, weil sonst Kündigung oder Sperre drohen. Danach spart es am meisten Zinsen, den Kredit mit dem höchsten Zinssatz zuerst zu tilgen."
+      },
+      {
+        "question": "Lohnt es sich, den Dispo in einen Ratenkredit umzuschulden?",
+        "answer": "Oft ja, weil Ratenkredite meist niedrigere Zinsen haben als der Dispo. Vergleichen Sie den effektiven Jahreszins und nutzen Sie den Dispo danach nicht gleich wieder."
+      },
+      {
+        "question": "Wo gibt es kostenlose Schuldnerberatung?",
+        "answer": "Zum Beispiel bei Kommunen und Wohlfahrtsverbänden wie Caritas, Diakonie und AWO, in manchen Bundesländern auch bei der Verbraucherzentrale. Fragen Sie vor dem Termin, ob die Beratung für Sie kostenlos ist."
+      }
+    ],
+    "figure": {
+      "caption": "Zinsen für 2.000 € zu 12 %",
+      "bars": [
+        {
+          "label": "75 € im Monat",
+          "value": 337.8263,
+          "display": "338 €"
+        },
+        {
+          "label": "100 € im Monat",
+          "value": 242.6959,
+          "display": "243 €"
+        },
+        {
+          "label": "150 € im Monat",
+          "value": 157.4036,
+          "display": "157 €"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "Für 10.000 € in drei Jahren müssen Sie ohne Zinsen rund 278 € im Monat zurücklegen. Haben Sie schon 1.000 € gespart, sinkt die Sparrate auf 250 €. Ändern Sie Ziel oder Zeitraum, bis der Betrag zu Ihrem Budget passt. Zinsen helfen etwas mit, bei kurzen Zeiträumen aber nur wenig.",
+    "faq": [
+      {
+        "question": "Wie lange dauert es, Eigenkapital anzusparen?",
+        "answer": "Teilen Sie den fehlenden Betrag durch Ihre Sparrate. Für 30.000 € brauchen Sie mit 500 € im Monat 60 Monate, also fünf Jahre ohne Zinsen."
+      },
+      {
+        "question": "Muss ich auf die Zinsen Steuern zahlen?",
+        "answer": "Bis 1.000 € Kapitalerträge im Jahr sind steuerfrei, bei gemeinsam veranlagten Paaren bis 2.000 € (Stand 2026). Dafür brauchen Sie einen Freistellungsauftrag bei der Bank. Der Planer rechnet ohne Steuern."
+      },
+      {
+        "question": "Was mache ich, wenn ich einen Monat aussetze?",
+        "answer": "Geben Sie Ihren aktuellen Kontostand und die restlichen Monate neu ein. Dann sehen Sie, wie viel Sie ab jetzt monatlich brauchen."
+      }
+    ],
+    "figure": {
+      "caption": "Sparrate für 10.000 € ohne Zinsen",
+      "bars": [
+        {
+          "label": "In 2 Jahren",
+          "value": 416.6667,
+          "display": "417 €"
+        },
+        {
+          "label": "In 3 Jahren",
+          "value": 277.7778,
+          "display": "278 €"
+        },
+        {
+          "label": "In 5 Jahren",
+          "value": 166.6667,
+          "display": "167 €"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Werfen Sie eine Münze online, wenn Sie sich nicht einigen können. Kopf und Zahl haben jeweils eine Chance von 50 %. Dreimal Kopf hintereinander ist nichts Besonderes: Bei drei Würfen passiert das im Schnitt in einem von acht Fällen. Sie können auch viele Münzen gleichzeitig werfen und sehen dann, wie oft jede Seite fiel.",
+    "faq": [
+      {
+        "question": "Ist Kopf oder Zahl wahrscheinlicher?",
+        "answer": "Hier ist beides gleich wahrscheinlich. Das Ergebnis kommt vom Zufallsgenerator Ihres Browsers."
+      },
+      {
+        "question": "Wie groß ist die Chance auf zweimal Kopf?",
+        "answer": "Ein Viertel, also 25 %. Es gibt vier gleich wahrscheinliche Ergebnisse: Kopf-Kopf, Kopf-Zahl, Zahl-Kopf und Zahl-Zahl."
+      },
+      {
+        "question": "Kommt nach fünfmal Kopf eher Zahl?",
+        "answer": "Nein. Die Münze hat kein Gedächtnis, beim nächsten Wurf steht es wieder 50 zu 50."
+      }
+    ],
+    "figure": {
+      "caption": "Wie oft Kopf bei drei Würfen",
+      "bars": [
+        {
+          "label": "Keinmal",
+          "value": 1,
+          "display": "1 von 8"
+        },
+        {
+          "label": "Einmal",
+          "value": 3,
+          "display": "3 von 8"
+        },
+        {
+          "label": "Zweimal",
+          "value": 3,
+          "display": "3 von 8"
+        },
+        {
+          "label": "Dreimal",
+          "value": 1,
+          "display": "1 von 8"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Würfel verlegt? Hier würfeln Sie online, vom vierseitigen W4 bis zum W100. Mit zwei normalen Würfeln kommt im Schnitt bei jedem sechsten Wurf ein Pasch, ein Sechserpasch nur bei einem von 36 Würfen. Wählen Sie Anzahl und Seitenzahl, das Werkzeug zeigt jeden Würfel und die Summe an.",
+    "faq": [
+      {
+        "question": "Kann ich damit Kniffel spielen?",
+        "answer": "Für den ersten Wurf ja: Stellen Sie fünf W6 ein. Beim zweiten und dritten Wurf wählen Sie nur noch so viele Würfel, wie Sie neu werfen möchten, und notieren die übrigen."
+      },
+      {
+        "question": "Wie wahrscheinlich ist eine Sechs in drei Würfen?",
+        "answer": "Rund 42 %. So groß ist die Chance, bei „Mensch ärgere Dich nicht“ mit drei Versuchen herauszukommen."
+      },
+      {
+        "question": "Was bedeutet W20?",
+        "answer": "Das ist ein Würfel mit 20 Seiten, wie ihn viele Rollenspiele verwenden. Im Englischen heißt er d20."
+      }
+    ],
+    "figure": {
+      "caption": "Chance auf eine 6 mit einem Würfel",
+      "bars": [
+        {
+          "label": "Ein W6",
+          "value": 16.6667,
+          "display": "1 von 6"
+        },
+        {
+          "label": "Ein W8",
+          "value": 12.5,
+          "display": "1 von 8"
+        },
+        {
+          "label": "Ein W10",
+          "value": 10,
+          "display": "1 von 10"
+        },
+        {
+          "label": "Ein W20",
+          "value": 5,
+          "display": "1 von 20"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "Ein gutes Passwort ist lang, zufällig und wird nur einmal verwendet. Das Bundesamt für Sicherheit in der Informationstechnik (BSI) nennt mindestens acht Zeichen aus vier Zeichenarten, mehr ist besser. Dieses Werkzeug erzeugt es direkt in Ihrem Browser und sendet es nirgendwohin. Speichern Sie es am besten in einem Passwortmanager.",
+    "faq": [
+      {
+        "question": "Wie lang sollte ein sicheres Passwort sein?",
+        "answer": "Laut BSI sollten es mindestens acht Zeichen sein, wenn Groß- und Kleinbuchstaben, Ziffern und Sonderzeichen gemischt sind. Einfachere Passwörter sollten mindestens 25 Zeichen haben, etwa mehrere aneinandergereihte Wörter. Mit einem Passwortmanager können Sie problemlos 16 oder 20 Zeichen nehmen."
+      },
+      {
+        "question": "Kann jemand das erzeugte Passwort sehen?",
+        "answer": "Über diese Website nicht. Es entsteht auf Ihrem Gerät und wird weder gespeichert noch übertragen."
+      },
+      {
+        "question": "Warum fehlen manche Zeichen wie l und 0?",
+        "answer": "Kleines l, großes I und die 1 sehen sich sehr ähnlich, ebenso O und 0. Das Werkzeug lässt sie weg, damit Sie das Passwort fehlerfrei abtippen können."
+      }
+    ],
+    "figure": {
+      "caption": "Zufall in Bit bei allen Zeichenarten",
+      "bars": [
+        {
+          "label": "8 Zeichen",
+          "value": 49.0343,
+          "display": "49 Bit"
+        },
+        {
+          "label": "12 Zeichen",
+          "value": 73.5514,
+          "display": "74 Bit"
+        },
+        {
+          "label": "16 Zeichen",
+          "value": 98.0685,
+          "display": "98 Bit"
+        },
+        {
+          "label": "20 Zeichen",
+          "value": 122.5857,
+          "display": "123 Bit"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Legen Sie den Bereich und die Anzahl der Zahlen fest. Für eine Tombola mit 250 Losen wählen Sie 1 bis 250, als Anzahl die Zahl der Preise und schalten Wiederholungen aus. Dann hat jedes Los die gleiche Chance, und keines gewinnt doppelt. Die Zahlen entstehen im Browser und werden nicht gespeichert.",
+    "faq": [
+      {
+        "question": "Ist das für eine Verlosung fair?",
+        "answer": "Jede Zahl im Bereich ist gleich wahrscheinlich. Bei einer öffentlichen Verlosung notieren Sie die Einstellungen und ziehen am besten unter Zeugen."
+      },
+      {
+        "question": "Kann ich damit Lottozahlen ziehen?",
+        "answer": "Ja. Für 6 aus 49 stellen Sie 1 bis 49 ein, wählen sechs Zahlen und schalten Wiederholungen aus. Ihre Gewinnchance ändert sich dadurch nicht."
+      },
+      {
+        "question": "Kann dieselbe Zahl zweimal vorkommen?",
+        "answer": "Nur wenn Wiederholungen erlaubt sind. Mit „Keine Wiederholungen“ erhalten Sie lauter verschiedene Zahlen."
+      }
+    ],
+    "figure": {
+      "caption": "Gewinnchance mit einem Los bei einem Preis",
+      "bars": [
+        {
+          "label": "50 Lose",
+          "value": 2,
+          "display": "1 von 50"
+        },
+        {
+          "label": "100 Lose",
+          "value": 1,
+          "display": "1 von 100"
+        },
+        {
+          "label": "250 Lose",
+          "value": 0.4,
+          "display": "1 von 250"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Tragen Sie Namen ein und ziehen Sie einen davon, mischen Sie die Reihenfolge oder bilden Sie Teams. Das passt für Schulklassen, Sportgruppen und Verlosungen. Aus 30 Kindern und 7 Gruppen werden zwei Gruppen mit fünf und fünf Gruppen mit vier Kindern. Jeder Name hat dieselbe Chance.",
+    "faq": [
+      {
+        "question": "Kann ich das im Unterricht verwenden?",
+        "answer": "Ja. Fügen Sie die Klassenliste ein, um ein Kind auszuwählen oder Gruppen zu bilden. Die Namen bleiben in Ihrem Browser und werden nicht hochgeladen."
+      },
+      {
+        "question": "Wie lose ich Wichtelpartner aus?",
+        "answer": "Mischen Sie die Reihenfolge der Namen. Jede Person beschenkt die nächste auf der Liste, die letzte beschenkt die erste. So zieht niemand sich selbst. Wer die Auslosung macht, kennt allerdings alle Paare."
+      },
+      {
+        "question": "Sind die Teams gleich groß?",
+        "answer": "So gleichmäßig wie möglich. Geht die Zahl nicht auf, unterscheiden sich die Teams um höchstens eine Person."
+      }
+    ]
+  },
+  "/countries/de/salary": {
+    "answer": "Von 60.000 € brutto im Jahr bleiben 2026 rund 37.551 € netto, also etwa 3.129 € im Monat. Abgezogen werden 13.050 € Sozialabgaben und 9.399 € Einkommensteuer. Das gilt für gesetzlich versicherte Alleinstehende ab 23 Jahren ohne Kinder und ohne Kirchensteuer, die außerhalb Sachsens arbeiten, beim durchschnittlichen Zusatzbeitrag der Krankenkassen von 2,9 %.",
+    "method": "Zuerst zieht der Rechner Ihre Beiträge zur Renten-, Arbeitslosen-, Kranken- und Pflegeversicherung ab, jeweils nur bis zur Beitragsbemessungsgrenze. Für die Steuer mindern die Rentenbeiträge, der größte Teil der Kranken- und Pflegebeiträge, 1.230 € Werbungskosten und 36 € Sonderausgaben das Bruttogehalt. Auf den Rest wendet er den Grundtarif 2026 an, bei hohen Einkommen kommt der Solidaritätszuschlag dazu. Brutto minus Sozialabgaben und Steuern ergibt das Netto, geteilt durch zwölf den Monatswert.",
+    "faq": [
+      {
+        "question": "Mit welcher Steuerklasse rechnet der Brutto-Netto-Rechner?",
+        "answer": "Eine Steuerklasse wählen Sie hier nicht aus. Gerechnet wird mit dem Grundtarif für das ganze Jahr, das entspricht ungefähr der Steuerklasse I. Die Klassen II, III, V und VI bildet der Rechner nicht ab, Ihre Lohnabrechnung kann dann deutlich abweichen."
+      },
+      {
+        "question": "Wie viel weniger Netto habe ich mit Kirchensteuer?",
+        "answer": "Bei 60.000 € brutto sind es im Beispiel rund 846 € im Jahr bei 9 % oder 752 € bei 8 % in Bayern und Baden-Württemberg. Gezahlte Kirchensteuer können Sie als Sonderausgabe absetzen, die Belastung fällt daher etwas geringer aus. Im angezeigten Netto ist sie nicht abgezogen."
+      },
+      {
+        "question": "Bleibt mir mit Kindern mehr Netto?",
+        "answer": "Ja, unter anderem weil Eltern den Zuschlag für Kinderlose in der Pflegeversicherung nicht zahlen. Er beträgt 0,6 % des Bruttogehalts, bei 60.000 € also 360 € im Jahr. Weil die Steuer dadurch etwas steigt, bleiben davon netto rund 238 €. Der Rechner geht von Kinderlosen aus und zeigt Eltern deshalb zu wenig Netto."
+      }
+    ]
+  },
+  "/countries/de/income-tax": {
+    "answer": "Auf 60.000 € Bruttogehalt fallen 2026 rund 9.399 € Einkommensteuer an, das sind etwa 15,7 % vom Brutto. Versteuert werden nur 46.674 €, weil Vorsorgebeiträge und Pauschbeträge vorher abgehen. Das gilt für gesetzlich versicherte Alleinstehende ab 23 Jahren ohne Kinder, außerhalb Sachsens und ohne weitere Einkünfte. Kirchensteuer ist nicht enthalten.",
+    "method": "Vom Bruttogehalt gehen zuerst die Rentenbeiträge, 96 % der Krankenversicherungsbeiträge, die Pflegebeiträge, 1.230 € Werbungskosten und 36 € Sonderausgaben ab. Übrig bleibt das zu versteuernde Einkommen, im Beispiel 46.674 €. Darauf wendet der Rechner den Grundtarif nach § 32a des Einkommensteuergesetzes an: Bis 12.348 € fällt keine Steuer an, danach steigt der Satz schrittweise. Der Solidaritätszuschlag kommt erst bei hoher Steuer hinzu, bei 60.000 € brutto ist er null.",
+    "faq": [
+      {
+        "question": "Ändert die Steuerklasse, wie viel Einkommensteuer ich zahle?",
+        "answer": "Sie bestimmt, wie viel Lohnsteuer jeden Monat abgezogen wird. Wie hoch die Steuer für das Jahr ist, ergibt sich erst aus dem Steuerbescheid. Dieser Rechner verwendet den Grundtarif, der ungefähr zur Steuerklasse I passt. Andere Steuerklassen und die Zusammenveranlagung von Ehepaaren rechnet er nicht."
+      },
+      {
+        "question": "Ab welchem Einkommen zahlt man 2026 Einkommensteuer?",
+        "answer": "Ab einem zu versteuernden Einkommen von mehr als 12.348 € für Alleinstehende. Das ist der Grundfreibetrag. Ihr Bruttogehalt darf höher sein, weil Vorsorgebeiträge und Pauschbeträge vorher abgezogen werden."
+      },
+      {
+        "question": "Wie viel bleibt von 1.000 € Gehaltserhöhung übrig?",
+        "answer": "Steigt das Bruttogehalt im Beispiel von 60.000 € auf 61.000 €, bleiben davon 510,56 € netto. 272 € gehen an die Einkommensteuer und 217,44 € an die Sozialversicherung."
+      }
+    ]
+  },
+  "/countries/ch/income-tax": {
+    "answer": "Bei CHF 60'000 steuerbarem Einkommen zahlen Alleinstehende in der Schweiz 2026 CHF 671.40 direkte Bundessteuer, also rund 1,1 %. Das ist nur der Anteil des Bundes: Kantons-, Gemeinde- und Kirchensteuern kommen hinzu und machen meist den größeren Teil aus. Geben Sie das Einkommen nach allen Abzügen ein, nicht den Bruttolohn.",
+    "method": "Das steuerbare Einkommen wird auf volle CHF 100 abgerundet. Darauf wendet der Rechner den Bundestarif 2026 für Alleinstehende an, dessen Satz mit dem Einkommen stufenweise steigt. Das Ergebnis wird auf 5 Rappen abgerundet; Beträge unter CHF 25 werden nicht erhoben.",
+    "faq": [
+      {
+        "question": "Ist das meine ganze Einkommensteuer in der Schweiz?",
+        "answer": "Nein. Der Rechner zeigt nur die direkte Bundessteuer. Wie viel Sie an Kanton und Gemeinde zahlen, hängt vom Wohnort ab. Dafür gibt es die Steuerrechner der Kantone."
+      },
+      {
+        "question": "Welches Einkommen muss ich eintragen?",
+        "answer": "Das steuerbare Einkommen, also den Betrag nach allen Abzügen. Es steht in Ihrer Steuererklärung oder in der Veranlagung. Mit dem Bruttolohn wird das Ergebnis zu hoch."
+      },
+      {
+        "question": "Gilt der Rechner auch für Verheiratete?",
+        "answer": "Nein. Für Verheiratete und für Eltern gilt ein anderer Tarif, den dieser Rechner nicht enthält. Auch die Quellensteuer ist nicht berücksichtigt."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Teilen Sie die Liter durch 3,785, um US-Gallonen zu erhalten. Ein Tank mit 50 Litern fasst rund 13,2 Gallonen. Überschlag: durch 4 teilen und 5 % dazugeben, bei 40 Litern also etwa 10,5. In den USA stehen an der Zapfsäule US-Gallonen, die britische Gallone ist etwa ein Fünftel größer."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Teilen Sie die Liter durch 4,546. 50 Liter sind also rund 11 britische Gallonen. Sie brauchen das, wenn ein britischer Autotest den Verbrauch in mpg nennt. Getankt wird in Großbritannien trotzdem in Litern. Für amerikanische Angaben nehmen Sie die kleinere US-Gallone."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Multiplizieren Sie die Kilogramm mit 2,2046: 70 kg sind rund 154 lb. Im Kopf verdoppeln Sie die Zahl und geben 10 % dazu. Gemeint ist das angelsächsische Pfund mit 454 g, nicht das deutsche Pfund mit 500 g. 23 kg Freigepäck sind etwa 51 lb."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Multiplizieren Sie die Pfund (lb) mit 0,4536: 150 lb sind rund 68 kg. Im Kopf halbieren Sie die Zahl und ziehen 10 % ab. Das hilft bei Hanteln und Körpergewicht aus amerikanischen Quellen. Ein deutsches Pfund auf dem Markt sind dagegen 500 g."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Teilen Sie die Zentimeter durch 2,54. 140 cm sind also rund 55 Zoll, eine gängige Fernsehergröße. Gemessen wird dabei die Bilddiagonale ohne Rahmen. Bei Jeans geben die Zahlen den Bund und die Beinlänge an: 81 cm entsprechen knapp 32 Zoll."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Rechnen Sie mal 1,8 und dann plus 32: 20 °C sind 68 °F. Ein Backofen mit 180 °C entspricht 356 °F, in amerikanischen Rezepten stehen dafür 350 °F. Beim Wetter reicht der Überschlag verdoppeln und 30 dazu: Aus 25 °C werden 80, genau sind es 77 °F."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Ziehen Sie 32 ab und teilen Sie durch 1,8. 350 °F im Rezept sind rund 177 °C, stellen Sie also 180 °C Ober- und Unterhitze ein. Beim Wetter ziehen Sie 30 ab und halbieren: 80 °F ergeben 25, genau sind es 26,7 °C."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Multiplizieren Sie die Kilometer mit 0,6214. 10 km sind 6,2 Meilen, ein Marathon 26,2 Meilen. Unterwegs reichen 60 %: 100 km sind gut 60 Meilen. Gemeint ist die Landmeile mit 1,609 km. Die Seemeile der Schifffahrt ist mit 1,852 km länger."
+  }
+}

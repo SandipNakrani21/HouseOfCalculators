@@ -12,6 +12,8 @@ import { TOOLS, getTool, toolsIn } from "@/config/tools/definitions";
 import { guideLinksFor } from "@/lib/guide-links";
 import { createTranslator } from "@/lib/i18n";
 import { categoryPath, contentPath, localeHome, sectionPath } from "@/lib/routes";
+import { hasLocalSources } from "@/config/page-answers";
+import { describeWith } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 import { itemVisual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
@@ -45,7 +47,7 @@ export async function generateMetadata({
     locale: locale.code,
     path: contentPath(locale.code, "tools", category, slug),
     title: t(tool.titleKey),
-    description: t(tool.descKey),
+    description: describeWith(t(tool.descKey), t(tool.explainerKey)),
   });
 }
 
@@ -63,7 +65,7 @@ export default async function ToolPage({
   const code = locale.code;
   const related = toolsIn(tool.category).filter((item) => item.slug !== slug);
   const examples = toolExamples(slug, t, createFormatter(locale.defaultCountry, locale.language, t));
-  const sources = toolSources(tool.category, slug);
+  const sources = hasLocalSources(code, contentPath(code, "tools", category, slug)) ? [] : toolSources(tool.category, slug);
   const faqItems = ["working-days", "date-difference"].includes(slug)
     ? [1, 2, 3].map(index => {
       const key = `tool.${slug}.faq.${index}`;
@@ -100,7 +102,7 @@ export default async function ToolPage({
           <p className="text-sm leading-relaxed text-muted">{t(tool.explainerKey)}</p>
           <DateToolLinks slug={slug} locale={code} t={t} />
           <h3 className="font-semibold">{t("quality.example")}</h3>
-          <p className="text-sm text-muted">{t(["random-number", "dice-roller", "coin-flip", "random-picker", "password-generator"].includes(slug) ? "quality.randomExamples" : "quality.toolExamples")}</p>
+          {category === "utility" || category === "date-time" ? <p className="text-sm text-muted">{t(category === "utility" ? "quality.randomExamples" : "quality.toolExamples")}</p> : null}
           <div className="overflow-x-auto"><table className="w-full text-sm"><caption className="sr-only">{t("quality.example")}</caption><thead><tr><th scope="col" className="p-3 text-start">{t("quality.inputs")}</th><th scope="col" className="p-3 text-start">{t("quality.outputs")}</th></tr></thead><tbody>{examples.map((example, index) => <tr key={index} className="border-t border-border"><th scope="row" className="tabular p-3 text-start font-normal">{example.input}</th><td className="tabular p-3">{example.output}</td></tr>)}</tbody></table></div>
           <PlanningExample slug={slug} t={t} fmt={createFormatter(locale.defaultCountry, locale.language, t)} />
           <h3 className="font-semibold">{t("quality.limits")}</h3>

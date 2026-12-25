@@ -118,7 +118,15 @@ export function proxy(request: NextRequest) {
       return NextResponse.next();
     }
 
-    return NextResponse.redirect(at(`/${LOCALES[DEFAULT_LOCALE].path}/${rest.join("/")}`));
+    return NextResponse.redirect(at(["", LOCALES[DEFAULT_LOCALE].path, ...rest].join("/")));
+  }
+
+  // A language this site does not publish (/pl-pl/...) is a missing page, not
+  // a path to retry under another locale.
+  if (first && /^[a-z]{2}-[a-z]{2}$/i.test(first)) {
+    const missing = request.nextUrl.clone();
+    missing.pathname = `/${LOCALES[DEFAULT_LOCALE].path}${pathname}`;
+    return NextResponse.rewrite(missing);
   }
 
   const locale = pickLocale(request);

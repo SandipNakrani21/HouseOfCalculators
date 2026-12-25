@@ -24,6 +24,7 @@ import { categoryKey, sectionKey, type CalculatorCategory, type Section } from "
 import { CONVERTERS } from "@/config/converters/definitions";
 import { COUNTRIES, COUNTRY_CODES } from "@/config/countries";
 import { localeFromPath } from "@/config/locales";
+import { priorityPages } from "@/config/priority-pages";
 import { TOOLS } from "@/config/tools/definitions";
 import { allContent, type ContentItem } from "@/lib/content";
 import { createFormatter } from "@/lib/format";
@@ -40,7 +41,6 @@ import { calculatorsCta } from "@/lib/cta";
  * countries, guides, call to action.
  */
 
-/** The six calculators the popular grid shows, with their icon-pack artwork. */
 /**
  * Where each card of a 3 × 2 grid enters from, and how long after the first:
  * the top row drops in from above (left, centre, right), the bottom row rises
@@ -55,14 +55,20 @@ const GRID_REVEAL: { from: string; delay: number }[] = [
   { from: "bottom-right", delay: 480 },
 ];
 
-const POPULAR: { id: string; pack: PackIconName }[] = [
-  { id: "calculator:loan", pack: "coins" },
-  { id: "calculator:bmi", pack: "health_heart" },
-  { id: "tool:age", pack: "calendar" },
-  { id: "calculator:vat", pack: "gst" },
-  { id: "calculator:sip", pack: "chart" },
-  { id: "tool:percentage", pack: "percent" },
-];
+/** The six calculators the popular grid shows, where config/priority-pages has no list of its own. */
+const POPULAR = ["calculator:loan", "calculator:bmi", "tool:age", "calculator:vat", "calculator:sip", "tool:percentage"];
+
+/** Icon-pack artwork for the popular grid. */
+const POPULAR_ART: Record<string, PackIconName> = {
+  "calculator:mortgage": "home",
+  "calculator:income-tax": "analytics",
+  "calculator:loan": "coins",
+  "calculator:bmi": "health_heart",
+  "tool:age": "calendar",
+  "calculator:vat": "gst",
+  "calculator:sip": "chart",
+  "tool:percentage": "percent",
+};
 
 /** The six categories the landing page features (all eight are one click away). */
 const CATEGORIES: { category: CalculatorCategory; pack: PackIconName }[] = [
@@ -75,19 +81,11 @@ const CATEGORIES: { category: CalculatorCategory; pack: PackIconName }[] = [
 ];
 
 /** The "Popular" quick links under the hero search. */
-const CHIPS: { key: string; id: string }[] = [
-  { key: "loan", id: "calculator:loan" },
-  { key: "bmi", id: "calculator:bmi" },
-  { key: "age", id: "tool:age" },
-  { key: "percentage", id: "tool:percentage" },
-  { key: "sip", id: "calculator:sip" },
-  { key: "mortgage", id: "calculator:mortgage" },
-];
-
+const CHIPS = ["calculator:loan", "calculator:bmi", "tool:age", "tool:percentage", "calculator:sip", "calculator:mortgage"];
 
 /** Guide cards, with the subject colour and background glyph for each thumbnail. */
 const GUIDE_CARDS: { id: string; tone: Tone; icon: IconName; pack: PackIconName; glyph: string }[] = [
-  { id: "guide:how-to-calculate-loan-payment", tone: "blue", icon: "Landmark", pack: "calculator", glyph: "EMI" },
+  { id: "guide:how-to-calculate-loan-payment", tone: "blue", icon: "Landmark", pack: "calculator", glyph: "12×" },
   { id: "guide:what-is-compound-interest", tone: "green", icon: "TrendingUp", pack: "chart", glyph: "%+" },
   { id: "guide:how-to-calculate-percentage", tone: "violet", icon: "Percent", pack: "percent", glyph: "%" },
 ];
@@ -117,7 +115,7 @@ export async function generateMetadata({ params }: {
   return buildMetadata({
     locale: locale.code,
     path: `/${locale.path}`,
-    title: `${t("home.hero.line1")} ${t("home.hero.line2")}`,
+    title: `${t("home.hero.line1")}${/^(ja|zh)/.test(locale.code) ? "" : " "}${t("home.hero.line2")}`,
     description: t("home.hero.subtitle"),
   });
 }
@@ -143,14 +141,15 @@ export default async function HomePage({
     calcContext: { countryCode: country, country: COUNTRIES[country], t, fmt },
   });
   const byId = new Map<string, ContentItem>(items.map((item) => [item.id, item]));
-  const popular = POPULAR.flatMap(({ id, pack }) => {
-    const item = byId.get(id);
-    return item ? [{ item, pack }] : [];
-  });
-  const chips = CHIPS.flatMap((chip) => {
-    const item = byId.get(chip.id);
-    return item ? [{ key: chip.key, label: t(`home.chip.${chip.key}`), href: item.href }] : [];
-  });
+  const pick = (ids: string[]) => ids.flatMap((id) => byId.get(id) ?? []);
+  const priority = priorityPages(code);
+  const popular = pick(priority?.cards ?? POPULAR);
+  const chips = pick(priority?.chips ?? CHIPS).map((item) => ({
+    key: item.slug,
+    label: t(`home.chip.${item.slug}`),
+    href: item.href,
+  }));
+  const popularGroups = (priority?.groups ?? []).map(({ headingKey, ids }) => ({ headingKey, items: pick(ids) }));
 
   // Every figure is counted from the registries, so none can drift from the truth.
   // Every country, for the floating flag rows: in the locale's alphabetical
@@ -236,17 +235,33 @@ export default async function HomePage({
             action={<ViewAllLink href={sectionPath(code, "calculators")} label={t("home.popular.viewAll")} />}
           />
           <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
-            {popular.map(({ item, pack }, index) => (
+            {popular.map((item, index) => (
               <RevealCard
                 key={item.id}
                 index={index}
                 href={item.href}
-                media={<PackIcon name={pack} size={56} />}
+                media={<PackIcon name={POPULAR_ART[item.id]} size={56} />}
                 title={item.title}
                 description={item.description}
               />
             ))}
           </ul>
+          {popularGroups.length ? (
+            <div className="mt-8 grid gap-8 md:grid-cols-3 lg:gap-7">
+              {popularGroups.map(({ headingKey, items: links }) => (
+                <div key={headingKey}>
+                  <h3 className="text-base font-bold">{t(headingKey)}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {links.map((item) => (
+                      <li key={item.id}>
+                        <Link href={item.href} className="chip chip-outline">{item.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </section>
 
         {/* ---------------------------------------------------- choose a tool */}
@@ -409,9 +424,9 @@ export default async function HomePage({
 
       {/* Site-wide structured data: who publishes the site, and its search. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionPageSchema({
-        name: t("home.hero.line1") + " " + t("home.hero.line2"), description: t("home.hero.subtitle"),
+        name: t("home.hero.line1") + (/^(ja|zh)/.test(locale.code) ? "" : " ") + t("home.hero.line2"), description: t("home.hero.subtitle"),
         path: "/" + locale.path, locale: code,
-        items: popular.map(({ item }) => ({ name: item.title, path: item.href })),
+        items: popular.map((item) => ({ name: item.title, path: item.href })),
       })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema(code)) }} />

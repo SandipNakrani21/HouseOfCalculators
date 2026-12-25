@@ -1,0 +1,131 @@
+{
+  "labels": {
+    "title": "Kurz beantwortet",
+    "updated": "Zuletzt aktualisiert:",
+    "publisher": "Veröffentlicht und gepflegt von",
+    "reviewer": "Geprüft von",
+    "sources": "Quellen",
+    "faq": "Häufige Fragen"
+  },
+  "and": "und",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "{From} in {to} umrechnen: Multiplizieren Sie den Wert mit {factor}. Beispiele: {e1}, {e2} und {e3}. In umgekehrter Richtung gilt: {back2}. {use}",
+        "divide": "{From} in {to} umrechnen: Teilen Sie den Wert durch {factor}. Beispiele: {e1}, {e2} und {e3}. In umgekehrter Richtung gilt: {back2}. {use}",
+        "formula": "{From} in {to} umrechnen: Die Formel lautet {formula}. Beispiele: {e1}, {e2} und {e3}. In umgekehrter Richtung gilt: {back2}. {use}"
+      },
+      "amount": {
+        "q": "Was ergeben {amount3} {from}, umgerechnet in {to}?",
+        "a": "{e3}. Zum Vergleich: {e4}."
+      },
+      "reverse": {
+        "q": "Wie rechne ich {to} in {from} um?",
+        "a": {
+          "multiply": "Teilen Sie den Wert durch {factor}. Zur Kontrolle: {back1}.",
+          "divide": "Multiplizieren Sie den Wert mit {factor}. Zur Kontrolle: {back1}.",
+          "formula": "Verwenden Sie die Formel {backFormula}. Zur Kontrolle: {back1}."
+        }
+      },
+      "exact": {
+        "q": "{From} in {to}: Wie genau ist das Ergebnis?"
+      },
+      "caption": "{From}, umgerechnet in {to}"
+    },
+    "category": {
+      "answer": "Wählen Sie die Ausgangseinheit und die Zieleinheit und geben Sie einen Wert ein. Das Ergebnis erscheint sofort, zum Beispiel {e2}. Zur Auswahl stehen {count} Einheiten: {list}. {use}",
+      "units": {
+        "q": "Welche Einheiten kann ich hier umrechnen?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "Die Umrechnung ist exakt festgelegt: Ein Zoll entspricht seit 1959 genau 25,4 mm. Nur die Anzeige wird auf vier Nachkommastellen gerundet.",
+        "use": "Zum Merken: Ein DIN-A4-Blatt ist mit 29,7 cm knapp einen Fuß lang. Runden Sie erst am Ende der Rechnung."
+      },
+      "weight": {
+        "exact": "Das angloamerikanische Pfund ist auf genau 0,45359237 kg festgelegt. Die Anzeige wird auf vier Nachkommastellen gerundet.",
+        "use": "Mit „Pfund“ sind in Deutschland beim Einkaufen meist 500 g gemeint. Dieser Umrechner verwendet das angloamerikanische Pfund mit rund 454 g."
+      },
+      "temperature": {
+        "exact": "Die Formel ist exakt. Angezeigt werden bis zu vier Nachkommastellen.",
+        "use": "Fürs Kochen oder den Wetterbericht genügt es, auf ganze Grad zu runden."
+      },
+      "area": {
+        "exact": "Flächeneinheiten leiten sich aus exakt festgelegten Längen ab, deshalb ist auch der Faktor exakt. Die Anzeige rundet auf vier Nachkommastellen.",
+        "use": "Bei Grundstücken hilft zur Orientierung: 1 Ar sind 100 m², 1 Hektar sind 10.000 m²."
+      },
+      "volume": {
+        "exact": "US-Gallone und britische Gallone sind in Litern exakt festgelegt. Nur die Anzeige wird auf vier Nachkommastellen gerundet.",
+        "use": "Prüfen Sie bei Rezepten und Anleitungen die Herkunft, denn die britische Gallone ist rund 20 % größer als die amerikanische."
+      },
+      "speed": {
+        "exact": "Eine Meile ist genau 1,609344 km lang, der Faktor enthält also keinen Fehler. Die Anzeige rundet auf vier Nachkommastellen.",
+        "use": "In Großbritannien und den USA stehen Tempolimits in Meilen pro Stunde auf den Schildern, die Zahlen wirken dadurch niedriger."
+      },
+      "data": {
+        "exact": "Die Verhältnisse sind ganzzahlig und exakt: Dezimale Einheiten wie GB rechnen mit 1.000, binäre wie GiB mit 1.024.",
+        "use": "Internetanbieter nennen Megabit pro Sekunde, Dateien werden in Megabyte gemessen. Teilen Sie die Bitrate deshalb durch acht."
+      },
+      "time": {
+        "exact": "Sekunden, Minuten, Stunden, Tage und Wochen sind exakt. Ein normales Jahr hat 365 Tage, ein Schaltjahr 366. Der Umrechner nimmt den Durchschnitt von 365,2425 Tagen und für einen Monat ein Zwölftel davon.",
+        "use": "Für den Abstand zwischen zwei bestimmten Kalendertagen nehmen Sie besser den Datumsrechner."
+      },
+      "energy": {
+        "exact": "Joule und Kilowattstunde stehen in einem exakten Verhältnis. Für die BTU gibt es leicht abweichende Definitionen. Die Anzeige rundet auf vier Nachkommastellen.",
+        "use": "Lebensmittel sind in Kilojoule und Kilokalorien gekennzeichnet, Strom und Gas werden in Kilowattstunden abgerechnet."
+      },
+      "pressure": {
+        "exact": "Bar und Pascal stehen in einem exakten Verhältnis, und psi wird aus exakt festgelegten Einheiten berechnet. Die Anzeige rundet auf vier Nachkommastellen.",
+        "use": "Den richtigen Reifendruck finden Sie in der Betriebsanleitung oder auf einem Aufkleber am Fahrzeug. Messen Sie bei kalten Reifen."
+      },
+      "power": {
+        "exact": "Watt und Kilowatt sind exakt. Eine metrische Pferdestärke (PS) sind 735,49875 W, das englische Horsepower ist rund 1,4 % größer.",
+        "use": "In deutschen Fahrzeugpapieren steht die Leistung in Kilowatt. Achten Sie bei Angaben aus dem Ausland darauf, ob PS oder hp gemeint ist."
+      },
+      "angle": {
+        "exact": "Grad und Gon lassen sich exakt umrechnen. Beim Bogenmaß kommt π ins Spiel, deshalb wird das Ergebnis auf vier Nachkommastellen gerundet.",
+        "use": "Prüfen Sie vor einer Rechnung mit Sinus oder Kosinus, ob Ihr Taschenrechner auf Gradmaß (DEG) oder Bogenmaß (RAD) steht."
+      },
+      "fuel-economy": {
+        "exact": "Alle beteiligten Einheiten sind exakt festgelegt. Die Anzeige mit vier Nachkommastellen ist viel feiner als jede Messung im Alltag.",
+        "use": "In Deutschland zählt der Verbrauch in Litern pro 100 km: Je kleiner der Wert, desto sparsamer das Auto. Bei mpg ist es umgekehrt."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "Dieser Rechner gilt für {country}. Stand der Regeln: {period}.",
+    "example": "Ein Beispiel mit {given}: Als Ergebnis zeigt der Rechner {found}.",
+    "exampleDefaults": "Mit den voreingestellten Werten zeigt der Rechner {found}.",
+    "given": "„{label}“ {value}",
+    "found": "„{label}“ {value}",
+    "caution": "Tragen Sie unten Ihre eigenen Werte ein. In den Hinweisen steht, für wen die Rechnung gilt und was sie nicht berücksichtigt. Das Ergebnis ist eine Schätzung und keine Steuerberatung.",
+    "caption": "Ergebnis für das voreingestellte Beispiel",
+    "lowerLabels": false,
+    "countries": {
+      "ae": "die Vereinigten Arabischen Emirate",
+      "at": "Österreich",
+      "au": "Australien",
+      "be": "Belgien",
+      "br": "Brasilien",
+      "ca": "Kanada",
+      "ch": "die Schweiz",
+      "cn": "China",
+      "de": "Deutschland",
+      "es": "Spanien",
+      "fr": "Frankreich",
+      "gb": "das Vereinigte Königreich",
+      "in": "Indien",
+      "it": "Italien",
+      "jp": "Japan",
+      "mx": "Mexiko",
+      "nl": "die Niederlande",
+      "pl": "Polen",
+      "pt": "Portugal",
+      "ru": "Russland",
+      "tr": "die Türkei",
+      "us": "die Vereinigten Staaten"
+    }
+  }
+}

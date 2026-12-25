@@ -74,7 +74,3 @@ export function readConsentRecord(): ConsentRecord | null {
     return record;
   } catch { return null; }
 }
-
-export function clearConsent(): void {
-  document.cookie = `${CONSENT_COOKIE}=; path=/; max-age=0; samesite=lax`;
-}

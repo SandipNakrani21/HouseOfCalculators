@@ -100,6 +100,7 @@ export const retirementCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.retirement.explain", "calc.retirement.breakdown", "calc.retirement.limits"],
+  relatedCalculators: ["pension", "401k", "social-security-benefit", "inflation", "sip"],
   formula: {
     expression: "t = R − A; n = 12t; i = r / 1200; FV = P(1+i)^n + C × ((1+i)^n − 1) / i × (1+i); PV = FV / (1+f/100)^t",
     variables: [
@@ -179,6 +180,7 @@ export const pensionCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.pension.explain"],
+  relatedCalculators: ["retirement", "inflation", "salary", "income-tax"],
   formula: {
     expression: "i = r / 1200; n = 12t; FV = P(1+i)^n + C × ((1+i)^n − 1) / i × (1+i); i = 0: FV = P + Cn",
     variables: [
@@ -246,6 +248,7 @@ export const fourOhOneKCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.401k.explain"],
+  relatedCalculators: ["retirement", "social-security-benefit", "salary"],
 };
 
 /* ------------------------------------------ US Social Security estimate */

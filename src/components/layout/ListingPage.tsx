@@ -46,6 +46,7 @@ export function ListingPage({
   groups,
   items,
   emptyLabel,
+  children,
 }: {
   locale: LocaleCode;
   /** Home first, this page last (its path is the page's own). */
@@ -65,6 +66,8 @@ export function ListingPage({
   loadMoreLabel: string;
   /** Shown instead of an empty grid. */
   emptyLabel?: string;
+  /** Below the cards. */
+  children?: ReactNode;
 }) {
   const shownGroups = groups?.filter((group) => group.items.length) ?? [];
   const all = groups ? shownGroups.flatMap((group) => group.items) : (items ?? []);
@@ -99,6 +102,7 @@ export function ListingPage({
           </p>
         ) : null}
 
+        {children}
         <PageLearning path={trail[trail.length - 1]?.path} className="mt-10" />
 
         {/* The list above as structured data, for search and answer engines. */}

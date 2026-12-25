@@ -12,6 +12,7 @@ import { LOCALES, localeFromPath } from "@/config/locales";
 import { toolsIn } from "@/config/tools/definitions";
 import { createTranslator } from "@/lib/i18n";
 import { categoryPath, contentPath, localeHome, sectionPath } from "@/lib/routes";
+import { describeWithNames } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; category: string };
@@ -47,7 +48,10 @@ export async function generateMetadata({
     locale: locale.code,
     path: categoryPath(locale.code, "tools", resolved),
     title: t("tools.category.title", { category: name }),
-    description: t(`category.tools.${resolved}.intro`),
+    description: describeWithNames(
+      t(`category.tools.${resolved}.intro`),
+      toolsIn(resolved).map((item) => t(item.titleKey)),
+    ),
   });
 }
 

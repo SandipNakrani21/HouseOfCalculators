@@ -1,0 +1,2501 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Divide los costes fijos entre lo que te deja cada venta. Si pagas 1.500 € de alquiler al mes, vendes a 12 € y cada unidad te cuesta 4,50 €, ganas 7,50 € por unidad. Necesitas vender 200 unidades al mes para no perder dinero. A partir de ahí empiezas a tener beneficio."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Resta el valor inicial al final y divide entre el inicial. Si tus ventas pasan de 200.000 € a 260.000 €, han crecido un 30 %. Repartido en tres años, equivale a un 9,1 % anual compuesto, algo menos que dividir 30 entre 3, porque cada año crece sobre el anterior.",
+    "figure": {
+      "caption": "200.000 € con un crecimiento anual del 9,1 %",
+      "bars": [
+        {
+          "label": "Inicio",
+          "value": 200000,
+          "display": "200.000 €"
+        },
+        {
+          "label": "Año 1",
+          "value": 218278.5766,
+          "display": "218.279 €"
+        },
+        {
+          "label": "Año 2",
+          "value": 238227.685,
+          "display": "238.228 €"
+        },
+        {
+          "label": "Año 3",
+          "value": 260000,
+          "display": "260.000 €"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Para aplicar un recargo del 40 % a algo que te cuesta 40 €, multiplica por 1,4 y véndelo a 56 €. Si lo que quieres es un margen del 40 % sobre el precio, divide entre 0,6 y te saldrán 66,67 €. Son dos cuentas distintas. Añade el IVA después."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Resta el coste al precio de venta y divide el resultado entre el precio. Un producto que te cuesta 30 € y vendes a 50 € deja 20 €, es decir, un margen del 40 %. Usa los dos importes sin IVA, porque ese impuesto no es un ingreso tuyo y falsearía el margen."
+  },
+  "/calculators/business/roas": {
+    "answer": "El ROAS es la facturación que atribuyes a tus anuncios dividida entre lo que gastas en ellos. Si inviertes 500 € y vendes 2.000 €, tu ROAS es 4. Para saber el mínimo que necesitas, divide 1 entre tu margen bruto: con un 30 % de margen son 3,33."
+  },
+  "/calculators/business/roi": {
+    "answer": "El ROI es la ganancia dividida entre lo que invertiste. Si pones 8.000 € y recuperas 9.200 €, ganas 1.200 €, un 15 %. En tres años equivale a un 4,8 % anual, una cifra más útil para comparar con otras opciones. Incluye todos los gastos para no inflar el resultado."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Multiplica largo por ancho por grosor, todo en metros. Una solera de 6 m × 3 m y 12 cm de espesor necesita 2,16 m³ de hormigón, o unos 2,38 m³ con un 10 % de margen. Con ese volumen conviene comparar el precio del camión hormigonera con el de los sacos."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Suma el largo de las paredes y multiplica por la altura. Una habitación de 4 m × 3 m con techos de 2,5 m tiene 35 m² de pared. Si restas 3 m² de puerta y ventana quedan 32 m². Con un rendimiento de 10 m² por litro, dos manos gastan 6,4 litros.",
+    "figure": {
+      "caption": "Pintura para 32 m² a 10 m² por litro",
+      "bars": [
+        {
+          "label": "1 mano",
+          "value": 3.2,
+          "display": "3,2 litros"
+        },
+        {
+          "label": "2 manos",
+          "value": 6.4,
+          "display": "6,4 litros"
+        },
+        {
+          "label": "3 manos",
+          "value": 9.6,
+          "display": "9,6 litros"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Parte de la superficie en planta, con los aleros, y corrígela por la pendiente. Con una pendiente del 30 %, 60 m² de planta son unos 62,6 m² de tejado. La calculadora pide la subida por cada 12 unidades en horizontal: para un 30 %, escribe 3,6. Los faldones irregulares se miden aparte.",
+    "figure": {
+      "caption": "Tejado sobre 60 m² de planta",
+      "bars": [
+        {
+          "label": "Pendiente del 20 %",
+          "value": 61.1882,
+          "display": "61,2 m²"
+        },
+        {
+          "label": "Pendiente del 30 %",
+          "value": 62.6418,
+          "display": "62,6 m²"
+        },
+        {
+          "label": "Pendiente del 50 %",
+          "value": 67.082,
+          "display": "67,1 m²"
+        },
+        {
+          "label": "Pendiente del 100 %",
+          "value": 84.8528,
+          "display": "84,9 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Divide la superficie entre lo que ocupa una baldosa. Un suelo de 12 m² con piezas de 60 × 60 cm necesita 34, o 37 si añades un 10 % para cortes y roturas. Compra todas las cajas a la vez y del mismo lote, para que no cambie el tono.",
+    "figure": {
+      "caption": "Baldosas de 60 × 60 cm con un 10 % extra",
+      "bars": [
+        {
+          "label": "8 m²",
+          "value": 25,
+          "display": "25 baldosas"
+        },
+        {
+          "label": "12 m²",
+          "value": 37,
+          "display": "37 baldosas"
+        },
+        {
+          "label": "20 m²",
+          "value": 62,
+          "display": "62 baldosas"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Resta a la nota que quieres lo que ya tienes asegurado y divide entre el peso que queda. Con un 6,2 de media en el 60 % del curso llevas 3,72 puntos. Para acabar con un 7 necesitas un 8,2 en el 40 % restante. Escribe las notas sobre 100: 62 y 70.",
+    "figure": {
+      "caption": "Nota necesaria en el 40 % final con un 6,2",
+      "bars": [
+        {
+          "label": "Para acabar con un 5",
+          "value": 3.2,
+          "display": "3,2"
+        },
+        {
+          "label": "Para acabar con un 6",
+          "value": 5.7,
+          "display": "5,7"
+        },
+        {
+          "label": "Para acabar con un 7",
+          "value": 8.2,
+          "display": "8,2"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "El GPA es la nota media de Estados Unidos, de 0 a 4. Una A y una C en dos asignaturas de 3 créditos dan (12 + 6) ÷ 6 = 3,0. En España las notas van de 0 a 10 y no hay una conversión única: pregunta a la universidad de destino qué tabla aplica.",
+    "figure": {
+      "caption": "GPA con dos asignaturas de 3 créditos",
+      "bars": [
+        {
+          "label": "A y A",
+          "value": 4,
+          "display": "4,0"
+        },
+        {
+          "label": "A y B",
+          "value": 3.5,
+          "display": "3,5"
+        },
+        {
+          "label": "A y C",
+          "value": 3,
+          "display": "3,0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Multiplica cada nota por su peso, suma y divide entre el peso total. En la nota de acceso a la universidad, el Bachillerato cuenta un 60 % y la fase obligatoria de la PAU un 40 %: con un 8 y un 7 sale 7,6. Puedes escribir notas de 0 a 10; ignora el signo % del resultado.",
+    "figure": {
+      "caption": "De dónde sale un 7,6 de nota de acceso",
+      "bars": [
+        {
+          "label": "Bachillerato (60 %)",
+          "value": 4.8,
+          "display": "4,8 puntos"
+        },
+        {
+          "label": "PAU (40 %)",
+          "value": 2.8,
+          "display": "2,8 puntos"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Multiplica la masa en kilogramos por la aceleración en m/s² y tendrás la fuerza en newtons. Para que un coche de 1.300 kg acelere a 2 m/s² hace falta una fuerza neta de 2.600 N. El motor tiene que aportar más, porque también debe vencer el rozamiento y la resistencia del aire.",
+    "figure": {
+      "caption": "Fuerza neta sobre un coche de 1.300 kg",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1300,
+          "display": "1.300 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2600,
+          "display": "2.600 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3900,
+          "display": "3.900 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "La intensidad es la tensión dividida entre la resistencia. Una resistencia de 23 Ω conectada a 230 V consume 10 A, y su potencia es 230 × 10 = 2.300 W. La cuenta vale para cargas resistivas sencillas, como un calefactor. Para tocar la instalación de casa, llama a un instalador autorizado.",
+    "figure": {
+      "caption": "Intensidad a 230 V",
+      "bars": [
+        {
+          "label": "23 Ω",
+          "value": 10,
+          "display": "10 A"
+        },
+        {
+          "label": "46 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "115 Ω",
+          "value": 2,
+          "display": "2 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Multiplica la fuerza por la distancia al eje de giro. Si aplicas 250 N al final de una llave de 0,4 m, el par es de 100 N·m. Esto vale cuando empujas en ángulo recto. Si la fuerza forma 60° con la llave, el par baja a unos 86,6 N·m.",
+    "figure": {
+      "caption": "Par con una fuerza de 250 N",
+      "bars": [
+        {
+          "label": "Llave de 0,2 m",
+          "value": 50,
+          "display": "50 N·m"
+        },
+        {
+          "label": "Llave de 0,4 m",
+          "value": 100,
+          "display": "100 N·m"
+        },
+        {
+          "label": "Llave de 0,6 m",
+          "value": 150,
+          "display": "150 N·m"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "Resta el porcentaje al precio original. Un abrigo de 120 € con un 30 % de descuento cuesta 84 €, así que ahorras 36 €. Si en segundas rebajas quitan otro 10 % sobre ese precio, pagas 75,60 €. El descuento total es del 37 %, no del 40 %."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Multiplica los vatios por las horas y divide entre 1.000 para obtener los kWh. Un horno de 2.000 W encendido una hora al día gasta 2 kWh. A 0,15 € el kWh son 0,30 € al día, o 9 € en 30 días. Faltan el término de potencia y los impuestos de la factura."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Multiplica los kilómetros por el consumo y divide entre 100. Un viaje de 400 km con un coche que gasta 6 L/100 km necesita 24 litros. A 1,50 € el litro son 36 €, o 9 € por persona si vais cuatro. Los peajes y el aparcamiento se suman aparte."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Divide los comensales que tienes entre los que indica la receta y multiplica cada ingrediente por ese número. Para pasar un arroz de 4 a 6 personas, multiplica por 1,5: 320 g de arroz se convierten en 480 g. El tiempo de cocción no aumenta en la misma proporción, así que vigílalo.",
+    "figure": {
+      "caption": "320 g de arroz para 4 personas, ajustados",
+      "bars": [
+        {
+          "label": "2 personas",
+          "value": 160,
+          "display": "160 g"
+        },
+        {
+          "label": "4 personas",
+          "value": 320,
+          "display": "320 g"
+        },
+        {
+          "label": "6 personas",
+          "value": 480,
+          "display": "480 g"
+        },
+        {
+          "label": "8 personas",
+          "value": 640,
+          "display": "640 g"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "Si financias 15.000 € de un coche al 8 % durante cinco años, la cuota mensual es de unos 304 € y pagas 3.249 € de intereses. Con una entrada mayor pides menos y ahorras intereses. El cálculo es para cuotas iguales, sin cuota final ni comisión de apertura.",
+    "faq": [
+      {
+        "question": "¿Sirve para una financiación con cuota final o multiopción?",
+        "answer": "No directamente. Esas ofertas dejan una parte del precio para el último pago, y aquí todas las cuotas son iguales. Pide al concesionario el coste total y la TAE para compararlas."
+      },
+      {
+        "question": "¿Es mejor financiar a cuatro o a cinco años?",
+        "answer": "A cuatro años la cuota de este ejemplo sube a unos 366 €, pero los intereses bajan a 2.577 €. Elige el plazo más corto cuya cuota puedas pagar con holgura."
+      },
+      {
+        "question": "¿Cuánto me pueden cobrar por cancelar antes?",
+        "answer": "En un crédito al consumo a tipo fijo, la ley limita la compensación en general al 1 % de lo que devuelves antes de tiempo, o al 0,5 % si queda un año o menos. Mira también qué dice tu contrato."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "Con una inflación del 2 % anual, el objetivo del Banco Central Europeo, una compra de 100 € costaría unos 122 € dentro de diez años. Con un 4 % costaría unos 148 €. Cambia el porcentaje y los años para ver cuánto poder adquisitivo podría perder tu dinero.",
+    "faq": [
+      {
+        "question": "¿Usa los datos del IPC del INE?",
+        "answer": "No. Aplica el porcentaje fijo que escribas tú. Para saber cuánto han subido los precios entre dos fechas reales, usa la herramienta «El IPC en un clic» del INE."
+      },
+      {
+        "question": "¿Sirve para actualizar el alquiler?",
+        "answer": "Solo para hacer la cuenta si ya sabes el porcentaje. El índice que se aplica depende de tu contrato y de la ley vigente, así que compruébalo antes de actualizar la renta."
+      },
+      {
+        "question": "¿Cuánto valdrán 10.000 € dentro de 20 años?",
+        "answer": "Con una inflación constante del 2 %, comprarán lo mismo que unos 6.730 € de hoy. Con un 3 %, lo mismo que unos 5.537 €."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "Si pides 10.000 € al 7 % a cinco años, la cuota mensual es de unos 198 € y devuelves 11.881 € en total. A tres años pagas unos 309 € al mes, pero te ahorras 765 € en intereses. Las comisiones no están incluidas; para comparar ofertas, mira la TAE."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "Una hipoteca de 150.000 € al 3 % fijo a 25 años tiene una cuota mensual de unos 711 €. Al final habrás pagado unos 63.395 € de intereses. La cuota no incluye el IBI, los seguros ni los gastos de compra, así que súmalos antes de decidir cuánto puedes pagar.",
+    "faq": [
+      {
+        "question": "¿Cuánto sube la cuota si sube el euríbor?",
+        "answer": "En una hipoteca variable, la cuota se recalcula en cada revisión. Con 150.000 € a 25 años, pasar del 3 % al 4 % sube la cuota de unos 711 € a unos 792 € al mes."
+      },
+      {
+        "question": "¿Están incluidos los gastos de comprar la casa?",
+        "answer": "No. Al comprar pagas IVA si la vivienda es nueva o el impuesto de transmisiones de tu comunidad si es de segunda mano. Suma también la notaría, el registro y la gestoría."
+      },
+      {
+        "question": "¿Qué comisión hay por amortizar antes de tiempo?",
+        "answer": "En las hipotecas sujetas a la Ley 5/2019, el máximo a tipo fijo es del 2 % los diez primeros años y del 1,5 % después. A tipo variable solo puede cobrarse al principio, con topes más bajos. Nunca puede superar la pérdida financiera del banco."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "Con un sueldo bruto de 30.000 €, aportar un 3 % tú y un 3 % tu empresa suma 1.800 € al año. En 30 años, con una rentabilidad constante del 4 %, serían unos 104.500 €. Es una simulación de ahorro privado: no calcula tu pensión de la Seguridad Social.",
+    "faq": [
+      {
+        "question": "¿Cuánto puedo aportar a un plan de pensiones?",
+        "answer": "En 2026 el límite general que reduce tu base del IRPF es de 1.500 € al año. Puede subir hasta 8.500 € más con las contribuciones de la empresa y las aportaciones ligadas a ellas. Además, no puede pasar del 30 % de tus rendimientos netos del trabajo y de actividades."
+      },
+      {
+        "question": "¿Dónde calculo mi pensión pública?",
+        "answer": "En el simulador de jubilación de la Seguridad Social, que usa tus cotizaciones registradas. Esta calculadora solo proyecta el dinero que aportéis tú y tu empresa."
+      },
+      {
+        "question": "¿Cómo tributa el plan de pensiones al cobrarlo?",
+        "answer": "Lo que cobras del plan tributa en el IRPF como rendimiento del trabajo. La calculadora no descuenta ese impuesto ni las comisiones, así que el importe neto será menor."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "Para el IBI, multiplica la base liquidable del recibo, que parte del valor catastral, por el tipo de tu ayuntamiento. Con una base de 80.000 € y un tipo del 0,6 %, la cuota es de 480 € al año. Escribe tú los dos datos: la calculadora no los busca ni aplica bonificaciones.",
+    "faq": [
+      {
+        "question": "¿Dónde encuentro el valor catastral?",
+        "answer": "En el recibo del IBI o en la Sede Electrónica del Catastro. No es el precio de compra ni el valor de mercado. Si el recibo indica una base liquidable distinta, usa esa."
+      },
+      {
+        "question": "¿Qué tipo de IBI aplica mi ayuntamiento?",
+        "answer": "Está en el recibo y en la ordenanza fiscal municipal. Para los inmuebles urbanos, la ley fija en general entre un 0,4 % y un 1,10 %, aunque hay ayuntamientos que pueden superarlo en algunos casos."
+      },
+      {
+        "question": "¿Sirve para el ITP o la plusvalía municipal?",
+        "answer": "No. Esos impuestos se pagan al comprar o al vender y tienen sus propias reglas. Esta página calcula un cargo anual sobre un valor."
+      }
+    ],
+    "figure": {
+      "caption": "Cuota anual sobre una base de 80.000 €",
+      "bars": [
+        {
+          "label": "Tipo del 0,4 %",
+          "value": 320,
+          "display": "320 €"
+        },
+        {
+          "label": "Tipo del 0,6 %",
+          "value": 480,
+          "display": "480 €"
+        },
+        {
+          "label": "Tipo del 0,8 %",
+          "value": 640,
+          "display": "640 €"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "Si ahorras 200 € al mes durante 30 años con una rentabilidad constante del 4 %, tendrías unos 139.300 €, de los que 72.000 € serían aportaciones tuyas. Con una inflación del 2 %, eso equivale a unos 76.900 € de hoy. La pensión pública se suma aparte.",
+    "faq": [
+      {
+        "question": "¿Está incluida la pensión de la Seguridad Social?",
+        "answer": "No. Aquí solo ves lo que podría crecer tu ahorro. Consulta tu pensión estimada en el simulador de la Seguridad Social y suma las dos cifras."
+      },
+      {
+        "question": "¿Cuánto debería tener ahorrado para jubilarme?",
+        "answer": "Depende de tus gastos, de tu pensión pública y de si tendrás la casa pagada. Calcula cuánto te faltaría cada mes y prueba distintos importes de ahorro hasta acercarte."
+      },
+      {
+        "question": "¿Qué significa «en dinero de hoy»?",
+        "answer": "Es lo que podrías comprar con ese importe a los precios actuales. La calculadora descuenta la inflación que hayas indicado, que es un supuesto y no una previsión."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "Para añadir el 21 % de IVA, multiplica la base imponible por 1,21: 100 € pasan a 121 €. Para quitar el IVA, divide el total entre 1,21. Así, 60,50 € son 50 € de base y 10,50 € de cuota de IVA. Usa 1,10 o 1,04 si el tipo es del 10 % o del 4 %."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Divide tu peso en kilos entre tu altura en metros al cuadrado. Con 70 kg y 1,70 m, el IMC es de 24,2, dentro del peso normal para adultos, que va de 18,5 a menos de 25 según las categorías de la OMS. Es un dato orientativo: no distingue músculo de grasa ni sirve como diagnóstico.",
+    "figure": {
+      "caption": "IMC con 1,70 m de altura",
+      "bars": [
+        {
+          "label": "55 kg",
+          "value": 19.0311,
+          "display": "19,0"
+        },
+        {
+          "label": "65 kg",
+          "value": 22.4913,
+          "display": "22,5"
+        },
+        {
+          "label": "75 kg",
+          "value": 25.9516,
+          "display": "26,0"
+        },
+        {
+          "label": "85 kg",
+          "value": 29.4118,
+          "display": "29,4"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "Una mujer de 35 años que pesa 62 kg y mide 1,65 m tiene un metabolismo basal estimado de unas 1.315 kcal al día. Es la energía que gasta el cuerpo en reposo absoluto. Al caminar, trabajar o hacer deporte gastas más, así que no uses esta cifra como objetivo de dieta.",
+    "figure": {
+      "caption": "Metabolismo basal: mujer, 35 años, 1,65 m",
+      "bars": [
+        {
+          "label": "55 kg",
+          "value": 1245.25,
+          "display": "1.245 kcal"
+        },
+        {
+          "label": "62 kg",
+          "value": 1315.25,
+          "display": "1.315 kcal"
+        },
+        {
+          "label": "70 kg",
+          "value": 1395.25,
+          "display": "1.395 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "Puedes estimar tu porcentaje de grasa corporal con una cinta métrica. Mide la altura, el cuello y la cintura y, si eres mujer, también la cadera. El método procede de la Marina de Estados Unidos y es aproximado. Mídete siempre igual y fíjate en cómo cambia, más que en una cifra suelta."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Divide el tiempo entre la distancia. Si corres 10 km en 50 minutos, tu ritmo es de 5:00 min/km, es decir, 12 km/h. Si mantuvieras ese ritmo, harías la media maratón en 1 h 45 min y el maratón en 3 h 30 min. En distancias largas lo normal es ir algo más despacio.",
+    "figure": {
+      "caption": "Tiempo final a 5:00 min/km",
+      "bars": [
+        {
+          "label": "5 km",
+          "value": 25,
+          "display": "25 min"
+        },
+        {
+          "label": "10 km",
+          "value": 50,
+          "display": "50 min"
+        },
+        {
+          "label": "Media maratón",
+          "value": 105.4875,
+          "display": "1 h 45 min"
+        },
+        {
+          "label": "Maratón",
+          "value": 210.975,
+          "display": "3 h 30 min"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Las calorías que gastas al día son, más o menos, tu metabolismo basal multiplicado por un factor de actividad. Con un basal de 1.400 kcal y actividad ligera (1,375), salen unas 1.925 kcal. Es una estimación: tu gasto real puede ser distinto. Si tienes una enfermedad o estás embarazada, consulta con un profesional sanitario."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "Esta calculadora usa una regla sencilla: 35 ml por kilo de peso al día, y algo más si haces ejercicio. Con 70 kg salen unos 2,45 litros. No es una cuota obligatoria. Los alimentos y otras bebidas también aportan agua, y con calor, fiebre o ciertas enfermedades cambia lo que necesitas.",
+    "figure": {
+      "caption": "Líquido diario a 35 ml por kilo",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2,10 litros"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2,45 litros"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2,80 litros"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3,15 litros"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "El área de un rectángulo es base por altura: un salón de 5 m × 4 m tiene 20 m². La de un triángulo es la mitad de base por altura. La de un círculo es π por el radio al cuadrado, así que una mesa de 1 m de diámetro ocupa unos 0,79 m².",
+    "figure": {
+      "caption": "Área de figuras de 2 m de ancho y alto",
+      "bars": [
+        {
+          "label": "Cuadrado",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Círculo",
+          "value": 3.1416,
+          "display": "3,14 m²"
+        },
+        {
+          "label": "Triángulo",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Elevar un número a una potencia es multiplicarlo por sí mismo: 3 elevado a 4 es 3 × 3 × 3 × 3 = 81. La raíz hace el camino inverso, y la raíz cuarta de 81 es 3. El logaritmo en base 3 de 81 es 4, justo el exponente del principio.",
+    "figure": {
+      "caption": "Potencias de 3",
+      "bars": [
+        {
+          "label": "3 elevado a 1",
+          "value": 3,
+          "display": "3"
+        },
+        {
+          "label": "3 elevado a 2",
+          "value": 9,
+          "display": "9"
+        },
+        {
+          "label": "3 elevado a 3",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "3 elevado a 4",
+          "value": 81,
+          "display": "81"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Lleva la ecuación a la forma ax² + bx + c = 0 y aplica la fórmula general. En x² − 5x + 6 = 0, el discriminante es 25 − 24 = 1 y las soluciones son x = 2 y x = 3. Si el discriminante es cero hay una solución doble; si es negativo, ninguna real."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Para simplificar una proporción, divide sus dos términos entre el máximo común divisor: 18:24 queda en 3:4. Para repartir 210 € en proporción 3:4, suma 3 + 4 = 7. Cada parte vale 30 €, así que a uno le tocan 90 € y al otro 120 €."
+  },
+  "/calculators/math/statistics": {
+    "answer": "Con las notas 4, 6, 6, 7 y 9, la media es 6,4, la mediana es 6 y la moda también es 6. El rango es 5. Si el 4 fuera un 1, la media bajaría a 5,8, pero la mediana seguiría en 6: los valores extremos le afectan menos.",
+    "figure": {
+      "caption": "Resumen de las notas 4, 6, 6, 7 y 9",
+      "bars": [
+        {
+          "label": "Media",
+          "value": 6.4,
+          "display": "6,4"
+        },
+        {
+          "label": "Mediana",
+          "value": 6,
+          "display": "6"
+        },
+        {
+          "label": "Rango",
+          "value": 5,
+          "display": "5"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "En un triángulo rectángulo, eleva los dos catetos al cuadrado, súmalos y saca la raíz cuadrada. Con catetos de 6 cm y 8 cm, la hipotenusa mide 10 cm. El área es 6 × 8 ÷ 2 = 24 cm² y el perímetro es 24 cm. Si el triángulo no es rectángulo, esta fórmula no vale.",
+    "figure": {
+      "caption": "Lados del triángulo rectángulo 6-8-10",
+      "bars": [
+        {
+          "label": "Cateto a",
+          "value": 6,
+          "display": "6 cm"
+        },
+        {
+          "label": "Cateto b",
+          "value": 8,
+          "display": "8 cm"
+        },
+        {
+          "label": "Hipotenusa",
+          "value": 10,
+          "display": "10 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "El volumen de una caja es largo por ancho por alto. Un acuario de 1 m × 0,5 m × 0,4 m tiene 0,2 m³, es decir, 200 litros. En un cilindro, multiplica π por el radio al cuadrado y por la altura. Escribe las medidas en metros para que la fila de litros sea correcta.",
+    "figure": {
+      "caption": "Volumen de cuerpos de 20 cm de ancho y alto",
+      "bars": [
+        {
+          "label": "Cubo",
+          "value": 8,
+          "display": "8 litros"
+        },
+        {
+          "label": "Cilindro",
+          "value": 6.2832,
+          "display": "6,28 litros"
+        },
+        {
+          "label": "Esfera",
+          "value": 4.1888,
+          "display": "4,19 litros"
+        },
+        {
+          "label": "Cono",
+          "value": 2.0944,
+          "display": "2,09 litros"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "Una hectárea son 10.000 m², un cuadrado de 100 metros de lado, y equivale a unos 2,47 acres. Un metro cuadrado son unos 10,76 pies cuadrados, así que un piso de 80 m² tiene unos 861 pies cuadrados. La tabla te ayuda a entender anuncios y planos de otros países.",
+    "faq": [
+      {
+        "question": "¿Cuántos metros cuadrados tiene una hectárea?",
+        "answer": "Tiene 10.000 m². Un kilómetro cuadrado son 100 hectáreas."
+      },
+      {
+        "question": "¿Cuánto es una fanega en hectáreas?",
+        "answer": "No hay una respuesta única, porque la fanega cambia según la provincia y la comarca. Busca la equivalencia de tu zona; esta tabla no la incluye."
+      },
+      {
+        "question": "¿Por qué un metro cuadrado no son 3,28 pies cuadrados?",
+        "answer": "Porque hay que elevar al cuadrado también la equivalencia. Un metro son unos 3,28 pies, y 3,28 × 3,28 da unos 10,76 pies cuadrados."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "Una pulgada mide exactamente 2,54 cm y un pie, 30,48 cm. Un metro son unos 3,28 pies. Por eso una persona de 1,75 m mide unos 5 pies y 9 pulgadas, y una tele de 55 pulgadas tiene 139,7 cm de diagonal. En la tabla puedes consultar las medidas más habituales.",
+    "faq": [
+      {
+        "question": "¿Cuánto mide en centímetros una tele de 65 pulgadas?",
+        "answer": "Su diagonal es de 165,1 cm. Las pulgadas miden la diagonal de la pantalla, no el ancho."
+      },
+      {
+        "question": "¿Cuánto es 1,80 m en pies y pulgadas?",
+        "answer": "Son unos 5 pies y 11 pulgadas. En decimales, unos 5,91 pies, que no es lo mismo que 5 pies y 9 pulgadas."
+      },
+      {
+        "question": "¿Las equivalencias de la tabla son exactas?",
+        "answer": "Las definiciones sí: la pulgada son 25,4 mm exactos. La tabla redondea los resultados para que se lean bien."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "Un bar son unos 14,5 psi. Un neumático a 2,3 bar está a unos 33 psi, y muchas calderas domésticas trabajan entre 1 y 1,5 bar en frío. Usa la tabla para leer un manómetro que marque otra unidad y sigue siempre la presión que indique el fabricante.",
+    "faq": [
+      {
+        "question": "¿Cuánto son 32 psi en bares?",
+        "answer": "Son unos 2,2 bar. Para pasar de psi a bares, divide entre 14,5."
+      },
+      {
+        "question": "¿Es lo mismo bar que kilo de presión?",
+        "answer": "No exactamente, pero se parecen mucho. El «kilo» es el kgf/cm² y equivale a unos 0,98 bar."
+      },
+      {
+        "question": "¿Cuándo hay que medir la presión de las ruedas?",
+        "answer": "Con los neumáticos en frío, antes de conducir o tras un trayecto muy corto. Al rodar se calientan y la presión sube."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "El límite general de 120 km/h en autopistas y autovías equivale a unas 75 mph. En ciudad, 30 km/h son unas 19 mph y 50 km/h, unas 31 mph. Si alquilas un coche en el Reino Unido, recuerda que las señales están en millas: 70 mph son unos 113 km/h.",
+    "faq": [
+      {
+        "question": "¿Cuánto son 60 mph en km/h?",
+        "answer": "Son unos 97 km/h. Para una cuenta rápida, multiplica las millas por 1,6."
+      },
+      {
+        "question": "¿A cuántos km/h equivale un nudo?",
+        "answer": "Un nudo son 1,852 km/h, una milla náutica por hora. Un viento de 20 nudos sopla a unos 37 km/h."
+      },
+      {
+        "question": "¿Cómo paso de km/h a m/s?",
+        "answer": "Divide entre 3,6. Por ejemplo, 36 km/h son 10 m/s."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Para pasar de Fahrenheit a Celsius, resta 32 y divide entre 1,8. Un horno a 350 °F está a unos 177 °C, que suelen redondearse a 180 °C. Un día de verano a 95 °F son 35 °C. La tabla reúne las temperaturas más consultadas, también en Kelvin.",
+    "faq": [
+      {
+        "question": "¿Cuánto son 100 °F en grados Celsius?",
+        "answer": "Son unos 37,8 °C. En una persona adulta, ese valor suele considerarse el umbral de la fiebre, según dónde se mida."
+      },
+      {
+        "question": "¿A qué temperatura coinciden Celsius y Fahrenheit?",
+        "answer": "A −40 grados: −40 °C y −40 °F son la misma temperatura."
+      },
+      {
+        "question": "¿Cuál es el cero absoluto?",
+        "answer": "Es 0 K, que equivale a −273,15 °C. No puede haber una temperatura más baja."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "Un litro son 1.000 ml y un metro cúbico, 1.000 litros. El galón de Estados Unidos tiene unos 3,79 litros y el británico, unos 4,55. Una taza estadounidense son unos 237 ml. Fíjate en el país de origen antes de convertir una receta o el consumo de un coche.",
+    "faq": [
+      {
+        "question": "¿Cuántos litros tiene un galón de gasolina?",
+        "answer": "En Estados Unidos, unos 3,79 litros. Un depósito de 50 litros son unos 13,2 galones estadounidenses."
+      },
+      {
+        "question": "¿Cuántos litros hay en un metro cúbico de agua?",
+        "answer": "Hay 1.000 litros. El recibo del agua suele indicar el consumo en metros cúbicos."
+      },
+      {
+        "question": "¿Cuántos mililitros son un centilitro?",
+        "answer": "Son 10 ml. Una lata de 33 cl contiene 330 ml."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "Un kilo son unas 2,20 libras y una libra, unos 454 g. Una persona de 70 kg pesa unas 154 libras, y una maleta de 23 kg, unas 51. Una onza son unos 28 g. En la tabla tienes también los stones, que se usan en el Reino Unido.",
+    "faq": [
+      {
+        "question": "¿Cuántos kilos son 100 libras?",
+        "answer": "Son unos 45,4 kg. Para un cálculo rápido, divide las libras entre 2,2."
+      },
+      {
+        "question": "¿Cuántos gramos tiene una onza?",
+        "answer": "La onza común tiene unos 28,35 g. La onza troy, que se usa para el oro, tiene unos 31,1 g y no aparece en esta tabla."
+      },
+      {
+        "question": "¿Cuánto es un quintal?",
+        "answer": "El quintal métrico son 100 kg. En textos antiguos puede referirse al quintal castellano, de unos 46 kg."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "Una taza de una receta estadounidense son unos 237 ml, una cucharada (tbsp) unos 15 ml y una cucharadita (tsp) unos 5 ml. Son medidas de volumen, no de peso: una taza de harina pesa bastante menos que una de azúcar. Si tienes báscula, busca la receta en gramos.",
+    "faq": [
+      {
+        "question": "¿Cuántos gramos son una taza de harina?",
+        "answer": "Entre 120 y 130 g, según la harina y cómo llenes la taza. Una taza de azúcar blanco ronda los 200 g."
+      },
+      {
+        "question": "¿Cuánto es un «stick» de mantequilla?",
+        "answer": "Es media taza estadounidense, unos 113 g. Se vende así en Estados Unidos."
+      },
+      {
+        "question": "¿Puedo usar una taza de desayuno?",
+        "answer": "Solo si no necesitas precisión, porque cada taza tiene una capacidad distinta. Mide unos 237 ml con una jarra graduada para seguir la receta."
+      }
+    ],
+    "figure": {
+      "caption": "Medidas de EE. UU. en mililitros",
+      "bars": [
+        {
+          "label": "1 cucharadita (tsp)",
+          "value": 4.93,
+          "display": "5 ml"
+        },
+        {
+          "label": "1 cucharada (tbsp)",
+          "value": 14.79,
+          "display": "15 ml"
+        },
+        {
+          "label": "1/4 de taza",
+          "value": 59.15,
+          "display": "59 ml"
+        },
+        {
+          "label": "1/2 taza",
+          "value": 118.29,
+          "display": "118 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "Un folio A4 mide 210 × 297 mm, es decir, 21 × 29,7 cm. Si lo doblas por la mitad tienes un A5 (148 × 210 mm), y dos A4 juntos forman un A3 (297 × 420 mm). Todos los tamaños A tienen la misma proporción, así que puedes ampliar o reducir sin recortar.",
+    "faq": [
+      {
+        "question": "¿Es lo mismo un folio que un A4?",
+        "answer": "Hoy se dice «folio» para hablar del A4, pero el folio tradicional es algo mayor: 215 × 315 mm. Las impresoras usan A4."
+      },
+      {
+        "question": "¿Cuánto mide un A3 en centímetros?",
+        "answer": "Mide 29,7 × 42 cm, justo el doble de superficie que un A4."
+      },
+      {
+        "question": "¿Qué diferencia hay entre A4 y Carta (Letter)?",
+        "answer": "El formato Carta mide unos 216 × 279 mm: es algo más ancho y más corto que un A4. Elige el tamaño correcto al imprimir para no cortar márgenes."
+      }
+    ],
+    "figure": {
+      "caption": "Superficie de los formatos A",
+      "bars": [
+        {
+          "label": "A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "A3",
+          "value": 1247.4,
+          "display": "1.247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "La resolución indica los píxeles de ancho y de alto. HD son 1280 × 720, Full HD son 1920 × 1080 y 4K UHD son 3840 × 2160. El 4K tiene el cuádruple de píxeles que el Full HD, aunque en una tele pequeña vista desde lejos cuesta notar la diferencia.",
+    "faq": [
+      {
+        "question": "¿Cuántos megapíxeles tiene una imagen 4K?",
+        "answer": "Unos 8,3 megapíxeles. Una imagen Full HD tiene unos 2,1."
+      },
+      {
+        "question": "¿Es lo mismo 2K que QHD?",
+        "answer": "En monitores se suele llamar 2K al QHD, de 2560 × 1440. En cine, 2K se refiere a 2048 × 1080, así que mejor fíjate en los píxeles."
+      },
+      {
+        "question": "¿Qué significa la p de 1080p?",
+        "answer": "Significa «progresivo»: cada fotograma muestra todas las líneas a la vez. En 1080i se alternan las líneas pares e impares."
+      }
+    ],
+    "figure": {
+      "caption": "Píxeles de alto",
+      "bars": [
+        {
+          "label": "HD",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1.080"
+        },
+        {
+          "label": "QHD",
+          "value": 1440,
+          "display": "1.440"
+        },
+        {
+          "label": "4K UHD",
+          "value": 2160,
+          "display": "2.160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Este cuadro de amortización muestra un préstamo de 100.000 € al 5 % a 20 años, con una cuota de 659,96 € al mes. Al principio pagas más intereses y al final casi todo es capital. Tras cinco años aún debes unos 83.455 €. Es el sistema francés, el habitual en España.",
+    "faq": [
+      {
+        "question": "¿Cómo pido el cuadro de amortización de mi hipoteca?",
+        "answer": "Solicítalo a tu banco; suele estar también en la banca online. Este ejemplo sirve para entender las columnas, pero no refleja tu contrato."
+      },
+      {
+        "question": "Si amortizo antes, ¿reduzco cuota o plazo?",
+        "answer": "Con el mismo tipo de interés, reducir plazo suele ahorrar más intereses. Reducir cuota te deja más dinero disponible cada mes."
+      },
+      {
+        "question": "¿Qué es el sistema francés?",
+        "answer": "Es el método de cuotas constantes: pagas lo mismo cada mes si el tipo no cambia. Lo que varía es la parte de intereses y la de capital."
+      }
+    ],
+    "figure": {
+      "caption": "Capital pendiente de 100.000 € al 5 %",
+      "bars": [
+        {
+          "label": "Inicio",
+          "value": 100000,
+          "display": "100.000 €"
+        },
+        {
+          "label": "Tras 5 años",
+          "value": 83454.8632,
+          "display": "83.455 €"
+        },
+        {
+          "label": "Tras 10 años",
+          "value": 62221.5183,
+          "display": "62.222 €"
+        },
+        {
+          "label": "Tras 15 años",
+          "value": 34971.5208,
+          "display": "34.972 €"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Cada celda indica en cuánto se convierte 1 € con un tipo anual constante. Al 5 % durante 20 años son unos 2,65 €, así que 3.000 € llegarían a unos 7.960 €. No se descuentan comisiones ni impuestos, y en la vida real la rentabilidad cambia de un año a otro.",
+    "faq": [
+      {
+        "question": "¿En cuántos años se duplica el dinero al 3 %?",
+        "answer": "En unos 23,4 años. La regla del 72 da una estimación rápida: 72 ÷ 3 = 24."
+      },
+      {
+        "question": "¿Los porcentajes son TIN o TAE?",
+        "answer": "La tabla capitaliza una vez al año, así que en este caso coinciden. Si tu cuenta paga intereses cada mes, usa la TAE para comparar."
+      },
+      {
+        "question": "¿Tiene en cuenta los impuestos?",
+        "answer": "No. En España, los intereses de cuentas y depósitos tributan en la base del ahorro del IRPF, de modo que el resultado neto será menor."
+      }
+    ],
+    "figure": {
+      "caption": "En qué se convierten 1.000 € al 5 % anual",
+      "bars": [
+        {
+          "label": "5 años",
+          "value": 1276.2816,
+          "display": "1.276 €"
+        },
+        {
+          "label": "10 años",
+          "value": 1628.8946,
+          "display": "1.629 €"
+        },
+        {
+          "label": "20 años",
+          "value": 2653.2977,
+          "display": "2.653 €"
+        },
+        {
+          "label": "30 años",
+          "value": 4321.9424,
+          "display": "4.322 €"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "Si guardas dinero sin rentabilidad, cada año compras menos con él. Con una inflación constante del 3 %, 100 € comprarán dentro de cinco años lo que hoy cuesta 86,26 €, y dentro de diez, lo que hoy cuesta 74,41 €. La tabla usa porcentajes fijos, no datos reales del IPC.",
+    "faq": [
+      {
+        "question": "¿Dónde está el IPC oficial de España?",
+        "answer": "Lo publica cada mes el Instituto Nacional de Estadística (INE). En su web puedes calcular la variación entre dos fechas concretas."
+      },
+      {
+        "question": "¿Por qué no basta con restar un 3 % cada año?",
+        "answer": "Porque la subida se acumula sobre precios que ya han subido. En diez años al 3 % pierdes un 25,6 % de poder de compra, no un 30 %."
+      },
+      {
+        "question": "¿Suben las pensiones con la inflación?",
+        "answer": "Las pensiones contributivas se revalorizan cada enero según el IPC medio de los doce meses anteriores a diciembre. La tabla no calcula esa subida."
+      }
+    ],
+    "figure": {
+      "caption": "Lo que comprarán 100 € dentro de diez años",
+      "bars": [
+        {
+          "label": "Inflación del 2 %",
+          "value": 82.0348,
+          "display": "82,03 €"
+        },
+        {
+          "label": "Inflación del 3 %",
+          "value": 74.4094,
+          "display": "74,41 €"
+        },
+        {
+          "label": "Inflación del 5 %",
+          "value": 61.3913,
+          "display": "61,39 €"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Los prefijos multiplican o dividen una unidad por potencias de diez. Kilo son mil, mega un millón y giga mil millones; mili es una milésima y micro, una millonésima. Fíjate en las mayúsculas: mW es milivatio y MW, megavatio, mil millones de veces más. La tabla va de tera a pico.",
+    "faq": [
+      {
+        "question": "¿Cuántos microgramos son un miligramo?",
+        "answer": "Son 1.000 microgramos (µg). En un envase, no confundas µg con mg, porque la diferencia es de mil veces."
+      },
+      {
+        "question": "¿Por qué kilo se escribe con k minúscula?",
+        "answer": "Porque así lo fija el Sistema Internacional. La K mayúscula es el símbolo del kelvin."
+      },
+      {
+        "question": "¿Qué va después de tera?",
+        "answer": "Peta, que son mil teras, y luego exa. Esta tabla llega solo hasta tera."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Busca un número en la primera columna y el otro en la fila de arriba: donde se cruzan está el resultado. Por ejemplo, 7 × 8 = 56. La tabla llega hasta 12 × 12. Como 7 × 8 y 8 × 7 dan lo mismo, te ahorras memorizar casi la mitad.",
+    "faq": [
+      {
+        "question": "¿En qué curso se aprenden las tablas de multiplicar?",
+        "answer": "En los primeros cursos de Primaria, normalmente a partir de 2.º. El ritmo exacto depende del centro y de la comunidad autónoma."
+      },
+      {
+        "question": "¿Por qué tabla conviene empezar?",
+        "answer": "Por las del 2, el 5 y el 10, que siguen patrones fáciles. Después se pueden sacar otras: la del 4 es el doble de la del 2."
+      },
+      {
+        "question": "¿Hay algún truco para la tabla del 9?",
+        "answer": "Sí. Hasta 9 × 10, las cifras del resultado suman 9: 9 × 7 = 63, y 6 + 3 = 9."
+      }
+    ],
+    "figure": {
+      "caption": "La tabla del 7",
+      "bars": [
+        {
+          "label": "7 × 2",
+          "value": 14,
+          "display": "14"
+        },
+        {
+          "label": "7 × 5",
+          "value": 35,
+          "display": "35"
+        },
+        {
+          "label": "7 × 8",
+          "value": 56,
+          "display": "56"
+        },
+        {
+          "label": "7 × 11",
+          "value": 77,
+          "display": "77"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Para pasar un porcentaje a fracción, ponlo sobre 100 y simplifica: 75 % es 75/100, o sea, 3/4. Para el camino contrario, divide y multiplica por 100: 3/8 es 0,375, un 37,5 %. En la tabla están las equivalencias más usadas en clase y en el día a día.",
+    "faq": [
+      {
+        "question": "¿Cuánto es un tercio en porcentaje?",
+        "answer": "Es un 33,33 % aproximadamente. Los decimales se repiten sin fin, así que cualquier cifra que escribas está redondeada."
+      },
+      {
+        "question": "¿Qué fracción es el 12,5 %?",
+        "answer": "Es 1/8. Dividir entre 8 es la forma rápida de calcularlo."
+      },
+      {
+        "question": "¿Cómo paso un número decimal a porcentaje?",
+        "answer": "Multiplícalo por 100. Así, 0,06 es un 6 % y 1,2 es un 120 %."
+      }
+    ],
+    "figure": {
+      "caption": "Fracciones comunes en porcentaje",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "75 %"
+        },
+        {
+          "label": "2/3",
+          "value": 66.67,
+          "display": "66,67 %"
+        },
+        {
+          "label": "1/2",
+          "value": 50,
+          "display": "50 %"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "37,5 %"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Un número primo tiene solo dos divisores: 1 y él mismo. Aquí tienes los 95 primos menores que 500, y 25 de ellos son menores que 100: empiezan por 2, 3, 5, 7 y 11. El 2 es el único par, porque todos los demás pares se pueden dividir entre 2.",
+    "faq": [
+      {
+        "question": "¿El 1 es un número primo?",
+        "answer": "No. Un primo debe tener exactamente dos divisores, y el 1 solo tiene uno."
+      },
+      {
+        "question": "¿Es primo el 91?",
+        "answer": "No, porque 91 = 7 × 13. Es una confusión frecuente, ya que no se divide entre 2, 3 ni 5."
+      },
+      {
+        "question": "¿Cómo funciona la criba de Eratóstenes?",
+        "answer": "Escribes los números desde el 2 y vas tachando los múltiplos de cada primo que encuentras. Los que quedan sin tachar son primos."
+      }
+    ],
+    "figure": {
+      "caption": "Primos en cada centena",
+      "bars": [
+        {
+          "label": "Del 1 al 100",
+          "value": 25,
+          "display": "25 primos"
+        },
+        {
+          "label": "Del 101 al 200",
+          "value": 21,
+          "display": "21 primos"
+        },
+        {
+          "label": "Del 201 al 300",
+          "value": 16,
+          "display": "16 primos"
+        },
+        {
+          "label": "Del 301 al 400",
+          "value": 16,
+          "display": "16 primos"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Usa esta tabla para leer siglos, capítulos y nombres de reyes. Felipe VI es sexto, Alfonso XIII es decimotercero, el siglo XXI es el 21 y MMXXVI es 2026. Una letra menor delante de otra mayor se resta, como en IX (9). Si va detrás, se suma, como en XI (11).",
+    "faq": [
+      {
+        "question": "¿Cómo se escribe 1978 en números romanos?",
+        "answer": "MCMLXXVIII: M (1000) + CM (900) + LXX (70) + VIII (8)."
+      },
+      {
+        "question": "¿Por qué algunos relojes ponen IIII en vez de IV?",
+        "answer": "Es una costumbre antigua de la relojería. La forma normalizada del 4 es IV, la que aparece en esta tabla."
+      },
+      {
+        "question": "¿Los siglos se escriben siempre en números romanos?",
+        "answer": "Es lo habitual en español, y en mayúsculas: siglo XX. También es correcto escribirlos con letras: siglo veinte."
+      }
+    ],
+    "figure": {
+      "caption": "Valor de los símbolos menores",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "El cuadrado de un número es ese número por sí mismo: 12² = 144. El cubo lo multiplica tres veces: 4³ = 64. La tabla recoge los cuadrados, los cubos y las raíces cuadradas del 1 al 25, y te sirve para comprobar ejercicios de potencias y raíces.",
+    "faq": [
+      {
+        "question": "¿Cuál es la raíz cuadrada de 169?",
+        "answer": "Es 13, porque 13 × 13 = 169. En la tabla, busca 169 en la columna de los cuadrados."
+      },
+      {
+        "question": "¿Qué es un cuadrado perfecto?",
+        "answer": "Un número cuya raíz cuadrada es entera, como 81 o 225. El 50 no lo es, porque su raíz es 7,07 aproximadamente."
+      },
+      {
+        "question": "¿Es lo mismo 5² que 5 × 2?",
+        "answer": "No. 5² es 5 × 5 = 25, mientras que 5 × 2 es 10."
+      }
+    ],
+    "figure": {
+      "caption": "Números al cubo",
+      "bars": [
+        {
+          "label": "2 al cubo",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 al cubo",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 al cubo",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 al cubo",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/countries/es/income-tax": {
+    "answer": "Con 60.000 € brutos al año pagas unos 13.916 € de IRPF en 2026 si vives en Madrid, un 23,2 % de tu sueldo. La calculadora incluye las 15 comunidades de régimen común y sueldos desde 17.094 €. Se supone que eres menor de 65 años, declaras solo y no tienes personas a cargo.",
+    "method": "Al sueldo bruto se le restan tus cotizaciones a la Seguridad Social y 2000 € de gastos deducibles. Con 60.000 €, la base es 60.000 − 3900 − 2000 = 54.100 €. A esa base se le aplican por tramos la escala estatal y la de tu comunidad, y en cada una se descuenta la parte que corresponde a tu mínimo personal. En Madrid salen 7332 € de cuota estatal y 6584,44 € de cuota autonómica, en total 13.916,44 €. Los sueldos más bajos tienen además una reducción de la base y una deducción en la cuota.",
+    "faq": [
+      {
+        "question": "¿Pago más IRPF si cobro en 14 pagas en vez de en 12?",
+        "answer": "No. El IRPF se calcula sobre lo que ganas en todo el año, así que con el mismo bruto anual pagas lo mismo. Con 60.000 € son unos 13.916 € al año, repartidos entre 12 o entre 14 nóminas."
+      },
+      {
+        "question": "¿Cuánto IRPF pago con un sueldo bajo?",
+        "answer": "Con el salario mínimo de 2026, 17.094 € brutos, la cuota sale a cero. Con 20.000 € son unos 1871 € al año en Madrid y con 25.000 €, unos 3298 €. La reducción por rendimientos del trabajo desaparece cuando el sueldo, ya sin cotizaciones, llega a 19.747,50 €."
+      },
+      {
+        "question": "¿Por qué no coincide con la retención de mi nómina?",
+        "answer": "La retención es un anticipo que calcula tu empresa con los datos que le has dado, y se ajusta después en la declaración de la renta. Aquí ves una estimación del impuesto de todo el año, sin hijos, deducciones ni otros ingresos."
+      }
+    ]
+  },
+  "/countries/es/salary": {
+    "answer": "Con 60.000 € brutos al año en Madrid te quedan unos 42.184 € netos en 2026, es decir, unos 3515 € al mes en 12 pagas. Se descuentan unos 13.916 € de IRPF y 3900 € de cotizaciones. Elige tu comunidad autónoma, porque el IRPF cambia de una a otra. Vale para sueldos desde 17.094 €, el salario mínimo.",
+    "method": "Primero se calculan tus cotizaciones a la Seguridad Social: con 60.000 € brutos son 3900 €. Después se restan del bruto junto con 2000 € de gastos deducibles, y queda una base de 54.100 €. Sobre ella se aplican la escala estatal y la de tu comunidad, descontando el mínimo personal; en Madrid salen 13.916,44 €. El neto es 60.000 − 3900 − 13.916,44 = 42.183,56 €. En los sueldos más bajos se aplican también la reducción por rendimientos del trabajo y la deducción de 2026.",
+    "faq": [
+      {
+        "question": "¿Cuánto cobro al mes en 12 pagas y cuánto en 14?",
+        "answer": "El neto anual es el mismo; solo cambia el reparto. Divide 42.184 € entre 12 y tendrás unos 3515 € al mes; entre 14, unos 3013 € de media. En la nómina real, la paga extra suele ser algo mayor que una mensualidad normal, porque sus cotizaciones ya se descuentan mes a mes."
+      },
+      {
+        "question": "¿Cuánto cambia el sueldo neto según la comunidad?",
+        "answer": "Con 30.000 € brutos te quedan unos 23.452 € al año en Madrid y unos 23.091 € en Cataluña, 361 € menos. En las demás comunidades de régimen común el resultado está entre esas dos cifras. El País Vasco y Navarra tienen su propio impuesto y no están incluidos."
+      },
+      {
+        "question": "¿Cuánto son 40.000 € brutos en neto?",
+        "answer": "En Madrid, con las condiciones de esta página, unos 30.196 € al año. Son unos 2516 € al mes en 12 pagas o unos 2157 € de media en 14."
+      }
+    ]
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "El valor futuro de unas aportaciones periódicas es la aportación × ((1 + i)ⁿ − 1) ÷ i, donde i es el tipo por periodo y n el número de aportaciones. Con 100 € al final de cada mes al 5 % anual tendrías unos 15.528 € en 10 años, de los que 12.000 € son aportaciones tuyas.",
+    "faq": [
+      {
+        "question": "¿Qué función de Excel calcula el valor futuro?",
+        "answer": "En Excel en español es VF. Para 150 € al mes al 4 % durante 20 años, con pagos al principio del mes, escribe =VF(4%/12;240;-150;0;1)."
+      }
+    ],
+    "table": {
+      "caption": "Ahorrar 150 € a principios de cada mes al 4 % anual",
+      "columns": [
+        "Años",
+        "Total aportado",
+        "Valor futuro"
+      ],
+      "rows": [
+        [
+          "10",
+          "18.000 €",
+          "22.161 €"
+        ],
+        [
+          "20",
+          "36.000 €",
+          "55.200 €"
+        ],
+        [
+          "30",
+          "54.000 €",
+          "104.454 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Valor futuro: ahorrar 150 € a principios de cada mes al 4 % anual",
+      "bars": [
+        {
+          "label": "10 años",
+          "value": 22161.0956,
+          "display": "22.161 €"
+        },
+        {
+          "label": "20 años",
+          "value": 55199.5812,
+          "display": "55.200 €"
+        },
+        {
+          "label": "30 años",
+          "value": 104454.4354,
+          "display": "104.454 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Multiplica el capital inicial por (1 + tipo ÷ periodos al año) elevado al número total de periodos. Por ejemplo, 1000 € al 5 % con capitalización anual se convierten en unos 1628,89 € en 10 años. De ellos, 628,89 € son intereses, antes de impuestos y comisiones.",
+    "faq": [
+      {
+        "question": "¿Cómo se calcula el interés compuesto en Excel?",
+        "answer": "Escribe el capital por (1 + tipo) elevado a los años. Para 10.000 € al 3 % durante 10 años, la fórmula es =10000*(1+3%)^10."
+      }
+    ],
+    "table": {
+      "caption": "Cómo crecen 10.000 € con intereses anuales",
+      "columns": [
+        "Años",
+        "Al 2 %",
+        "Al 3 %",
+        "Al 5 %"
+      ],
+      "rows": [
+        [
+          "5",
+          "11.041 €",
+          "11.593 €",
+          "12.763 €"
+        ],
+        [
+          "10",
+          "12.190 €",
+          "13.439 €",
+          "16.289 €"
+        ],
+        [
+          "20",
+          "14.859 €",
+          "18.061 €",
+          "26.533 €"
+        ],
+        [
+          "30",
+          "18.114 €",
+          "24.273 €",
+          "43.219 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Cómo crecen 10.000 € al 3 % anual",
+      "bars": [
+        {
+          "label": "5 años",
+          "value": 11592.7407,
+          "display": "11.593 €"
+        },
+        {
+          "label": "10 años",
+          "value": 13439.1638,
+          "display": "13.439 €"
+        },
+        {
+          "label": "20 años",
+          "value": 18061.1123,
+          "display": "18.061 €"
+        },
+        {
+          "label": "30 años",
+          "value": 24272.6247,
+          "display": "24.273 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Divide el tipo anual entre 12 y aplica la fórmula de abajo con el importe del préstamo y el número de meses. Por ejemplo, 10.000 € al 6 % durante 5 años cuestan unos 193,33 € al mes, 11.599,68 € en total. Las comisiones y los seguros van aparte.",
+    "faq": [
+      {
+        "question": "¿Qué función de Excel calcula la cuota de un préstamo?",
+        "answer": "En Excel en español se llama PAGO. Para 150.000 € al 3 % a 25 años, escribe =PAGO(3%/12;300;-150000)."
+      }
+    ],
+    "table": {
+      "caption": "150.000 € al 3 %: cómo cambia el coste según el plazo",
+      "columns": [
+        "Plazo",
+        "Cuota mensual",
+        "Intereses totales"
+      ],
+      "rows": [
+        [
+          "15 años",
+          "1.035,87 €",
+          "36.457 €"
+        ],
+        [
+          "20 años",
+          "831,90 €",
+          "49.655 €"
+        ],
+        [
+          "25 años",
+          "711,32 €",
+          "63.395 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Intereses totales de 150.000 € al 3 %",
+      "bars": [
+        {
+          "label": "15 años",
+          "value": 36457.0429,
+          "display": "36.457 €"
+        },
+        {
+          "label": "20 años",
+          "value": 49655.1352,
+          "display": "49.655 €"
+        },
+        {
+          "label": "25 años",
+          "value": 63395.0912,
+          "display": "63.395 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Divide la parte entre el total y multiplica por 100: 30 de 120 es el 25 %. Para una variación, resta el valor antiguo del nuevo, divide entre el antiguo y multiplica por 100. Pasar de 80 a 100 es una subida del 25 %.",
+    "faq": [
+      {
+        "question": "¿Cómo calculo un porcentaje de cabeza?",
+        "answer": "Empieza por el 10 %, que es mover la coma un lugar: el 10 % de 80 es 8. El 5 % es la mitad, 4, y el 15 % es la suma, 12."
+      }
+    ],
+    "table": {
+      "caption": "Qué cuenta hacer en cada caso",
+      "columns": [
+        "Pregunta",
+        "Cuenta",
+        "Resultado"
+      ],
+      "rows": [
+        [
+          "15 % de 80 €",
+          "80 × 0,15",
+          "12 €"
+        ],
+        [
+          "18 aciertos de 24, en porcentaje",
+          "18 ÷ 24 × 100",
+          "75 %"
+        ],
+        [
+          "Subida de 50 € a 60 €",
+          "10 ÷ 50 × 100",
+          "20 %"
+        ],
+        [
+          "200 € más el 21 % de IVA",
+          "200 × 1,21",
+          "242 €"
+        ]
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "faq": [
+      {
+        "question": "¿Cómo se calcula el IVA del 10 % y del 4 %?",
+        "answer": "Multiplica la base imponible por 0,10 o por 0,04. Con 50 € de base, la cuota de IVA es de 5 € al 10 % y de 2 € al 4 %. Para quitar el IVA del total, divide entre 1,10 o 1,04."
+      }
+    ],
+    "table": {
+      "caption": "Importes con el tipo general del 21 %",
+      "columns": [
+        "Base imponible",
+        "Cuota de IVA",
+        "Total con IVA"
+      ],
+      "rows": [
+        [
+          "50,00 €",
+          "10,50 €",
+          "60,50 €"
+        ],
+        [
+          "100,00 €",
+          "21,00 €",
+          "121,00 €"
+        ],
+        [
+          "250,00 €",
+          "52,50 €",
+          "302,50 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Total con IVA al 21 % según la base",
+      "bars": [
+        {
+          "label": "Base de 50 €",
+          "value": 60.5,
+          "display": "60,50 €"
+        },
+        {
+          "label": "Base de 100 €",
+          "value": 121,
+          "display": "121,00 €"
+        },
+        {
+          "label": "Base de 250 €",
+          "value": 302.5,
+          "display": "302,50 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "faq": [
+      {
+        "question": "¿Me fijo en el TIN o en la TAE?",
+        "answer": "Para comparar, en la TAE, porque incluye el tipo de interés, los plazos y las comisiones previstas. Compara préstamos del mismo importe y plazo, y revisa si la oferta te obliga a contratar otros productos."
+      }
+    ],
+    "table": {
+      "caption": "Dos ofertas para 10.000 € a 4 años",
+      "columns": [
+        "Oferta",
+        "Cuota mensual",
+        "Intereses",
+        "Comisión",
+        "Coste total"
+      ],
+      "rows": [
+        [
+          "7 % sin comisión",
+          "239,46 €",
+          "1.494 €",
+          "0 €",
+          "1.494 €"
+        ],
+        [
+          "6 % con 250 € de comisión",
+          "234,85 €",
+          "1.273 €",
+          "250 €",
+          "1.523 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Coste total de dos ofertas para 10.000 €",
+      "bars": [
+        {
+          "label": "7 % sin comisión",
+          "value": 1494.1974,
+          "display": "1.494 €"
+        },
+        {
+          "label": "6 % y 250 € de comisión",
+          "value": 1522.8139,
+          "display": "1.523 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "faq": [
+      {
+        "question": "¿Cuánto dinero debo tener para imprevistos?",
+        "answer": "Una referencia habitual es entre tres y seis meses de gastos. Si tus ingresos cambian mucho o mantienes a otras personas, puede convenirte tener más."
+      }
+    ],
+    "table": {
+      "caption": "Ahorro mensual para reunir 9.000 €",
+      "columns": [
+        "Meses",
+        "Sin intereses",
+        "Al 2 % anual"
+      ],
+      "rows": [
+        [
+          "12",
+          "750,00 €",
+          "743,15 €"
+        ],
+        [
+          "24",
+          "375,00 €",
+          "367,86 €"
+        ],
+        [
+          "36",
+          "250,00 €",
+          "242,78 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Ahorro mensual para 9.000 €, sin intereses",
+      "bars": [
+        {
+          "label": "En 12 meses",
+          "value": 750,
+          "display": "750,00 €"
+        },
+        {
+          "label": "En 24 meses",
+          "value": 375,
+          "display": "375,00 €"
+        },
+        {
+          "label": "En 36 meses",
+          "value": 250,
+          "display": "250,00 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "¿Puedo hacer mi propio cuadro de amortización?",
+        "answer": "Sí. Escribe en la calculadora de préstamos o en la de hipotecas tu capital pendiente, el tipo de interés y los años que quedan. Compáralo después con el cuadro que te dé tu banco, que es el que vale."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "faq": [
+      {
+        "question": "¿Pago lo mismo de IRPF en todas las comunidades?",
+        "answer": "No. La mitad de la escala es estatal y la otra la aprueba cada comunidad autónoma, así que el tipo marginal puede cambiar según dónde residas. La tabla usa la escala común de retenciones."
+      }
+    ],
+    "table": {
+      "caption": "IRPF 2026 con la escala de retenciones, sin mínimo personal ni familiar",
+      "columns": [
+        "Base",
+        "Cuota",
+        "Tipo medio",
+        "Tipo marginal"
+      ],
+      "rows": [
+        [
+          "15.000 €",
+          "2.977,50 €",
+          "19,9 %",
+          "24 %"
+        ],
+        [
+          "30.000 €",
+          "7.165,50 €",
+          "23,9 %",
+          "30 %"
+        ],
+        [
+          "50.000 €",
+          "14.201,50 €",
+          "28,4 %",
+          "37 %"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Cuota según la base, sin mínimo personal",
+      "bars": [
+        {
+          "label": "Base de 15.000 €",
+          "value": 2977.5,
+          "display": "2.978 €"
+        },
+        {
+          "label": "Base de 30.000 €",
+          "value": 7165.5,
+          "display": "7.166 €"
+        },
+        {
+          "label": "Base de 50.000 €",
+          "value": 14201.5,
+          "display": "14.202 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "faq": [
+      {
+        "question": "¿Qué significa amortizar una hipoteca?",
+        "answer": "Es devolver el capital que te prestaron. Cada cuota amortiza una parte, y si entregas dinero extra haces una amortización anticipada, que puede tener comisión."
+      }
+    ],
+    "table": {
+      "caption": "Tres primeras cuotas de 150.000 € al 3 % a 25 años",
+      "columns": [
+        "Cuota",
+        "Intereses",
+        "Capital",
+        "Pendiente"
+      ],
+      "rows": [
+        [
+          "Cuota 1",
+          "375,00 €",
+          "336,32 €",
+          "149.663,68 €"
+        ],
+        [
+          "Cuota 2",
+          "374,16 €",
+          "337,16 €",
+          "149.326,53 €"
+        ],
+        [
+          "Cuota 3",
+          "373,32 €",
+          "338,00 €",
+          "148.988,52 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Capital amortizado en las tres primeras cuotas",
+      "bars": [
+        {
+          "label": "Cuota 1",
+          "value": 336.317,
+          "display": "336,32 €"
+        },
+        {
+          "label": "Cuota 2",
+          "value": 337.1578,
+          "display": "337,16 €"
+        },
+        {
+          "label": "Cuota 3",
+          "value": 338.0007,
+          "display": "338,00 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "faq": [
+      {
+        "question": "¿Cada cuánto se pagan los intereses de una cuenta?",
+        "answer": "Depende del banco: puede ser cada mes, cada trimestre o al vencimiento. Para comparar cuentas con distinta frecuencia de pago, usa la TAE."
+      }
+    ],
+    "table": {
+      "caption": "1.000 € al 3 %: interés simple y compuesto",
+      "columns": [
+        "Años",
+        "Interés simple",
+        "Interés compuesto"
+      ],
+      "rows": [
+        [
+          "5",
+          "1.150,00 €",
+          "1.159,27 €"
+        ],
+        [
+          "10",
+          "1.300,00 €",
+          "1.343,92 €"
+        ],
+        [
+          "20",
+          "1.600,00 €",
+          "1.806,11 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "1.000 € con interés compuesto al 3 %",
+      "bars": [
+        {
+          "label": "5 años",
+          "value": 1159.2741,
+          "display": "1.159,27 €"
+        },
+        {
+          "label": "10 años",
+          "value": 1343.9164,
+          "display": "1.343,92 €"
+        },
+        {
+          "label": "20 años",
+          "value": 1806.1112,
+          "display": "1.806,11 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "faq": [
+      {
+        "question": "¿Quién mide y quién controla la inflación en España?",
+        "answer": "El INE la mide con el IPC. La política monetaria corresponde al Banco Central Europeo, que busca una inflación del 2 % a medio plazo en toda la zona euro."
+      }
+    ],
+    "table": {
+      "caption": "Lo que comprarían 100 € en efectivo, a precios de hoy",
+      "columns": [
+        "Años",
+        "Inflación del 2 %",
+        "Inflación del 3 %",
+        "Inflación del 5 %"
+      ],
+      "rows": [
+        [
+          "5",
+          "90,57 €",
+          "86,26 €",
+          "78,35 €"
+        ],
+        [
+          "10",
+          "82,03 €",
+          "74,41 €",
+          "61,39 €"
+        ],
+        [
+          "20",
+          "67,30 €",
+          "55,37 €",
+          "37,69 €"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Poder de compra de 100 € con un 3 % de inflación",
+      "bars": [
+        {
+          "label": "Dentro de 5 años",
+          "value": 86.2609,
+          "display": "86,26 €"
+        },
+        {
+          "label": "Dentro de 10 años",
+          "value": 74.4094,
+          "display": "74,41 €"
+        },
+        {
+          "label": "Dentro de 20 años",
+          "value": 55.3676,
+          "display": "55,37 €"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "Treinta días después del 1 de marzo de 2026 es 31 de marzo, pero un mes después es 1 de abril. Días y meses no son lo mismo, así que mira cuál usa tu contrato. La herramienta cuenta días naturales, con fines de semana y festivos incluidos, y también puede restar.",
+    "faq": [
+      {
+        "question": "¿Cómo calculo un preaviso de 15 días?",
+        "answer": "Escribe la fecha de la comunicación y suma 15 días. Comprueba en tu contrato o convenio si son días naturales y desde qué día se cuentan."
+      },
+      {
+        "question": "¿Qué fecha sale si sumo un mes al 31 de enero?",
+        "answer": "El último día de febrero: el 28, o el 29 si el año es bisiesto."
+      },
+      {
+        "question": "¿Puedo sumar solo días hábiles?",
+        "answer": "No en esta página, porque cuenta todos los días. Usa la calculadora de días laborables para saber cuántos hay entre dos fechas."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "Quien nació el 15 de junio de 2008 cumple 18 años el 15 de junio de 2026; el día antes aún tiene 17. Escribe la fecha de nacimiento y cualquier otra fecha para ver la edad en años, meses y días. También verás cuánto falta para el próximo cumpleaños.",
+    "faq": [
+      {
+        "question": "¿Cuántos años tenía en una fecha concreta?",
+        "answer": "Cambia el campo «En esta fecha» por el día que te interese. La edad se calcula hasta ese momento, no hasta hoy."
+      },
+      {
+        "question": "¿Cuándo cumple años quien nació el 29 de febrero?",
+        "answer": "Esta herramienta usa el 28 de febrero en los años que no son bisiestos. Para un trámite legal, confirma la fecha con el organismo."
+      },
+      {
+        "question": "¿Cómo sé la edad de un niño en meses?",
+        "answer": "Mira el resultado en años, meses y días. Multiplica los años por 12 y suma los meses: 2 años y 3 meses son 27 meses."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Elige una fecha y verás los días, horas y minutos que faltan. Entre las 00:00 del 1 de diciembre y las 00:00 del 25 hay 24 días. El contador usa la medianoche UTC, que en la Península es la 1:00 en invierno y las 2:00 en verano.",
+    "faq": [
+      {
+        "question": "¿Cuántos días faltan para Nochevieja?",
+        "answer": "Pon el 31 de diciembre como fecha objetivo. El contador se actualiza cada segundo hasta que empieza ese día en horario UTC."
+      },
+      {
+        "question": "¿Por qué no llega a cero a medianoche en España?",
+        "answer": "Porque cuenta hasta la medianoche UTC. La Península va una hora por delante en invierno y dos en verano; Canarias, cero y una."
+      },
+      {
+        "question": "¿Puedo ver cuánto ha pasado desde una fecha?",
+        "answer": "Sí. Si eliges una fecha pasada, el contador muestra el tiempo transcurrido."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Entre el 1 de enero y el 25 de diciembre de 2026 hay 358 días, que son 51 semanas y 1 día. Se cuenta la distancia entre las dos fechas, sin incluir la primera. Si necesitas contar ambos días, por ejemplo en un alquiler por jornadas, suma uno al resultado."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "El día de Navidad de 2026 cae en viernes. Escribe cualquier fecha para saber qué día de la semana es, su número de semana y qué lugar ocupa en el año. Así puedes ver en qué día naciste o si un cumpleaños cae en fin de semana.",
+    "faq": [
+      {
+        "question": "¿En qué día cae Reyes en 2027?",
+        "answer": "El 6 de enero de 2027 es miércoles. Escribe otro año en la fecha para consultar el que quieras."
+      },
+      {
+        "question": "¿Qué fiestas caen en puente?",
+        "answer": "Mira qué día de la semana es cada festivo: si es martes o jueves, puede haber puente. Los festivos cambian según la comunidad autónoma y el municipio, y esta herramienta no los incluye."
+      },
+      {
+        "question": "¿Qué es el día del año?",
+        "answer": "Es su posición contando desde el 1 de enero. El 1 de febrero, por ejemplo, es el día 32."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "En España se usa la numeración ISO: la semana va de lunes a domingo, y la semana 1 es la que incluye el 4 de enero. Por eso los primeros días del año pueden pertenecer al anterior. El 1 de enero de 2027, por ejemplo, está en la semana 53 de 2026.",
+    "faq": [
+      {
+        "question": "¿Cuántas semanas tiene un año?",
+        "answer": "Normalmente 52, pero algunos años ISO tienen 53. El 2026 es uno de ellos."
+      },
+      {
+        "question": "¿Por qué mi calendario muestra otro número?",
+        "answer": "Puede que empiece la semana en domingo o que cuente la semana 1 desde el 1 de enero. Cambia el ajuste a semanas ISO, con inicio en lunes."
+      },
+      {
+        "question": "¿Cuándo empieza la semana 1 de 2027?",
+        "answer": "El lunes 4 de enero de 2027. Los tres primeros días de enero pertenecen todavía a la semana 53 de 2026."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "Del 5 al 16 de octubre de 2026 hay 10 días de lunes a viernes, contando las dos fechas. Como el lunes 12 es festivo nacional, quedan 9 días laborables. Escribe tú cuántos festivos hay que restar, porque cambian según la comunidad autónoma y el municipio. Los sábados no se cuentan.",
+    "figure": {
+      "caption": "Días de lunes a viernes, sin restar festivos",
+      "bars": [
+        {
+          "label": "Enero de 2027",
+          "value": 21,
+          "display": "21 días"
+        },
+        {
+          "label": "Febrero de 2027",
+          "value": 20,
+          "display": "20 días"
+        },
+        {
+          "label": "Marzo de 2027",
+          "value": 23,
+          "display": "23 días"
+        },
+        {
+          "label": "Abril de 2027",
+          "value": 22,
+          "display": "22 días"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Los divisores de un número son los que lo dividen sin dejar resto. Los de 36 son 1, 2, 3, 4, 6, 9, 12, 18 y 36. Si añades un segundo número, verás también el MCD y el mcm: para 36 y 48, el MCD es 12 y el mcm es 144.",
+    "faq": [
+      {
+        "question": "¿Cómo se calcula el máximo común divisor?",
+        "answer": "Descompón los dos números en factores primos y multiplica los comunes con el menor exponente. Para 36 = 2² × 3² y 48 = 2⁴ × 3, el MCD es 2² × 3 = 12."
+      },
+      {
+        "question": "¿Cómo se calcula el mínimo común múltiplo?",
+        "answer": "Multiplica los factores comunes y no comunes con el mayor exponente. Para 36 y 48 es 2⁴ × 3² = 144."
+      },
+      {
+        "question": "¿Cuándo uso el MCD y cuándo el mcm?",
+        "answer": "Usa el MCD para repartir en grupos iguales lo más grandes posible. Usa el mcm para saber cuándo vuelven a coincidir dos cosas que se repiten."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Divide el numerador y el denominador entre su máximo común divisor. En 36/48 es 12, así que la fracción queda en 3/4. También puedes ir por pasos, dividiendo primero entre 2 y luego entre 3, hasta que no haya más divisores comunes. La herramienta muestra además el decimal y el porcentaje.",
+    "faq": [
+      {
+        "question": "¿Qué es una fracción irreducible?",
+        "answer": "La que ya no se puede simplificar porque su numerador y su denominador solo comparten el divisor 1. Por ejemplo, 5/8."
+      },
+      {
+        "question": "¿Cómo paso una fracción a decimal?",
+        "answer": "Divide el numerador entre el denominador: 3/4 es 3 ÷ 4 = 0,75."
+      },
+      {
+        "question": "¿Se puede simplificar una fracción negativa?",
+        "answer": "Sí, igual que las demás. El signo se pone en el numerador: 6/−8 queda en −3/4."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "Escribe 1234567,5 y obtendrás 1.234.567,50 y su versión en euros, 1.234.567,50 €. En España los decimales se separan con coma y es corriente usar el punto para los miles, aunque la norma ortográfica recomienda un espacio. En inglés es al revés: 1,234,567.50.",
+    "faq": [
+      {
+        "question": "¿Es correcto poner punto en los miles?",
+        "answer": "Es muy común en facturas y bancos. La recomendación académica es usar un espacio, y solo en números de cinco cifras o más: 12 345."
+      },
+      {
+        "question": "¿El símbolo del euro va antes o después?",
+        "answer": "En español va detrás de la cifra y separado por un espacio: 25 €. En inglés suele ir delante: €25."
+      },
+      {
+        "question": "¿Cómo se escribe un millón y medio en cifras?",
+        "answer": "Se escribe 1.500.000. También puedes combinar cifra y palabra: 1,5 millones."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Esta herramienta escribe números con letras en inglés, no en español. Por ejemplo, 1250 aparece como «one thousand two hundred and fifty». Te sirve para un contrato, un cheque o un ejercicio en ese idioma. En español sería «mil doscientos cincuenta». Admite hasta dos decimales: 12,05 es «twelve point zero five».",
+    "faq": [
+      {
+        "question": "¿Puedo pasar un número a letras en español?",
+        "answer": "No con esta herramienta, que solo escribe en inglés. No copies el resultado en un documento en español."
+      },
+      {
+        "question": "¿Un «billion» es un billón?",
+        "answer": "No. En inglés, un «billion» son mil millones. Un billón español es un millón de millones, que en inglés se dice «trillion»."
+      },
+      {
+        "question": "¿Se escribe «treintaiuno» o «treinta y uno»?",
+        "answer": "La forma habitual es «treinta y uno», en tres palabras. Hasta el 29 se escribe en una sola: «veintiuno», «veintinueve»."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Divide el porcentaje entre 100 y multiplica. Así, el 15 % de 80 € es 0,15 × 80 = 12 €. Para saber qué porcentaje es 18 de 24, divide 18 entre 24: 0,75, un 75 %. En una subida o una bajada, divide la diferencia entre el valor inicial.",
+    "faq": [
+      {
+        "question": "¿Cómo sumo un porcentaje a un precio?",
+        "answer": "Multiplica por 1 más el porcentaje en decimal. Para sumar un 21 % a 200 €, haz 200 × 1,21 = 242 €."
+      },
+      {
+        "question": "¿Cómo calculo cuánto ha subido un precio en porcentaje?",
+        "answer": "Resta el precio antiguo al nuevo y divide entre el antiguo. De 50 € a 60 € hay 10 €, y 10 ÷ 50 es un 20 %."
+      },
+      {
+        "question": "¿Cómo se hace una regla de tres con porcentajes?",
+        "answer": "Multiplica el valor por el porcentaje y divide entre 100. Para el 30 % de 90: 90 × 30 ÷ 100 = 27."
+      }
+    ],
+    "figure": {
+      "caption": "Porcentajes de 80 €",
+      "bars": [
+        {
+          "label": "10 %",
+          "value": 8,
+          "display": "8 €"
+        },
+        {
+          "label": "15 %",
+          "value": 12,
+          "display": "12 €"
+        },
+        {
+          "label": "25 %",
+          "value": 20,
+          "display": "20 €"
+        },
+        {
+          "label": "50 %",
+          "value": 40,
+          "display": "40 €"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "Un número es primo si solo se puede dividir exactamente entre 1 y él mismo. Para comprobar el 97, prueba con los primos hasta su raíz cuadrada: 2, 3, 5 y 7. Ninguno lo divide, así que es primo. En cambio, 87 no lo es, porque 87 = 3 × 29.",
+    "faq": [
+      {
+        "question": "¿Cuáles son los diez primeros números primos?",
+        "answer": "Son 2, 3, 5, 7, 11, 13, 17, 19, 23 y 29."
+      },
+      {
+        "question": "¿Cómo sé rápido que un número no es primo?",
+        "answer": "Mira si es par, si acaba en 0 o 5 o si sus cifras suman un múltiplo de 3. Si pasa algo de eso y el número es mayor que 5, no es primo."
+      },
+      {
+        "question": "¿Cómo se llaman los números que no son primos?",
+        "answer": "Se llaman compuestos, como 12 o 35. El 1 no es ni primo ni compuesto."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Los números romanos usan siete letras: I, V, X, L, C, D y M. Las de mayor valor van primero y se suman, pero si una menor va delante de otra mayor, se resta. Así, XL es 40 y LX es 60. El año 2026 se escribe MMXXVI.",
+    "faq": [
+      {
+        "question": "¿Cómo se escribe 1492 en números romanos?",
+        "answer": "MCDXCII: M (1000) + CD (400) + XC (90) + II (2)."
+      },
+      {
+        "question": "¿Hasta qué número puedo convertir?",
+        "answer": "Hasta 3999, que es MMMCMXCIX. Para cifras mayores se usaban rayas sobre las letras, que esta herramienta no admite."
+      },
+      {
+        "question": "¿Se puede escribir 99 como IC?",
+        "answer": "No. La I solo se resta de V y X, así que 99 es XCIX: 90 más 9."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Esta herramienta lee números escritos en inglés y los pasa a cifras. Por ejemplo, «two hundred and forty-five» da 245. No reconoce palabras en español como «doscientos». Puedes usar «minus» para los negativos y «point» para los decimales. Te ayuda a comprobar un contrato, un cheque o un ejercicio de inglés.",
+    "faq": [
+      {
+        "question": "¿Puedo escribir el número en español?",
+        "answer": "No. Solo entiende palabras en inglés; con «cuarenta y dos» verás un aviso. Prueba con «forty-two»."
+      },
+      {
+        "question": "¿Cuánto es «one billion» en cifras?",
+        "answer": "Son 1.000.000.000, es decir, mil millones. No es un billón español."
+      },
+      {
+        "question": "¿Hace falta poner los guiones?",
+        "answer": "No. «Forty-five» y «forty five» dan el mismo resultado, y la palabra «and» también es opcional."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Con un sueldo neto de 1.800 € al mes, la regla 50/30/20 reserva 900 € para necesidades, 540 € para gastos personales y 360 € para ahorrar. En las necesidades entran el alquiler o la hipoteca, los suministros, la comida y el transporte. Si no te cuadra, cambia los porcentajes hasta que sumen 100.",
+    "faq": [
+      {
+        "question": "¿Cómo cuento las pagas extra?",
+        "answer": "Suma todo lo que cobras neto en el año y divide entre 12. Si recibes 14 pagas de 1.700 €, son 23.800 € al año, unos 1.983 € al mes."
+      },
+      {
+        "question": "¿Y si el alquiler se lleva más del 50 %?",
+        "answer": "Es algo que pasa en muchas ciudades. Sube el porcentaje de necesidades y baja primero el de gastos personales; ahorrar un poco es mejor que nada."
+      },
+      {
+        "question": "¿Cómo reparto gastos anuales como el IBI o el seguro?",
+        "answer": "Suma los recibos del año y divide entre 12. Si pagas 720 € entre IBI y seguro del coche, aparta 60 € al mes."
+      }
+    ],
+    "figure": {
+      "caption": "Reparto 50/30/20 de 1.800 €",
+      "bars": [
+        {
+          "label": "Necesidades",
+          "value": 900,
+          "display": "900 €"
+        },
+        {
+          "label": "Gastos personales",
+          "value": 540,
+          "display": "540 €"
+        },
+        {
+          "label": "Ahorro",
+          "value": 360,
+          "display": "360 €"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Si debes 3.000 € en una tarjeta al 20 % anual y pagas 100 € al mes, tardas 42 meses en liquidarla y pagas unos 1.193 € de intereses. Con 150 € al mes son 25 meses y unos 680 €. Prueba varias cuotas para ver cuánto te ahorras.",
+    "faq": [
+      {
+        "question": "¿Por qué apenas baja la deuda de una tarjeta revolving?",
+        "answer": "Porque la cuota suele ser baja y el tipo de interés alto, así que gran parte del pago se va en intereses. Subir la cuota mensual acorta el plazo y abarata la deuda."
+      },
+      {
+        "question": "¿Qué deuda pago primero?",
+        "answer": "Si pagas primero la de interés más alto, ahorras más. Mantén al día los pagos mínimos de las demás y da prioridad a la vivienda y los suministros."
+      },
+      {
+        "question": "¿Me conviene reunificar deudas?",
+        "answer": "Puede bajar la cuota, pero a menudo alarga el plazo y sube el total de intereses. Compara el coste total y las comisiones antes de firmar."
+      }
+    ],
+    "figure": {
+      "caption": "Intereses de 3.000 € al 20 % según la cuota",
+      "bars": [
+        {
+          "label": "75 € al mes",
+          "value": 1984.994,
+          "display": "1.985 €"
+        },
+        {
+          "label": "100 € al mes",
+          "value": 1193.4955,
+          "display": "1.193 €"
+        },
+        {
+          "label": "150 € al mes",
+          "value": 679.8208,
+          "display": "680 €"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "Para reunir 30.000 € de entrada para un piso en cinco años necesitas ahorrar 500 € al mes, sin contar intereses. Si ya tienes 6.000 €, bastan 400 €. Cambia el importe o el plazo hasta encontrar una cantidad que puedas mantener. También puedes añadir el interés de tu cuenta.",
+    "faq": [
+      {
+        "question": "¿Cuánto hay que tener ahorrado para comprar un piso?",
+        "answer": "Los bancos suelen prestar como mucho el 80 % del valor de la vivienda. Tendrás que aportar el resto y, además, los impuestos y gastos de la compra."
+      },
+      {
+        "question": "¿Qué pasa si un mes no puedo ahorrar?",
+        "answer": "Reduce los meses que quedan y pon el ahorro que ya tienes. La herramienta te dará la nueva aportación mensual."
+      },
+      {
+        "question": "¿Tengo que descontar impuestos de los intereses?",
+        "answer": "El cálculo no los descuenta. En España, los intereses tributan en el IRPF, así que usa un tipo algo menor si quieres una cifra más prudente."
+      }
+    ],
+    "figure": {
+      "caption": "Ahorro mensual para 30.000 €, sin intereses",
+      "bars": [
+        {
+          "label": "En 3 años",
+          "value": 833.3333,
+          "display": "833 €"
+        },
+        {
+          "label": "En 5 años",
+          "value": 500,
+          "display": "500 €"
+        },
+        {
+          "label": "En 8 años",
+          "value": 312.5,
+          "display": "313 €"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Lanza una moneda virtual para decidir quién empieza. Cara y cruz tienen la misma probabilidad, un 50 %. Sacar tres caras seguidas no es raro: ocurre, de media, una de cada ocho veces que lanzas tres monedas. Puedes hacer hasta 1.000 lanzamientos a la vez y ver el recuento.",
+    "faq": [
+      {
+        "question": "¿Qué probabilidad hay de sacar dos caras seguidas?",
+        "answer": "Una de cada cuatro, un 25 %: ½ × ½ = ¼."
+      },
+      {
+        "question": "Si han salido cinco cruces, ¿toca ya cara?",
+        "answer": "No. La moneda no recuerda los lanzamientos anteriores, así que la probabilidad sigue siendo un 50 %."
+      },
+      {
+        "question": "¿Sirve para sorteos entre dos personas?",
+        "answer": "Sí, siempre que acordéis antes qué cara es de cada uno. Hacedlo a la vista de los dos, porque el resultado no queda registrado como prueba."
+      }
+    ],
+    "figure": {
+      "caption": "Caras en tres lanzamientos",
+      "bars": [
+        {
+          "label": "Ninguna cara",
+          "value": 1,
+          "display": "1 de 8"
+        },
+        {
+          "label": "Una cara",
+          "value": 3,
+          "display": "3 de 8"
+        },
+        {
+          "label": "Dos caras",
+          "value": 3,
+          "display": "3 de 8"
+        },
+        {
+          "label": "Tres caras",
+          "value": 1,
+          "display": "1 de 8"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Si has perdido los dados del parchís, tíralos aquí. Puedes lanzar de 1 a 100 dados, con 4, 6, 8, 10, 12, 20 o 100 caras. Con dos dados normales, sacar dobles ocurre una de cada seis veces, y un doble seis, una de cada 36.",
+    "faq": [
+      {
+        "question": "¿Vale para juegos de rol?",
+        "answer": "Sí. Tienes d4, d6, d8, d10, d12, d20 y d100. Si tu tirada lleva un modificador, súmalo tú al resultado."
+      },
+      {
+        "question": "¿Qué suma sale más con dos dados?",
+        "answer": "El 7, porque hay seis formas de conseguirlo entre 36. Sale, de media, una de cada seis veces."
+      },
+      {
+        "question": "¿Qué probabilidad hay de sacar un 5 en el parchís?",
+        "answer": "Con un dado, una de cada seis, cerca del 16,7 %. En tres tiradas, la de sacar al menos un 5 sube a un 42,1 %."
+      }
+    ],
+    "figure": {
+      "caption": "Probabilidad de sacar un 6 con un dado",
+      "bars": [
+        {
+          "label": "Un d6",
+          "value": 16.6667,
+          "display": "1 de 6"
+        },
+        {
+          "label": "Un d8",
+          "value": 12.5,
+          "display": "1 de 8"
+        },
+        {
+          "label": "Un d10",
+          "value": 10,
+          "display": "1 de 10"
+        },
+        {
+          "label": "Un d20",
+          "value": 5,
+          "display": "1 de 20"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "Elige al menos 12 caracteres, mejor 16, y no repitas la contraseña en otra web. Esta herramienta crea una al azar en tu navegador y no la envía a ningún sitio. Guárdala en un gestor de contraseñas y activa la verificación en dos pasos en tus cuentas más importantes.",
+    "faq": [
+      {
+        "question": "¿Es seguro usar un generador de contraseñas online?",
+        "answer": "En este caso, la contraseña se genera en tu navegador y no se envía ni se guarda. Si la copias, pasará por el portapapeles de tu dispositivo."
+      },
+      {
+        "question": "¿Cada cuánto debo cambiar mis contraseñas?",
+        "answer": "Cámbiala enseguida si crees que se ha filtrado o la has usado en otra web. Si es larga, única y no hay indicios de filtración, no hace falta cambiarla por rutina."
+      },
+      {
+        "question": "¿Por qué no salen la l, el 1, la O ni el 0?",
+        "answer": "Porque se confunden al leerlos o copiarlos. Quitarlos resta muy poca seguridad, y se compensa con un carácter más."
+      }
+    ],
+    "figure": {
+      "caption": "Bits de entropía con todos los caracteres",
+      "bars": [
+        {
+          "label": "8 caracteres",
+          "value": 49.0343,
+          "display": "49 bits"
+        },
+        {
+          "label": "12 caracteres",
+          "value": 73.5514,
+          "display": "74 bits"
+        },
+        {
+          "label": "16 caracteres",
+          "value": 98.0685,
+          "display": "98 bits"
+        },
+        {
+          "label": "20 caracteres",
+          "value": 122.5857,
+          "display": "123 bits"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Escribe el mínimo, el máximo y cuántos números quieres. Para una rifa con 200 papeletas, pon del 1 al 200, pide tantos números como premios haya y activa «Sin repeticiones». Así, todas las papeletas tienen la misma probabilidad de salir y ninguna gana dos veces.",
+    "faq": [
+      {
+        "question": "¿Puedo usarlo para un sorteo de Instagram?",
+        "answer": "Sí. Numera a los participantes y saca un número de ese rango. Graba la pantalla si quieres demostrar el resultado, y revisa las bases del sorteo."
+      },
+      {
+        "question": "¿Me ayuda a ganar la Primitiva?",
+        "answer": "No. Puede elegir 6 números del 1 al 49 al azar, pero cualquier combinación tiene la misma probabilidad de salir."
+      },
+      {
+        "question": "¿Por qué sale dos veces el mismo número?",
+        "answer": "Porque cada extracción es independiente. Activa «Sin repeticiones» si quieres que todos sean distintos."
+      }
+    ],
+    "figure": {
+      "caption": "Probabilidad de ganar con una papeleta",
+      "bars": [
+        {
+          "label": "50 papeletas",
+          "value": 2,
+          "display": "1 de 50"
+        },
+        {
+          "label": "100 papeletas",
+          "value": 1,
+          "display": "1 de 100"
+        },
+        {
+          "label": "200 papeletas",
+          "value": 0.5,
+          "display": "1 de 200"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Escribe una lista de nombres para elegir a uno al azar, sortear un orden o formar equipos. Va bien para clase, para un partido o para repartir tareas en casa. Si divides 26 alumnos en 6 equipos, salen dos de 5 personas y cuatro de 4.",
+    "faq": [
+      {
+        "question": "¿Sirve para el amigo invisible?",
+        "answer": "No para las parejas. Mezcla la lista, pero todos verían el resultado. Úsalo para decidir el orden o quién organiza la cena."
+      },
+      {
+        "question": "¿Cómo hago equipos equilibrados?",
+        "answer": "La herramienta iguala el número de personas, no el nivel de juego. Si quieres repartir a los mejores, sortea primero a los capitanes y luego al resto."
+      },
+      {
+        "question": "¿Cómo evito que salga dos veces la misma persona?",
+        "answer": "Borra su nombre de la lista antes de volver a sortear. Cada sorteo usa solo los nombres que haya escritos."
+      }
+    ]
+  },
+  "/countries/mx/income-tax": {
+    "answer": "Con $300,000 brutos al año, en México pagas unos $41,420 de ISR en 2026, un 13.8 % de tu sueldo, y te quedan unos $258,580, es decir, unos $21,548 al mes. El ejemplo no resta las cuotas del IMSS: escribe las tuyas para acercarte a lo que cobras. Solo sirve para sueldos desde $180,000 al año.",
+    "method": "Se busca el tramo de la tarifa anual del ISR que corresponde a tu sueldo. Al excedente sobre el límite inferior se le aplica el porcentaje de ese tramo y se suma la cuota fija. Con $300,000 salen $41,419.91. El neto es $300,000 − $41,419.91 = $258,580.09, menos las cuotas del IMSS que indiques.",
+    "faq": [
+      {
+        "question": "¿Se restan las cuotas del IMSS?",
+        "answer": "Solo si las escribes. Se descuentan del dinero que recibes, pero no reducen la base del ISR. En el ejemplo están en cero."
+      },
+      {
+        "question": "¿Por qué el mínimo es de $180,000 al año?",
+        "answer": "Porque con sueldos más bajos puede aplicarse el subsidio al empleo, que esta calculadora no incluye. El límite mensual en 2026 es de $11,492.66."
+      },
+      {
+        "question": "¿Incluye el aguinaldo o la prima vacacional?",
+        "answer": "No. El cálculo parte de un sueldo gravado por completo y repartido en doce meses iguales. Las prestaciones exentas y las primas no están incluidas."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Divide los litros entre 3,785 para obtener galones estadounidenses: un depósito de 50 litros son unos 13,2 galones. De cabeza, divide entre 4 y suma un 5 %. Es el galón que verás en las gasolineras de Estados Unidos. El británico es un 20 % mayor."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Divide los litros entre 4,546: 50 litros son unos 11 galones británicos. Te servirá para entender el consumo en mpg de una prueba de coches británica. Allí el combustible se vende por litros. Si la fuente es estadounidense, usa el otro galón, que es más pequeño."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Multiplica los kilos por 2,2046: 70 kg son unas 154 libras. De cabeza, dobla la cifra y suma un 10 %. Es útil para comparar pesos de gimnasio o equipaje: una maleta de 23 kg pesa unas 51 libras. La antigua libra castellana era distinta, de unos 460 g."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Multiplica las libras por 0,4536: 150 libras son unos 68 kg. De cabeza, toma la mitad y resta un 10 %. Lo necesitarás con mancuernas, boxeo o pesos de series y noticias estadounidenses. Usa la cifra exacta si de ella depende una dosis."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Divide los centímetros entre 2,54: 140 cm son unas 55 pulgadas. En un televisor se mide la diagonal de la imagen, sin el marco. En unos vaqueros, 81 cm de cintura equivalen a casi 32 pulgadas. Redondea solo al final."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Multiplica por 1,8 y suma 32: 20 °C son 68 °F. Un horno a 180 °C equivale a 356 °F, que las recetas estadounidenses redondean a 350 °F. Para el tiempo, dobla la cifra y suma 30: 25 °C dan 80, y el valor exacto es 77 °F."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Resta 32 y divide entre 1,8. Si la receta dice 350 °F, son unos 177 °C, así que pon el horno a 180 °C. Para el tiempo, resta 30 y toma la mitad: 80 °F dan 25, y el valor exacto es 26,7 °C. Con fiebre, haz siempre el cálculo exacto."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Multiplica los kilómetros por 0,6214: 10 km son 6,2 millas y un maratón, 26,2. En carretera, calcula el 60 %: 100 km son algo más de 60 millas. El límite de 120 km/h equivale a unas 75 mph. La milla náutica es otra y mide 1,852 km."
+  }
+}

@@ -134,6 +134,7 @@ export const salaryCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.salary.explain"],
+  relatedCalculators: ["income-tax", "national-insurance", "social-security", "pension", "student-loan"],
 };
 
 /* ------------------------------------------ Social contributions, by name */

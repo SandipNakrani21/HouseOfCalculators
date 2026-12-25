@@ -6,7 +6,7 @@ const React = require('react');
 const { createRoot } = require('react-dom/client');
 require('./load-typescript.cjs');
 
-process.env.NEXT_PUBLIC_GA_ID = 'G-LB0LPMFZXJ';
+process.env.NEXT_PUBLIC_GA_ID = 'G-2LC0N073S7';
 global.IS_REACT_ACT_ENVIRONMENT = true;
 const originalLoad = Module._load;
 Module._load = function (name, ...args) {
@@ -69,7 +69,7 @@ async function scenario(run, url = 'https://example.test/en-us?private=input#sec
     await click('consent.manage');
     await click('consent.rejectWithStats');
     assert.equal(document.querySelector('[role="dialog"]'), null, 'Reject closes the footer dialog');
-    assert.equal(window['ga-disable-G-LB0LPMFZXJ'], true);
+    assert.equal(window['ga-disable-G-2LC0N073S7'], true);
     assert.ok(!document.cookie.includes('_ga='));
     assert.equal(events().length, 1);
   });

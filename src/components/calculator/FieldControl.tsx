@@ -35,7 +35,7 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
   const errorId = `${id}-error`;
   const error = numericFieldError(field, value, countryCode);
   const rules = calculatorRules(field, countryCode);
-  const bound = (value: number) => field.kind === "currency" ? fmt.currency(value) : fmt.number(value, { decimals: Math.min(rules.decimals, (String(value).split(".")[1] ?? "").length) });
+  const bound = (value: number) => field.kind === "currency" ? fmt.currency(value, Number.isInteger(value) ? { decimals: 0 } : undefined) : fmt.number(value, { decimals: Math.min(rules.decimals, (String(value).split(".")[1] ?? "").length) });
   const errorParams = { min: bound(rules.min), max: bound(rules.max), digits: integerDigits(rules), decimals: rules.decimals, count: 100 };
 
   if (field.kind === "select") {
@@ -170,8 +170,8 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
             style={{ "--fill": `${Math.max(0, Math.min(100, fill))}%` } as React.CSSProperties}
           />
           <div className="flex justify-between text-[0.6875rem] text-muted">
-            <span className="tabular">{edgeLabel(min, field, fmt.currencyShort)}</span>
-            <span className="tabular">{edgeLabel(max, field, fmt.currencyShort)}</span>
+            <span className="tabular">{edgeLabel(min, field, fmt)}</span>
+            <span className="tabular">{edgeLabel(max, field, fmt)}</span>
           </div>
         </div>
       )}
@@ -179,7 +179,7 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
       {field.hintKey ? (
         <p id={hintId} className="field-hint">{t(field.hintKey)}</p>
       ) : null}
-      <p id={`${id}-bounds`} className="field-hint">{translate("validation.bounds", errorParams)}</p>
+      <p id={`${id}-bounds`} className="field-hint tabular">{field.kind === "percent" ? `${edgeLabel(rules.min, field, fmt)} – ${edgeLabel(rules.max, field, fmt)}` : `${errorParams.min} – ${errorParams.max}`}</p>
       {error ? <p id={errorId} role="status" className="text-sm font-medium text-alert">{translate(`validation.${error}`, errorParams)}</p> : null}
     </div>
   );
@@ -190,11 +190,11 @@ export const numericFieldError = calculatorFieldError;
 function edgeLabel(
   value: number,
   field: CalculatorField,
-  short: (value: number) => string,
+  fmt: Pick<Formatter, "currencyShort" | "compact" | "percent">,
 ): string {
-  if (field.kind === "currency") return short(value);
-  if (field.kind === "percent") return `${value}%`;
-  return String(value);
+  if (field.kind === "currency") return fmt.currencyShort(value);
+  if (field.kind === "percent") return fmt.percent(value, { decimals: String(value).split(".")[1]?.length ?? 0 });
+  return fmt.compact(value);
 }
 
 /** Fields can hide themselves based on other answers, e.g. regime-only inputs. */

@@ -1,0 +1,2587 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Break-even units are fixed costs divided by profit per unit. With $5,000 in monthly fixed costs, a $25 price and $15 in variable cost, you make $10 on each sale and need 500 sales to break even. Every sale after that adds to profit."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Growth rate is the change divided by the starting value. Sales that go from $80,000 to $100,000 grew by 25%. Compound annual growth spreads that over time: if it took two years, the rate is about 11.8% a year, not 12.5%.",
+    "figure": {
+      "caption": "$80,000 growing 11.8% a year",
+      "bars": [
+        {
+          "label": "Start",
+          "value": 80000,
+          "display": "$80,000"
+        },
+        {
+          "label": "Year 1",
+          "value": 89442.7191,
+          "display": "$89,443"
+        },
+        {
+          "label": "Year 2",
+          "value": 100000,
+          "display": "$100,000"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Selling price is cost times one plus the markup. A $40 item with a 50% markup sells for $60. If you want a 50% margin instead, divide the cost by 0.5 and charge $80. Agree which one you mean before you quote a price."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Profit margin is profit divided by selling price. Buy an item for $60 and sell it for $100, and your gross margin is 40%. The markup on the same sale is 66.7%, because markup compares the $40 profit with the $60 cost instead of the price."
+  },
+  "/calculators/business/roas": {
+    "answer": "ROAS is revenue from ads divided by ad spend. Spend $500 and bring in $2,000, and your ROAS is 4, or 400%. Whether that is profitable depends on margin: at a 25% margin you break even at exactly 4, so you would need more than that to earn a profit."
+  },
+  "/calculators/business/roi": {
+    "answer": "ROI is the gain divided by what you spent. Invest $2,000 and get back $2,600, and the ROI is 30%. Over three years that is about 9.1% a year, because gains compound. Compare annualized figures when investments last for different lengths of time."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Multiply length, width and thickness in feet, then divide by 27 for cubic yards. A 10 ft × 12 ft slab 4 inches thick is 40 cubic feet, or about 1.48 cubic yards. With 10% extra, plan for about 1.63. Check the yield printed on the bag to work out how many bags that takes."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Add up the wall lengths, multiply by the ceiling height and subtract doors and windows. A 12 ft × 14 ft room with 8 ft ceilings has 416 square feet of wall. At 350 square feet per gallon, two coats need about 2.4 gallons before openings are taken off.",
+    "figure": {
+      "caption": "Paint for 416 sq ft at 350 sq ft per gallon",
+      "bars": [
+        {
+          "label": "1 coat",
+          "value": 1.1886,
+          "display": "1.2 gal"
+        },
+        {
+          "label": "2 coats",
+          "value": 2.3771,
+          "display": "2.4 gal"
+        },
+        {
+          "label": "3 coats",
+          "value": 3.5657,
+          "display": "3.6 gal"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Multiply the footprint by the slope factor. A 6/12 roof has a factor of about 1.118, so a 1,500-square-foot footprint has about 1,677 square feet of roof, or 16.8 roofing squares. Add the overhang to the footprint first, and allow extra material for waste.",
+    "figure": {
+      "caption": "Roof area over a 1,500 sq ft footprint",
+      "bars": [
+        {
+          "label": "4/12 pitch",
+          "value": 1581.1388,
+          "display": "1,581 sq ft"
+        },
+        {
+          "label": "6/12 pitch",
+          "value": 1677.051,
+          "display": "1,677 sq ft"
+        },
+        {
+          "label": "9/12 pitch",
+          "value": 1875,
+          "display": "1,875 sq ft"
+        },
+        {
+          "label": "12/12 pitch",
+          "value": 2121.3203,
+          "display": "2,121 sq ft"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Divide the floor area by the area of one tile, then add 10% for cuts. A 100-square-foot floor with 12 × 24 inch tiles (2 square feet each) takes 50 tiles, or 55 with waste. Buy whole boxes from the same lot so the color matches.",
+    "figure": {
+      "caption": "12 × 24 inch tiles by floor size, with 10% extra",
+      "bars": [
+        {
+          "label": "50 sq ft",
+          "value": 28,
+          "display": "28 tiles"
+        },
+        {
+          "label": "100 sq ft",
+          "value": 55,
+          "display": "55 tiles"
+        },
+        {
+          "label": "150 sq ft",
+          "value": 83,
+          "display": "83 tiles"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Required score = (target − current × completed weight) ÷ remaining weight. With an 84% average and a final worth 25%, you need (90 − 63) ÷ 0.25 = 108% to finish with 90%, which is out of reach. For an 87% you would need 96%.",
+    "figure": {
+      "caption": "Final exam score needed from an 84% average",
+      "bars": [
+        {
+          "label": "To finish with 84%",
+          "value": 84,
+          "display": "84%"
+        },
+        {
+          "label": "To finish with 85%",
+          "value": 88,
+          "display": "88%"
+        },
+        {
+          "label": "To finish with 87%",
+          "value": 96,
+          "display": "96%"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "Multiply each grade's points by its credits, add them, and divide by total credits. An A (4.0) in a 3-credit class and a B (3.0) in a 4-credit class give (12 + 12) ÷ 7 = 3.43. Schools can weight honors or AP classes differently, so check your school's policy.",
+    "figure": {
+      "caption": "Points for each letter grade",
+      "bars": [
+        {
+          "label": "A",
+          "value": 4,
+          "display": "4.0"
+        },
+        {
+          "label": "B",
+          "value": 3,
+          "display": "3.0"
+        },
+        {
+          "label": "C",
+          "value": 2,
+          "display": "2.0"
+        },
+        {
+          "label": "D",
+          "value": 1,
+          "display": "1.0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Multiply each score by its weight, add the results and divide by the total weight. Homework at 90% worth 30% and exams at 80% worth 70% give 27 + 56 = 83%. A plain average would say 85%, which overstates the grade because exams count for more.",
+    "figure": {
+      "caption": "Points earned toward an 83% grade",
+      "bars": [
+        {
+          "label": "Exams (70%)",
+          "value": 56,
+          "display": "56 points"
+        },
+        {
+          "label": "Homework (30%)",
+          "value": 27,
+          "display": "27 points"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Force is mass times acceleration. Pushing a 10 kg cart so it speeds up by 2 m/s² takes 20 newtons, or about 4.5 pounds-force. Weight is the same idea: Earth's gravity pulls that cart down with about 98 newtons.",
+    "figure": {
+      "caption": "Force on a 10 kg cart",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 10,
+          "display": "10 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 20,
+          "display": "20 N"
+        },
+        {
+          "label": "5 m/s²",
+          "value": 50,
+          "display": "50 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "Ohm's law says voltage equals current times resistance. A 12 V battery across a 6-ohm resistor drives 2 amps, and the resistor uses 12 × 2 = 24 watts. If you know any two of voltage, current, resistance and power, you can find the others.",
+    "figure": {
+      "caption": "Current from a 12 V battery",
+      "bars": [
+        {
+          "label": "4 ohms",
+          "value": 3,
+          "display": "3 A"
+        },
+        {
+          "label": "6 ohms",
+          "value": 2,
+          "display": "2 A"
+        },
+        {
+          "label": "12 ohms",
+          "value": 1,
+          "display": "1 A"
+        },
+        {
+          "label": "24 ohms",
+          "value": 0.5,
+          "display": "0.5 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Torque is force times distance from the pivot. A 50-pound push at the end of a 2-foot wrench makes 100 pound-feet, or about 136 newton meters. The push must be at a right angle; at 30 degrees to the handle, you only get half as much.",
+    "figure": {
+      "caption": "Torque from a 50 lb push",
+      "bars": [
+        {
+          "label": "1 ft wrench",
+          "value": 50,
+          "display": "50 lb-ft"
+        },
+        {
+          "label": "2 ft wrench",
+          "value": 100,
+          "display": "100 lb-ft"
+        },
+        {
+          "label": "3 ft wrench",
+          "value": 150,
+          "display": "150 lb-ft"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "To find a sale price, multiply by one minus the discount. A $120 jacket at 30% off costs $84, so you save $36. If you also have a 10% coupon, it applies to the $84 and brings the price to $75.60 before sales tax."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Multiply watts by hours and divide by 1,000 to get kilowatt-hours, then multiply by your rate. A 1,500 W space heater running 5 hours a day uses 7.5 kWh. At 17 cents per kWh that costs about $1.28 a day, or $38 for 30 days."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Divide the miles by your mpg to get gallons, then multiply by the price. A 300-mile trip at 30 mpg uses 10 gallons, so at $3.50 a gallon it costs $35. Double it for a round trip, and expect to use more fuel in heavy traffic or with a loaded roof rack."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Divide the servings you want by the servings in the recipe, then multiply every ingredient by that number. To make a 4-serving recipe for 10, multiply by 2.5, so 2 cups of flour becomes 5 cups. Cooking time does not scale the same way, so check for doneness.",
+    "figure": {
+      "caption": "2 cups for 4 servings, scaled",
+      "bars": [
+        {
+          "label": "4 servings",
+          "value": 2,
+          "display": "2 cups"
+        },
+        {
+          "label": "6 servings",
+          "value": 3,
+          "display": "3 cups"
+        },
+        {
+          "label": "8 servings",
+          "value": 4,
+          "display": "4 cups"
+        },
+        {
+          "label": "10 servings",
+          "value": 5,
+          "display": "5 cups"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/tip": {
+    "answer": "For a 20% tip on a $60 bill, multiply by 0.2 to get $12, which makes $72 in total. Split between four people, that is $18 each. A quick way in your head is to find 10% by moving the decimal point, then double it.",
+    "faq": [
+      {
+        "question": "How much should I tip at a restaurant?",
+        "answer": "In the US, 15% to 20% of the bill is common for table service. The choice is yours, and the calculator accepts any percentage."
+      },
+      {
+        "question": "Do I tip on the amount before or after tax?",
+        "answer": "Either is fine. Tipping on the pre-tax amount gives a slightly smaller tip. On a $60 meal with 8% tax, a 20% tip is $12.00 before tax or $12.96 after."
+      },
+      {
+        "question": "How do I split a bill with a tip?",
+        "answer": "Add the tip to the bill first, then divide by the number of people. That way everyone shares the food and the tip equally."
+      }
+    ]
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "A $30,000 auto loan at 7% for 60 months costs about $594 a month and $5,642 in interest. Choosing 72 months lowers the payment to about $511 but pushes interest up to around $6,826. A larger down payment reduces both figures, because you borrow less.",
+    "faq": [
+      {
+        "question": "Is a 60-month or 72-month car loan better?",
+        "answer": "A 60-month loan usually costs less overall. For $30,000 at 7%, 72 months saves about $83 a month but adds about $1,184 in interest. Longer loans also make it easier to owe more than the car is worth."
+      },
+      {
+        "question": "How does a down payment change the loan?",
+        "answer": "It reduces the amount you finance. Putting $5,000 down on a $30,000 car means borrowing $25,000, which at 7% for 60 months is about $495 a month instead of $594."
+      },
+      {
+        "question": "Are taxes and dealer fees included?",
+        "answer": "Only if you add them to the amount financed. Sales tax, registration, title and dealer fees vary by state, so ask for the out-the-door price and enter the part you plan to borrow."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "At 3% inflation, something that costs $100 today would cost about $134 in 10 years and $181 in 20. Looking the other way, $100 kept as cash for 10 years would buy only what about $74 buys now. Enter any rate and period to test your own case.",
+    "faq": [
+      {
+        "question": "What inflation rate should I use?",
+        "answer": "Use the rate that fits your question. The Federal Reserve aims for 2% over the long run, while actual inflation has been well above and below that. Testing 2%, 3% and 4% shows how sensitive the result is."
+      },
+      {
+        "question": "Does this use actual CPI data?",
+        "answer": "No. It applies the single rate you enter to every year. For past price changes, use the Consumer Price Index published by the Bureau of Labor Statistics."
+      },
+      {
+        "question": "How is future cost calculated?",
+        "answer": "Multiply today's price by one plus the rate, once for every year. $100 at 3% for 10 years is 100 × 1.03 to the power of 10, which is $134.39."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "A $10,000 personal loan at 10% over 3 years costs about $323 a month and $1,616 in total interest. Stretching it to 5 years cuts the payment to about $212 but raises the interest to roughly $2,748. Enter your own amount, rate and term to see the full schedule."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "A $300,000 mortgage at 6% over 30 years costs about $1,799 a month in principal and interest. Over the full term you pay about $347,500 in interest, more than the amount borrowed. Property tax, homeowners insurance and mortgage insurance come on top, so your real monthly housing payment is higher.",
+    "faq": [
+      {
+        "question": "How much house payment is principal and how much is interest?",
+        "answer": "At first most of it is interest. On $300,000 at 6% for 30 years, the first payment of about $1,799 includes $1,500 of interest and $299 of principal. The interest share shrinks every month as the balance falls."
+      },
+      {
+        "question": "Does a 15-year mortgage save money?",
+        "answer": "Yes, if the rate is the same or lower. $300,000 at 6% costs about $155,700 in interest over 15 years and about $347,500 over 30. The trade-off is a payment of about $2,532 a month instead of $1,799."
+      },
+      {
+        "question": "What does this mortgage calculator leave out?",
+        "answer": "It leaves out property tax, homeowners insurance, mortgage insurance, HOA dues and closing costs. Your lender's Loan Estimate lists these, so compare that document before you commit."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "Paying in 6% of a $60,000 salary with a 4% employer contribution adds $6,000 a year to your retirement savings. After 25 years at a steady 5% that is about $299,000. The calculator keeps salary and return constant, so review the plan whenever either changes.",
+    "faq": [
+      {
+        "question": "How much does an employer contribution add?",
+        "answer": "On a $60,000 salary, a 4% employer contribution is $2,400 a year. Over 25 years at 5%, that alone grows to about $119,600, which is why it usually makes sense to contribute enough to receive the full match."
+      },
+      {
+        "question": "Is this the same as a traditional pension?",
+        "answer": "No. A traditional defined benefit pension pays a set income based on pay and service. This calculator estimates a savings pot built from contributions, like a 401(k) or similar plan."
+      },
+      {
+        "question": "Are fees and taxes included?",
+        "answer": "No. Investment fees reduce growth every year, and withdrawals may be taxed. Lower the return you enter by the yearly fee percentage to get a rough idea of its effect."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "Annual property tax is the taxable value multiplied by the tax rate. A home with a taxable value of $250,000 and a 1.2% rate owes $3,000 a year, or $250 a month. Exemptions such as a homestead exemption lower the taxable value before the rate applies.",
+    "faq": [
+      {
+        "question": "How do I find my property tax rate?",
+        "answer": "Look at your latest tax bill or your county assessor's website. If the rate is listed in mills, divide by 10 to get a percentage: 12 mills is 1.2%."
+      },
+      {
+        "question": "Is assessed value the same as market value?",
+        "answer": "Often not. Many places assess homes at a fraction of market value or limit yearly increases, then subtract exemptions. Use the taxable value printed on your bill."
+      },
+      {
+        "question": "Is property tax included in a mortgage payment?",
+        "answer": "Many lenders collect one-twelfth of the yearly bill each month and hold it in escrow. Add the monthly figure from this page to principal and interest to estimate that part of your payment."
+      }
+    ],
+    "figure": {
+      "caption": "Yearly tax at 1.2% by taxable value",
+      "bars": [
+        {
+          "label": "$200,000",
+          "value": 2400,
+          "display": "$2,400"
+        },
+        {
+          "label": "$300,000",
+          "value": 3600,
+          "display": "$3,600"
+        },
+        {
+          "label": "$400,000",
+          "value": 4800,
+          "display": "$4,800"
+        },
+        {
+          "label": "$500,000",
+          "value": 6000,
+          "display": "$6,000"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "Saving $500 a month for 30 years at a steady 6% return grows to roughly $505,000, of which $180,000 is what you paid in. At 3% inflation, that buys about what $208,000 buys today. Real returns move up and down, so treat this as one scenario.",
+    "faq": [
+      {
+        "question": "How much should I save for retirement each month?",
+        "answer": "There is no single right number. Start with the yearly income you want, subtract expected Social Security, and see what monthly saving fills the gap here. Then compare a lower return and higher inflation before you rely on the result."
+      },
+      {
+        "question": "Why show the result in today's dollars?",
+        "answer": "Because prices rise. A pot of $505,000 in 30 years sounds large, but at 3% inflation it buys about as much as $208,000 does now. Planning with today's dollars avoids overestimating what you will have."
+      },
+      {
+        "question": "Does this include Social Security or a 401(k) match?",
+        "answer": "No. Add an employer match to the monthly amount if you receive one. Check your Social Security estimate separately, because it depends on your own earnings record and the age you claim."
+      }
+    ]
+  },
+  "/calculators/finance/sip": {
+    "answer": "Investing $300 on the first of every month for 20 years at a steady 7% grows to about $157,200. You put in $72,000, so the rest is growth. SIP is the term used in India for this kind of regular investing; in the US it is usually called dollar-cost averaging."
+  },
+  "/calculators/finance/student-loan": {
+    "answer": "A $30,000 student loan at 6% on a 10-year fixed plan costs about $333 a month and $9,967 in interest. Income-driven federal plans work differently, because the payment depends on what you earn. Use this page for private loans or a standard fixed schedule.",
+    "faq": [
+      {
+        "question": "How long does it take to pay off $30,000 in student loans?",
+        "answer": "At 6%, paying about $333 a month clears it in 10 years. Paying about $580 a month clears it in 5 years and cuts the interest from roughly $9,967 to $4,799."
+      },
+      {
+        "question": "Does this cover income-driven repayment?",
+        "answer": "No. Income-driven plans set the payment from your income and family size, and the rules change. Use the official Loan Simulator on StudentAid.gov to compare federal plans."
+      },
+      {
+        "question": "Do extra payments help?",
+        "answer": "Yes, when they go toward principal. Ask your servicer to apply any extra amount to the current balance instead of advancing your next due date."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "To add sales tax, multiply the price by one plus the rate: $80 at 7% becomes $85.60. To find the pre-tax price, divide instead: $85.60 ÷ 1.07 = $80. State and local rates differ across the US, so enter the combined rate for the place of sale."
+  },
+  "/calculators/health/bmi": {
+    "answer": "BMI is weight in pounds divided by height in inches squared, times 703. A person who is 5 ft 9 in and weighs 160 lb has a BMI of about 23.6, within the 18.5 to 24.9 healthy range for adults. It is a screening number and does not measure body fat.",
+    "figure": {
+      "caption": "Where each adult BMI category begins",
+      "bars": [
+        {
+          "label": "Healthy weight",
+          "value": 18.5,
+          "display": "18.5"
+        },
+        {
+          "label": "Overweight",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "Obesity",
+          "value": 30,
+          "display": "30"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "For a 35-year-old woman who is 5 ft 5 in and 150 lb, the Mifflin-St Jeor equation gives a basal metabolic rate of about 1,376 calories a day. That is what her body would use at complete rest. Everyday activity adds to it, so it is not an eating target.",
+    "figure": {
+      "caption": "Estimated BMR of a 35-year-old woman, 5 ft 5 in",
+      "bars": [
+        {
+          "label": "130 lb",
+          "value": 1285.5451,
+          "display": "1,286 cal"
+        },
+        {
+          "label": "150 lb",
+          "value": 1376.2636,
+          "display": "1,376 cal"
+        },
+        {
+          "label": "170 lb",
+          "value": 1466.982,
+          "display": "1,467 cal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "The US Navy method estimates body fat from a tape measure: height, neck and waist for men, plus hips for women. It takes about two minutes and needs no special scale. Results can be several percentage points away from a clinical scan, so use the same method each time and follow the trend."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Pace is time divided by distance. A 5K in 30 minutes is 6:00 per kilometer, or about 9:39 per mile. Holding that pace for a half marathon would take about 2 hours 7 minutes, though most runners slow down over longer distances.",
+    "figure": {
+      "caption": "Finish time at 6:00 per kilometer",
+      "bars": [
+        {
+          "label": "5K",
+          "value": 30,
+          "display": "30:00"
+        },
+        {
+          "label": "10K",
+          "value": 60,
+          "display": "1 h 0 min"
+        },
+        {
+          "label": "Half marathon",
+          "value": 126.585,
+          "display": "2 h 6 min"
+        },
+        {
+          "label": "Marathon",
+          "value": 253.17,
+          "display": "4 h 13 min"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Total daily energy expenditure is your resting energy use multiplied by an activity factor. Someone with a BMR of 1,500 calories who exercises moderately (1.55) uses about 2,325 calories a day. Real needs vary, so watch your weight over a few weeks and adjust."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "A common rule of thumb is 35 ml of fluid per kilogram of body weight, or a bit over half an ounce per pound. For a 160 lb adult that is about 2.5 liters, or 86 fluid ounces, a day from all drinks. Food also supplies water, and thirst is a good guide for most healthy people.",
+    "figure": {
+      "caption": "Daily fluid at 35 ml per kilogram",
+      "bars": [
+        {
+          "label": "130 lb",
+          "value": 69.787,
+          "display": "70 fl oz"
+        },
+        {
+          "label": "160 lb",
+          "value": 85.8917,
+          "display": "86 fl oz"
+        },
+        {
+          "label": "190 lb",
+          "value": 101.9964,
+          "display": "102 fl oz"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "Area of a rectangle is length times width, so a 12 ft by 15 ft room is 180 square feet. For a triangle, take half of base times height. For a circle, multiply π by the radius squared: a 10-inch pizza has an area of about 78.5 square inches.",
+    "figure": {
+      "caption": "Area of shapes 10 inches wide and tall",
+      "bars": [
+        {
+          "label": "Square",
+          "value": 100,
+          "display": "100 sq in"
+        },
+        {
+          "label": "Circle",
+          "value": 78.5398,
+          "display": "78.5 sq in"
+        },
+        {
+          "label": "Triangle",
+          "value": 50,
+          "display": "50 sq in"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "An exponent tells you how many times to multiply a number by itself. 2 to the 10th power is 1,024. A root reverses it, so the 10th root of 1,024 is 2. A logarithm finds the exponent, so log base 2 of 1,024 is 10.",
+    "figure": {
+      "caption": "Powers of 2",
+      "bars": [
+        {
+          "label": "2 to the power 2",
+          "value": 4,
+          "display": "4"
+        },
+        {
+          "label": "2 to the power 4",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "2 to the power 6",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "2 to the power 8",
+          "value": 256,
+          "display": "256"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "To solve ax² + bx + c = 0, use x = (−b ± √(b² − 4ac)) / 2a. For x² − 5x + 6 = 0, the part under the root is 1, so x is 2 or 3. If b² − 4ac is negative, there are no real solutions, only complex ones."
+  },
+  "/calculators/math/ratio": {
+    "answer": "To simplify a ratio, divide both sides by their greatest common factor. 18:24 becomes 3:4, because both divide by 6. To scale it, multiply both sides by the same number: a 3:4 photo that is 12 inches wide is 16 inches tall."
+  },
+  "/calculators/math/statistics": {
+    "answer": "For the numbers 4, 8, 8, 10 and 20, the mean is 10, the median is 8 and the mode is 8. The mean is higher because the 20 pulls it up. When a list has an extreme value like that, the median often describes a typical number better.",
+    "figure": {
+      "caption": "Averages of 4, 8, 8, 10 and 20",
+      "bars": [
+        {
+          "label": "Mean",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "Median",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "Mode",
+          "value": 8,
+          "display": "8"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "In a right triangle, the hypotenuse is the square root of the two shorter sides squared and added. Legs of 6 and 8 give √(36 + 64) = 10. The area is half the product of the legs, here 24, and the angles are about 36.9° and 53.1°.",
+    "figure": {
+      "caption": "Sides of a 6-8-10 right triangle",
+      "bars": [
+        {
+          "label": "Leg a",
+          "value": 6,
+          "display": "6"
+        },
+        {
+          "label": "Leg b",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "Hypotenuse",
+          "value": 10,
+          "display": "10"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "The volume of a box is length × width × height, so a 4 ft × 3 ft × 2 ft crate holds 24 cubic feet. A cylinder is π × radius² × height. A can with a 1.5-inch radius and 4-inch height holds about 28.3 cubic inches.",
+    "figure": {
+      "caption": "Volume of solids 10 inches wide and tall",
+      "bars": [
+        {
+          "label": "Cube",
+          "value": 1000,
+          "display": "1,000 cu in"
+        },
+        {
+          "label": "Cylinder",
+          "value": 785.3982,
+          "display": "785.4 cu in"
+        },
+        {
+          "label": "Sphere",
+          "value": 523.5988,
+          "display": "523.6 cu in"
+        },
+        {
+          "label": "Cone",
+          "value": 261.7994,
+          "display": "261.8 cu in"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "One square meter is about 10.76 square feet, and one acre is 43,560 square feet. A 2,000-square-foot house is about 186 square meters. Remember that area factors are the length factors squared, which is why they look larger.",
+    "faq": [
+      {
+        "question": "How many square feet are in an acre?",
+        "answer": "43,560. A square acre would be about 209 feet on each side."
+      },
+      {
+        "question": "How do I convert square feet to square meters?",
+        "answer": "Divide by 10.764. A 500-square-foot apartment is about 46.5 square meters."
+      },
+      {
+        "question": "How many acres are in a square mile?",
+        "answer": "Exactly 640."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "One foot is exactly 0.3048 meters and one inch is exactly 2.54 centimeters. So 6 feet is about 1.83 meters and 10 meters is about 32.8 feet. Use the table for common lengths, or the converter when your number is not listed.",
+    "faq": [
+      {
+        "question": "How many feet are in a meter?",
+        "answer": "About 3.2808. For a rough answer, multiply meters by 3 and add 10%."
+      },
+      {
+        "question": "How many centimeters is 5 feet 10 inches?",
+        "answer": "70 inches × 2.54 = 177.8 centimeters."
+      },
+      {
+        "question": "Is a yard longer than a meter?",
+        "answer": "No. A yard is 0.9144 meters, about 3.4 inches shorter."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "One bar is about 14.5 psi, and one psi is about 6.895 kilopascals. A car tire at 35 psi is about 2.4 bar, or 241 kPa. Normal air pressure at sea level is 1 atmosphere, which is 14.7 psi or 1.013 bar.",
+    "faq": [
+      {
+        "question": "How many psi is 2.5 bar?",
+        "answer": "About 36.3 psi. Multiply bar by 14.5038."
+      },
+      {
+        "question": "What does kPa mean on a tire?",
+        "answer": "Kilopascals, the metric unit of pressure. Divide by 6.895 for psi, so 240 kPa is about 35 psi."
+      },
+      {
+        "question": "Is a bar the same as an atmosphere?",
+        "answer": "Almost. One atmosphere is 1.01325 bar, so they differ by just over 1%."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "One mile per hour is about 1.609 km/h, so 60 mph is about 97 km/h and 100 km/h is about 62 mph. To estimate, multiply km/h by 0.6. The table also lists meters per second and knots for science, boating and aviation.",
+    "faq": [
+      {
+        "question": "How fast is 100 km/h in mph?",
+        "answer": "About 62 mph. Multiply by 0.6214."
+      },
+      {
+        "question": "What is a knot?",
+        "answer": "One nautical mile per hour, about 1.151 mph or 1.852 km/h. Ships and aircraft use it."
+      },
+      {
+        "question": "How do I convert m/s to mph?",
+        "answer": "Multiply by 2.237. A 10 m/s sprint is about 22.4 mph."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "To turn Celsius into Fahrenheit, multiply by 1.8 and add 32. So 20°C is 68°F, 37°C is 98.6°F and 100°C is 212°F. For a quick estimate, double the Celsius number and add 30. The two scales meet at −40.",
+    "faq": [
+      {
+        "question": "What is 100°F in Celsius?",
+        "answer": "About 37.8°C. Subtract 32 to get 68, then divide by 1.8."
+      },
+      {
+        "question": "What temperature is a fever?",
+        "answer": "Doctors commonly use 100.4°F, which is 38°C. Follow your provider's advice, especially for babies."
+      },
+      {
+        "question": "What is Kelvin used for?",
+        "answer": "Science. It starts at absolute zero, so 0°C is 273.15 K, and one kelvin is the same size as one Celsius degree."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "One US gallon is about 3.785 liters, and one US cup is about 237 milliliters. A 2-liter soda bottle holds about 0.53 gallons, or 8.5 cups. US and British gallons differ, so check which one a label means.",
+    "faq": [
+      {
+        "question": "How many cups are in a liter?",
+        "answer": "About 4.23 US cups. A quart is four cups, slightly less than a liter."
+      },
+      {
+        "question": "How many ounces are in a gallon?",
+        "answer": "128 US fluid ounces, or 16 cups."
+      },
+      {
+        "question": "Is a US pint the same as a UK pint?",
+        "answer": "No. A US pint is 473 ml and a UK pint is 568 ml, about 20% more."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "One kilogram is about 2.2046 pounds, and one pound is exactly 0.45359237 kilograms. So 50 pounds is about 22.7 kg, a common airline bag limit, and 100 grams is about 3.5 ounces. The table covers everyday values from grams to kilograms.",
+    "faq": [
+      {
+        "question": "How do I convert kilograms to pounds in my head?",
+        "answer": "Double the kilograms and add 10%. For 80 kg: 160 + 16 = 176, very close to the exact 176.4."
+      },
+      {
+        "question": "How many ounces are in a pound?",
+        "answer": "Sixteen. Each ounce is about 28.35 grams."
+      },
+      {
+        "question": "Is a fluid ounce the same as an ounce?",
+        "answer": "No. A fluid ounce measures volume and an ounce measures weight. They match closely only for water."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "There are 3 teaspoons in a tablespoon, 16 tablespoons in a cup and 2 cups in a pint. In metric, a teaspoon is about 5 ml, a tablespoon 15 ml and a cup 237 ml. These measure volume, so a cup of flour and a cup of sugar weigh different amounts.",
+    "faq": [
+      {
+        "question": "How many tablespoons are in 1/4 cup?",
+        "answer": "Four. Half a cup is eight and a full cup is sixteen."
+      },
+      {
+        "question": "How many grams is a cup of flour?",
+        "answer": "About 120 to 125 grams of all-purpose flour, spooned and leveled. Scooping packs in more, so a scale is more reliable."
+      },
+      {
+        "question": "Do liquid and dry cups differ?",
+        "answer": "They hold the same volume. The shape makes each easier to fill accurately."
+      }
+    ],
+    "figure": {
+      "caption": "US cups in milliliters",
+      "bars": [
+        {
+          "label": "1/4 cup",
+          "value": 59.15,
+          "display": "59 ml"
+        },
+        {
+          "label": "1/2 cup",
+          "value": 118.29,
+          "display": "118 ml"
+        },
+        {
+          "label": "1 cup",
+          "value": 236.59,
+          "display": "237 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "US Letter is 8.5 × 11 inches (216 × 279 mm), and Legal is 8.5 × 14 inches. A4, used in most other countries, is 210 × 297 mm: slightly narrower and longer than Letter. Check your print settings when a document comes from abroad.",
+    "faq": [
+      {
+        "question": "Can I print an A4 file on Letter paper?",
+        "answer": "Yes. Choose \"fit to page\". The text shrinks slightly, because A4 is taller than Letter."
+      },
+      {
+        "question": "What size is Tabloid?",
+        "answer": "11 × 17 inches, exactly two Letter sheets side by side."
+      },
+      {
+        "question": "Is A4 bigger than Letter?",
+        "answer": "In area, slightly. A4 is about 97 square inches and Letter is 93.5."
+      }
+    ],
+    "figure": {
+      "caption": "Area of common sheets",
+      "bars": [
+        {
+          "label": "Letter",
+          "value": 93.5,
+          "display": "93.5 sq in"
+        },
+        {
+          "label": "A4",
+          "value": 96.6737,
+          "display": "96.7 sq in"
+        },
+        {
+          "label": "Legal",
+          "value": 119,
+          "display": "119 sq in"
+        },
+        {
+          "label": "Tabloid",
+          "value": 187,
+          "display": "187 sq in"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "Full HD is 1920 × 1080 pixels, about 2.1 megapixels. 4K UHD doubles both sides to 3840 × 2160, so it has four times as many pixels. Whether you notice depends on screen size and how far away you sit.",
+    "faq": [
+      {
+        "question": "Is 1440p the same as 2K?",
+        "answer": "People often use the names that way, but 1440p (QHD) is 2560 × 1440. In cinema, 2K means about 2048 pixels across."
+      },
+      {
+        "question": "What aspect ratio is most common?",
+        "answer": "16:9 for TVs and most monitors. HD, Full HD, QHD and 4K UHD all use it."
+      },
+      {
+        "question": "Does higher resolution always look sharper?",
+        "answer": "Not always. Sharpness depends on pixels per inch and viewing distance, so a small Full HD phone can look sharper than a large 4K TV up close."
+      }
+    ],
+    "figure": {
+      "caption": "Pixels in each format",
+      "bars": [
+        {
+          "label": "HD",
+          "value": 0.9216,
+          "display": "0.9 million"
+        },
+        {
+          "label": "Full HD",
+          "value": 2.0736,
+          "display": "2.1 million"
+        },
+        {
+          "label": "QHD",
+          "value": 3.6864,
+          "display": "3.7 million"
+        },
+        {
+          "label": "4K UHD",
+          "value": 8.2944,
+          "display": "8.3 million"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Each row shows a year of payments split into interest and principal, plus the balance left. On a fixed-rate loan the payment never changes, but interest falls as you owe less. That is why the balance drops slowly at first and quickly near the end.",
+    "faq": [
+      {
+        "question": "Why is so little principal paid at the start?",
+        "answer": "Interest is charged on the full balance, which is highest at the beginning. As it falls, more of the same payment goes to principal."
+      },
+      {
+        "question": "Will my lender's schedule match this?",
+        "answer": "Not exactly. Lenders round each payment and may count days differently, so small differences are normal."
+      },
+      {
+        "question": "How can I pay a loan off sooner?",
+        "answer": "Make extra payments toward principal and confirm that your lender applies them that way."
+      }
+    ],
+    "figure": {
+      "caption": "Balance left on $200,000 at 6% over 30 years",
+      "bars": [
+        {
+          "label": "Start",
+          "value": 200000,
+          "display": "$200,000"
+        },
+        {
+          "label": "After 10 years",
+          "value": 167371.4499,
+          "display": "$167,371"
+        },
+        {
+          "label": "After 20 years",
+          "value": 108007.1725,
+          "display": "$108,007"
+        },
+        {
+          "label": "After 25 years",
+          "value": 62024.1742,
+          "display": "$62,024"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "This table shows what $1 grows to at different rates and terms. At 7% for 10 years, $1 becomes about $1.97, nearly double. Multiply by your own amount: $5,000 would be about $9,836. Real investments do not earn the same return every year.",
+    "faq": [
+      {
+        "question": "What is the Rule of 72?",
+        "answer": "Divide 72 by the yearly rate to estimate how long money takes to double. At 6% it is about 12 years."
+      },
+      {
+        "question": "Does compounding monthly make a big difference?",
+        "answer": "A small one. $1,000 at 6% for 10 years is $1,790.85 with yearly compounding and $1,819.40 with monthly."
+      },
+      {
+        "question": "Can I use this for regular deposits?",
+        "answer": "No. It covers a single lump sum. Use the savings goal planner if you add money every month."
+      }
+    ],
+    "figure": {
+      "caption": "What $1,000 becomes at 7% a year",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 1402.5517,
+          "display": "$1,403"
+        },
+        {
+          "label": "10 years",
+          "value": 1967.1514,
+          "display": "$1,967"
+        },
+        {
+          "label": "20 years",
+          "value": 3869.6845,
+          "display": "$3,870"
+        },
+        {
+          "label": "30 years",
+          "value": 7612.255,
+          "display": "$7,612"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "At steady 3% inflation, $100 loses about a quarter of its buying power in 10 years, leaving what $74.41 buys today. After 20 years it is $55.37. The table applies one constant rate, so use it to see the pattern and not to predict prices.",
+    "faq": [
+      {
+        "question": "How is purchasing power calculated?",
+        "answer": "Divide the amount by one plus the inflation rate, once for each year. After two years at 3%, $100 ÷ 1.03 ÷ 1.03 = $94.26."
+      },
+      {
+        "question": "How can I protect savings from inflation?",
+        "answer": "Earning a return above the inflation rate keeps your buying power. Options differ in risk, so match them to when you need the money."
+      },
+      {
+        "question": "Where can I find real inflation figures?",
+        "answer": "The Bureau of Labor Statistics publishes the Consumer Price Index each month."
+      }
+    ],
+    "figure": {
+      "caption": "What $100 buys after years of 3% inflation",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 86.2609,
+          "display": "$86.26"
+        },
+        {
+          "label": "10 years",
+          "value": 74.4094,
+          "display": "$74.41"
+        },
+        {
+          "label": "20 years",
+          "value": 55.3676,
+          "display": "$55.37"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Each prefix stands for a power of ten. Kilo means 1,000, mega 1 million and giga 1 billion. Going down, milli is one-thousandth, micro one-millionth and nano one-billionth. So 5 milligrams is 0.005 grams.",
+    "faq": [
+      {
+        "question": "How many milligrams are in a gram?",
+        "answer": "1,000. A 500 mg tablet is half a gram."
+      },
+      {
+        "question": "What does micro mean?",
+        "answer": "One-millionth, written µ. A micrometer is one-thousandth of a millimeter."
+      },
+      {
+        "question": "Is a megabyte 1,000 or 1,024 kilobytes?",
+        "answer": "By the metric prefix it is 1,000. The binary unit of 1,024 is properly called a mebibyte, though software often mixes them."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Find one number in the left column and the other in the top row, then read where they meet. Row 7 and column 8 meet at 56. The order does not matter, so you only need to learn about half of the 144 facts.",
+    "faq": [
+      {
+        "question": "Which multiplication facts are hardest?",
+        "answer": "Many students struggle most with 6, 7 and 8, such as 7 × 8 = 56. A memory trick is 5, 6, 7, 8: 56 = 7 × 8."
+      },
+      {
+        "question": "Is there a trick for the 9s?",
+        "answer": "The digits add up to 9 through 9 × 10. For 9 × 7, the tens digit is one less than 7, so it is 63."
+      },
+      {
+        "question": "How do I use the table to divide?",
+        "answer": "Find the number you are dividing in the row of the divisor, then read the column. In row 6, 42 is under 7, so 42 ÷ 6 = 7."
+      }
+    ],
+    "figure": {
+      "caption": "The 7 times table",
+      "bars": [
+        {
+          "label": "7 × 3",
+          "value": 21,
+          "display": "21"
+        },
+        {
+          "label": "7 × 6",
+          "value": 42,
+          "display": "42"
+        },
+        {
+          "label": "7 × 9",
+          "value": 63,
+          "display": "63"
+        },
+        {
+          "label": "7 × 12",
+          "value": 84,
+          "display": "84"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Divide the top of a fraction by the bottom and multiply by 100. 3/8 is 0.375, or 37.5%. A few worth memorizing are 1/4 = 25%, 1/3 ≈ 33.3%, 1/5 = 20% and 1/8 = 12.5%. The rest are often simple multiples of these.",
+    "faq": [
+      {
+        "question": "What is 1/3 as a percent?",
+        "answer": "33.333...%, usually rounded to 33.3%. Two-thirds is about 66.7%."
+      },
+      {
+        "question": "What is 0.625 as a fraction?",
+        "answer": "5/8. Write it as 625/1000 and divide both by 125."
+      },
+      {
+        "question": "How do I convert a grade like 17/20?",
+        "answer": "17 ÷ 20 = 0.85, so 85%."
+      }
+    ],
+    "figure": {
+      "caption": "Common fractions as percentages",
+      "bars": [
+        {
+          "label": "1/2",
+          "value": 50,
+          "display": "50%"
+        },
+        {
+          "label": "1/3",
+          "value": 33.33,
+          "display": "33.3%"
+        },
+        {
+          "label": "1/4",
+          "value": 25,
+          "display": "25%"
+        },
+        {
+          "label": "1/5",
+          "value": 20,
+          "display": "20%"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "There are 95 prime numbers below 500, starting with 2, 3, 5, 7 and 11 and ending with 499. A prime has no factors except 1 and itself. After 2, every prime is odd, but not every odd number is prime: 9 is 3 × 3.",
+    "faq": [
+      {
+        "question": "How many primes are there below 100?",
+        "answer": "Twenty-five, from 2 to 97."
+      },
+      {
+        "question": "What is a twin prime?",
+        "answer": "Two primes that differ by 2, such as 11 and 13 or 197 and 199."
+      },
+      {
+        "question": "Is there a largest prime number?",
+        "answer": "No. There are infinitely many. Euclid proved this more than 2,000 years ago."
+      }
+    ],
+    "figure": {
+      "caption": "How many primes are below each number",
+      "bars": [
+        {
+          "label": "Below 100",
+          "value": 25,
+          "display": "25 primes"
+        },
+        {
+          "label": "Below 200",
+          "value": 46,
+          "display": "46 primes"
+        },
+        {
+          "label": "Below 300",
+          "value": 62,
+          "display": "62 primes"
+        },
+        {
+          "label": "Below 500",
+          "value": 95,
+          "display": "95 primes"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "The seven symbols are I (1), V (5), X (10), L (50), C (100), D (500) and M (1,000). Put larger ones first and add. A smaller symbol before a larger one is subtracted, so IV is 4, IX is 9, XL is 40 and XC is 90.",
+    "faq": [
+      {
+        "question": "What is XL in Roman numerals?",
+        "answer": "40. X (10) comes before L (50), so you subtract it."
+      },
+      {
+        "question": "What is 50 in Roman numerals?",
+        "answer": "L. That is why Super Bowl 50 would have been Super Bowl L."
+      },
+      {
+        "question": "Which letters can be repeated?",
+        "answer": "I, X, C and M can appear up to three times in a row. V, L and D are never repeated."
+      }
+    ],
+    "figure": {
+      "caption": "Value of the larger symbols",
+      "bars": [
+        {
+          "label": "C",
+          "value": 100,
+          "display": "100"
+        },
+        {
+          "label": "D",
+          "value": 500,
+          "display": "500"
+        },
+        {
+          "label": "M",
+          "value": 1000,
+          "display": "1,000"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "To square a number, multiply it by itself: 12² = 144. To cube it, multiply once more: 12³ = 1,728. The table lists both for 1 through 25, along with square roots, so √144 = 12 is easy to look up in reverse.",
+    "faq": [
+      {
+        "question": "What are the first ten perfect squares?",
+        "answer": "1, 4, 9, 16, 25, 36, 49, 64, 81 and 100."
+      },
+      {
+        "question": "Is 64 a square or a cube?",
+        "answer": "Both. It is 8² and 4³. The next number after 1 and 64 that is both is 729."
+      },
+      {
+        "question": "Why is √2 not a whole number?",
+        "answer": "2 is not a perfect square. Its root is about 1.414 and the decimals never repeat."
+      }
+    ],
+    "figure": {
+      "caption": "Square numbers",
+      "bars": [
+        {
+          "label": "5 squared",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "10 squared",
+          "value": 100,
+          "display": "100"
+        },
+        {
+          "label": "15 squared",
+          "value": 225,
+          "display": "225"
+        },
+        {
+          "label": "20 squared",
+          "value": 400,
+          "display": "400"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "The future value of regular payments is the payment × ((1 + i)ⁿ − 1) ÷ i, where i is the rate per period and n the number of payments. For example, $100 at the end of each month at 5% a year for 10 years grows to about $15,528, of which $12,000 is what you paid in.",
+    "table": {
+      "caption": "Saving $500 at the start of each month at 7%",
+      "columns": [
+        "Years",
+        "You pay in",
+        "Future value"
+      ],
+      "rows": [
+        [
+          "10",
+          "$60,000",
+          "$87,047"
+        ],
+        [
+          "20",
+          "$120,000",
+          "$261,983"
+        ],
+        [
+          "30",
+          "$180,000",
+          "$613,544"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is the Excel formula for future value?",
+        "answer": "Use =FV(0.07/12, 240, -500, 0, 1) for $500 at the start of each month for 20 years at 7%. The final 1 means payments at the start of the period."
+      }
+    ],
+    "figure": {
+      "caption": "Future value: Saving $500 at the start of each month at 7%",
+      "bars": [
+        {
+          "label": "10 years",
+          "value": 87047,
+          "display": "$87,047"
+        },
+        {
+          "label": "20 years",
+          "value": 261983,
+          "display": "$261,983"
+        },
+        {
+          "label": "30 years",
+          "value": 613544,
+          "display": "$613,544"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Multiply the starting amount by (1 + rate ÷ periods per year), raised to the total number of periods. For example, $1,000 at 5% compounded once a year for 10 years grows to about $1,628.89, so $628.89 is interest. Taxes, fees and withdrawals are not included.",
+    "table": {
+      "caption": "How $10,000 grows with yearly compounding",
+      "columns": [
+        "Years",
+        "3% a year",
+        "5% a year",
+        "7% a year"
+      ],
+      "rows": [
+        [
+          "5",
+          "$11,593",
+          "$12,763",
+          "$14,026"
+        ],
+        [
+          "10",
+          "$13,439",
+          "$16,289",
+          "$19,672"
+        ],
+        [
+          "20",
+          "$18,061",
+          "$26,533",
+          "$38,697"
+        ],
+        [
+          "30",
+          "$24,273",
+          "$43,219",
+          "$76,123"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How do I calculate compound interest in a spreadsheet?",
+        "answer": "Use =10000*(1+0.06/12)^(12*10) for $10,000 at 6% compounded monthly for 10 years. The answer is $18,193.97."
+      }
+    ],
+    "figure": {
+      "caption": "5% a year: How $10,000 grows with yearly compounding",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 12763,
+          "display": "$12,763"
+        },
+        {
+          "label": "10 years",
+          "value": 16289,
+          "display": "$16,289"
+        },
+        {
+          "label": "20 years",
+          "value": 26533,
+          "display": "$26,533"
+        },
+        {
+          "label": "30 years",
+          "value": 43219,
+          "display": "$43,219"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Divide the annual rate by 12 to get the monthly rate, then put it, the loan amount and the number of months into the payment formula below. For example, $10,000 at 6% for 5 years costs about $193.33 a month, or $11,599.68 in total. Fees and insurance are extra.",
+    "table": {
+      "caption": "$200,000 at 6%: how the term changes the cost",
+      "columns": [
+        "Term",
+        "Monthly payment",
+        "Total interest"
+      ],
+      "rows": [
+        [
+          "15 years",
+          "$1,687.71",
+          "$103,788"
+        ],
+        [
+          "20 years",
+          "$1,432.86",
+          "$143,887"
+        ],
+        [
+          "30 years",
+          "$1,199.10",
+          "$231,676"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Can I calculate a loan payment in Excel?",
+        "answer": "Yes. Use =PMT(0.06/12, 300, -200000) for a $200,000 loan at 6% over 25 years. It returns $1,288.60. The minus sign shows the result as a positive number."
+      }
+    ],
+    "figure": {
+      "caption": "Total interest: $200,000 at 6%: how the term changes the cost",
+      "bars": [
+        {
+          "label": "15 years",
+          "value": 103788,
+          "display": "$103,788"
+        },
+        {
+          "label": "20 years",
+          "value": 143887,
+          "display": "$143,887"
+        },
+        {
+          "label": "30 years",
+          "value": 231676,
+          "display": "$231,676"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Divide the part by the whole and multiply by 100: 30 out of 120 is 25%. For a percentage change, subtract the old number from the new one, divide by the old one and multiply by 100. Going from 80 to 100 is a 25% increase.",
+    "table": {
+      "caption": "Four percentage questions and how to solve them",
+      "columns": [
+        "Question",
+        "Calculation",
+        "Answer"
+      ],
+      "rows": [
+        [
+          "What is 15% of 200?",
+          "0.15 × 200",
+          "30"
+        ],
+        [
+          "30 is what percent of 200?",
+          "30 ÷ 200 × 100",
+          "15%"
+        ],
+        [
+          "Percent change from 50 to 65",
+          "15 ÷ 50 × 100",
+          "30%"
+        ],
+        [
+          "$80 with 25% off",
+          "80 × 0.75",
+          "$60"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How do I find a percentage without a calculator?",
+        "answer": "Start with 10% by moving the decimal point one place left. Double it for 20%, halve it for 5%, and add the pieces you need. For 15% of $60: $6 plus $3 is $9."
+      }
+    ]
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "table": {
+      "caption": "Net, tax and gross at a 20% rate",
+      "columns": [
+        "Net price",
+        "Tax",
+        "Gross price"
+      ],
+      "rows": [
+        [
+          "$50.00",
+          "$10.00",
+          "$60.00"
+        ],
+        [
+          "$100.00",
+          "$20.00",
+          "$120.00"
+        ],
+        [
+          "$250.00",
+          "$50.00",
+          "$300.00"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Does the US have VAT?",
+        "answer": "No. Most US states charge sales tax, which is added once at the register. VAT is collected at each stage of production and is normally already included in the shelf price abroad."
+      }
+    ],
+    "figure": {
+      "caption": "Gross price: Net, tax and gross at a 20% rate",
+      "bars": [
+        {
+          "label": "$50.00",
+          "value": 60,
+          "display": "$60.00"
+        },
+        {
+          "label": "$100.00",
+          "value": 120,
+          "display": "$120.00"
+        },
+        {
+          "label": "$250.00",
+          "value": 300,
+          "display": "$300.00"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "table": {
+      "caption": "Two offers for $15,000 over 5 years",
+      "columns": [
+        "Offer",
+        "Monthly payment",
+        "Interest",
+        "Fee",
+        "Total cost"
+      ],
+      "rows": [
+        [
+          "8% with no fee",
+          "$304.15",
+          "$3,249",
+          "$0",
+          "$3,249"
+        ],
+        [
+          "7% with a $450 fee",
+          "$297.02",
+          "$2,821",
+          "$450",
+          "$3,271"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Does shopping for a loan hurt my credit?",
+        "answer": "Prequalification usually uses a soft inquiry, which does not affect your score. A full application is a hard inquiry. Applying for the same type of loan within a short window is often treated as one inquiry."
+      }
+    ],
+    "figure": {
+      "caption": "Total cost: Two offers for $15,000 over 5 years",
+      "bars": [
+        {
+          "label": "8% with no fee",
+          "value": 3249,
+          "display": "$3,249"
+        },
+        {
+          "label": "7% with a $450 fee",
+          "value": 3271,
+          "display": "$3,271"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "table": {
+      "caption": "Monthly amount needed to save $6,000",
+      "columns": [
+        "Months to save",
+        "No interest",
+        "At 4% a year"
+      ],
+      "rows": [
+        [
+          "12",
+          "$500.00",
+          "$490.90"
+        ],
+        [
+          "24",
+          "$250.00",
+          "$240.55"
+        ],
+        [
+          "36",
+          "$166.67",
+          "$157.14"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How big should my emergency fund be?",
+        "answer": "Three to six months of essential expenses is a common goal. If that feels far away, start with $500 to $1,000 and build from there."
+      }
+    ],
+    "figure": {
+      "caption": "No interest: Monthly amount needed to save $6,000",
+      "bars": [
+        {
+          "label": "12 months",
+          "value": 500,
+          "display": "$500.00"
+        },
+        {
+          "label": "24 months",
+          "value": 250,
+          "display": "$250.00"
+        },
+        {
+          "label": "36 months",
+          "value": 166.67,
+          "display": "$166.67"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "Where can I get my own amortization schedule?",
+        "answer": "Ask your lender or look in your online account. You can also build one with the loan calculator by entering your balance, rate and remaining term."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "table": {
+      "caption": "A simple two-band example: 10% up to $20,000 and 20% above it",
+      "columns": [
+        "Taxable income",
+        "Tax",
+        "Average rate",
+        "Marginal rate"
+      ],
+      "rows": [
+        [
+          "$10,000",
+          "$1,000",
+          "10.0%",
+          "10%"
+        ],
+        [
+          "$30,000",
+          "$4,000",
+          "13.3%",
+          "20%"
+        ],
+        [
+          "$60,000",
+          "$10,000",
+          "16.7%",
+          "20%"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How do I find my federal tax bracket?",
+        "answer": "Subtract your deductions from your income to get taxable income, then find the bracket for your filing status on the IRS website. That top rate applies only to the dollars inside the bracket."
+      }
+    ],
+    "figure": {
+      "caption": "Tax: A simple two-band example: 10% up to $20,000 and 20% above it",
+      "bars": [
+        {
+          "label": "$10,000",
+          "value": 1000,
+          "display": "$1,000"
+        },
+        {
+          "label": "$30,000",
+          "value": 4000,
+          "display": "$4,000"
+        },
+        {
+          "label": "$60,000",
+          "value": 10000,
+          "display": "$10,000"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "table": {
+      "caption": "First three payments on $200,000 at 6% over 30 years",
+      "columns": [
+        "Payment",
+        "Interest",
+        "Principal",
+        "Balance left"
+      ],
+      "rows": [
+        [
+          "Payment 1",
+          "$1,000.00",
+          "$199.10",
+          "$199,800.90"
+        ],
+        [
+          "Payment 2",
+          "$999.00",
+          "$200.10",
+          "$199,600.80"
+        ],
+        [
+          "Payment 3",
+          "$998.00",
+          "$201.10",
+          "$199,399.71"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "What loans are amortized?",
+        "answer": "Most fixed-rate mortgages, auto loans and personal loans are. Credit cards are not, because the balance and the payment can change from month to month."
+      }
+    ],
+    "figure": {
+      "caption": "Principal: First three payments on $200,000 at 6% over 30 years",
+      "bars": [
+        {
+          "label": "Payment 1",
+          "value": 199.1,
+          "display": "$199.10"
+        },
+        {
+          "label": "Payment 2",
+          "value": 200.1,
+          "display": "$200.10"
+        },
+        {
+          "label": "Payment 3",
+          "value": 201.1,
+          "display": "$201.10"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "table": {
+      "caption": "$1,000 at 6%: simple and compound interest",
+      "columns": [
+        "Years",
+        "Simple interest",
+        "Compounded yearly"
+      ],
+      "rows": [
+        [
+          "5",
+          "$1,300.00",
+          "$1,338.23"
+        ],
+        [
+          "10",
+          "$1,600.00",
+          "$1,790.85"
+        ],
+        [
+          "20",
+          "$2,200.00",
+          "$3,207.14"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Do credit cards use compound interest?",
+        "answer": "Most do. Many US issuers charge interest daily on the balance, so unpaid interest starts earning interest of its own. Paying the statement balance in full by the due date normally avoids it on purchases."
+      }
+    ],
+    "figure": {
+      "caption": "Compounded yearly: $1,000 at 6%: simple and compound interest",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 1338.23,
+          "display": "$1,338.23"
+        },
+        {
+          "label": "10 years",
+          "value": 1790.85,
+          "display": "$1,790.85"
+        },
+        {
+          "label": "20 years",
+          "value": 3207.14,
+          "display": "$3,207.14"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "table": {
+      "caption": "What $100 in cash would buy later, in today's dollars",
+      "columns": [
+        "Years",
+        "2% inflation",
+        "3% inflation",
+        "5% inflation"
+      ],
+      "rows": [
+        [
+          "5",
+          "$90.57",
+          "$86.26",
+          "$78.35"
+        ],
+        [
+          "10",
+          "$82.03",
+          "$74.41",
+          "$61.39"
+        ],
+        [
+          "20",
+          "$67.30",
+          "$55.37",
+          "$37.69"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "What causes inflation?",
+        "answer": "Common causes are demand growing faster than supply, higher costs for energy, materials or wages, and people expecting prices to rise. Several usually act at once."
+      }
+    ],
+    "figure": {
+      "caption": "3% inflation: What $100 in cash would buy later, in today's dollars",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 86.26,
+          "display": "$86.26"
+        },
+        {
+          "label": "10 years",
+          "value": 74.41,
+          "display": "$74.41"
+        },
+        {
+          "label": "20 years",
+          "value": 55.37,
+          "display": "$55.37"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "To find a date 90 days from March 1, 2026, count forward 90 days and you land on May 30. Enter a negative number to go back instead. Adding months works by calendar: one month after January 31 is the last day of February, because there is no February 31.",
+    "faq": [
+      {
+        "question": "What date is 90 days from today?",
+        "answer": "Choose today's date, enter 90 and pick days. The tool includes every calendar day, weekends and holidays too. For business days only, use the working days calculator."
+      },
+      {
+        "question": "Is 30 days the same as one month?",
+        "answer": "No. Months run from 28 to 31 days. Thirty days after January 15 is February 14, but one month after it is February 15."
+      },
+      {
+        "question": "Does the count include the start date?",
+        "answer": "No. Adding one day to Monday gives Tuesday. If your deadline counts the start date as day one, enter one day less."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "Someone born on June 15, 2000 turns 26 on June 15, 2026. The day before, they are still 25. The calculator counts full years, then full months, then days, so it gives an exact age for any date you choose, past or future.",
+    "faq": [
+      {
+        "question": "How do I calculate my age in years?",
+        "answer": "Subtract your birth year from this year, then take off one if your birthday has not happened yet. Born in October 1990, you are 35 until your birthday in October 2026 and 36 after it."
+      },
+      {
+        "question": "How is age worked out for a leap-day birthday?",
+        "answer": "In years without a February 29, this tool treats February 28 as the birthday. Some laws use March 1 instead, so check when a legal age matters."
+      },
+      {
+        "question": "Can I find my age on a past or future date?",
+        "answer": "Yes. Change the second date to any day after your birth. It shows how old you were, or will be, on that day."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Pick a date and time to see how many days, hours and minutes are left. From noon on December 24 to midnight at the start of January 1 is 7 days and 12 hours. If the date has already passed, the timer shows how long ago it was.",
+    "faq": [
+      {
+        "question": "Does the countdown adjust for time zones?",
+        "answer": "It uses the clock on your own device. If the event is in another time zone, convert its start time to your local time first."
+      },
+      {
+        "question": "Can I count up from a past event?",
+        "answer": "Yes. Enter a past date and the tool shows the time since then, which works for anniversaries or streaks."
+      },
+      {
+        "question": "Does daylight saving time change the countdown?",
+        "answer": "It can shift the hours by one if the clocks change between now and your date. The number of calendar days stays the same."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Subtract the earlier date from the later one and count the days between them. January 1 to July 4, 2026 is 184 days, or 26 weeks and 2 days. The start date is not counted, so today to tomorrow is one day. The working-day total on this page follows a different rule and counts both ends."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "July 4, 1976 was a Sunday. Enter any date to see its day of the week, along with its week number and how many days into the year it falls. It is useful for checking old records, planning an anniversary or finding what day you were born.",
+    "faq": [
+      {
+        "question": "What day of the week was I born?",
+        "answer": "Enter your date of birth and the tool shows the day right away. It works for any date in the modern calendar."
+      },
+      {
+        "question": "What day is Christmas in 2026?",
+        "answer": "December 25, 2026 is a Friday. In 2027 it moves to a Saturday, because 2026 is not a leap year."
+      },
+      {
+        "question": "Why do dates move forward one weekday each year?",
+        "answer": "A normal year has 365 days, which is 52 weeks and one day. Leap years add another day, so dates after February move forward by two."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "ISO weeks start on Monday, and week 1 is the week that contains January 4. That makes January 1, 2027 part of week 53 of 2026. Many US calendars start weeks on Sunday and number them differently, so confirm which system a schedule uses.",
+    "faq": [
+      {
+        "question": "How many weeks are in a year?",
+        "answer": "Most ISO years have 52 weeks and some have 53. The year 2026 has 53, because January 1 falls on a Thursday."
+      },
+      {
+        "question": "Why does my calendar show a different week number?",
+        "answer": "It may use the US system, where weeks begin on Sunday and week 1 contains January 1. The ISO system used here starts weeks on Monday."
+      },
+      {
+        "question": "What is week 1 of the year?",
+        "answer": "In the ISO system it is the first week with at least four days in the new year. It always contains January 4."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "October 5 through October 9, 2026 is five working days, Monday to Friday, with both dates counted. To exclude federal or company holidays, enter how many fall on weekdays in your range. The calculator does not load a holiday calendar, because employers and states observe different days.",
+    "figure": {
+      "caption": "Working days in four months of 2027",
+      "bars": [
+        {
+          "label": "January",
+          "value": 21,
+          "display": "21 weekdays"
+        },
+        {
+          "label": "February",
+          "value": 20,
+          "display": "20 weekdays"
+        },
+        {
+          "label": "March",
+          "value": 23,
+          "display": "23 weekdays"
+        },
+        {
+          "label": "April",
+          "value": 22,
+          "display": "22 weekdays"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36. Its prime factorization is 2² × 3². Enter two numbers to see what they share: 24 and 36 have a greatest common factor of 12 and a least common multiple of 72.",
+    "faq": [
+      {
+        "question": "How do I find all the factors of a number?",
+        "answer": "Divide by 1, 2, 3 and so on up to the square root. Each time it divides evenly, write down both the divisor and the result."
+      },
+      {
+        "question": "What is the difference between GCF and LCM?",
+        "answer": "The greatest common factor is the largest number that divides both. The least common multiple is the smallest number both divide into."
+      },
+      {
+        "question": "When would I use the LCM?",
+        "answer": "To add fractions with different denominators, or to find when two repeating events line up. Buses every 12 and 18 minutes leave together every 36."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Divide the top and bottom by their greatest common factor. For 18/24 that is 6, which gives 3/4. The value does not change: both equal 0.75, or 75%. If no number above 1 divides both, the fraction is already in lowest terms.",
+    "faq": [
+      {
+        "question": "How do I know if a fraction is fully simplified?",
+        "answer": "Check whether any number greater than 1 divides both parts. 9/16 is done, because 9 has only 3s and 16 has only 2s."
+      },
+      {
+        "question": "Can improper fractions be simplified?",
+        "answer": "Yes, the same way. 20/8 becomes 5/2, which you can also write as 2 1/2."
+      },
+      {
+        "question": "What if the bottom number is zero?",
+        "answer": "The fraction has no value, because you cannot divide by zero. The tool asks for a different number."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "1234567.891 is easier to read as 1,234,567.891. This tool adds separators, rounds decimals and shows the number as currency. In the US a comma groups thousands and a period marks decimals, while many European countries do the reverse.",
+    "faq": [
+      {
+        "question": "Where do the commas go in a large number?",
+        "answer": "Every three digits, counting left from the decimal point. 4500000 becomes 4,500,000, or four and a half million."
+      },
+      {
+        "question": "Does formatting change the value?",
+        "answer": "Adding commas does not. Rounding does, so keep the original number if you plan to calculate with it."
+      },
+      {
+        "question": "Why does a price from Europe look wrong?",
+        "answer": "Many countries use a comma for the decimal point. €1.299,00 is one thousand two hundred ninety-nine euros."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "The number 1,250 in words is one thousand two hundred and fifty. This tool uses British style, with \"and\" before the tens. On US checks the \"and\" is usually saved for cents, as in one thousand two hundred fifty and 00/100, so leave it out when you copy the result.",
+    "faq": [
+      {
+        "question": "How do I write a dollar amount on a check?",
+        "answer": "Write the dollars in words, then the cents as a fraction of 100. $245.60 is two hundred forty-five and 60/100. Fill the rest of the line so nothing can be added."
+      },
+      {
+        "question": "Should I use \"and\" when writing numbers?",
+        "answer": "In American English, \"and\" usually marks the decimal point. In British English it goes before the tens and units, as this tool shows."
+      },
+      {
+        "question": "How large a number is a billion?",
+        "answer": "A thousand million, or 1 followed by nine zeros. This tool uses that meaning throughout."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "To find a percentage of a number, turn the percent into a decimal and multiply. 15% of 80 is 0.15 × 80 = 12. To find what percent one number is of another, divide and multiply by 100: 12 out of 80 is 15%.",
+    "faq": [
+      {
+        "question": "How do I calculate percent change?",
+        "answer": "Subtract the old number from the new one, divide by the old number and multiply by 100. Going from 50 to 65 is 15 ÷ 50 = 30% higher."
+      },
+      {
+        "question": "How do I find the original price before a discount?",
+        "answer": "Divide the sale price by one minus the discount. A $68 item after 15% off started at 68 ÷ 0.85 = $80."
+      },
+      {
+        "question": "Why does a 10% raise then a 10% cut not cancel out?",
+        "answer": "The cut applies to a bigger number. $100 rises to $110, and 10% off that leaves $99."
+      }
+    ],
+    "figure": {
+      "caption": "Percentages of 80",
+      "bars": [
+        {
+          "label": "10%",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "15%",
+          "value": 12,
+          "display": "12"
+        },
+        {
+          "label": "25%",
+          "value": 20,
+          "display": "20"
+        },
+        {
+          "label": "50%",
+          "value": 40,
+          "display": "40"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "A prime number has exactly two factors, 1 and itself. 97 is prime because nothing from 2 to 9 divides it evenly, and you only need to test up to its square root. 91 looks prime but is 7 × 13. The number 1 is not prime.",
+    "faq": [
+      {
+        "question": "Is 2 a prime number?",
+        "answer": "Yes. It is the smallest prime and the only even one, because every other even number divides by 2."
+      },
+      {
+        "question": "Is 1 prime?",
+        "answer": "No. It has only one factor, and a prime needs exactly two."
+      },
+      {
+        "question": "Why stop at the square root?",
+        "answer": "Factors come in pairs. If a number has a factor larger than its square root, its partner is smaller and you would already have found it."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Add the letters from left to right: M is 1,000, D 500, C 100, L 50, X 10, V 5 and I 1. When a smaller letter comes before a larger one, subtract it. MCMXCIV is 1000 + 900 + 90 + 4 = 1994, and Super Bowl LIX is 59.",
+    "faq": [
+      {
+        "question": "What is 2026 in Roman numerals?",
+        "answer": "MMXXVI. Two Ms make 2,000, XX is 20, V is 5 and I is 1."
+      },
+      {
+        "question": "Why is 4 written IV and not IIII?",
+        "answer": "Standard modern form uses subtraction to avoid four of the same letter in a row. Some clock faces still use IIII by tradition."
+      },
+      {
+        "question": "Is there a Roman numeral for zero?",
+        "answer": "No. The Romans had no symbol for zero. This tool converts whole numbers from 1 to 3,999."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Type a number in English words and get the digits. \"Three thousand four hundred five\" becomes 3,405, with or without \"and\". It also reads negatives and decimals, such as \"minus two point five\". Spelling has to be correct, and a billion means a thousand million.",
+    "faq": [
+      {
+        "question": "Does it understand numbers without \"and\"?",
+        "answer": "Yes. \"One hundred twenty\" and \"one hundred and twenty\" both give 120."
+      },
+      {
+        "question": "Why was my text not recognized?",
+        "answer": "Check for spelling mistakes or extra words like \"dollars\". Enter only the number words, in the usual order."
+      },
+      {
+        "question": "Can it read decimals?",
+        "answer": "Yes. Use \"point\" and say each digit, as in \"three point one four\" for 3.14."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "With the 50/30/20 rule, a $4,000 monthly take-home income means $2,000 for needs, $1,200 for wants and $800 for savings or extra debt payments. Use after-tax income, and change the percentages if rent or childcare takes more than half.",
+    "faq": [
+      {
+        "question": "What counts as a need?",
+        "answer": "Housing, utilities, groceries, insurance, transportation to work and minimum debt payments. Streaming, dining out and upgrades are wants."
+      },
+      {
+        "question": "What if my rent is more than 50%?",
+        "answer": "Adjust the split. You might use 60/20/20 for now and move money back to savings when your costs drop."
+      },
+      {
+        "question": "Should I use gross or net income?",
+        "answer": "Use net income, the amount that reaches your bank account after taxes and payroll deductions."
+      }
+    ],
+    "figure": {
+      "caption": "50/30/20 split of $4,000",
+      "bars": [
+        {
+          "label": "Needs",
+          "value": 2000,
+          "display": "$2,000"
+        },
+        {
+          "label": "Wants",
+          "value": 1200,
+          "display": "$1,200"
+        },
+        {
+          "label": "Savings",
+          "value": 800,
+          "display": "$800"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "A $5,000 credit card balance at 22% takes about 32 months to clear at $210 a month, with roughly $1,630 in interest. Paying $300 a month cuts that to about 21 months and $1,022. Raising the payment is the quickest way to save, short of a lower rate.",
+    "faq": [
+      {
+        "question": "Should I use the snowball or avalanche method?",
+        "answer": "Avalanche pays the highest rate first and costs the least. Snowball pays the smallest balance first and can feel more motivating. Either works if you keep up every minimum payment."
+      },
+      {
+        "question": "Why is my balance not going down?",
+        "answer": "Your payment may barely cover the interest. At 22%, a $5,000 balance adds about $92 in the first month, so a $100 payment removes only $8."
+      },
+      {
+        "question": "Where can I get help with debt?",
+        "answer": "A nonprofit credit counselor can review your budget and may arrange a payment plan. Be careful with companies that charge fees before they settle anything."
+      }
+    ],
+    "figure": {
+      "caption": "Interest on $5,000 at 22% by monthly payment",
+      "bars": [
+        {
+          "label": "$150 a month",
+          "value": 2798.0509,
+          "display": "$2,798"
+        },
+        {
+          "label": "$210 a month",
+          "value": 1630.8628,
+          "display": "$1,631"
+        },
+        {
+          "label": "$300 a month",
+          "value": 1021.5993,
+          "display": "$1,022"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "To save $6,000 in a year with no interest, put away $500 a month. If you already have $1,000 and add $200 a month, it takes 25 months, or a little less with interest. Enter your own target to see the time or the monthly amount you need.",
+    "faq": [
+      {
+        "question": "How much should I save each month?",
+        "answer": "Divide what is left to save by the number of months. For $4,800 in two years, that is $200 a month. Interest lowers it slightly."
+      },
+      {
+        "question": "Where should I keep short-term savings?",
+        "answer": "Many people use a high-yield savings account insured by the FDIC or NCUA. Compare accounts by APY, and check for fees and limits."
+      },
+      {
+        "question": "Does the calculator include taxes?",
+        "answer": "No. Interest is usually taxable in the US, so your real balance could be slightly lower."
+      }
+    ],
+    "figure": {
+      "caption": "Months to save $5,000 with no interest",
+      "bars": [
+        {
+          "label": "$100 a month",
+          "value": 50,
+          "display": "50 months"
+        },
+        {
+          "label": "$200 a month",
+          "value": 25,
+          "display": "25 months"
+        },
+        {
+          "label": "$400 a month",
+          "value": 12.5,
+          "display": "13 months"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Flip a virtual coin for heads or tails, each with a 50% chance. You can also flip many at once and see the totals. Ten flips often give 6 and 4 or 7 and 3, and the split tends to get closer to even as you flip more.",
+    "faq": [
+      {
+        "question": "Is a coin flip really 50/50?",
+        "answer": "This one is, because it uses a secure random generator. Real coins are extremely close to even."
+      },
+      {
+        "question": "If I get five heads, is tails due?",
+        "answer": "No. Each flip is independent, so the next one is still 50/50."
+      },
+      {
+        "question": "What are the odds of 10 heads in a row?",
+        "answer": "One in 1,024, or about 0.1%."
+      }
+    ],
+    "figure": {
+      "caption": "Chance of getting every flip heads",
+      "bars": [
+        {
+          "label": "1 flip",
+          "value": 50,
+          "display": "1 in 2"
+        },
+        {
+          "label": "2 flips",
+          "value": 25,
+          "display": "1 in 4"
+        },
+        {
+          "label": "3 flips",
+          "value": 12.5,
+          "display": "1 in 8"
+        },
+        {
+          "label": "4 flips",
+          "value": 6.25,
+          "display": "1 in 16"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Pick how many dice and how many sides, then roll. One six-sided die gives each number a 1 in 6 chance. With two dice, 7 is the most common total, at 6 in 36, because more pairs add up to it than to any other number.",
+    "faq": [
+      {
+        "question": "Which dice does Dungeons & Dragons use?",
+        "answer": "The standard set is d4, d6, d8, d10, d12, d20 and percentile dice, which act as a d100. All of these are available here."
+      },
+      {
+        "question": "What are the odds of rolling a 6?",
+        "answer": "One in six, about 16.7%, on every roll. Earlier rolls have no effect on the next one."
+      },
+      {
+        "question": "Are online dice fair?",
+        "answer": "These use your browser's secure random generator, so each side is equally likely. Real dice can have tiny flaws that favor a side."
+      }
+    ],
+    "figure": {
+      "caption": "Chance of each total with two dice",
+      "bars": [
+        {
+          "label": "Total of 7",
+          "value": 16.6667,
+          "display": "6 in 36"
+        },
+        {
+          "label": "Total of 8",
+          "value": 13.8889,
+          "display": "5 in 36"
+        },
+        {
+          "label": "Total of 10",
+          "value": 8.3333,
+          "display": "3 in 36"
+        },
+        {
+          "label": "Total of 12",
+          "value": 2.7778,
+          "display": "1 in 36"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "A long random password is the safest kind. Sixteen characters drawn from letters, digits and symbols give far more combinations than anyone could try. Generate one here, save it in a password manager and use a different one for every account.",
+    "faq": [
+      {
+        "question": "How long should my password be?",
+        "answer": "Longer is better. Sixteen random characters is a solid choice for most accounts, and length matters more than swapping letters for symbols."
+      },
+      {
+        "question": "Is it safe to generate a password online?",
+        "answer": "This one is created on your device with the browser's secure generator and is never sent to our server. Avoid doing it on a shared or public computer."
+      },
+      {
+        "question": "Should I change my passwords regularly?",
+        "answer": "Change one right away if it may have been exposed. Otherwise a strong, unique password with two-step verification does more for you than frequent changes."
+      }
+    ],
+    "figure": {
+      "caption": "Combinations with 70 characters, as a power of 10",
+      "bars": [
+        {
+          "label": "8 characters",
+          "value": 14.7608,
+          "display": "about 10^14"
+        },
+        {
+          "label": "12 characters",
+          "value": 22.1412,
+          "display": "about 10^22"
+        },
+        {
+          "label": "16 characters",
+          "value": 29.5216,
+          "display": "about 10^29"
+        },
+        {
+          "label": "20 characters",
+          "value": 36.902,
+          "display": "about 10^36"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Set a lowest and highest number and the tool picks one at random, with every value equally likely. For 1 to 100, each number has a 1% chance. Turn off repeats when you need several different numbers, such as for a raffle.",
+    "faq": [
+      {
+        "question": "Are these numbers truly random?",
+        "answer": "They come from your browser's secure random generator, which is designed to be unpredictable. That is stronger than the simple method many web pages use."
+      },
+      {
+        "question": "Can I pick lottery numbers with this?",
+        "answer": "Yes, but it does not improve your odds. Every combination has the same chance of being drawn."
+      },
+      {
+        "question": "How do I avoid duplicates?",
+        "answer": "Turn off repeats. You cannot ask for more numbers than the range contains, so 1 to 10 gives at most ten."
+      }
+    ],
+    "figure": {
+      "caption": "Chance of one number being picked",
+      "bars": [
+        {
+          "label": "1 to 10",
+          "value": 10,
+          "display": "10%"
+        },
+        {
+          "label": "1 to 20",
+          "value": 5,
+          "display": "5%"
+        },
+        {
+          "label": "1 to 50",
+          "value": 2,
+          "display": "2%"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Paste a list of names, one per line, and pick a winner, shuffle the order or split everyone into teams. With 20 names, each has a 1 in 20 chance of being picked. If 11 people are split into 3 teams, you get groups of 4, 4 and 3.",
+    "faq": [
+      {
+        "question": "Is the picker fair?",
+        "answer": "Yes. Every name has the same chance, using your browser's secure random generator. Enter a name twice only if that person has two entries."
+      },
+      {
+        "question": "Are the names saved?",
+        "answer": "No. The list stays in your browser and is not sent to us."
+      },
+      {
+        "question": "Can I pick more than one winner?",
+        "answer": "Yes. Choose how many names to draw. Each entry can be picked only once per draw."
+      }
+    ]
+  },
+  "/countries/us/income-tax": {
+    "answer": "On $85,000 of wages in 2026, a single filer owes about $9,870 in federal income tax. Social Security and Medicare add $6,502.50, so the total is $16,372.50, or 19.3% of pay. State and local taxes are not included. Pick your filing status: the same pay costs a married couple with one earner $5,840 in income tax.",
+    "method": "The calculator first subtracts the 2026 standard deduction, $16,100 for a single filer, which leaves $68,900. The first $12,400 is taxed at 10% ($1,240), the next $38,000 at 12% ($4,560) and the last $18,500 at 22% ($4,070). That adds up to $9,870. If you enter itemized deductions that are higher than the standard deduction, it uses yours.",
+    "faq": [
+      {
+        "question": "I'm in the 22% bracket. Do I pay 22% on everything?",
+        "answer": "No. At $85,000, only the top $18,500 is taxed at 22%. The rest is taxed at 10% or 12%, and the first $16,100 is not taxed at all. Income tax works out to about 11.6% of the $85,000."
+      },
+      {
+        "question": "How much of a $1,000 raise do I keep?",
+        "answer": "Going from $85,000 to $86,000, you keep $703.50. Federal income tax takes $220, and Social Security and Medicare take $76.50. Your state may take a share too."
+      },
+      {
+        "question": "Will this match my tax refund or bill?",
+        "answer": "Not exactly. A refund depends on how much your employer withheld and on credits such as the child tax credit, which this tool leaves out. It shows the tax for the whole year on wages alone."
+      }
+    ]
+  },
+  "/countries/us/salary": {
+    "answer": "An $85,000 salary leaves a single person about $68,628 a year in 2026, or $5,719 a month, after federal income tax, Social Security and Medicare. State tax, health insurance and 401(k) contributions come out on top of that, so your actual paycheck is usually smaller.",
+    "method": "Two things come off your gross pay. Social Security takes 6.2% and Medicare 1.45%, together $6,502.50 on $85,000. Federal income tax is $9,870 after the standard deduction. $85,000 − $6,502.50 − $9,870 = $68,627.50. The monthly figure is that total divided by 12.",
+    "faq": [
+      {
+        "question": "What is $50,000, $100,000 or $150,000 a year after tax?",
+        "answer": "For a single filer in 2026, before state tax: $50,000 leaves $42,355, $100,000 leaves $79,180 and $150,000 leaves $113,791. Per month, that is about $3,530, $6,598 and $9,483."
+      },
+      {
+        "question": "How do I turn this into a biweekly paycheck?",
+        "answer": "Divide the yearly take-home by 26. For $85,000 that is about $2,640. Paid twice a month, divide by 24 instead: about $2,859. Real paychecks differ a little because employers withhold by pay period."
+      },
+      {
+        "question": "Which states add no tax on wages?",
+        "answer": "Some states do not tax wages, while others take a share at a flat or rising rate. Cities can add their own tax. This calculator covers federal taxes only, so check your state's tax agency for the rest."
+      }
+    ]
+  },
+  "/countries/us/401k": {
+    "answer": "Put 6% of an $85,000 salary into a 401(k) with a 50% employer match, start from $25,000, and at 7% a year you would have about $985,000 after 30 years. You pay in $5,100 a year and your employer adds $2,550. The 7% return is only an example; real markets go up and down.",
+    "method": "Each year the calculator adds your contribution and the match, then applies the return you entered. The match here is 50% of what you put in, up to 6% of pay, so it is worth 3% of your salary. Your own contributions stop at the 2026 limit of $24,500. Salary and limits stay the same for the whole period.",
+    "faq": [
+      {
+        "question": "What do I lose if I contribute less than the full match?",
+        "answer": "In the example, contributing 3% instead of 6% cuts the match from $2,550 to $1,275 a year. After 30 years at 7%, the balance would be about $594,000 instead of $985,000."
+      },
+      {
+        "question": "How much can I put in a 401(k) in 2026?",
+        "answer": "Up to $24,500 of your own pay. The match does not count toward that limit. If you are 50 or older, you can usually add another $8,000, or $11,250 at ages 60 to 63. This tool leaves those catch-up amounts out."
+      },
+      {
+        "question": "What if my investments earn less than 7%?",
+        "answer": "At 5%, the same savings grow to about $644,000 instead of $985,000. Try a low and a high rate. Neither result takes inflation into account, so the money will buy less than it does today."
+      }
+    ]
+  },
+  "/countries/us/social-security": {
+    "answer": "Your FICA taxes take 7.65% of your pay up to $184,500 in 2026: 6.2% for Social Security and 1.45% for Medicare. On $85,000 that is $6,502.50 a year, or about $542 a month. Above $184,500 you stop paying the Social Security part for the year, but Medicare continues.",
+    "method": "Social Security is 6.2% of wages up to $184,500: $85,000 × 6.2% = $5,270. Medicare is 1.45% of all wages: $85,000 × 1.45% = $1,232.50. Above $200,000, an extra 0.9% Medicare tax is added. There is no standard deduction, so you pay from the first dollar.",
+    "faq": [
+      {
+        "question": "What is the most Social Security tax I can pay in 2026?",
+        "answer": "$11,439, which is 6.2% of $184,500. You reach it once your wages pass that amount. If you had two employers and paid more in total, you can claim the extra back on your tax return."
+      },
+      {
+        "question": "Does my employer pay FICA too?",
+        "answer": "Yes. Your employer pays another 6.2% and 1.45% on top of your salary. It is not taken from your paycheck, so this tool does not show it."
+      },
+      {
+        "question": "What do I pay on $250,000?",
+        "answer": "$15,514 in 2026: $11,439 for Social Security and $4,075 for Medicare. The Medicare part includes the extra 0.9% on the $50,000 above $200,000."
+      }
+    ]
+  },
+  "/countries/us/social-security-benefit": {
+    "answer": "With average indexed earnings of $70,000 a year, Social Security would pay about $2,612 a month if you claim at 67. Claim at 62 and it drops to $1,828; wait until 70 and it rises to $3,239. These figures are for people who turn 62 in 2026, in today's dollars.",
+    "method": "Enter 12 times your average indexed monthly earnings (AIME), not your current salary. $70,000 ÷ 12 gives an AIME of $5,833. Social Security replaces 90% of the first $1,286 and 32% of the amount from there to $7,749: $1,157.40 + $1,455.04, or about $2,612. Above $7,749 it replaces 15%. Your claiming age then lowers or raises the result.",
+    "faq": [
+      {
+        "question": "Where do I find my average indexed earnings?",
+        "answer": "Sign in at ssa.gov and open your Social Security Statement. It lists your earnings by year and gives a benefit estimate based on your real record. Use that estimate for decisions, and this tool to compare ages."
+      },
+      {
+        "question": "How much do I lose by claiming at 62?",
+        "answer": "If your full retirement age is 67, claiming at 62 cuts the monthly amount by 30%, for life. In the example that is $784 less every month than at 67. You do collect for five more years."
+      },
+      {
+        "question": "Is waiting until 70 worth it?",
+        "answer": "It raises the monthly amount by 24% compared with 67. In the example you get $627 more a month but give up three years of payments, about $94,000. You would be about 82 and a half before the higher payments catch up. Health, other savings and a spouse's benefit matter too."
+      }
+    ]
+  },
+  "/countries/us/capital-gains": {
+    "answer": "Sell shares for a $6,000 profit after more than a year and a single person with $60,000 of other income pays just $67.50 in federal tax in 2026. Sell within a year and the same profit costs $720. Holding for longer than one year is what makes the difference.",
+    "method": "Your other income fills the tax bands first. $60,000 minus the $16,100 standard deduction is $43,900. In 2026 the 0% rate for long-term gains runs up to $49,450 of taxable income, so $5,550 of the gain is tax-free and the last $450 is taxed at 15%: $67.50. A short-term gain uses the ordinary rates, here 12%.",
+    "faq": [
+      {
+        "question": "Can I really pay 0% on a capital gain?",
+        "answer": "Yes, on a long-term gain, as long as your taxable income including the gain stays at or below $49,450 (single, 2026). With $50,000 of other income, the $6,000 gain in the example would be tax-free at the federal level."
+      },
+      {
+        "question": "When does the holding period become long term?",
+        "answer": "When you have owned the asset for more than one year. Exactly one year or less counts as short term. Check the trade dates before you sell: one day can change the tax."
+      },
+      {
+        "question": "Does this work for selling my home?",
+        "answer": "No. A main home has its own rules, including an exclusion that can cover a large part of the profit. This tool is for ordinary investments such as shares, without other gains, losses or state tax."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Divide liters by 3.785 to get US gallons. A 50-liter fuel tank holds about 13.2 gallons. For a quick estimate, divide by 4 and add 5%: 40 liters is about 10.5 gallons. Check that the gallon is American, because a British gallon is 20% bigger."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Divide liters by 4.546 to get imperial gallons, the kind used in Britain. A 50-liter tank holds about 11 of them. You need this for British car specs and older UK recipes. For anything sold in the US, use the US gallon converter instead."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Multiply kilograms by 2.2046. A person who weighs 70 kg weighs about 154 pounds. In your head, double the number and add 10%: 70 becomes 140, plus 14, is 154. This helps with gym plates and luggage limits abroad, where 23 kg is about 51 pounds."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Multiply pounds by 0.4536. So 150 pounds is about 68 kg. To estimate, take half and subtract 10%: 75 minus 7.5 is 67.5. Use the exact figure when a dose or a shipping price depends on weight in kilograms."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Divide centimeters by 2.54. A height of 175 cm is 68.9 inches, or about 5 feet 9. To estimate, multiply by 4 and move the decimal point one place left: 30 cm gives 12, and the exact answer is 11.8 inches."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Multiply by 1.8 and add 32. A 20°C day is 68°F and a 180°C oven is 356°F, so set it to 350°F. When you only need a feel for the weather, double the number and add 30: 25°C gives 80, close to the real 77°F."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Subtract 32 and divide by 1.8. An oven at 350°F is about 177°C, and normal body temperature of 98.6°F is 37°C. For weather, subtract 30 and halve it: 80°F gives 25, close to the real 26.7°C. For a fever, always use the exact figure."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Multiply kilometers by 0.6214. A 10K race is 6.2 miles and a marathon, 42.195 km, is 26.2 miles. On the road, take 60%: a sign for 100 km means a little over 60 miles. The same goes for speed, so 120 km/h is about 75 mph."
+  }
+}

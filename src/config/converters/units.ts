@@ -88,8 +88,21 @@ export function conversionFormula(definition: ConverterDefinition, from: string,
   if (definition.category === "fuel-economy" && (from === "liters-per-100km" || to === "liters-per-100km") && from !== to) {
     return `${toUnit.symbol} = ${number(convert(definition, 1, from, to))} / ${fromUnit.symbol} (${fromUnit.symbol} > 0)`;
   }
+  if (from === "fahrenheit" && to === "celsius") return `${toUnit.symbol} = (${fromUnit.symbol} − 32) ÷ 1.8`;
   const offset = convert(definition, 0, from, to);
   const scale = convert(definition, 1, from, to) - offset;
   return `${toUnit.symbol} = ${fromUnit.symbol} × ${number(scale)}${offset ? ` ${offset >= 0 ? "+" : "−"} ${number(Math.abs(offset))}` : ""}`;
 }
-export const TABLE_STEPS = [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000];
+const TABLE_STEPS = [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000];
+
+/** Fuel figures real cars reach; 1,000 mpg helps nobody. */
+const FUEL_STEPS: Record<string, number[]> = {
+  "liters-per-100km": [3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20],
+  "km-per-liter": [5, 8, 10, 12, 14, 15, 16, 18, 20, 25, 30],
+};
+const MPG_STEPS = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80];
+
+/** Rows of the quick reference table under a converter. */
+export function tableSteps(converter: ConverterDefinition, from: string): number[] {
+  return converter.id === "fuel-economy" ? FUEL_STEPS[from] ?? MPG_STEPS : TABLE_STEPS;
+}

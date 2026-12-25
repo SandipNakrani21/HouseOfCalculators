@@ -1,7 +1,9 @@
 import { BookOpen, CircleHelp, Globe2, Lightbulb } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ExplainerVideo } from "@/components/seo/ExplainerVideo";
 import { PageLearning } from "@/components/seo/PageLearning";
+import { BarFigure, QuickAnswer, SourceList } from "@/components/seo/QuickAnswer";
 
 import { Accordion } from "@/components/ui/Accordion";
 import type { Crumb } from "@/components/ui/Breadcrumbs";
@@ -11,6 +13,8 @@ import { CTABanner } from "@/components/ui/CTABanner";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader, ViewAllLink } from "@/components/ui/SectionHeader";
 import type { CountryCode } from "@/config/countries";
+import { answerCopy } from "@/config/answer-copy";
+import { answerSources, answersUpdated, hasAnswers, pageAnswer, type PageAnswer } from "@/config/page-answers";
 import type { LocaleCode } from "@/config/locales";
 import { faqSchema, jsonLd, webApplicationSchema, webPageSchema } from "@/lib/seo";
 import type { Visual } from "@/lib/visuals";
@@ -50,6 +54,7 @@ export function DetailPage({
   schema = "application",
   canonicalPath,
   sources,
+  quickAnswer,
 }: {
   trail: Crumb[];
   /** For the structured data: the page's locale. */
@@ -62,6 +67,8 @@ export function DetailPage({
   canonicalPath?: string;
   /** Source URLs already rendered in the explanation, also described in JSON-LD. */
   sources?: readonly string[];
+  /** A calculated answer, for pages without one written in config/page-answers. */
+  quickAnswer?: PageAnswer;
   breadcrumbLabel: string;
   header: {
     title: string;
@@ -82,6 +89,18 @@ export function DetailPage({
   related?: { title: string; items: RelatedItem[]; viewAll?: { href: string; label: string } };
   cta: { title: string; body: string; cta: string; href: string };
 }) {
+  const path = trail[trail.length - 1]?.path ?? "/";
+  const written = pageAnswer(locale, path);
+  const answer = { ...quickAnswer, ...written };
+  const extraSources = answerSources(locale, path).filter((source) => !sources?.includes(source.href));
+  const allSources = [...(sources ?? []), ...extraSources.map((source) => source.href)];
+  const updated = answersUpdated(locale, path);
+  const faqItems = [
+    ...(faq?.items ?? []),
+    ...(answer.faq ?? []).map((item, index) => ({ id: `answer-${index}`, ...item })),
+  ];
+  const faqTitle = faq?.title ?? (hasAnswers(locale) ? answerCopy(locale).labels.faq : "");
+
   return (
     <div data-detail-page>
       <PageHeader
@@ -98,7 +117,12 @@ export function DetailPage({
       <div className="container-page pb-12 sm:pb-16">
         <div>
           <div data-detail-content className="min-w-0 space-y-6">
+            <QuickAnswer locale={locale} path={path} content={answer} />
             {children}
+
+            {/* Below the tool, so the calculator stays near the top on a phone. */}
+            {answer.figure ? <section className="card p-5 sm:p-7"><BarFigure {...answer.figure} /></section> : null}
+            <ExplainerVideo locale={locale} path={path} />
 
             {howItWorks ? (
               <ContentSection icon={<Lightbulb className="h-5 w-5" />} tone="amber" title={howItWorks.title}>
@@ -106,12 +130,12 @@ export function DetailPage({
               </ContentSection>
             ) : null}
 
-            <PageLearning path={trail[trail.length - 1]?.path} />
+            <PageLearning path={path} />
 
-            {faq?.items.length ? (
-              <ContentSection icon={<CircleHelp className="h-5 w-5" />} tone="violet" title={faq.title}>
+            {faqItems.length ? (
+              <ContentSection icon={<CircleHelp className="h-5 w-5" />} tone="violet" title={faqTitle}>
                 <Accordion
-                  items={faq.items.map((item) => ({
+                  items={faqItems.map((item: NonNullable<typeof faq>["items"][number]) => ({
                     id: item.id, question: item.question,
                     answer: item.sourceLink ? <>
                       <p data-faq-answer>{item.answer}</p>
@@ -121,6 +145,8 @@ export function DetailPage({
                 />
               </ContentSection>
             ) : null}
+
+            <SourceList locale={locale} sources={extraSources} />
 
             {guides?.items.length ? (
               <div data-print-exclude>
@@ -183,24 +209,27 @@ export function DetailPage({
                 ? webPageSchema({
                     name: header.title,
                     description: header.description ?? header.title,
-                    path: canonicalPath ?? trail[trail.length - 1]?.path ?? "/",
+                    path: canonicalPath ?? path,
                     locale,
+                    dateModified: updated,
+                    sources: allSources,
                   })
                 : webApplicationSchema({
                     name: header.title,
                     description: header.description ?? header.title,
-                    path: canonicalPath ?? trail[trail.length - 1]?.path ?? "/",
+                    path: canonicalPath ?? path,
                     locale,
                     category: appCategory,
-                    sources,
+                    dateModified: updated,
+                    sources: allSources,
                   }),
             ),
           }}
         />
-        {faq?.items.length ? (
+        {faqItems.length ? (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(faq.items, locale)) }}
+            dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(faqItems, locale)) }}
           />
         ) : null}
       </div>

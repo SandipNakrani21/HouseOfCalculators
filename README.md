@@ -45,6 +45,16 @@ both path counts and unique file bytes/inodes. Standalone native dependencies
 must be built for the server's OS and architecture.
 Existing release archives are retained; deleting server backups is a separate action.
 
+## Telling Bing about changed pages (IndexNow)
+
+IndexNow notifies Bing and other participating engines about changed URLs.
+Google does not use it. `npm run indexnow -- 2026-12-24` reads the live
+sitemaps and lists the pages whose `lastmod` is on or after that date. It is a
+dry run: nothing is submitted unless `--send` is added, which should only be
+done after a deploy. Optional: `--locale=en-us` for one language, and
+`--origin=http://localhost:3000` to preview against a local copy (dry run only).
+The key file, `public/<key>.txt`, is public by design and must stay in place.
+
 ## What is in it
 
 | Section | Contents |

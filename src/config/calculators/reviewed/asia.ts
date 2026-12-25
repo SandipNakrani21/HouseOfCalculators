@@ -13,7 +13,7 @@ const sources = {
   br: ["https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm","https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"],
   cn: ["https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html", "https://guangdong.chinatax.gov.cn/gdsw/fssw_nsrxt_sex_rdzl/2026-04/15/content_fe1213ad91c4412b8b665af7de3309a7.shtml", "https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3970366/content.html", "https://12366.chinatax.gov.cn/bzds/079/079.html"],
   jp: ["https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm", "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/02_1.htm", "https://www.nta.go.jp/publication/pamph/shotoku/fukko_tokubetsu/pdf/0014060.pdf", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"],
-  mx: ["https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf","https://sidof.segob.gob.mx/notas/docFuente/5777219","https://sidof.segob.gob.mx/notas/docFuente/5777649","https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-acuerda-incremento-de-13-al-salario-minimo-general-en-2026?idiom=es"],
+  mx: ["https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf","https://sidof.segob.gob.mx/notas/docFuente/5777649","https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-acuerda-incremento-de-13-al-salario-minimo-general-en-2026?idiom=es"],
 };
 const scope = (country: string) => `review.scope.asia.${country}`;
 const scopeDescriptions: Record<string, string> = {
@@ -99,9 +99,9 @@ export function brazilMonthlyContribution(gross: number, year: "2025" | "2026" =
 }
 function wageFields(country: WageCountry, salary: boolean): CalculatorField[] {
   const result = [money(salary ? "salary" : "income", "field.annualIncome", defaults[country], country === "tr" ? 396360 : country === "mx" ? 180000 : country === "br" ? 19452 : 0, country === "jp" ? 100000000 : 10000000, country === "jp" ? 1 : .01)];
-  if (["jp", "cn", "mx"].includes(country)) result.push(money("actualSocial", "asia.field.actualSocial", 0, 0, 100000000, country === "jp" ? 1 : .01));
+  if (["jp", "cn", "mx"].includes(country)) result.push(money("actualSocial", "asia.field.actualSocial", country === "jp" && salary ? 900000 : 0, 0, 100000000, country === "jp" ? 1 : .01));
   if (country === "cn") result.push(money("otherEligible", "asia.field.otherEligible", 0));
-  if (country === "jp" && salary) result.push(money("actualLocalTax", "asia.field.actualLocalTax", 0, 0, 100000000, 1));
+  if (country === "jp" && salary) result.push(money("actualLocalTax", "asia.field.actualLocalTax", 300000, 0, 100000000, 1));
   return result;
 }
 function wageResult(country: WageCountry, salary: boolean, v: FieldValues): CalculatorResult {

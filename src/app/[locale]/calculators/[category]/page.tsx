@@ -13,6 +13,7 @@ import {
 import { LOCALES, localeFromPath } from "@/config/locales";
 import { createTranslator } from "@/lib/i18n";
 import { categoryPath, localeHome, sectionPath, contentPath } from "@/lib/routes";
+import { describeWithNames } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; category: string };
@@ -48,7 +49,12 @@ export async function generateMetadata({
     locale: locale.code,
     path: categoryPath(locale.code, "calculators", resolved),
     title: t("category.page.title", { category: name }),
-    description: t("category.page.desc", { category: name }),
+    description: describeWithNames(
+      t("category.page.desc", { category: name }),
+      calculatorsFor(locale.defaultCountry)
+        .filter((calc) => !calc.isCountrySpecific && calc.category === resolved)
+        .map((calc) => calculatorCopy(calc, t, locale.defaultCountry, locale.language).title),
+    ),
   });
 }
 

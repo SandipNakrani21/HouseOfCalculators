@@ -11,6 +11,7 @@ import { createFormatter } from "@/lib/format";
 import { createTranslator } from "@/lib/i18n";
 import { calculatorMetadataPeriod, calculatorSearchCopy } from "@/lib/calculator-search-copy";
 import { contentPath, countryPath, countryToolPath, localeHome, sectionPath } from "@/lib/routes";
+import { fitDescription, titleWithDetail } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; country: string; slug: string };
@@ -50,24 +51,26 @@ export async function generateMetadata({
   });
 
   const countryName = t(`country.${country}`);
+  const period = calculatorMetadataPeriod(ruleReview(slug, country)?.period ?? COUNTRIES[country].fiscalYear.label);
   const searchCopy = calculatorSearchCopy(locale.code, slug, country, ruleReview(slug, country)?.period);
   return buildMetadata({
     locale: locale.code,
     path: countryToolPath(locale.code, country, canonicalCountryToolSlug(slug, country)),
     // The country belongs in the title: this page answers a country-specific
     // question, and that is what people search for.
-    title: searchCopy?.metadataTitle ?? t("country.tool.title", {
-      country: countryName,
-      tool: t(calculator.titleKey, values),
-    }),
+    title: searchCopy?.metadataTitle ?? titleWithDetail(
+      locale.code,
+      t("country.tool.title", { country: countryName, tool: t(calculator.titleKey, values) }),
+      /^\d{4}/.test(period) ? period : undefined,
+    ),
     // The same tool exists for up to 22 countries; the description says which
     // one this is (as the page's own badge does), so no two are identical.
-    description: searchCopy?.description ?? t("country.tool.metaDesc", {
-      description: t(calculator.descKey, values),
+    description: searchCopy?.description ?? fitDescription(t(calculator.descKey, values), (description) => t("country.tool.metaDesc", {
+      description,
       country: countryName,
-      year: calculatorMetadataPeriod(ruleReview(slug, country)?.period ?? COUNTRIES[country].fiscalYear.label),
+      year: period,
       currency: COUNTRIES[country].currency.code,
-    }),
+    })),
     noindex: !ruleReview(slug, country),
   });
 }

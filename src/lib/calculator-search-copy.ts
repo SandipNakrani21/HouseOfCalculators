@@ -14,6 +14,7 @@ const REVIEW_PERIODS: [RegExp, string, string[]][] = [
   [/^(\d{4}) regular pay, 12 equal payments$/, "regularPay", ["year"]],
   [/^(\d{4}) single-person federal assessment$/, "federalSingle", ["year"]],
   [/^(\d{4}) wages \/ (\d{4}) assessment$/, "wagesAssessment", ["year", "assessment"]],
+  [/^(\d{4}) wages \/ (\d{4}) tax scale$/, "wagesScale", ["year", "scale"]],
   [/^(\d{4}) income \/ (\d{4}) assessment$/, "incomeAssessment", ["year", "assessment"]],
   [/^(\d{4}); single resident$/, "singleResident", ["year"]],
   [/^(\d{4}); federal only$/, "federalOnly", ["year"]],
@@ -47,6 +48,12 @@ export function calculatorReviewPeriod(period: string | undefined, t: TranslateF
   }
   // Bare years and ranges need no translation; unknown source periods stay intact.
   return period;
+}
+
+/** The period inside a sentence such as "rules for {year}": the bare year, where the period is one. */
+export function calculatorRuleYear(period: string | undefined, t: TranslateFn): string | undefined {
+  if (!period || /^\d{4}-\d{2} to /.test(period)) return calculatorReviewPeriod(period, t);
+  return calculatorMetadataPeriod(period);
 }
 
 /** Copy for the two exact pages reviewed against the October 2026 GSC exports. */

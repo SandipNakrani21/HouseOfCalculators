@@ -290,7 +290,7 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     measurementSystem: "metric",
     region: "RU",
     languages: ["ru", "en"],
-    consumptionTax: { labelKey: "tax.vat", standardRate: 20, rates: [0, 10, 20] },
+    consumptionTax: { labelKey: "tax.vat", standardRate: 22, rates: [0, 10, 22] },
     fiscalYear: { start: "01-01", label: "2025" },
   },
   cn: {

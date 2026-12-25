@@ -1,4 +1,10 @@
 import labels from "@/config/calculators/source-labels.json";
+import translations from "@/config/calculators/source-translations.json";
+
+/** The same official page in the reader's language, where the publisher has one. */
+export function sourceFor(href: string, language: string): string {
+  return (translations as Record<string, Record<string, string>>)[language]?.[href] ?? href;
+}
 
 /** Primary document identities stay in their source language; never invent a title. */
 export function sourceLabel(href: string): string {

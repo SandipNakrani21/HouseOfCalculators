@@ -1,0 +1,2478 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Sabit gideri, her satıştan geriye kalan tutara bölün. Bir pazar tezgâhının günlük gideri 3.000 TL olsun. Porsiyonu 150 TL’ye satıyor, malzemesine 75 TL harcıyorsunuz. Her satıştan 75 TL kalır ve 40 porsiyonda başabaş noktasına gelirsiniz. 41. porsiyondan itibaren kâr başlar. Fiyatı düşürürseniz bu sayı yükselir."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Yeni değerden eski değeri çıkarın ve farkı eski değere bölün. Satışlar 1.200.000 TL’den 1.500.000 TL’ye çıktıysa büyüme %25’tir. Bu artış üç yılda olduysa yıllık bileşik büyüme oranı (CAGR) yaklaşık %7,7 olur. Oran, 25’in üçe bölümünden küçüktür, çünkü her yılın büyümesi bir öncekinin üzerine eklenir.",
+    "figure": {
+      "caption": "Yılda yaklaşık %7,7 büyüyen 1.200.000 TL",
+      "bars": [
+        {
+          "label": "Başlangıç",
+          "value": 1200000,
+          "display": "1.200.000 TL"
+        },
+        {
+          "label": "1. yıl sonu",
+          "value": 1292660.814,
+          "display": "1.292.661 TL"
+        },
+        {
+          "label": "2. yıl sonu",
+          "value": 1392476.6501,
+          "display": "1.392.477 TL"
+        },
+        {
+          "label": "3. yıl sonu",
+          "value": 1500000,
+          "display": "1.500.000 TL"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Bu oran maliyet üzerinden, kâr marjı ise satış fiyatı üzerinden hesaplanır. 200 TL’ye aldığınız ürüne %30 kâr eklemek için 200 × 1,3 işlemini yapın; fiyat 260 TL olur. %30 marj istiyorsanız 200’ü 0,7’ye bölün, fiyat 285,71 TL’ye çıkar. İki fiyat da KDV hariçtir, KDV’yi en son ekleyin."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Satış fiyatından maliyeti çıkarın, kalan kârı satış fiyatına bölün. 150 TL’ye mal olup 250 TL’ye satılan bir ürün 100 TL kâr bırakır ve kâr marjı %40 olur. İki tutarı da KDV hariç girin. Satış fiyatını KDV dahil, maliyeti KDV hariç girerseniz marj olduğundan yüksek görünür. Kira ve personel gibi genel giderler bu sonuca dahil değildir."
+  },
+  "/calculators/business/roas": {
+    "answer": "ROAS, reklamdan gelen satış gelirinin reklam harcamasına bölümüdür. 10.000 TL harcayıp 50.000 TL satış yaptıysanız ROAS 5 olur. Zarar etmemek için gereken en düşük değer, 1’in kâr marjına bölümüdür. Marjınız %40 ise ROAS en az 2,5 olmalıdır. Google Ads bu ölçüyü “reklam harcamasının getirisi” diye adlandırır."
+  },
+  "/calculators/business/roi": {
+    "answer": "ROI, yani yatırım getirisi, elde edilen kârın yatırılan paraya oranıdır. 50.000 TL’lik yatırım 65.000 TL’ye ulaştıysa kâr 15.000 TL, ROI %30’dur. Bu iki yıl sürdüyse yıllık karşılığı yaklaşık %14,0 olur. Farklı sürelerdeki yatırımları karşılaştırırken yıllık orana bakın ve enflasyonu ayrıca hesaba katın."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Uzunluk, genişlik ve kalınlığı metre cinsinden çarpın. 5 m × 3 m ölçüsünde ve 10 cm kalınlığında bir zemin için 1,5 m³ beton gerekir. %10 fire payıyla sipariş 1,65 m³ olur. Bu miktarda hazır beton fiyatını, torbayla karıştırmanın maliyeti ve emeğiyle karşılaştırın. Taşıyıcı elemanlarda beton sınıfını proje belirler."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Odanın çevresini duvar yüksekliğiyle çarpın. 4 m × 3,5 m ölçüsünde, 2,4 m yüksekliğinde bir odanın duvarları 36 m² eder. Litresi 12 m² kaplayan boyadan iki kat için 6 litre gerekir. Kapı ve pencere alanını düşebilirsiniz. Boyanın kaç metrekare kapladığı ambalajın üzerinde yazar; pürüzlü yüzeylerde daha fazla boya gider.",
+    "figure": {
+      "caption": "36 m² duvar için boya (12 m²/litre)",
+      "bars": [
+        {
+          "label": "1 kat",
+          "value": 3,
+          "display": "3 litre"
+        },
+        {
+          "label": "2 kat",
+          "value": 6,
+          "display": "6 litre"
+        },
+        {
+          "label": "3 kat",
+          "value": 9,
+          "display": "9 litre"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Saçaklar dahil taban alanını, çatı eğim açısının kosinüsüne bölün. 35° eğimde kosinüs yaklaşık 0,819 olduğu için 60 m² taban, yaklaşık 73,2 m² çatı yüzeyi eder. Bu yöntem basit bir beşik çatı içindir. Kırma çatı, dere ve çatı pencerelerini ayrıca ölçün, kiremit alırken de bindirme payı ekleyin.",
+    "figure": {
+      "caption": "60 m² taban üzerindeki çatı alanı",
+      "bars": [
+        {
+          "label": "20° eğim",
+          "value": 63.8507,
+          "display": "63,9 m²"
+        },
+        {
+          "label": "30° eğim",
+          "value": 69.282,
+          "display": "69,3 m²"
+        },
+        {
+          "label": "35° eğim",
+          "value": 73.2465,
+          "display": "73,2 m²"
+        },
+        {
+          "label": "45° eğim",
+          "value": 84.8528,
+          "display": "84,9 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Alanı tek bir fayansın alanına bölün ve sonucu yukarı yuvarlayın. 6 m² banyo duvarı için 30 × 60 cm fayanstan 34 adet gerekir; %10 fireyle 37 adet olur. Hepsini tek seferde alın ve kutulardaki ton numarasının aynı olmasına dikkat edin. Sonradan alınan kutuda renk farkı çıkabilir.",
+    "figure": {
+      "caption": "30 × 60 cm fayans, %10 fire dahil",
+      "bars": [
+        {
+          "label": "4 m²",
+          "value": 25,
+          "display": "25 adet"
+        },
+        {
+          "label": "6 m²",
+          "value": 37,
+          "display": "37 adet"
+        },
+        {
+          "label": "10 m²",
+          "value": 62,
+          "display": "62 adet"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Vizenin ağırlığı %40, finalin ağırlığı %60 olsun. Vizeden 50 aldıysanız elinizde 20 puan vardır. Dersi 60 ortalamayla bitirmek için 40 puan daha gerekir; 40’ı 0,60’a böldüğünüzde finalden yaklaşık 66,7 almanız gerektiği çıkar. Bazı üniversiteler finalde ayrıca en düşük not şartı arar, yönetmeliğinize bakın.",
+    "figure": {
+      "caption": "Vize 50 iken finalden gereken not",
+      "bars": [
+        {
+          "label": "Hedef ortalama 50",
+          "value": 50,
+          "display": "50,0"
+        },
+        {
+          "label": "Hedef ortalama 60",
+          "value": 66.6667,
+          "display": "66,7"
+        },
+        {
+          "label": "Hedef ortalama 70",
+          "value": 83.3333,
+          "display": "83,3"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "GPA, derslerin kredisine göre ağırlıklandırılmış not ortalamasıdır. Türkiye’de buna GNO veya AGNO denir ve çoğu üniversite 4’lük sistemi kullanır. Üçer kredilik iki dersten 4,0 ve 2,0 aldıysanız ortalama (12 + 6) ÷ 6 = 3,0 olur. Harf notlarının puan karşılığı üniversiteye göre değişir. Buradaki tablo ABD ölçeğini kullanır.",
+    "figure": {
+      "caption": "Üçer kredilik iki ders",
+      "bars": [
+        {
+          "label": "4,0 ve 4,0",
+          "value": 4,
+          "display": "4,0"
+        },
+        {
+          "label": "4,0 ve 3,0",
+          "value": 3.5,
+          "display": "3,5"
+        },
+        {
+          "label": "4,0 ve 2,0",
+          "value": 3,
+          "display": "3,0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Her notu kendi ağırlığıyla çarpın ve sonuçları toplayın. Vizeden 60 aldınız ve ağırlığı %40, finalden 75 aldınız ve ağırlığı %60 ise ortalama 24 + 45 = 69 olur. Düz ortalama 67,5 çıkardı, çünkü finalin daha ağır bastığını dikkate almaz. Ağırlıkların toplamı 100 değilse girdiğiniz değerleri yeniden kontrol edin.",
+    "figure": {
+      "caption": "69 ortalamaya katkılar",
+      "bars": [
+        {
+          "label": "Vize: 60, ağırlık %40",
+          "value": 24,
+          "display": "24 puan"
+        },
+        {
+          "label": "Final: 75, ağırlık %60",
+          "value": 45,
+          "display": "45 puan"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Kuvvet, kütle ile ivmenin çarpımıdır: F = m × a. 1.200 kg’lık bir otomobilin 3 m/s² ivmeyle hızlanması için 3.600 N net kuvvet gerekir. Gerçekte motor daha fazlasını üretmelidir, çünkü hava direnci ve yuvarlanma direnci de vardır. Kütleyi kilogram, ivmeyi m/s² olarak girerseniz sonuç newton çıkar.",
+    "figure": {
+      "caption": "1.200 kg için net kuvvet",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1200,
+          "display": "1.200 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2400,
+          "display": "2.400 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3600,
+          "display": "3.600 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "Akım, gerilimin dirence bölümüdür: I = V ÷ R. 230 V şebekeye bağlı 46 Ω’luk bir ısıtıcı 5 A akım çeker ve gücü 230 × 5 = 1.150 W olur. Bu hesap ısıtıcı gibi dirençli yükler içindir; motorlarda sonuç farklı çıkar. Evdeki elektrik tesisatında çalışmayı yetkili bir elektrikçiye bırakın.",
+    "figure": {
+      "caption": "230 V gerilimde akım",
+      "bars": [
+        {
+          "label": "46 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "92 Ω",
+          "value": 2.5,
+          "display": "2,5 A"
+        },
+        {
+          "label": "230 Ω",
+          "value": 1,
+          "display": "1 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Tork, kuvvet ile kol uzunluğunun çarpımıdır. 0,5 m uzunluğundaki bijon anahtarının ucuna 200 N uygularsanız tork 100 N·m olur. Bu sonuç, anahtarı dik açıyla ittiğinizde geçerlidir. Açı 60° olursa tork yaklaşık 86,6 N·m’ye düşer. Doğru sıkma değerini aracın kullanım kılavuzunda bulabilirsiniz.",
+    "figure": {
+      "caption": "200 N kuvvetle oluşan tork",
+      "bars": [
+        {
+          "label": "0,25 m kol",
+          "value": 50,
+          "display": "50 N·m"
+        },
+        {
+          "label": "0,5 m kol",
+          "value": 100,
+          "display": "100 N·m"
+        },
+        {
+          "label": "0,75 m kol",
+          "value": 150,
+          "display": "150 N·m"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "İndirim yüzdesini etiket fiyatından düşün. 2.000 TL’lik ayakkabı %25 indirimle 1.500 TL olur ve 500 TL kazanırsınız. Sepette ek %10 indirim varsa ödeyeceğiniz tutar 1.350 TL’dir. Toplam indirim %35 değil %32,5 eder, çünkü ikinci oran etiket fiyatına değil, zaten düşmüş olan fiyata uygulanır."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Cihazın gücünü (watt) kullanım saatiyle çarpın ve 1.000’e bölün; sonuç kilovatsaattir. 2.000 W’lık bir ısıtıcı üç saatte 6 kWh harcar. Kilovatsaat fiyatını 3 TL varsayarsak günlük maliyet 18 TL, 30 günlük maliyet 540 TL olur. Kendi birim fiyatınızı faturanızdan alın. Meskenlerde tüketim arttıkça daha yüksek kademe fiyatı uygulanabilir."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Mesafeyi 100’e bölün, aracın 100 km’deki tüketimi ve litre fiyatıyla çarpın. 300 km yolda 6,5 L/100 km tüketen araç 19,5 litre yakar. Litre fiyatını 60 TL varsayarsak yolculuk 1.170 TL tutar; üç kişi paylaşırsa kişi başı 390 TL düşer. Köprü ve otoyol ücretleri ile aracın yıpranması bu hesaba dahil değildir."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "İstediğiniz kişi sayısını tarifteki kişi sayısına bölün, her malzemeyi çıkan katsayıyla çarpın. 4 kişilik tarifi 6 kişiye uyarlarken katsayı 1,5’tir ve 200 g un 300 g olur. Pişirme süresi ve fırın sıcaklığı aynı oranda artmaz. Büyüyen miktar için daha geniş bir tepsi veya kalıp da gerekebilir.",
+    "figure": {
+      "caption": "4 kişilik tarifteki 200 g malzeme",
+      "bars": [
+        {
+          "label": "2 kişi",
+          "value": 100,
+          "display": "100 g"
+        },
+        {
+          "label": "4 kişi",
+          "value": 200,
+          "display": "200 g"
+        },
+        {
+          "label": "6 kişi",
+          "value": 300,
+          "display": "300 g"
+        },
+        {
+          "label": "8 kişi",
+          "value": 400,
+          "display": "400 g"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "600.000 TL taşıt kredisini yıllık %42 faizle 36 ayda öderseniz aylık taksit yaklaşık 29.570 TL, toplam faiz yaklaşık 464.538 TL olur. Yıllık %42, bankaların ilanlarındaki aylık %3,50 faize karşılık gelir. Hesaba KKDF ve BSMV eklenmez; bu yüzden tüketici kredisinde bankanın taksiti daha yüksek çıkar.",
+    "faq": [
+      {
+        "question": "Aylık faiz oranını hesaplayıcıya nasıl girmeliyim?",
+        "answer": "Bankanın ilan ettiği aylık oranı 12 ile çarpın. Aylık %3,50 için yıllık orana 42 yazın. Hesaplayıcı bu oranı yeniden 12’ye bölerek aylık faizi bulur."
+      },
+      {
+        "question": "Araç fiyatının tamamı için kredi çekebilir miyim?",
+        "answer": "Genellikle hayır. BDDK, kredinin araç bedeline oranını ve en uzun vadeyi aracın fiyatına göre sınırlar. Bu sınırlar zaman zaman değiştiği için başvurudan önce bankanızdan güncel tabloyu isteyin."
+      },
+      {
+        "question": "Bankanın taksiti neden buradaki sonuçtan yüksek?",
+        "answer": "Tüketici kredilerinde faizin üzerine KKDF ve BSMV eklenir. Tahsis ücreti ve sigorta da maliyeti artırabilir. Teklifleri karşılaştırırken aylık faize değil, yıllık maliyet oranına bakın."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "Fiyatlar her yıl %20 artarsa bugün 1.000 TL olan alışveriş beş yıl sonra yaklaşık 2.488 TL tutar. Artış %30 olursa aynı sepet 3.713 TL’ye çıkar. Hesaplayıcı sabit bir oranla ileriye bakar, geçmiş yılların TÜFE verisini kullanmaz. Farklı oranlar deneyerek birikiminizin alım gücünü görebilirsiniz.",
+    "faq": [
+      {
+        "question": "Bu hesaplayıcı TÜİK’in enflasyon oranını mı kullanıyor?",
+        "answer": "Hayır, oranı siz girersiniz. Resmî yıllık TÜFE oranını TÜİK her ay açıklar. Geçmişteki bir tutarın bugünkü karşılığı için TCMB’nin enflasyon hesaplayıcısı daha uygundur."
+      },
+      {
+        "question": "Hissettiğim enflasyon neden açıklanandan farklı?",
+        "answer": "TÜFE, ortalama bir hanenin harcama sepetine dayanır. Gelirinizin büyük kısmı kiraya ve gıdaya gidiyorsa sizin sepetiniz ortalamadan daha hızlı pahalanabilir."
+      },
+      {
+        "question": "10.000 TL beş yıl sonra ne kadar eder?",
+        "answer": "Yıllık %20 enflasyonda alım gücü bugünün yaklaşık 4.019 TL’sine iner. %30 enflasyonda bu tutar yaklaşık 2.693 TL olur. Faiz veya başka bir getiri bu hesaba dahil değildir."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "100.000 TL ihtiyaç kredisini yıllık %43 (aylık yaklaşık %3,58) faizle 36 ayda öderseniz taksit yaklaşık 4.988 TL, toplam faiz 79.555 TL olur. 12 ayda taksit 10.399 TL’ye çıkar, faiz 24.791 TL’ye iner. BDDK’nin 17 Aralık 2026 kararına göre vade 250.000 TL’ye kadar en çok 36, üzerinde 24 aydır. KKDF ve BSMV dahil değildir."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "4.000.000 TL’lik ev için %20 peşinat verirseniz 3.200.000 TL kredi gerekir. Yıllık %40, yani aylık yaklaşık %3,33 faizle 120 ayda taksit yaklaşık 108.794 TL olur. İlk taksitin 106.667 TL’si faizdir. Tapu harcı, ekspertiz, sigorta ve tahsis ücretini ayrıca hesaplayın. Bankaların aylık oranını girmeden önce 12 ile çarpın.",
+    "faq": [
+      {
+        "question": "Ev almak için ne kadar peşinat gerekir?",
+        "answer": "BDDK, kredinin konut değerine oranını sınırlar; oran evin değerine ve enerji sınıfına göre değişir. Kalan kısmı, tapu harcını ve diğer masrafları sizin karşılamanız gerekir. Güncel oranı bankanızdan öğrenin."
+      },
+      {
+        "question": "Konut kredisini erken kapatırsam ceza öder miyim?",
+        "answer": "Sabit faizli kredide sözleşmede yazıyorsa erken ödeme tazminatı istenebilir. Üst sınır, kalan vade 36 ayı aşmıyorsa erken ödenen anaparanın %1’i, aşıyorsa %2’sidir. Değişken faizli kredide tazminat istenemez."
+      },
+      {
+        "question": "Faizler düşerse kredimi yenileyebilir miyim?",
+        "answer": "Bankanızdan yeniden yapılandırma isteyebilir veya krediyi başka bir bankaya taşıyabilirsiniz. Faiz farkından kazancınızı erken ödeme tazminatı ve yeni masraflarla karşılaştırın."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "Bu hesaplayıcı özel emeklilik birikimini tahmin eder, SGK aylığını hesaplamaz. Yıllık 600.000 TL brüt maaşta %5 kendi katkınız ve %3 işveren katkısı ayda 4.000 TL eder. Bu tutar 20 yıl boyunca yılda %8 kazanırsa birikim yaklaşık 2.372.000 TL olur. Kesintiler, vergi ve BES’teki devlet katkısı hesaba dahil değildir.",
+    "faq": [
+      {
+        "question": "BES’te devlet katkısı ne kadar?",
+        "answer": "Türk lirası katkı paylarında oran 2026 başından itibaren %20’dir, daha önce %30’du. Yıllık bir üst sınır vardır ve katkının tamamını almak için sistemde yeterince kalmanız gerekir. Hesaplayıcı bu katkıyı eklemez."
+      },
+      {
+        "question": "Bu hesaplayıcı SGK emekli maaşımı gösterir mi?",
+        "answer": "Hayır. SGK aylığı prim günü, prime esas kazanç ve sigorta başlangıcına göre belirlenir. Ne zaman emekli olabileceğinizi e-Devlet’teki SGK hizmetinden sorgulayabilirsiniz."
+      },
+      {
+        "question": "İşverenim emekliliğim için ödeme yapmak zorunda mı?",
+        "answer": "Otomatik katılımda kesinti çalışanın ücretinden yapılır, kanun işverene ek bir katkı zorunluluğu getirmez. Bazı işverenler grup emeklilik planıyla katkı öder. Böyle bir katkınız yoksa alanı sıfır yapın."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "Emlak vergisini, evin piyasa fiyatını değil belediyedeki vergi değerini oranla çarparak bulursunuz. Konutta oran binde 1, büyükşehir sınırlarında binde 2’dir. Vergi değeri 4.000.000 TL olan ev için büyükşehirde yılda 8.000 TL çıkar. Hesaplayıcıya binde 2 yerine %0,2 yazın. Alan başlangıçta %0’dır, bunu kendi oranınızla değiştirin.",
+    "faq": [
+      {
+        "question": "Emlak vergisi ne zaman ödenir?",
+        "answer": "Yılda iki eşit taksitle ödenir. İlk taksit mart, nisan ve mayıs aylarında, ikinci taksit kasım ayında yatırılır. Belediyenizin internet sitesinden veya e-Devlet üzerinden borcunuzu görebilirsiniz."
+      },
+      {
+        "question": "Evimin vergi değerini nereden öğrenirim?",
+        "answer": "Evin bulunduğu ilçe belediyesinden veya belediyenin e-Devlet hizmetinden öğrenebilirsiniz. Bu değer satış ilanındaki fiyattan farklıdır ve arsa payı ile bina maliyetine göre belirlenir."
+      },
+      {
+        "question": "Emekliler emlak vergisi öder mi?",
+        "answer": "Türkiye’de brüt 200 m²’yi geçmeyen tek konutu olan ve geliri yalnızca emekli aylığından oluşan kişiler sıfır oran isteyebilir. Bunun için belediyeye form vermeniz gerekir. İkinci bir konut hissesi hakkı ortadan kaldırabilir."
+      }
+    ],
+    "figure": {
+      "caption": "Vergi değeri 4.000.000 TL olan taşınmaz",
+      "bars": [
+        {
+          "label": "Konut, binde 1",
+          "value": 4000,
+          "display": "4.000 TL"
+        },
+        {
+          "label": "Konut, binde 2",
+          "value": 8000,
+          "display": "8.000 TL"
+        },
+        {
+          "label": "İş yeri, binde 4",
+          "value": 16000,
+          "display": "16.000 TL"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "30 yıl boyunca ayda 5.000 TL yatırır ve yılda %8 kazanırsanız birikiminiz yaklaşık 7.501.000 TL olur. Bunun 1.800.000 TL’si sizin ödediğiniz paradır. Yıllık %5 enflasyonda bu tutarın bugünkü alım gücü yaklaşık 1.736.000 TL eder. SGK aylığı, vergi ve kesintiler dahil değildir. Oranlar örnektir, kendi beklentinizi girin.",
+    "faq": [
+      {
+        "question": "Getiri ve enflasyon için hangi oranı girmeliyim?",
+        "answer": "İkisini birlikte düşünün, çünkü önemli olan aradaki farktır. Yüksek enflasyon girip düşük getiri yazarsanız birikim bugünkü parayla erir. Temkinli ve iyimser iki senaryo deneyip sonuçları karşılaştırın."
+      },
+      {
+        "question": "SGK emekli aylığı sonuca dahil mi?",
+        "answer": "Hayır, sonuç yalnızca kendi birikiminizi gösterir. Emeklilik bütçenizi yaparken SGK aylığınızı ayrıca ekleyin."
+      },
+      {
+        "question": "“Bugünkü parayla” ne demek?",
+        "answer": "Gelecekteki tutarın bugünün fiyatlarıyla ne kadar alışverişe yeteceğini gösterir. Tutarın kendisi daha büyük görünür, ama fiyatlar da o güne kadar yükselmiş olur."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "KDV hariç tutara %20 KDV eklemek için 1,20 ile çarpın: 1.000 TL, 1.200 TL olur. KDV dahil fiyattan vergiyi ayırmak için 1,20’ye bölün; %20 çıkarmak yanlış sonuç verir. Genel oran %20’dir. Kanundaki listelerde yer alan mal ve hizmetlerde %10 veya %1 uygulanır. İndirimli oranlarda 1,10 ve 1,01 kullanın."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Kilonuzu, metre cinsinden boyunuzun karesine bölün. 75 kg ve 1,75 m için sonuç yaklaşık 24,5 olur. Dünya Sağlık Örgütü’ne göre yetişkinlerde 18,5 ile 25 arası normal kabul edilir. Hesaplayıcı 20 yaş ve üzeri içindir. Vücut kitle indeksi kas ile yağı ayırt etmez, tek başına tanı koydurmaz.",
+    "figure": {
+      "caption": "1,75 m boy için VKİ",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 19.5918,
+          "display": "19,6"
+        },
+        {
+          "label": "70 kg",
+          "value": 22.8571,
+          "display": "22,9"
+        },
+        {
+          "label": "80 kg",
+          "value": 26.1224,
+          "display": "26,1"
+        },
+        {
+          "label": "90 kg",
+          "value": 29.3878,
+          "display": "29,4"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "Bazal metabolizma hızı, vücudun tam dinlenme hâlinde bir günde harcadığı enerjidir. 40 yaşında, 80 kg ve 1,78 m boyunda bir erkek için tahmin yaklaşık 1.718 kcal’dir. Yürümek, çalışmak ve spor yapmak bunun üzerine eklenir. Sonuç bir formül tahminidir; günlük yemek hedefi veya diyet önerisi olarak kullanmayın.",
+    "figure": {
+      "caption": "Erkek, 40 yaş, 1,78 m",
+      "bars": [
+        {
+          "label": "70 kg",
+          "value": 1617.5,
+          "display": "1.618 kcal"
+        },
+        {
+          "label": "80 kg",
+          "value": 1717.5,
+          "display": "1.718 kcal"
+        },
+        {
+          "label": "90 kg",
+          "value": 1817.5,
+          "display": "1.818 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "Vücut yağ oranınızı evde bir mezurayla tahmin edebilirsiniz. Boy, boyun ve bel çevresi gerekir; kadınlarda kalça çevresi de ölçülür. Formül ABD Donanması yöntemine dayanır ve yaklaşık sonuç verir. Ölçümü hep aynı noktalardan ve günün aynı saatinde yapın. Tek bir sonuçtan çok, haftalar içindeki değişim yol gösterir."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Koşu sürenizi mesafeye bölün, sonuç kilometre başına dakikadır. 10 km’yi 55 dakikada koşan kişinin temposu 5:30 dk/km, ortalama hızı yaklaşık 10,9 km/sa olur. Aynı tempoyla 5 km 27:30, yarı maraton yaklaşık 1 saat 56 dakika sürer. Uzun mesafede tempoyu korumak daha zordur, süreyi kesin tahmin saymayın.",
+    "figure": {
+      "caption": "5:30 dk/km tempoyla süre",
+      "bars": [
+        {
+          "label": "5 km",
+          "value": 27.5,
+          "display": "27 dk 30 sn"
+        },
+        {
+          "label": "10 km",
+          "value": 55,
+          "display": "55 dk"
+        },
+        {
+          "label": "Yarı maraton",
+          "value": 116.0363,
+          "display": "1 sa 56 dk"
+        },
+        {
+          "label": "Maraton",
+          "value": 232.0725,
+          "display": "3 sa 52 dk"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Günlük kalori ihtiyacı, bazal metabolizma hızının aktivite katsayısıyla çarpımıdır. Bazal değeri 1.600 kcal olan ve hafif hareketli yaşayan biri için 1.600 × 1,375 = 2.200 kcal çıkar. Gıda etiketlerindeki 2.000 kcal yalnızca ortalama bir yetişkin için referanstır. Sizin ihtiyacınız yaş, kilo ve hareket düzeyine göre farklı olabilir."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "Hesaplayıcı kilogram başına 35 ml su varsayar: 70 kg için günde 2,45 litre, egzersiz yapıyorsanız biraz fazlası çıkar. Avrupa Gıda Güvenliği Otoritesi (EFSA) kadınlar için 2,0, erkekler için 2,5 litre toplam su önerir ve yiyeceklerdeki suyu da sayar. Böbrek veya kalp hastalığınız varsa miktarı doktorunuza sorun.",
+    "figure": {
+      "caption": "Kilogram başına 35 ml ile günlük su",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2,1 litre"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2,45 litre"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2,8 litre"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3,15 litre"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "Dikdörtgende iki kenarı çarpın: 4 m × 3,5 m bir oda 14 m² eder. Üçgende tabanı yükseklikle çarpıp ikiye bölün. Dairede π ile yarıçapın karesini çarpın; çapı 1,2 m olan yuvarlak masanın alanı yaklaşık 1,13 m² olur. Bütün ölçüleri aynı birimde girmeyi unutmayın.",
+    "figure": {
+      "caption": "Eni ve yüksekliği 2 m olan şekiller",
+      "bars": [
+        {
+          "label": "Kare",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Daire",
+          "value": 3.1416,
+          "display": "3,14 m²"
+        },
+        {
+          "label": "Üçgen",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Üslü sayı, bir sayının kendisiyle kaç kez çarpıldığını gösterir: 5³ = 5 × 5 × 5 = 125. Küpkök işlemi geriye götürür, 125’in küpkökü 5’tir. Logaritma ise üssü bulur; 125’in 5 tabanındaki logaritması 3 eder. Hesaplayıcı kuvveti, kökü ve logaritmayı aynı anda gösterir. Sıfırdan farklı her sayının sıfırıncı kuvveti 1’dir.",
+    "figure": {
+      "caption": "5’in kuvvetleri",
+      "bars": [
+        {
+          "label": "5 üzeri 1",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "5 üzeri 2",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "5 üzeri 3",
+          "value": 125,
+          "display": "125"
+        },
+        {
+          "label": "5 üzeri 4",
+          "value": 625,
+          "display": "625"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Denklemi ax² + bx + c = 0 biçiminde yazın ve diskriminantı bulun: Δ = b² − 4ac. 2x² + 3x − 2 = 0 için Δ = 25 olur, kökler 0,5 ve −2 çıkar. Δ sıfırdan büyükse iki farklı gerçel kök vardır. Sıfırsa kökler eşittir, negatifse gerçel kök yoktur."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Oranı sadeleştirmek için iki sayıyı en büyük ortak bölenlerine bölün: 20 : 35 oranı 4 : 7 olur. 880 TL’yi 4 : 7 oranında paylaştırmak için payları toplayın, 11 eder. Bir pay 80 TL’dir; ilk kişi 320 TL, ikinci kişi 560 TL alır. İki sayının birimi aynı olmalıdır."
+  },
+  "/calculators/math/statistics": {
+    "answer": "52, 60, 60, 68 ve 75 sayılarını ele alalım. Aritmetik ortalama 63, ortanca (medyan) 60, tepe değer (mod) 60, açıklık ise 23’tür. En küçük sayı 52 yerine 20 olsaydı ortalama 56,6’ya düşerdi, ortanca yine 60 kalırdı. Bu yüzden uç değerler varsa ortancaya da bakmak gerekir.",
+    "figure": {
+      "caption": "52, 60, 60, 68 ve 75 için sonuçlar",
+      "bars": [
+        {
+          "label": "Ortalama",
+          "value": 63,
+          "display": "63"
+        },
+        {
+          "label": "Ortanca",
+          "value": 60,
+          "display": "60"
+        },
+        {
+          "label": "Açıklık",
+          "value": 23,
+          "display": "23"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "Dik üçgende Pisagor teoremi geçerlidir: a² + b² = c². Dik kenarlar 5 cm ve 12 cm ise hipotenüs √169 = 13 cm olur. Alan 5 × 12 ÷ 2 = 30 cm², çevre de 30 cm çıkar. Bu hesaplayıcı yalnızca dik üçgenler içindir; dik açısı olmayan üçgenlerde kosinüs teoremi gerekir.",
+    "figure": {
+      "caption": "5-12-13 üçgeninin kenarları",
+      "bars": [
+        {
+          "label": "Dik kenar a",
+          "value": 5,
+          "display": "5 cm"
+        },
+        {
+          "label": "Dik kenar b",
+          "value": 12,
+          "display": "12 cm"
+        },
+        {
+          "label": "Hipotenüs",
+          "value": 13,
+          "display": "13 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "Kutuda uzunluk, genişlik ve yüksekliği çarpın. 60 × 30 × 35 cm bir akvaryum 63.000 cm³, yani 63 litre alır. Silindirde π × yarıçap² × yükseklik kullanılır; yarıçapı 5 cm, boyu 100 cm olan boru yaklaşık 7,85 litre su tutar. 1.000 cm³ bir litreye, 1 m³ ise 1.000 litreye eşittir.",
+    "figure": {
+      "caption": "Eni ve yüksekliği 20 cm olan cisimler",
+      "bars": [
+        {
+          "label": "Küp",
+          "value": 8,
+          "display": "8 litre"
+        },
+        {
+          "label": "Silindir",
+          "value": 6.2832,
+          "display": "6,28 litre"
+        },
+        {
+          "label": "Küre",
+          "value": 4.1888,
+          "display": "4,19 litre"
+        },
+        {
+          "label": "Koni",
+          "value": 2.0944,
+          "display": "2,09 litre"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "Bir dönüm (dekar) 1.000 m², bir hektar 10.000 m², yani 10 dönümdür. Bir akre yaklaşık 4.047 m² eder ve 4 dönümden biraz büyüktür. Yurt dışındaki ilanlarda sık görülen fitkare için metrekareyi 10,76 ile çarpın: 75 m²’lik bir daire yaklaşık 807 fitkaredir. Tablo bu birimleri yan yana gösterir.",
+    "faq": [
+      {
+        "question": "1 dönüm kaç metrekaredir?",
+        "answer": "Bugün kullanılan dönüm 1.000 m²’dir ve bir dekara eşittir. Eski kayıtlarda geçen Osmanlı dönümü ise yaklaşık 919 m² idi. Tapuda yüzölçümü metrekare olarak yazılır."
+      },
+      {
+        "question": "Fitkareyi metrekareye nasıl çeviririm?",
+        "answer": "Fitkare değerini 10,76’ya bölün. 1.200 fitkare yaklaşık 111,5 m² eder."
+      },
+      {
+        "question": "Neden 1 metrekare 3,28 fitkare değildir?",
+        "answer": "Çünkü alan iki yönde ölçülür. Bir metre yaklaşık 3,28 fittir, bu yüzden bir metrekare 3,28 × 3,28, yani yaklaşık 10,76 fitkare eder."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "Bir inç tam 2,54 cm, bir fit 30,48 cm, bir yarda 91,44 cm’dir. Bir metre ise yaklaşık 39,37 inç veya 3,28 fit eder. 55 inçlik bir televizyonun köşeden köşeye ölçüsü yaklaşık 140 cm’dir. Tablo, metrik birimlerle inç, fit ve mili yan yana gösterir.",
+    "faq": [
+      {
+        "question": "180 cm kaç fit kaç inç eder?",
+        "answer": "Yaklaşık 5 fit 11 inç eder. 180’i 2,54’e bölünce 70,9 inç çıkar; bunun 60 inçi 5 fittir."
+      },
+      {
+        "question": "27 inç monitör kaç santimdir?",
+        "answer": "Ekranın köşegeni yaklaşık 68,6 cm’dir. Bu ölçü çerçeveyi içermez ve ekranın genişliği değildir."
+      },
+      {
+        "question": "Pantolonda 32 beden kaç santimetredir?",
+        "answer": "Kot pantolonlarda 32 çoğunlukla inç cinsinden bel ölçüsüdür ve yaklaşık 81 cm eder. Kalıp markadan markaya değişir, markanın beden tablosuna bakın."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "Bir bar yaklaşık 14,5 psi eder. Psi değerini bara çevirmek için 14,5’e bölün: 36 psi lastik basıncı yaklaşık 2,5 bar, 32 psi yaklaşık 2,2 bardır. Bir bar aynı zamanda tam 100 kilopaskaldır. Aracınız için doğru basınç kullanım kılavuzunda veya sürücü kapısındaki etikette yazar.",
+    "faq": [
+      {
+        "question": "2,5 bar kaç psi eder?",
+        "answer": "Yaklaşık 36,3 psi eder. 2,5’i 14,5 ile çarpmanız yeterlidir."
+      },
+      {
+        "question": "Lastik basıncını ne zaman ölçmeliyim?",
+        "answer": "Lastikler soğukken, yani araç birkaç saat durduktan sonra ölçün. Ayda bir ve uzun yoldan önce kontrol etmek iyi bir alışkanlıktır. Araç yüklüyse üretici daha yüksek bir değer verebilir."
+      },
+      {
+        "question": "Bar ile atmosfer aynı mı?",
+        "answer": "Tam olarak değil. Bir atmosfer 1,01325 bardır, aradaki fark yaklaşık %1,3 eder."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "Saatte bir mil yaklaşık 1,61 km/sa eder. Şehir içi 50 km/sa yaklaşık 31 mph, 100 km/sa ise yaklaşık 62 mph’dir. İngiltere’de otoyol sınırı olan 70 mph, yaklaşık 113 km/sa demektir. Tablo saniyede metre ve knot (deniz mili/saat) değerlerini de verir.",
+    "faq": [
+      {
+        "question": "130 km/sa kaç mil eder?",
+        "answer": "Yaklaşık 81 mph eder. Kilometreyi 1,609’a bölmek yeterlidir."
+      },
+      {
+        "question": "km/sa değerini m/s’ye nasıl çeviririm?",
+        "answer": "3,6’ya bölün. 90 km/sa, saniyede 25 metre demektir."
+      },
+      {
+        "question": "20 knot kaç kilometre eder?",
+        "answer": "Saatte 37,0 km eder. Bir knot saatte 1,852 km’dir ve denizcilik ile havacılıkta kullanılır."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Fahrenheit değerinden 32 çıkarın ve 1,8’e bölün, sonuç santigrat derecedir. Amerikan tariflerindeki 350 °F yaklaşık 177 °C eder; fırını 175 °C’ye ayarlamak yeterlidir. Yazın 86 °F görürseniz hava 30 °C’dir. Su 0 °C’de, yani 32 °F’de donar ve deniz seviyesinde 100 °C’de kaynar.",
+    "faq": [
+      {
+        "question": "Santigratı kafadan Fahrenheit’a nasıl çeviririm?",
+        "answer": "İkiyle çarpıp 30 ekleyin. 20 °C için sonuç 70 çıkar, gerçek değer 68 °F’dir. Hava durumu için bu kadar yakınlık yeterlidir."
+      },
+      {
+        "question": "100 °F ateş var demek mi?",
+        "answer": "100 °F yaklaşık 37,8 °C’dir ve çoğunlukla hafif yükselmiş sayılır. Ateş sınırı için sıkça 38 °C, yani 100,4 °F kullanılır. Ölçüm yeri de sonucu etkiler; endişeniz varsa doktora danışın."
+      },
+      {
+        "question": "Mutlak sıfır kaç derecedir?",
+        "answer": "Mutlak sıfır −273,15 °C, yani 0 kelvindir. Hiçbir madde bundan daha soğuk olamaz."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "Bir ABD galonu yaklaşık 3,785 litre, bir İngiliz galonu yaklaşık 4,546 litredir. ABD’de kullanılan “cup” ise yaklaşık 237 ml eder ve bizdeki 200 ml’lik su bardağından büyüktür. Yabancı bir tarifte veya yakıt fiyatında önce ölçünün hangi ülkeye ait olduğuna bakın, sonra doğru sütunu okuyun.",
+    "faq": [
+      {
+        "question": "1 litre kaç su bardağıdır?",
+        "answer": "200 ml’lik standart su bardağıyla 5 bardak eder. ABD ölçüsü olan 237 ml’lik cup ile yaklaşık 4,2 cup’tır."
+      },
+      {
+        "question": "1 metreküp kaç litredir?",
+        "answer": "1 metreküp tam 1.000 litredir. Su faturasında tüketim metreküp olarak yazar; 12 m³ su 12.000 litre demektir."
+      },
+      {
+        "question": "1 ons kaç mililitredir?",
+        "answer": "ABD sıvı onsu yaklaşık 29,6 ml, İngiliz sıvı onsu yaklaşık 28,4 ml’dir. Altın alım satımındaki ons ise hacim değil ağırlık birimidir."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "Bir libre (lb veya pound) yaklaşık 454 g, bir ons yaklaşık 28,3 g gelir. Buna göre 150 lb yaklaşık 68 kg eder. Altında kullanılan ons farklıdır: troy ons yaklaşık 31,1 gramdır. İngiltere’de vücut ağırlığı stone ile de söylenir, bir stone yaklaşık 6,35 kg’dır.",
+    "faq": [
+      {
+        "question": "200 libre kaç kilogramdır?",
+        "answer": "Yaklaşık 90,7 kg eder. Librenin yarısını alıp yaklaşık onda birini düşmek kafadan iyi bir sonuç verir."
+      },
+      {
+        "question": "Ons altın kaç gramdır?",
+        "answer": "Altın piyasasındaki ons, troy onstur ve yaklaşık 31,1 g gelir. Bu tablodaki ons ise günlük kullanımdaki 28,35 gramlık onstur, ikisini karıştırmayın."
+      },
+      {
+        "question": "Bir ton her ülkede aynı mı?",
+        "answer": "Hayır. Türkiye’de ton 1.000 kg’dır. ABD tonu (short ton) ise yaklaşık 907 kg eder."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "Amerikan tarifleri gram yerine cup ve kaşık kullanır. Bir ABD cup’ı yaklaşık 237 ml, bir yemek kaşığı (tbsp) 15 ml, bir çay kaşığı (tsp) 5 ml eder. Türk tariflerindeki su bardağı çoğunlukla 200 ml kabul edilir. Aynı hacimdeki un ile şekerin ağırlığı farklıdır, bu yüzden hamur işlerinde tartı kullanın.",
+    "faq": [
+      {
+        "question": "1 cup kaç su bardağı eder?",
+        "answer": "200 ml’lik su bardağıyla yaklaşık 1,2 bardak eder. Cup yerine su bardağı kullanacaksanız bütün malzemelerde aynı bardağı kullanın ki oran bozulmasın."
+      },
+      {
+        "question": "1 su bardağı un kaç gramdır?",
+        "answer": "200 ml’lik bardakla yaklaşık 100 ila 120 g gelir. Unun elenmiş veya sıkışmış olması sonucu değiştirir, en güvenilir yol tartmaktır."
+      },
+      {
+        "question": "“Stick of butter” kaç gramdır?",
+        "answer": "Bir stick yaklaşık 113 g tereyağıdır. ABD’de paketin üzerinde kaşık çizgileri de bulunur, bir stick 8 tbsp eder."
+      }
+    ],
+    "figure": {
+      "caption": "Amerikan mutfak ölçüleri",
+      "bars": [
+        {
+          "label": "1 çay kaşığı (tsp)",
+          "value": 4.93,
+          "display": "5 ml"
+        },
+        {
+          "label": "1 yemek kaşığı (tbsp)",
+          "value": 14.79,
+          "display": "15 ml"
+        },
+        {
+          "label": "1/4 cup",
+          "value": 59.15,
+          "display": "59 ml"
+        },
+        {
+          "label": "1 cup",
+          "value": 236.59,
+          "display": "237 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "A4 kâğıt 210 × 297 mm’dir. Ortadan ikiye katlarsanız 148 × 210 mm’lik A5 olur; iki A4 yan yana 297 × 420 mm’lik A3 eder. A serisindeki kâğıtların en-boy oranı neredeyse aynıdır. Bu sayede bir sayfayı büyütüp küçültürken kenarlardan kesilme olmaz. ABD’de ise 216 × 279 mm’lik Letter kullanılır.",
+    "faq": [
+      {
+        "question": "A4 kâğıt hangi zarfa sığar?",
+        "answer": "Katlamadan C4, ikiye katlanınca C5, üçe katlanınca DL zarfa sığar. DL zarfın ölçüsü 110 × 220 mm’dir."
+      },
+      {
+        "question": "A4 kaç santimdir?",
+        "answer": "21 × 29,7 cm’dir. İnç olarak yaklaşık 8,27 × 11,69 eder."
+      },
+      {
+        "question": "A4 ölçüleri neden yuvarlak sayı değil?",
+        "answer": "A serisi, alanı 1 m² olan A0’dan başlar ve her adımda ikiye bölünür. En-boy oranı kök 2 olduğu için ölçüler milimetreye yuvarlanınca 210 × 297 çıkar."
+      }
+    ],
+    "figure": {
+      "caption": "A serisi kâğıtların alanı",
+      "bars": [
+        {
+          "label": "A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "A3",
+          "value": 1247.4,
+          "display": "1.247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "Çözünürlük, ekranın eninde ve boyunda kaç piksel olduğunu gösterir. HD 1280 × 720, Full HD 1920 × 1080, 4K (UHD) ise 3840 × 2160 pikseldir. Buna göre 4K, Full HD’nin dört katı piksel içerir. Küçük ekranda veya uzaktan bakarken bu farkı görmek zorlaşır; ekran boyutu ile izleme mesafesini birlikte düşünün.",
+    "faq": [
+      {
+        "question": "1080p’deki p ne anlama gelir?",
+        "answer": "Her karede bütün satırların birden çizildiğini belirten “progressive” sözcüğünden gelir. 1080 sayısı ise yatay satır sayısıdır."
+      },
+      {
+        "question": "2K ile QHD aynı şey mi?",
+        "answer": "Mağazalarda çoğunlukla aynı anlamda kullanılır ve 2560 × 1440 pikseli anlatır. Sinemadaki 2K ise 2048 × 1080’dir, bu yüzden üründe yazan piksel sayısına bakın."
+      },
+      {
+        "question": "4K kaç megapikseldir?",
+        "answer": "Yaklaşık 8,3 megapikseldir. 3840 ile 2160’ı çarpınca 8.294.400 piksel çıkar."
+      }
+    ],
+    "figure": {
+      "caption": "Dikeydeki piksel sayısı",
+      "bars": [
+        {
+          "label": "HD",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1.080"
+        },
+        {
+          "label": "4K (UHD)",
+          "value": 2160,
+          "display": "2.160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Geri ödeme planı, borcun yıldan yıla nasıl azaldığını gösterir. Örnekte 100.000 TL kredi yıllık %5 faizle 20 yılda ödenir, taksit 659,96 TL’dir. İlk yıllarda faizin payı büyüktür; 10 yıl sonra hâlâ yaklaşık 62.222 TL borç kalır. Faiz Türkiye’deki oranların çok altındadır, tablo yalnızca mantığı anlatır.",
+    "faq": [
+      {
+        "question": "Taksit, faiz ve anapara arasındaki fark nedir?",
+        "answer": "Taksit her ay ödediğiniz toplam tutardır. Bir kısmı o ayın faizini karşılar, kalanı anaparayı, yani borcun kendisini azaltır."
+      },
+      {
+        "question": "Ara ödeme yaparsam plan nasıl değişir?",
+        "answer": "Anapara düştüğü için sonraki aylarda daha az faiz işler. Banka taksiti düşürerek veya vadeyi kısaltarak yeni bir plan hazırlar. Konut kredisinde erken ödeme tazminatı olup olmadığını sorun."
+      },
+      {
+        "question": "Yüksek faizde tablo nasıl görünür?",
+        "answer": "Vade uzunsa ilk taksitlerin neredeyse tamamı faize gider ve anapara çok yavaş azalır. Kendi oranınızı kredi hesaplayıcısına girerek aylık planı görebilirsiniz."
+      }
+    ],
+    "figure": {
+      "caption": "Kalan borç: 100.000 TL, %5, 20 yıl",
+      "bars": [
+        {
+          "label": "Başlangıç",
+          "value": 100000,
+          "display": "100.000 TL"
+        },
+        {
+          "label": "5 yıl sonra",
+          "value": 83454.8632,
+          "display": "83.455 TL"
+        },
+        {
+          "label": "10 yıl sonra",
+          "value": 62221.5183,
+          "display": "62.222 TL"
+        },
+        {
+          "label": "15 yıl sonra",
+          "value": 34971.5208,
+          "display": "34.972 TL"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Her hücre, 1 TL’nin sabit yıllık getiriyle kaç liraya ulaştığını gösterir. %10 getiride 10 yıl sonra yaklaşık 2,59 TL olur; 10.000 TL ise yaklaşık 25.937 TL’ye çıkar. Tablo vergi, masraf ve enflasyonu içermez. Gerçek hayatta faiz ve getiri her yıl aynı kalmaz, bu yüzden sonucu bir örnek olarak okuyun.",
+    "faq": [
+      {
+        "question": "Param %10 getiriyle kaç yılda ikiye katlanır?",
+        "answer": "Yaklaşık 7,3 yılda. Hızlı bir tahmin için 72’yi yıllık orana bölün, sonuç 7,2 çıkar."
+      },
+      {
+        "question": "Mevduat faizinden vergi kesilir mi?",
+        "answer": "Evet, bankalar vadeli mevduat faizinden stopaj keser. Oran vadeye ve paranın türüne göre değişir ve zaman zaman yenilenir. Tablodaki tutarlar kesintiden öncedir."
+      },
+      {
+        "question": "Enflasyonu nasıl hesaba katarım?",
+        "answer": "Getiri katsayısını enflasyon katsayısına bölün. Getiri %40, enflasyon %30 ise 1,40 ÷ 1,30 işleminden yaklaşık %7,7 reel getiri çıkar."
+      }
+    ],
+    "figure": {
+      "caption": "Yılda %10 getiriyle 10.000 TL",
+      "bars": [
+        {
+          "label": "5 yıl",
+          "value": 16105.1,
+          "display": "16.105 TL"
+        },
+        {
+          "label": "10 yıl",
+          "value": 25937.4246,
+          "display": "25.937 TL"
+        },
+        {
+          "label": "20 yıl",
+          "value": 67274.9995,
+          "display": "67.275 TL"
+        },
+        {
+          "label": "30 yıl",
+          "value": 174494.0227,
+          "display": "174.494 TL"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "Fiyatlar arttıkça elde tutulan nakit değer kaybeder. Enflasyon sürekli %5 olsa bugünkü 100 TL, on yıl sonra ancak 61,39 TL’lik alışverişe yeter; %8’de bu tutar 46,32 TL’ye iner. %5, TCMB’nin orta vadeli hedefidir. Tablo sabit oranlar kullanır, geçmiş yılların gerçek enflasyonunu göstermez.",
+    "faq": [
+      {
+        "question": "Kayıp neden enflasyon oranı çarpı yıl değil?",
+        "answer": "Her yılın zammı bir önceki yılın fiyatına eklenir. Bu yüzden %5 enflasyonda 10 yıllık kayıp %50 değil, yaklaşık %38,6 olur."
+      },
+      {
+        "question": "Güncel resmî enflasyonu nereden bulurum?",
+        "answer": "TÜİK, tüketici fiyat endeksini (TÜFE) her ay açıklar. TCMB de aynı verileri ve enflasyon beklentilerini yayımlar."
+      },
+      {
+        "question": "Mevduat faizi parayı enflasyondan korur mu?",
+        "answer": "Yalnızca stopajdan sonraki faiz enflasyonun üzerindeyse korur. Faiz enflasyonun altında kalırsa hesaptaki tutar artsa bile alım gücü azalır."
+      }
+    ],
+    "figure": {
+      "caption": "100 TL’nin on yıl sonraki alım gücü",
+      "bars": [
+        {
+          "label": "%3 enflasyon",
+          "value": 74.4094,
+          "display": "74,41 TL"
+        },
+        {
+          "label": "%5 enflasyon",
+          "value": 61.3913,
+          "display": "61,39 TL"
+        },
+        {
+          "label": "%8 enflasyon",
+          "value": 46.3193,
+          "display": "46,32 TL"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Önekler, birimi 10’un kuvvetleriyle büyütür veya küçültür. Bir kilometre 1.000 metre, bir milimetre metrenin binde biridir. Büyük ve küçük harf farkına dikkat edin: mW miliwatt, MW megawatt demektir ve aralarında bir milyar kat fark vardır. Tablo pikodan teraya kadar uzanır; her önekin sembolünü ve çarpanını gösterir.",
+    "faq": [
+      {
+        "question": "1 miligram kaç mikrogramdır?",
+        "answer": "1 miligram 1.000 mikrogramdır. Vitamin kutularında bu iki birim yan yana görülebilir, etikette mg mı µg mı yazdığına dikkat edin."
+      },
+      {
+        "question": "Kilo öneki neden küçük k ile yazılır?",
+        "answer": "Uluslararası birim sisteminde kilo ve daha küçük öneklerin sembolü küçük harftir. Büyük K, kelvin biriminin sembolüdür."
+      },
+      {
+        "question": "Gigadan sonra ne gelir?",
+        "answer": "Giga bir milyar, tera bir trilyon katı ifade eder. Teranın ardından peta ve eksa gelir, bu tablo teraya kadardır."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Bir çarpanı soldaki sütunda, diğerini üst satırda bulun; kesiştikleri kutu sonucu verir. Örneğin 6 × 9 = 54. Tablo 12 × 12’ye kadar gider, yani okulda ezberlenen 10 × 10’luk çarpım tablosunu tamamen kapsar. Sıra sonucu değiştirmediği için işlemlerin neredeyse yarısını öğrenmek yeterlidir: 7 × 8 ile 8 × 7 aynıdır.",
+    "faq": [
+      {
+        "question": "Çarpım tablosu kaçıncı sınıfta öğrenilir?",
+        "answer": "Çarpma işlemine genellikle ilkokul 2. sınıfta başlanır, tablo 3. sınıfta tamamlanır ve pekiştirilir. Hız çocuktan çocuğa değişir."
+      },
+      {
+        "question": "Çarpım tablosu en kolay hangi sırayla ezberlenir?",
+        "answer": "1, 2, 5 ve 10’larla başlayın, çünkü örüntüleri kolaydır. Sonra 3, 4 ve 9’lara, en son 6, 7 ve 8’lere geçin."
+      },
+      {
+        "question": "9’lar için kolay bir yöntem var mı?",
+        "answer": "Evet, 10’a kadar olan çarpımlarda sonucun rakamları toplamı 9 eder. 9 × 7 = 63 ve 6 + 3 = 9 olur."
+      }
+    ],
+    "figure": {
+      "caption": "8’ler tablosundan",
+      "bars": [
+        {
+          "label": "8 × 2",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "8 × 5",
+          "value": 40,
+          "display": "40"
+        },
+        {
+          "label": "8 × 8",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "8 × 11",
+          "value": 88,
+          "display": "88"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Yüzdeyi kesre çevirmek için sayıyı 100’ün üzerine yazıp sadeleştirin: %40, 40/100, yani 2/5 eder. Kesri yüzdeye çevirmek için payı paydaya bölüp 100 ile çarpın; 7/20 tam %35’tir. Tablo, okulda ve alışverişte en sık karşılaşılan kesirleri ondalık karşılıklarıyla birlikte verir. Üçte bir gibi kesirlerde yüzde yuvarlanır.",
+    "faq": [
+      {
+        "question": "%12,5 hangi kesre eşittir?",
+        "answer": "1/8’e eşittir. 12,5/100 kesrini 12,5 ile sadeleştirince 1/8 kalır."
+      },
+      {
+        "question": "Üçte iki yüzde kaç eder?",
+        "answer": "Yaklaşık %66,67 eder. Virgülden sonrası sonsuza kadar sürdüğü için sonuç yuvarlanır."
+      },
+      {
+        "question": "3/5 yüzde kaçtır?",
+        "answer": "Tam %60’tır. 3’ü 5’e bölünce 0,6 çıkar."
+      }
+    ],
+    "figure": {
+      "caption": "Sık kullanılan kesirler",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "%75"
+        },
+        {
+          "label": "2/3",
+          "value": 66.67,
+          "display": "%66,7"
+        },
+        {
+          "label": "3/5",
+          "value": 60,
+          "display": "%60"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "%37,5"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Bu tabloda 500’e kadar olan 95 asal sayının tamamı var. 100’den küçük 25 asal sayı bulunur ve okulda en çok bunlar kullanılır. Sayılar büyüdükçe asallar genel olarak seyrekleşir. Yine de aralarında yalnızca iki fark olan çiftlere rastlanır, örneğin 461 ve 463. Bunlara ikiz asal denir.",
+    "faq": [
+      {
+        "question": "91 asal sayı mıdır?",
+        "answer": "Hayır, 91 = 7 × 13’tür. 2, 3 ve 5’e bölünmediği için sıkça asal sanılır."
+      },
+      {
+        "question": "Asal sayılar listesi elle nasıl çıkarılır?",
+        "answer": "Eratosthenes kalburunu kullanın: sayıları yazın, 2’den başlayarak her asalın kendisinden büyük katlarını silin. 100’e kadar olan liste için 2, 3, 5 ve 7’nin katlarını silmek yeterlidir."
+      },
+      {
+        "question": "1 neden asal sayı değildir?",
+        "answer": "Asal sayının tam iki farklı pozitif böleni olmalıdır. 1’in tek böleni kendisidir."
+      }
+    ],
+    "figure": {
+      "caption": "Her yüzlükteki asal sayılar",
+      "bars": [
+        {
+          "label": "1–100",
+          "value": 25,
+          "display": "25 asal"
+        },
+        {
+          "label": "101–200",
+          "value": 21,
+          "display": "21 asal"
+        },
+        {
+          "label": "201–300",
+          "value": 16,
+          "display": "16 asal"
+        },
+        {
+          "label": "301–400",
+          "value": 16,
+          "display": "16 asal"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Tablo; saat kadranlarını, yüzyılları ve hükümdar adlarını okumanıza yardım eder. XXI. yüzyıl 21. yüzyıldır, MMXXVI ise 2026 demektir. Büyük sembolün solundaki küçük sembol çıkarılır, sağındaki eklenir: IX 9, XI 11 eder. Roma rakamlarında sıfır yoktur ve I, X, C, M yan yana en çok üç kez yazılır.",
+    "faq": [
+      {
+        "question": "MCMXXIII hangi yıldır?",
+        "answer": "1923’tür. M 1000, CM 900, XX 20 ve III 3 eder; hepsini toplayın."
+      },
+      {
+        "question": "Roma rakamıyla 400 nasıl yazılır?",
+        "answer": "CD yazılır, yani 500’den 100 çıkarılır. CCCC standart yazım değildir."
+      },
+      {
+        "question": "Bazı saatlerde neden IV yerine IIII yazar?",
+        "answer": "Bu bir kadran geleneğidir ve karşıdaki VIII ile göze dengeli görünür. Nedeni kesin bilinmez, standart yazım IV’tür."
+      }
+    ],
+    "figure": {
+      "caption": "Sembollerin değeri",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "Bir sayıyı kendisiyle çarparsanız karesini bulursunuz: 15 × 15 = 225. Küpü ise sayının üç kez çarpımıdır, 5 × 5 × 5 = 125 eder. Tablo 1’den 25’e kadar olan sayıların karesini, küpünü ve karekökünü verir. Karekökler dört ondalık basamağa yuvarlanmıştır; tam kare olmayan sayılarda bu değer yaklaşıktır.",
+    "faq": [
+      {
+        "question": "Hangi kareleri ezbere bilmek işe yarar?",
+        "answer": "1’den 15’e kadar olan kareler okulda sıkça gerekir. 11, 12, 13, 14 ve 15’in kareleri 121, 144, 169, 196 ve 225’tir."
+      },
+      {
+        "question": "225’in karekökü kaçtır?",
+        "answer": "15’tir, çünkü 15 × 15 = 225 eder. −15’in karesi de 225’tir, ama karekök işareti pozitif olanı gösterir."
+      },
+      {
+        "question": "Karesini almak ile iki katını almak aynı mı?",
+        "answer": "Hayır. 6’nın karesi 6 × 6 = 36, iki katı ise 12’dir. Yalnızca 0 ve 2’de sonuçlar aynı çıkar."
+      }
+    ],
+    "figure": {
+      "caption": "Küp sayılar",
+      "bars": [
+        {
+          "label": "2 üzeri 3",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 üzeri 3",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 üzeri 3",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 üzeri 3",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "Düzenli ödemelerin gelecek değeri ödeme × ((1 + i)ⁿ − 1) ÷ i formülüyle bulunur. Burada i dönem başına faiz, n ise ödeme sayısıdır. Yıllık %5 getiriyle her ay sonunda 100 TL yatırırsanız 10 yılda yaklaşık 15.528 TL birikir; bunun 12.000 TL’si sizin yatırdığınız paradır.",
+    "faq": [
+      {
+        "question": "Gelecek değeri Excel’de nasıl hesaplarım?",
+        "answer": "=GD(20%/12;120;-1000;0;1) yazın. Bu formül, her ay başında yatırılan 1.000 TL’nin yıllık %20 getiriyle 120 ay sonraki değerini verir. Sondaki 1, paranın ay başında yatırıldığını belirtir."
+      }
+    ],
+    "table": {
+      "caption": "Her ay başında 1.000 TL, yıllık %20 getiri",
+      "columns": [
+        "Yıl",
+        "Yatırılan",
+        "Gelecek değer"
+      ],
+      "rows": [
+        [
+          "5",
+          "60.000 TL",
+          "103.454 TL"
+        ],
+        [
+          "10",
+          "120.000 TL",
+          "382.364 TL"
+        ],
+        [
+          "15",
+          "180.000 TL",
+          "1.134.295 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Ay başında 1.000 TL, yıllık %20",
+      "bars": [
+        {
+          "label": "5 yıl",
+          "value": 103454.1785,
+          "display": "103.454 TL"
+        },
+        {
+          "label": "10 yıl",
+          "value": 382363.5545,
+          "display": "382.364 TL"
+        },
+        {
+          "label": "15 yıl",
+          "value": 1134294.9039,
+          "display": "1.134.295 TL"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Başlangıç tutarını (1 + faiz ÷ yıldaki dönem sayısı) ifadesinin toplam dönem sayısı kadar kuvvetiyle çarpın. Örneğin 1.000 TL, yılda bir işleyen %5 faizle 10 yılda yaklaşık 1.628,89 TL olur. Bunun 628,89 TL’si faizdir; vergi ve masraflar hariçtir.",
+    "faq": [
+      {
+        "question": "Bileşik faizi Excel’de nasıl hesaplarım?",
+        "answer": "=10000*(1+30%)^3 yazın; 10.000 TL’nin yıllık %30 faizle üç yıl sonraki değeri olan 21.970 TL’yi verir. Faiz her ay ekleniyorsa oranı 12’ye bölün ve üs olarak ay sayısını yazın."
+      }
+    ],
+    "table": {
+      "caption": "10.000 TL’nin yıllık bileşik faizle büyümesi",
+      "columns": [
+        "Yıl",
+        "Yılda %20",
+        "Yılda %30",
+        "Yılda %40"
+      ],
+      "rows": [
+        [
+          "1",
+          "12.000 TL",
+          "13.000 TL",
+          "14.000 TL"
+        ],
+        [
+          "2",
+          "14.400 TL",
+          "16.900 TL",
+          "19.600 TL"
+        ],
+        [
+          "3",
+          "17.280 TL",
+          "21.970 TL",
+          "27.440 TL"
+        ],
+        [
+          "5",
+          "24.883 TL",
+          "37.129 TL",
+          "53.782 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Yıllık %30 faizle 10.000 TL",
+      "bars": [
+        {
+          "label": "1 yıl",
+          "value": 13000,
+          "display": "13.000 TL"
+        },
+        {
+          "label": "2 yıl",
+          "value": 16900,
+          "display": "16.900 TL"
+        },
+        {
+          "label": "3 yıl",
+          "value": 21970,
+          "display": "21.970 TL"
+        },
+        {
+          "label": "5 yıl",
+          "value": 37129.3,
+          "display": "37.129 TL"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Yıllık faizi 12’ye bölün, sonra kredi tutarı ve ay sayısıyla birlikte aşağıdaki formüle yazın. Örneğin yıllık %6 faizle 5 yıl vadeli 10.000 TL’nin taksiti yaklaşık 193,33 TL, toplam ödemesi 11.599,68 TL’dir. Vergiler, masraflar ve sigorta ayrıca eklenir.",
+    "faq": [
+      {
+        "question": "Kredi taksitini Excel’de nasıl hesaplarım?",
+        "answer": "=DEVRESEL_ÖDEME(3,5%;12;-100000) yazın; 100.000 TL için aylık %3,50 faizle 12 aylık taksit olarak 10.348,39 TL çıkar. Bankanın verdiği aylık oranı 12’ye bölmeyin, olduğu gibi kullanın."
+      }
+    ],
+    "table": {
+      "caption": "100.000 TL kredi, yıllık %42 (aylık %3,50)",
+      "columns": [
+        "Vade",
+        "Aylık taksit",
+        "Toplam faiz"
+      ],
+      "rows": [
+        [
+          "12 ay",
+          "10.348,39 TL",
+          "24.181 TL"
+        ],
+        [
+          "24 ay",
+          "6.227,28 TL",
+          "49.455 TL"
+        ],
+        [
+          "36 ay",
+          "4.928,42 TL",
+          "77.423 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "100.000 TL kredide toplam faiz",
+      "bars": [
+        {
+          "label": "12 ay",
+          "value": 24180.7391,
+          "display": "24.181 TL"
+        },
+        {
+          "label": "24 ay",
+          "value": 49454.7926,
+          "display": "49.455 TL"
+        },
+        {
+          "label": "36 ay",
+          "value": 77422.986,
+          "display": "77.423 TL"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Parçayı bütüne bölüp 100 ile çarpın: 120’nin 30’u %25 eder. Yüzde değişim için yeni sayıdan eskisini çıkarın, sonucu eski sayıya bölüp 100 ile çarpın. 80’den 100’e çıkmak %25 artıştır.",
+    "faq": [
+      {
+        "question": "Yüzdeyi kafadan nasıl hesaplarım?",
+        "answer": "Önce %10’u bulun, bunun için sayıyı 10’a bölün. 450 TL’nin %10’u 45 TL’dir; %20 için iki katını, %5 için yarısını alın. %15 ise 45 + 22,50 = 67,50 TL eder."
+      }
+    ],
+    "table": {
+      "caption": "Hangi soruda hangi işlem yapılır?",
+      "columns": [
+        "Soru",
+        "İşlem",
+        "Sonuç"
+      ],
+      "rows": [
+        [
+          "450 TL’nin %20’si",
+          "450 × 0,20",
+          "90 TL"
+        ],
+        [
+          "24 soruda 18 doğru yüzde kaç?",
+          "18 ÷ 24 × 100",
+          "%75"
+        ],
+        [
+          "800 TL’den 920 TL’ye artış",
+          "120 ÷ 800 × 100",
+          "%15"
+        ],
+        [
+          "500 TL + %20 KDV",
+          "500 × 1,20",
+          "600 TL"
+        ]
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "faq": [
+      {
+        "question": "KDV dahil fiyattan %10 KDV nasıl ayrılır?",
+        "answer": "Fiyatı 1,10’a bölün. KDV dahil 550 TL için KDV hariç tutar 500 TL, vergi 50 TL olur. 550 TL’nin %10’unu almak 55 TL verir ve bu yanlıştır."
+      }
+    ],
+    "table": {
+      "caption": "%20 KDV ile fiyatlar",
+      "columns": [
+        "KDV hariç",
+        "KDV",
+        "KDV dahil"
+      ],
+      "rows": [
+        [
+          "500,00 TL",
+          "100,00 TL",
+          "600,00 TL"
+        ],
+        [
+          "1.000,00 TL",
+          "200,00 TL",
+          "1.200,00 TL"
+        ],
+        [
+          "2.500,00 TL",
+          "500,00 TL",
+          "3.000,00 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "%20 KDV dahil tutar",
+      "bars": [
+        {
+          "label": "500 TL + KDV",
+          "value": 600,
+          "display": "600 TL"
+        },
+        {
+          "label": "1.000 TL + KDV",
+          "value": 1200,
+          "display": "1.200 TL"
+        },
+        {
+          "label": "2.500 TL + KDV",
+          "value": 3000,
+          "display": "3.000 TL"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "faq": [
+      {
+        "question": "Bankalarda kredi sorgulatmak kredi notumu düşürür mü?",
+        "answer": "Kendi raporunuzu almak notunuzu düşürmez. Bankalara yaptığınız başvurular ise kayda geçer ve kısa sürede çok başvuru olumsuz değerlendirilebilir. Önce ilan edilen oranları karşılaştırın, sonra seçtiğiniz bir iki bankaya başvurun."
+      }
+    ],
+    "table": {
+      "caption": "12 ay vadeli 100.000 TL için iki teklif",
+      "columns": [
+        "Teklif",
+        "Aylık taksit",
+        "Faiz",
+        "Masraf ve sigorta",
+        "Toplam maliyet"
+      ],
+      "rows": [
+        [
+          "Aylık %3,50, masrafsız",
+          "10.348,39 TL",
+          "24.181 TL",
+          "0 TL",
+          "24.181 TL"
+        ],
+        [
+          "Aylık %3,25 + 2.500 TL",
+          "10.196,72 TL",
+          "22.361 TL",
+          "2.500 TL",
+          "24.861 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "100.000 TL kredinin toplam maliyeti",
+      "bars": [
+        {
+          "label": "%3,50, masrafsız",
+          "value": 24180.7391,
+          "display": "24.181 TL"
+        },
+        {
+          "label": "%3,25 + 2.500 TL",
+          "value": 24860.6253,
+          "display": "24.861 TL"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "faq": [
+      {
+        "question": "Acil durum için ne kadar para ayırmalıyım?",
+        "answer": "Yaygın bir öneri, üç aylık zorunlu gideriniz kadar birikimdir. Kira, fatura ve mutfak için ayda 30.000 TL harcıyorsanız hedef 90.000 TL olur. Geliriniz düzensizse daha fazlasını ayırmak iyi olur."
+      }
+    ],
+    "table": {
+      "caption": "60.000 TL için gereken aylık birikim",
+      "columns": [
+        "Süre",
+        "Faizsiz",
+        "Yıllık %24 net faizle"
+      ],
+      "rows": [
+        [
+          "6 ay",
+          "10.000,00 TL",
+          "9.511,55 TL"
+        ],
+        [
+          "12 ay",
+          "5.000,00 TL",
+          "4.473,58 TL"
+        ],
+        [
+          "24 ay",
+          "2.500,00 TL",
+          "1.972,27 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "60.000 TL için aylık birikim, faizsiz",
+      "bars": [
+        {
+          "label": "6 ay",
+          "value": 10000,
+          "display": "10.000 TL"
+        },
+        {
+          "label": "12 ay",
+          "value": 5000,
+          "display": "5.000 TL"
+        },
+        {
+          "label": "24 ay",
+          "value": 2500,
+          "display": "2.500 TL"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "Bankadan ödeme planımı nasıl alırım?",
+        "answer": "Kredi sözleşmesiyle birlikte ödeme planının bir örneği size verilir. Güncel planı ve kalan anaparayı internet veya mobil bankacılıkta kredi ayrıntılarında görebilir, bulamazsanız şubeden isteyebilirsiniz."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "faq": [
+      {
+        "question": "2026’da %40 gelir vergisi dilimi kaç liradan başlar?",
+        "answer": "Vergi matrahının 5.300.000 TL’yi aşan kısmı için başlar. Yalnızca aşan kısım %40 ile vergilenir. Matrah, SGK ve işsizlik primi düşüldükten sonraki tutardır, brüt maaş değildir."
+      }
+    ],
+    "table": {
+      "caption": "2026 ücret tarifesi, asgari ücret istisnasından önce",
+      "columns": [
+        "Vergi matrahı",
+        "Gelir vergisi",
+        "Ortalama oran",
+        "Marjinal oran"
+      ],
+      "rows": [
+        [
+          "300.000 TL",
+          "50.500 TL",
+          "%16,8",
+          "%20"
+        ],
+        [
+          "600.000 TL",
+          "124.500 TL",
+          "%20,8",
+          "%27"
+        ],
+        [
+          "2.000.000 TL",
+          "542.500 TL",
+          "%27,1",
+          "%35"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "2026 ücret tarifesine göre vergi",
+      "bars": [
+        {
+          "label": "Matrah 300.000 TL",
+          "value": 50500,
+          "display": "50.500 TL"
+        },
+        {
+          "label": "Matrah 600.000 TL",
+          "value": 124500,
+          "display": "124.500 TL"
+        },
+        {
+          "label": "Matrah 2.000.000 TL",
+          "value": 542500,
+          "display": "542.500 TL"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "faq": [
+      {
+        "question": "Amortisman ile kredi itfası aynı şey mi?",
+        "answer": "Kredide itfa, borcun taksitlerle azaltılmasıdır. Türkiye’de amortisman sözcüğü daha çok muhasebede, makine ve araç gibi varlıkların yıllar içindeki değer kaybı için kullanılır. Bankalar kredi için “ödeme planı” der."
+      }
+    ],
+    "table": {
+      "caption": "İlk üç taksit: 100.000 TL, 36 ay, aylık %3,50",
+      "columns": [
+        "Taksit",
+        "Faiz",
+        "Anapara",
+        "Kalan borç"
+      ],
+      "rows": [
+        [
+          "1. taksit",
+          "3.500,00 TL",
+          "1.428,42 TL",
+          "98.571,58 TL"
+        ],
+        [
+          "2. taksit",
+          "3.450,01 TL",
+          "1.478,41 TL",
+          "97.093,17 TL"
+        ],
+        [
+          "3. taksit",
+          "3.398,26 TL",
+          "1.530,16 TL",
+          "95.563,02 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Taksitin anaparaya giden kısmı",
+      "bars": [
+        {
+          "label": "1. taksit",
+          "value": 1428.4163,
+          "display": "1.428,42 TL"
+        },
+        {
+          "label": "2. taksit",
+          "value": 1478.4108,
+          "display": "1.478,41 TL"
+        },
+        {
+          "label": "3. taksit",
+          "value": 1530.1552,
+          "display": "1.530,16 TL"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "faq": [
+      {
+        "question": "Vadeli hesapta faiz ne zaman bileşik olur?",
+        "answer": "Faiz vade sonunda hesaba geçer. Parayı ve net faizi birlikte yeni vadeye bağlarsanız sonraki dönemde faiz de faiz kazanır. Faizi her vade sonunda çekerseniz bileşik etki oluşmaz."
+      }
+    ],
+    "table": {
+      "caption": "10.000 TL, yıllık %30: basit ve bileşik faiz",
+      "columns": [
+        "Yıl",
+        "Basit faiz",
+        "Bileşik faiz"
+      ],
+      "rows": [
+        [
+          "1",
+          "13.000 TL",
+          "13.000 TL"
+        ],
+        [
+          "3",
+          "19.000 TL",
+          "21.970 TL"
+        ],
+        [
+          "5",
+          "25.000 TL",
+          "37.129 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Yıllık %30 bileşik faizle 10.000 TL",
+      "bars": [
+        {
+          "label": "1 yıl",
+          "value": 13000,
+          "display": "13.000 TL"
+        },
+        {
+          "label": "3 yıl",
+          "value": 21970,
+          "display": "21.970 TL"
+        },
+        {
+          "label": "5 yıl",
+          "value": 37129.3,
+          "display": "37.129 TL"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "faq": [
+      {
+        "question": "Türkiye’de enflasyonu kim ölçer, kim yönetir?",
+        "answer": "Enflasyonu TÜİK ölçer ve tüketici fiyat endeksini her ay açıklar. Fiyat istikrarını sağlamak TCMB’nin temel görevidir ve bunun için politika faizini kullanır. Orta vadeli enflasyon hedefi %5’tir."
+      }
+    ],
+    "table": {
+      "caption": "1.000 TL’nin bugünkü fiyatlarla alım gücü",
+      "columns": [
+        "Yıl",
+        "%10 enflasyon",
+        "%20 enflasyon",
+        "%30 enflasyon"
+      ],
+      "rows": [
+        [
+          "1",
+          "909,09 TL",
+          "833,33 TL",
+          "769,23 TL"
+        ],
+        [
+          "3",
+          "751,31 TL",
+          "578,70 TL",
+          "455,17 TL"
+        ],
+        [
+          "5",
+          "620,92 TL",
+          "401,88 TL",
+          "269,33 TL"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "%20 enflasyonda 1.000 TL’nin alım gücü",
+      "bars": [
+        {
+          "label": "1 yıl sonra",
+          "value": 833.3333,
+          "display": "833,33 TL"
+        },
+        {
+          "label": "3 yıl sonra",
+          "value": 578.7037,
+          "display": "578,70 TL"
+        },
+        {
+          "label": "5 yıl sonra",
+          "value": 401.8776,
+          "display": "401,88 TL"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "1 Mart 2026’ya 30 gün eklerseniz 31 Mart, bir ay eklerseniz 1 Nisan çıkar. Yani 30 gün ile bir ay aynı şey değildir; sözleşmede hangisinin yazdığına bakın. Geriye doğru saymak için “Çıkar” seçeneğini kullanın. Bitiş tarihinden önceki son bildirim gününü böyle bulabilirsiniz. Hafta ve ay da ekleyebilirsiniz.",
+    "faq": [
+      {
+        "question": "14 günlük cayma süresini nasıl hesaplarım?",
+        "answer": "İnternetten alınan ürünlerde süre, genellikle ürünü teslim aldığınız gün başlar. Teslim tarihine 14 gün ekleyerek son günü görebilirsiniz. Bazı ürünlerde cayma hakkı yoktur, satıcının bilgilendirmesini okuyun."
+      },
+      {
+        "question": "31 Ocak’a bir ay eklersem ne olur?",
+        "answer": "Şubatta 31. gün olmadığı için araç ayın son gününü verir. 2026’da sonuç 28 Şubat, artık yıllarda 29 Şubat’tır."
+      },
+      {
+        "question": "İş günü ekleyebilir miyim?",
+        "answer": "Hayır, bu araç takvim günü ekler; hafta sonları da sayılır. İki tarih arasındaki iş günlerini İş Günü Hesaplayıcı ile bulabilirsiniz."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "1 Eylül 2015’te doğan biri 1 Eylül 2026’da 11 yaşını doldurur, bir gün önce hâlâ 10 yaşındadır. Doğum tarihini ve istediğiniz başka bir tarihi girin; yaşı yıl, ay ve gün olarak görün. Okul kaydı, sınav başvurusu veya yaş sınırı olan işlemlerde belirli bir gündeki yaşınızı bulmak için kullanabilirsiniz.",
+    "faq": [
+      {
+        "question": "Çocuğum bu yıl 1. sınıfa başlar mı?",
+        "answer": "Eylül ayı sonunda 69 ayını dolduran çocuklar ilkokula kaydedilir; 66, 67 ve 68 aylıklar velinin yazılı isteğiyle başlayabilir. İkinci tarihe 30 Eylül yazın, çıkan yılı 12 ile çarpıp aylara ekleyin. Güncel şartı MEB’den doğrulayın."
+      },
+      {
+        "question": "29 Şubat’ta doğanların yaşı nasıl hesaplanır?",
+        "answer": "Bu araç, artık yıl olmayan yıllarda yaşın 28 Şubat’ta dolduğunu kabul eder. Resmî işlemlerde kurumun kendi kuralı geçerlidir."
+      },
+      {
+        "question": "Geçmiş bir tarihteki yaşımı bulabilir miyim?",
+        "answer": "Evet. İkinci tarih alanına o günü yazın, örneğin düğün veya mezuniyet tarihini. Araç o günkü yaşınızı yıl, ay ve gün olarak verir."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Bir tarih seçin; sayaç o güne kaç gün, saat ve dakika kaldığını gösterir. Sayaç, seçtiğiniz günün eşgüdümlü evrensel saate (UTC) göre başladığı anda biter. Bu, Türkiye’de saat 03.00 demektir, çünkü Türkiye yıl boyunca UTC+3 kullanır. Geçmiş bir tarih seçerseniz o günden bu yana geçen süreyi görürsünüz.",
+    "faq": [
+      {
+        "question": "Bayrama veya tatile kaç gün kaldığını görebilir miyim?",
+        "answer": "Evet, tatilin ilk gününü seçmeniz yeterlidir. Dinî bayramların tarihi her yıl değiştiği için resmî takvimden bakıp girin."
+      },
+      {
+        "question": "Türkiye’de saat değişikliği sayacı etkiler mi?",
+        "answer": "Hayır. Türkiye 2016’dan beri yaz ve kış saati arasında geçiş yapmıyor, araç da evrensel saati kullanıyor."
+      },
+      {
+        "question": "Bir olayın üzerinden ne kadar geçtiğini bulabilir miyim?",
+        "answer": "Evet. Geçmiş bir tarih girince sayaç ileri doğru sayar ve geçen gün, saat ve dakikayı gösterir."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Araç, ilk tarihten sonraki günden başlayarak ikinci tarihi de sayar. 1 Ocak ile 24 Aralık 2026 arasında 357 gün, yani tam 51 hafta vardır. Kira veya izin gibi ilk günün de sayıldığı durumlarda sonuca bir ekleyin. Sonuçta hafta sayısını ve aradaki pazartesi–cuma günlerini de görürsünüz."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "Cumhuriyet Bayramı 29 Ekim 2027’de cuma gününe denk gelir. Herhangi bir tarihi girerek haftanın gününü, hafta numarasını ve yılın kaçıncı günü olduğunu öğrenebilirsiniz. Hangi gün doğduğunuzu bulmak, sınav veya düğün tarihinin hafta sonuna gelip gelmediğini kontrol etmek için kullanışlıdır. Geçmiş ve gelecek tarihler için aynı biçimde çalışır.",
+    "faq": [
+      {
+        "question": "23 Nisan 2027 hangi güne denk geliyor?",
+        "answer": "Cuma gününe denk geliyor. Hafta sonuyla birleşince üç günlük bir tatil oluşuyor."
+      },
+      {
+        "question": "Doğduğum günün hangi gün olduğunu nasıl bulurum?",
+        "answer": "Doğum tarihinizi gün, ay ve yıl olarak seçin. Araç haftanın gününü hemen gösterir."
+      },
+      {
+        "question": "Yılın gün numarası ne işe yarar?",
+        "answer": "1 Ocak’tan başlayan sıradır ve 365’e, artık yıllarda 366’ya kadar gider. Üretim ve son kullanma kodlarında bazen tarih yerine bu numara bulunur."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "Araç uluslararası ISO 8601 kuralını kullanır: hafta pazartesi başlar ve 4 Ocak’ı içeren hafta yılın birinci haftasıdır. Bu yüzden ocağın ilk günleri önceki yıla ait olabilir. 1 Ocak 2027, 2026 yılının 53. haftasına denk gelir. Bir tarih girin; hafta numarasını yılıyla birlikte görün.",
+    "faq": [
+      {
+        "question": "Bir yılda kaç hafta vardır?",
+        "answer": "Çoğu yılda 52, bazı yıllarda 53 hafta vardır. 2026 yılı 53 haftadır."
+      },
+      {
+        "question": "Excel neden farklı bir hafta numarası veriyor?",
+        "answer": "HAFTASAY işlevi varsayılan olarak 1 Ocak’ı içeren haftayı birinci hafta sayar. ISO numarası için ISOHAFTASAY işlevini kullanın."
+      },
+      {
+        "question": "2027’nin 1. haftası hangi gün başlıyor?",
+        "answer": "4 Ocak 2027 pazartesi günü başlıyor. 1, 2 ve 3 Ocak önceki yılın 53. haftasında kalıyor."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "26 Ekim Pazartesi ile 30 Ekim 2026 Cuma arasında iki uç dahil beş hafta içi gün vardır. 29 Ekim perşembe resmî tatil olduğu için “Resmî tatiller” alanına 1 yazın, sonuç dört iş günü olur. Araç cumartesiyi saymaz. Yıllık izin hesabında ise cumartesi, iş yeri kapalı olsa bile çoğunlukla iş günü sayılır.",
+    "figure": {
+      "caption": "Resmî tatiller düşülmeden hafta içi gün",
+      "bars": [
+        {
+          "label": "Mart 2027",
+          "value": 23,
+          "display": "23 gün"
+        },
+        {
+          "label": "Nisan 2027",
+          "value": 22,
+          "display": "22 gün"
+        },
+        {
+          "label": "Mayıs 2027",
+          "value": 21,
+          "display": "21 gün"
+        },
+        {
+          "label": "Haziran 2027",
+          "value": 22,
+          "display": "22 gün"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Bölen, bir sayıyı kalansız bölen sayıdır. 48’in bölenleri 1, 2, 3, 4, 6, 8, 12, 16, 24 ve 48’dir. İkinci bir sayı girerseniz araç, en büyük ortak bölen (EBOB) ile en küçük ortak katı (EKOK) da bulur. 48 ve 60 için EBOB 12, EKOK 240’tır. Asal çarpanlar da listelenir.",
+    "faq": [
+      {
+        "question": "EBOB ile EKOK arasındaki fark nedir?",
+        "answer": "EBOB iki sayıyı birden bölen en büyük sayıdır, EKOK ise ikisinin de katı olan en küçük sayıdır. Problemde bir bütünü eşit parçalara ayırıyorsanız genellikle EBOB, olayların birlikte tekrarını arıyorsanız EKOK gerekir."
+      },
+      {
+        "question": "Bir sayı asal çarpanlarına nasıl ayrılır?",
+        "answer": "Sayıyı bölünebildiği en küçük asala bölün ve 1 kalana kadar sürdürün. 48 = 2 × 2 × 2 × 2 × 3 eder."
+      },
+      {
+        "question": "EKOK nerede işe yarar?",
+        "answer": "Paydaları farklı kesirleri toplarken ve ortak zamanı ararken işe yarar. Biri 6, diğeri 8 dakikada bir kalkan iki otobüs 24 dakikada bir aynı anda kalkar."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Pay ve paydayı en büyük ortak bölenlerine (EBOB) bölün. 42/56 kesrinde EBOB 14’tür ve sonuç 3/4 olur. Adım adım da sadeleştirebilirsiniz: önce 2’ye, sonra 7’ye bölün, aynı sonuca varırsınız. Kesrin değeri değişmez. Araç sonucu ondalık sayı ve yüzde olarak da gösterir; 3/4 için 0,75 ve %75 yazar.",
+    "faq": [
+      {
+        "question": "EBOB’u elle nasıl bulurum?",
+        "answer": "Büyük sayıyı küçüğe bölün, sonra küçüğü kalana bölmeyi kalan sıfır olana dek sürdürün. 56 ve 42 için kalan önce 14, sonra 0 çıkar; EBOB 14’tür."
+      },
+      {
+        "question": "Kesri ondalık sayıya nasıl çeviririm?",
+        "answer": "Payı paydaya bölün. 3/8 için 3 ÷ 8 = 0,375 eder. 1/3 gibi kesirlerde ondalık kısım sonsuza kadar tekrar eder."
+      },
+      {
+        "question": "Kesrin en sade hâlde olduğunu nasıl anlarım?",
+        "answer": "Pay ile paydanın 1’den başka ortak böleni kalmadıysa kesir en sade hâldedir. 9/16 böyle bir kesirdir."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "1234567,5 sayısı Türkçede iki ondalıkla 1.234.567,50 biçiminde yazılır. Türkiye’de binlik basamakları nokta, ondalık kısmı virgül ayırır. ABD ve İngiltere’de tam tersi geçerlidir: yabancı bir faturadaki 1,234.50 bizde 1.234,50 demektir. Sayıları Excel’e yapıştırırken bu farka dikkat edin, yoksa tutar bin kat değişebilir.",
+    "faq": [
+      {
+        "question": "Bir milyon rakamla nasıl yazılır?",
+        "answer": "1.000.000 diye yazılır, yani 1’in yanında altı sıfır vardır. Bir milyarda dokuz sıfır bulunur."
+      },
+      {
+        "question": "Yüzde işareti sayının önüne mi arkasına mı gelir?",
+        "answer": "Türkçede öne gelir ve araya boşluk konmaz: %20. İngilizcede ise 20% biçiminde sona yazılır."
+      },
+      {
+        "question": "Bu araç döviz çevirir mi?",
+        "answer": "Hayır, yalnızca sayının yazılışını değiştirir. Para birimi simgesi değişse de tutar kur ile çarpılmaz."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Bu araç sayıları İngilizce yazıya çevirir: 1.250 için “one thousand two hundred and fifty” sonucunu verir. İngilizce sözleşme, çek ve ödevlerde işinize yarar. En çok iki ondalık basamağı destekler; 12,05 “twelve point zero five” olarak yazılır. Sonucu Türkçe vermez; çekteki Türkçe yazım kuralını sık sorulan sorularda bulabilirsiniz.",
+    "faq": [
+      {
+        "question": "Çekte ve senette sayı Türkçe nasıl yazılır?",
+        "answer": "TDK’ye göre para ile ilgili belgelerde sayılar bitişik yazılır: binikiyüzelliTL. Böylece araya ekleme yapılamaz. Diğer metinlerde ise ayrı yazılır: bin iki yüz elli."
+      },
+      {
+        "question": "Bir milyar İngilizcede nasıl söylenir?",
+        "answer": "“One billion” denir. İngilizcedeki “trillion” ise bizdeki trilyonla aynıdır, yani bin milyardır."
+      },
+      {
+        "question": "İngilizce sayılarda kısa çizgi ne zaman kullanılır?",
+        "answer": "21 ile 99 arasındaki birleşik sayılarda kullanılır, örneğin “forty-five”. Yüzler ve binler kısa çizgisiz yazılır."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Sayıyı 100’e bölüp yüzdeyle çarpın: 450 TL’nin %20’si 90 TL’dir. Bir parçanın yüzde kaç olduğunu bulmak için parçayı bütüne bölün; 24 soruda 18 doğru %75 eder. Yüzde değişimde farkı eski değere bölün. Yüzde hesaplayıcı bu soruların hepsini yanıtlar, zamlı veya indirimli yeni değeri de verir.",
+    "faq": [
+      {
+        "question": "Bir fiyata yüzde nasıl eklenir?",
+        "answer": "Fiyatı 1 artı oranla çarpın. 450 TL’ye %20 eklemek için 450 × 1,20 yapın, 540 TL çıkar."
+      },
+      {
+        "question": "Zam oranı nasıl hesaplanır?",
+        "answer": "Yeni tutardan eskisini çıkarıp eski tutara bölün. Kira 20.000 TL’den 25.000 TL’ye çıktıysa zam %25’tir."
+      },
+      {
+        "question": "İndirimli fiyattan eski fiyatı nasıl bulurum?",
+        "answer": "İndirim oranını 1’den çıkarın ve indirimli fiyatı çıkan sayıya bölün. %20 indirimle 360 TL olan ürünün eski fiyatı 360 ÷ 0,80 = 450 TL’dir."
+      }
+    ],
+    "figure": {
+      "caption": "450 TL’nin yüzdeleri",
+      "bars": [
+        {
+          "label": "%10",
+          "value": 45,
+          "display": "45,00 TL"
+        },
+        {
+          "label": "%20",
+          "value": 90,
+          "display": "90,00 TL"
+        },
+        {
+          "label": "%25",
+          "value": 112.5,
+          "display": "112,50 TL"
+        },
+        {
+          "label": "%50",
+          "value": 225,
+          "display": "225,00 TL"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "Asal sayı, 1’den ve kendisinden başka pozitif böleni olmayan, 1’den büyük sayıdır. 101’i sınamak için 10’a kadarki asalları deneyin: 2, 3, 5 ve 7 onu kalansız bölmez, yani 101 asaldır. 51 ise 3 × 17 olduğu için asal değildir. Sayı asal değilse araç çarpanlarını gösterir.",
+    "faq": [
+      {
+        "question": "Bir sayının asal olmadığını hızlıca nasıl anlarım?",
+        "answer": "2’den büyük çift sayılar ve 5’ten büyük olup 5 ile bitenler asal değildir. Rakamları toplamı 3’e bölünen, 3’ten büyük sayılar da asal olamaz."
+      },
+      {
+        "question": "En küçük asal sayı kaçtır?",
+        "answer": "2’dir. Aynı zamanda tek çift asal sayıdır."
+      },
+      {
+        "question": "Asal sayılar ne işe yarar?",
+        "answer": "İnternet bankacılığı ve mesajlaşmada kullanılan bazı şifreleme yöntemleri büyük asal sayılara dayanır. Okulda ise EBOB, EKOK ve kesirlerde kullanılır."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Roma rakamları yedi sembolden oluşur: I, V, X, L, C, D ve M. Semboller büyükten küçüğe yazılır ve toplanır. Küçük sembol büyüğün solundaysa çıkarılır: IX 9, XI 11 eder. 2026 yılı MMXXVI olarak yazılır. Araç 1 ile 3999 arasındaki sayıları iki yönde de çevirir.",
+    "faq": [
+      {
+        "question": "19. yüzyıl Roma rakamıyla nasıl yazılır?",
+        "answer": "XIX. yüzyıl diye yazılır. X 10, IX 9 eder. Türkçede sıra bildirmek için sayıdan sonra nokta konur."
+      },
+      {
+        "question": "Yazılabilen en büyük Roma rakamı kaçtır?",
+        "answer": "Yalnızca harflerle standart yazımda 3999, yani MMMCMXCIX’tir. Daha büyük sayılarda sembolün üzerine çizgi çekilir; araç bunu desteklemez."
+      },
+      {
+        "question": "99 sayısı IC diye yazılabilir mi?",
+        "answer": "Hayır, doğrusu XCIX’tir. I yalnızca V ve X’ten, X ise L ve C’den çıkarılabilir."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "İngilizce yazılmış bir sayıyı girin, rakam karşılığını alın: “two hundred and forty-five” için sonuç 245’tir. İngilizce sözleşme veya çek okurken işinize yarar. Araç “minus” ve “point” sözcüklerini de tanır, “and” yazmak zorunda değilsiniz. “İki yüz kırk beş” gibi Türkçe yazılmış sayıları ise okumaz.",
+    "faq": [
+      {
+        "question": "Dolar ve sent yazan bir tutarı girebilir miyim?",
+        "answer": "Para birimi adlarını silip yalnızca sayıyı yazın. 12,50 dolar için “twelve point five” girin."
+      },
+      {
+        "question": "Kısa çizgiyi yazmam gerekir mi?",
+        "answer": "Hayır. “forty five” ile “forty-five” aynı sonucu, yani 45’i verir."
+      },
+      {
+        "question": "“One billion” kaç eder?",
+        "answer": "Bir milyar, yani 1.000.000.000 eder. İngilizcedeki “million” ise bizdeki milyonla aynıdır."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Aylık net geliriniz 60.000 TL ise 50/30/20 kuralı 30.000 TL’yi ihtiyaçlara, 18.000 TL’yi isteklere, 12.000 TL’yi birikime ayırır. Kira, fatura, mutfak, ulaşım ve kredi taksitleri ihtiyaç sayılır. Kira gelirinizin yarısını alıyorsa bu oranlar size uymaz; yüzdeleri toplamı 100 olacak biçimde değiştirin. Kural bir başlangıç noktasıdır, zorunluluk değildir.",
+    "faq": [
+      {
+        "question": "Kira çok yüksekse 50/30/20 kuralı işe yarar mı?",
+        "answer": "Oranları değiştirerek kullanabilirsiniz, örneğin 65/20/15. Önemli olan, birikimi ay sonunda kalan paraya bırakmayıp baştan ayırmaktır. Birkaç ay sonra gerçek harcamalarınıza bakıp oranları yeniden ayarlayın."
+      },
+      {
+        "question": "Yılda bir gelen ödemeleri nasıl planlarım?",
+        "answer": "Trafik sigortası, vergi ve okul masrafı gibi ödemeleri toplayıp 12’ye bölün. Yılda 24.000 TL tutuyorsa her ay 2.000 TL ayırın."
+      },
+      {
+        "question": "Kredi kartı taksitleri hangi gruba girer?",
+        "answer": "Taksitle ne aldığınıza bakın: beyaz eşya ihtiyaç, tatil istek grubuna girebilir. Asgari tutarı ödüyorsanız borcu kapatmayı öne alın, çünkü kalan kısma faiz işler."
+      }
+    ],
+    "figure": {
+      "caption": "60.000 TL gelirde 50/30/20",
+      "bars": [
+        {
+          "label": "İhtiyaçlar",
+          "value": 30000,
+          "display": "30.000 TL"
+        },
+        {
+          "label": "İstekler",
+          "value": 18000,
+          "display": "18.000 TL"
+        },
+        {
+          "label": "Birikim",
+          "value": 12000,
+          "display": "12.000 TL"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Aylık %3,50 (yıllık %42) faizle 60.000 TL borcunuz olsun. Ayda 5.000 TL öderseniz borç 16 ayda biter ve yaklaşık 19.184 TL faiz ödersiniz. Ayda 7.500 TL ödeyince süre 10 aya, faiz yaklaşık 11.650 TL’ye iner. Araç borca yenisinin eklenmediğini ve faizin aynı kaldığını varsayar; KKDF ve BSMV’yi eklemez.",
+    "faq": [
+      {
+        "question": "Önce hangi borcu kapatmalıyım?",
+        "answer": "En yüksek faizli borçtan başlamak toplam faizi en çok azaltır. Bu sırada diğer borçların asgari tutarını ödemeyi sürdürün. Küçük borçtan başlamak ise motivasyon verebilir, ama genellikle daha pahalıdır."
+      },
+      {
+        "question": "Kredi kartı borcunu ihtiyaç kredisiyle kapatmak mantıklı mı?",
+        "answer": "Kredinin toplam maliyeti kartınkinden düşükse mantıklı olabilir. KKDF, BSMV ve tahsis ücretini hesaba katın. Ardından karta yeniden borç yüklerseniz kazanç kaybolur."
+      },
+      {
+        "question": "Borcumu ödeyemiyorsam ne yapabilirim?",
+        "answer": "Gecikmeden önce bankanızla görüşüp yapılandırma isteyin. Bankayla anlaşmazlık yaşarsanız, parasal sınıra göre tüketici hakem heyetine e-Devlet üzerinden başvurabilirsiniz."
+      }
+    ],
+    "figure": {
+      "caption": "60.000 TL borcun faizi, aylık %3,50",
+      "bars": [
+        {
+          "label": "Ayda 5.000 TL",
+          "value": 19184.0138,
+          "display": "19.184 TL"
+        },
+        {
+          "label": "Ayda 7.500 TL",
+          "value": 11650.4769,
+          "display": "11.650 TL"
+        },
+        {
+          "label": "Ayda 10.000 TL",
+          "value": 8542.6807,
+          "display": "8.543 TL"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "İki yılda 120.000 TL biriktirmek için faizsiz hesapta ayda 5.000 TL ayırmanız gerekir. Şimdiden 24.000 TL’niz varsa aylık tutar 4.000 TL’ye düşer. Bütçenize uymuyorsa hedefi veya süreyi değiştirin. Faiz girerseniz gereken tutar azalır, ama almak istediğiniz şeyin fiyatı da bu sürede artabilir. Hedefi arada güncelleyin.",
+    "faq": [
+      {
+        "question": "Ev peşinatını biriktirmek ne kadar sürer?",
+        "answer": "Hedefi aylık birikiminize bölün. 800.000 TL için ayda 20.000 TL ayırırsanız faizsiz 40 ay sürer. Ev fiyatları da artacağı için hedefi yılda bir kez yenileyin."
+      },
+      {
+        "question": "Faiz oranı alanına brüt mü net mi yazmalıyım?",
+        "answer": "Net oranı yazın. Bankalar vadeli mevduat faizinden stopaj keser, elinize geçen tutar ilan edilen orandan düşüktür."
+      },
+      {
+        "question": "Bir ay para ayıramazsam ne olur?",
+        "answer": "Eksik tutarı kalan aylara bölün. 5.000 TL’lik bir ayı atladıysanız ve 10 ay kaldıysa aylık tutara 500 TL ekleyin."
+      }
+    ],
+    "figure": {
+      "caption": "Faizsiz 120.000 TL için aylık birikim",
+      "bars": [
+        {
+          "label": "1 yılda",
+          "value": 10000,
+          "display": "10.000 TL"
+        },
+        {
+          "label": "2 yılda",
+          "value": 5000,
+          "display": "5.000 TL"
+        },
+        {
+          "label": "3 yılda",
+          "value": 3333.3333,
+          "display": "3.333 TL"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Karar veremediğinizde parayı burada atın. Yazı ile turanın olasılığı eşittir, her biri %50’dir. Üst üste üç kez tura gelmesi şaşırtıcı değildir; üç atışlık denemelerde ortalama sekizde bir görülür. İsterseniz tek seferde bin atış yapabilir, kaç yazı ve kaç tura geldiğini görebilirsiniz. Her atış öncekilerden bağımsızdır.",
+    "faq": [
+      {
+        "question": "Yazı mı tura mı daha çok gelir?",
+        "answer": "Bu araçta ikisinin olasılığı eşittir. Az sayıda atışta fark görülebilir, atış sayısı arttıkça oranlar %50’ye yaklaşır."
+      },
+      {
+        "question": "Üst üste iki kez tura gelme olasılığı nedir?",
+        "answer": "Dörtte bir, yani %25’tir. Her atışın olasılığı olan ½ ile ½ çarpılır."
+      },
+      {
+        "question": "Beş kez yazı geldiyse sıradaki tura mı olur?",
+        "answer": "Hayır, para önceki atışları hatırlamaz. Altıncı atışta da olasılık yarı yarıyadır."
+      }
+    ],
+    "figure": {
+      "caption": "Üç atışta gelen tura sayısı",
+      "bars": [
+        {
+          "label": "Hiç",
+          "value": 1,
+          "display": "8’de 1"
+        },
+        {
+          "label": "1 kez",
+          "value": 3,
+          "display": "8’de 3"
+        },
+        {
+          "label": "2 kez",
+          "value": 3,
+          "display": "8’de 3"
+        },
+        {
+          "label": "3 kez",
+          "value": 1,
+          "display": "8’de 1"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Zarı bulamadınız mı? Burada dört yüzlüden yüz yüzlüye kadar zar atabilirsiniz. İki normal zar attığınızda çift gelme olasılığı altıda birdir; düşeş, yani altı altı ise 36’da bir gelir. Zar sayısını ve türünü seçin; araç her zarı ayrı ayrı ve toplamlarıyla birlikte gösterir. Her yüzün gelme olasılığı eşittir.",
+    "faq": [
+      {
+        "question": "Tavla için kullanabilir miyim?",
+        "answer": "Evet, iki adet altı yüzlü zar seçin. Çift gelirse dört kez oynama kuralını siz uygularsınız, araç yalnızca sayıları verir."
+      },
+      {
+        "question": "Üç atışta en az bir altı gelme olasılığı nedir?",
+        "answer": "Yaklaşık %42’dir. Hiç altı gelmemesinin olasılığı 125/216’dır, bunu 1’den çıkarın."
+      },
+      {
+        "question": "d20 ne demek?",
+        "answer": "Yirmi yüzlü zar demektir. Zindanlar ve Ejderhalar gibi rol yapma oyunlarında kullanılır ve 1 ile 20 arasında sayı verir."
+      }
+    ],
+    "figure": {
+      "caption": "Tek atışta 6 gelme olasılığı",
+      "bars": [
+        {
+          "label": "6 yüzlü zar",
+          "value": 16.6667,
+          "display": "6’da 1"
+        },
+        {
+          "label": "8 yüzlü zar",
+          "value": 12.5,
+          "display": "8’de 1"
+        },
+        {
+          "label": "10 yüzlü zar",
+          "value": 10,
+          "display": "10’da 1"
+        },
+        {
+          "label": "20 yüzlü zar",
+          "value": 5,
+          "display": "20’de 1"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "İyi bir şifre uzun ve rastgeledir, yalnızca tek bir hesapta kullanılır. En az 12 karakter seçin; büyük harf, küçük harf, rakam ve sembolü birlikte açın. Şifre doğrudan tarayıcınızda üretilir ve bizim sunucumuza gönderilmez. Aklınızda tutmaya çalışmak yerine bir parola yöneticisine kaydedin ve önemli hesaplarda iki adımlı doğrulamayı açın.",
+    "faq": [
+      {
+        "question": "Güçlü bir şifre kaç karakter olmalı?",
+        "answer": "Birçok site en az 8 karakter ister, ama 12 ve üzeri daha güvenlidir. E-posta ve banka gibi önemli hesaplarda siteniz izin veriyorsa 16 karakter kullanın."
+      },
+      {
+        "question": "Oluşturulan şifreyi başka biri görebilir mi?",
+        "answer": "Şifre cihazınızda üretilir ve sitemize gönderilmez. Kopyaladığınızda panoda kalır; ortak bilgisayarda kullandıysanız ardından başka bir metin kopyalayın."
+      },
+      {
+        "question": "Şifremi düzenli olarak değiştirmeli miyim?",
+        "answer": "Güçlü ve tek hesapta kullanılan bir şifreyi sık sık değiştirmek şart değildir. Sızıntı haberi veya şüpheli bir giriş varsa hemen değiştirin. e-Devlet şifrenizi kimseyle paylaşmayın."
+      }
+    ],
+    "figure": {
+      "caption": "Tüm karakter türleri açıkken entropi",
+      "bars": [
+        {
+          "label": "8 karakter",
+          "value": 49.0343,
+          "display": "49 bit"
+        },
+        {
+          "label": "12 karakter",
+          "value": 73.5514,
+          "display": "74 bit"
+        },
+        {
+          "label": "16 karakter",
+          "value": 98.0685,
+          "display": "98 bit"
+        },
+        {
+          "label": "20 karakter",
+          "value": 122.5857,
+          "display": "123 bit"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Alt ve üst sınırı, bir de kaç sayı istediğinizi girin. 250 katılımcılı bir çekilişte 1 ile 250 arasını seçin, ödül sayısı kadar sayı isteyin ve tekrarı kapatın. Böylece herkesin şansı eşit olur, kimse iki kez kazanmaz. Sayılar tarayıcınızda üretilir. Sonucu paylaşacaksanız ekran görüntüsü alın.",
+    "faq": [
+      {
+        "question": "Instagram çekilişi için kullanabilir miyim?",
+        "answer": "Evet, katılımcıları numaralandırıp kişi sayısını üst sınır yapın. Araç yorumları kendisi okumaz. Ödüllü çekilişlerde Milli Piyango İdaresi’nden izin gerekip gerekmediğini önceden araştırın."
+      },
+      {
+        "question": "Sayısal Loto numarası çekebilir miyim?",
+        "answer": "Evet, 1 ile 90 arasında, tekrarsız altı sayı seçin. Rastgele seçmek kazanma şansını artırmaz, her kombinasyonun olasılığı aynıdır."
+      },
+      {
+        "question": "Aynı sayı iki kez çıkabilir mi?",
+        "answer": "Tekrar kapalıysa çıkmaz. Tekrar açıkken her çekiliş diğerinden bağımsızdır ve aynı sayı yeniden gelebilir."
+      }
+    ],
+    "figure": {
+      "caption": "Tek ödülde bir kişinin şansı",
+      "bars": [
+        {
+          "label": "50 katılımcı",
+          "value": 2,
+          "display": "50’de 1"
+        },
+        {
+          "label": "100 katılımcı",
+          "value": 1,
+          "display": "100’de 1"
+        },
+        {
+          "label": "250 katılımcı",
+          "value": 0.4,
+          "display": "250’de 1"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "İsimleri listeye yazın; araç aralarından birini seçer, sırayı karıştırır veya listeyi takımlara böler. Sınıfta, halı sahada ve çekilişlerde kullanabilirsiniz. 30 öğrenciyi 7 gruba ayırırsanız iki grup beşer, beş grup dörder kişi olur. Her ismin seçilme şansı aynıdır, listedeki sıranın bir önemi yoktur.",
+    "faq": [
+      {
+        "question": "Derste öğrenci seçmek için kullanabilir miyim?",
+        "answer": "Evet, sınıf listesini bir kez yapıştırmanız yeterlidir. Soyadları yazmadan yalnızca adları veya numaraları kullanabilirsiniz."
+      },
+      {
+        "question": "Halı saha takımlarını nasıl kurarım?",
+        "answer": "14 ismi yazıp iki takım isteyin, araç yedişer kişilik iki takım kurar. Oyuncuların gücünü bilmez, kalecileri önceden ayırıp sonra ekleyin."
+      },
+      {
+        "question": "Aynı ismi iki kez yazarsam ne olur?",
+        "answer": "O kişinin seçilme şansı artar, çünkü listede iki satırı olur. Eşit şans istiyorsanız her ismi bir kez yazın."
+      }
+    ]
+  },
+  "/countries/tr/income-tax": {
+    "answer": "2026’da yıllık 600.000 TL brüt ücretten yaklaşık 42.319 TL gelir vergisi kesilir; bu, brüt gelirin yaklaşık %7,1’idir. SGK, işsizlik ve damga vergisi de düşünce ayda ortalama 38.845 TL kalır. Hesap, on iki ay aynı ücreti alan özel sektör çalışanı içindir; ikramiye ve başka gelirler dahil değildir. Tarife GİB’in 2026 dilimlerine dayanır.",
+    "method": "Önce brüt ücretten %14 SGK ve %1 işsizlik primi düşülür; örnekte 90.000 TL eder ve vergi matrahı 510.000 TL olur. Matraha 2026 ücret tarifesi uygulanır: 190.000 TL’ye kadar %15, 400.000 TL’ye kadar %20, 1.500.000 TL’ye kadar %27, 5.300.000 TL’ye kadar %35, üzeri %40. Çıkan 100.200 TL vergiden asgari ücrete düşen 57.881,20 TL istisna indirilir. Damga vergisi, ücretin asgari ücreti aşan kısmından %0,759 oranında alınır.",
+    "faq": [
+      {
+        "question": "Asgari ücretli gelir vergisi öder mi?",
+        "answer": "Hayır. Asgari ücrete düşen gelir vergisi ve damga vergisi istisnadır, yalnızca SGK ve işsizlik primi kesilir. 2026’da brüt 33.030 TL asgari ücretin neti 28.075,50 TL’dir. Daha yüksek ücretlerde de asgari ücret kadar kısım bu istisnadan yararlanır."
+      },
+      {
+        "question": "Net maaşım yılın sonuna doğru neden düşüyor?",
+        "answer": "Vergi, yılbaşından beri biriken matraha göre hesaplanır. Matrah yıl içinde üst dilime geçince o aydan sonraki kesinti artar. Hesaplayıcıdaki aylık sonuç yıllık toplamın on ikide biridir, bordronuzdaki tek bir ayla aynı olmaz."
+      },
+      {
+        "question": "Brüt 1.000 TL zammın ne kadarı elime geçer?",
+        "answer": "Yıllık brüt 600.000 TL civarında yaklaşık 613 TL’si geçer. Önce %15 prim, kalan tutardan %27 gelir vergisi, ayrıca brüt zamdan %0,759 damga vergisi kesilir. Üst dilimlerde bu tutar azalır."
+      }
+    ]
+  },
+  "/countries/de/salary": {
+    "answer": "Almanya’da yıllık brüt 60.000 € maaştan 2026’da yaklaşık 37.551 € net kalır, yani ayda ortalama 3.129 €. Kesintilerin 13.050 €’su sosyal güvenlik primi, 9.399 €’su gelir vergisidir. Örnek; Saksonya dışında çalışan, 23 yaş ve üzeri, bekâr, çocuksuz, yasal sağlık sigortalı ve kilise vergisi ödemeyen biri içindir. Sağlık fonunun ek primi, 2026 ortalaması olan %2,9 alınmıştır.",
+    "method": "Önce emeklilik, işsizlik, sağlık ve bakım sigortası primleri brüt maaştan düşülür; her prim yalnızca kendi tavanına kadar hesaplanır. Vergi matrahı için brüt maaştan emeklilik primi, sağlık priminin %96’sı, bakım sigortası primi, 1.230 € iş gideri ve 36 € özel gider indirimi çıkarılır. Örnekte matrah 46.674 € olur. Buna 2026 temel gelir vergisi tarifesi uygulanır, yüksek gelirlerde dayanışma ek vergisi de eklenir. Brüt maaştan primler ve vergi çıkınca yıllık net tutar bulunur, on ikiye bölününce aylık ortalama elde edilir.",
+    "faq": [
+      {
+        "question": "Hesap hangi vergi sınıfına (Steuerklasse) göre yapılıyor?",
+        "answer": "Vergi sınıfı seçilmez. Bütün yıl için temel tarife uygulanır, bu da yaklaşık olarak I. sınıfa karşılık gelir. II, III, V ve VI. sınıflar hesaplanmaz; bu sınıflardaysanız bordronuz belirgin biçimde farklı olabilir."
+      },
+      {
+        "question": "Çocuğum varsa elime daha fazla mı geçer?",
+        "answer": "Evet. Çocuğu olanlar bakım sigortasında çocuksuzlardan alınan %0,6’lık ek primi ödemez. 60.000 € brüt maaşta bu, yılda 360 € eder. Vergi biraz arttığı için nete yaklaşık 238 € yansır. Hesaplayıcı çocuksuz çalışanı esas alır."
+      },
+      {
+        "question": "Brüt 1.000 € zammın ne kadarı elime geçer?",
+        "answer": "Örnekteki kişi için yıllık brüt maaş 60.000 €’dan 61.000 €’ya çıkarsa nete yaklaşık 510 € eklenir. Zammın yaklaşık 217 €’su prime, 272 €’su gelir vergisine gider."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Litreyi 3,785’e bölünce ABD galonu bulunur: 50 litrelik bir depo yaklaşık 13,2 galondur. Kafadan hesap için 4’e bölüp %5 ekleyin. ABD’deki akaryakıt pompalarında bu galon kullanılır. İngiliz galonu yaklaşık %20 daha büyüktür."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Litreyi 4,546’ya bölün: 50 litre yaklaşık 11 İngiliz galonudur. İngiliz bir otomobil incelemesinde tüketim mpg olarak verilmişse işinize yarar. Orada da yakıt litreyle satılır. Kaynak Amerikansa daha küçük olan ABD galonunu kullanın."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Kilogramı 2,2046 ile çarpın: 70 kg yaklaşık 154 libredir. Kafadan hesap için sayıyı ikiye katlayıp %10 ekleyin. Bagajda ve spor salonunda işe yarar: 23 kg’lık bir valiz yaklaşık 51 libre gelir. Kısaltması lb’dir."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Libreyi 0,4536 ile çarpın: 150 libre yaklaşık 68 kg’dır. Kafadan hesap için yarısını alıp %10’unu çıkarın. Dambıl ağırlıklarında ve boks sikletlerinde işinize yarar. İlaç dozu kiloya göre belirleniyorsa tam sonucu kullanın."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Santimetreyi 2,54’e bölün: 140 cm yaklaşık 55 inçtir. Televizyonda çerçeve hariç görüntünün köşegeni ölçülür. Kot pantolonda 81 cm bel, neredeyse 32 inçe denk gelir. Yuvarlamayı en sonda yapın."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "1,8 ile çarpıp 32 ekleyin: 20 °C, 68 °F eder. 180 °C’lik fırın 356 °F’tır; Amerikan tariflerinde 350 °F yazar. Hava durumu için sayıyı ikiye katlayıp 30 ekleyin: 25 °C için 80 çıkar, tam değer 77 °F’tır."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "32 çıkarıp 1,8’e bölün. Tarifte 350 °F yazıyorsa bu yaklaşık 177 °C’dir, fırını 180 °C’ye ayarlayın. Hava durumu için 30 çıkarıp yarısını alın: 80 °F için 25 çıkar, tam değer 26,7 °C’dir. Ateş ölçümünde tam hesabı kullanın."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Kilometreyi 0,6214 ile çarpın: 10 km 6,2 mil, maraton ise 26,2 mildir. Yolda %60’ını almak yeter: 100 km, 60 milden biraz fazladır. 120 km/sa hız yaklaşık 75 mph eder. Deniz mili farklıdır ve 1,852 km’dir."
+  }
+}
