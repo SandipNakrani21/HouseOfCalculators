@@ -112,7 +112,7 @@ const privacy: LegalPage = {
   titleKey: "legal.privacy.title",
   descKey: "legal.privacy.desc",
   introKey: "legal.privacy.intro",
-  updated: "2026-12-07",
+  updated: "2026-12-25",
   sections: [
     {
       titleKey: "legal.privacy.summary.title",
@@ -179,7 +179,7 @@ const cookies: LegalPage = {
   titleKey: "legal.cookies.title",
   descKey: "legal.cookies.desc",
   introKey: "legal.cookies.intro",
-  updated: "2026-12-07",
+  updated: "2026-12-25",
   sections: [
     {
       titleKey: "legal.cookies.own.title",
