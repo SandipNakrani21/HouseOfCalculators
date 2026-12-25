@@ -7,6 +7,8 @@ export const LEGAL_SLUGS = [
   "cookies",
   "contact",
   "about",
+  "disclaimer",
+  "editorial-policy",
 ] as const;
 
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
@@ -188,6 +190,7 @@ const terms: LegalPage = {
         "legal.terms.notAdvice.2",
         "legal.terms.notAdvice.3",
       ],
+      links: [{ labelKey: "legal.disclaimer.title", href: "/disclaimer" }],
     },
     {
       titleKey: "legal.terms.accuracy.title",
@@ -196,6 +199,7 @@ const terms: LegalPage = {
         "legal.terms.accuracy.2",
         "legal.terms.accuracy.3",
       ],
+      links: [{ labelKey: "legal.editorial.title", href: "/editorial-policy" }],
     },
     {
       titleKey: "legal.terms.use.title",
@@ -271,7 +275,7 @@ const about: LegalPage = {
   titleKey: "legal.about.title",
   descKey: "legal.about.desc",
   introKey: "legal.about.intro",
-  updated: "2026-12-16",
+  updated: "2026-12-25",
   sections: [
     {
       titleKey: "legal.about.what.title",
@@ -281,6 +285,7 @@ const about: LegalPage = {
         id: "how-we-check",
         titleKey: "legal.about.built.title",
       body: ["legal.about.built.1", "legal.about.built.2"],
+      links: [{ labelKey: "legal.editorial.title", href: "/editorial-policy" }],
     },
     {
         id: "corrections",
@@ -298,11 +303,90 @@ const about: LegalPage = {
     {
       titleKey: "legal.about.not.title",
       body: ["legal.about.not.1"],
+      links: [{ labelKey: "legal.disclaimer.title", href: "/disclaimer" }],
     },
   ],
 };
 
-export const LEGAL_PAGES: LegalPage[] = [privacy, terms, cookies, contact, about];
+const disclaimer: LegalPage = {
+  slug: "disclaimer",
+  icon: "⚠️",
+  titleKey: "legal.disclaimer.title",
+  descKey: "legal.disclaimer.desc",
+  introKey: "legal.disclaimer.intro",
+  updated: "2026-12-25",
+  sections: [
+    {
+      titleKey: "legal.disclaimer.estimates.title",
+      body: ["legal.disclaimer.estimates.1", "legal.disclaimer.estimates.2"],
+    },
+    {
+      titleKey: "legal.disclaimer.advice.title",
+      body: ["legal.disclaimer.advice.1", "legal.disclaimer.advice.2"],
+    },
+    {
+      titleKey: "legal.disclaimer.country.title",
+      body: ["legal.disclaimer.country.1", "legal.disclaimer.country.2"],
+    },
+    {
+      titleKey: "legal.disclaimer.health.title",
+      body: ["legal.disclaimer.health.1"],
+    },
+    {
+      titleKey: "legal.disclaimer.rights.title",
+      body: ["legal.disclaimer.rights.1", "legal.disclaimer.rights.2"],
+      links: [
+        { labelKey: "legal.about.title", href: "/about" },
+        { labelKey: "legal.contact.title", href: "/contact" },
+        { labelKey: "legal.terms.title", href: "/terms" },
+        { labelKey: "legal.editorial.title", href: "/editorial-policy" },
+      ],
+    },
+  ],
+};
+
+const editorialPolicy: LegalPage = {
+  slug: "editorial-policy",
+  icon: "📝",
+  titleKey: "legal.editorial.title",
+  descKey: "legal.editorial.desc",
+  introKey: "legal.editorial.intro",
+  updated: "2026-12-25",
+  sections: [
+    {
+      titleKey: "legal.editorial.who.title",
+      body: ["legal.editorial.who.1", "legal.editorial.who.2"],
+    },
+    {
+      titleKey: "legal.editorial.sources.title",
+      body: ["legal.editorial.sources.1", "legal.editorial.sources.2"],
+    },
+    {
+      titleKey: "legal.editorial.checks.title",
+      body: ["legal.editorial.checks.1", "legal.editorial.checks.2"],
+    },
+    {
+      titleKey: "legal.editorial.updates.title",
+      body: ["legal.editorial.updates.1"],
+    },
+    {
+      titleKey: "legal.editorial.corrections.title",
+      body: ["legal.editorial.corrections.1"],
+    },
+    {
+      titleKey: "legal.editorial.independence.title",
+      body: ["legal.editorial.independence.1", "legal.editorial.independence.2"],
+      links: [
+        { labelKey: "legal.about.title", href: "/about" },
+        { labelKey: "legal.contact.title", href: "/contact" },
+        { labelKey: "legal.terms.title", href: "/terms" },
+        { labelKey: "legal.disclaimer.title", href: "/disclaimer" },
+      ],
+    },
+  ],
+};
+
+export const LEGAL_PAGES: LegalPage[] = [privacy, terms, cookies, contact, about, disclaimer, editorialPolicy];
 
 export function getLegalPage(slug: string): LegalPage | undefined {
   return LEGAL_PAGES.find((page) => page.slug === slug);

@@ -5,6 +5,7 @@ import { sectionVisual } from "@/lib/visuals";
 import { notFound } from "next/navigation";
 
 import { calculatorsFor } from "@/config/calculators";
+import { canonicalCountryToolSlug } from "@/config/calculators/publication";
 import { COUNTRY_CODES } from "@/config/countries";
 import { localeFromPath } from "@/config/locales";
 import { createTranslator } from "@/lib/i18n";
@@ -59,7 +60,7 @@ export default async function CountriesPage({
         media: <CountryBadge code={country} size="lg" />,
         title: t(`country.${country}`),
         description: t("country.toolCount", {
-          count: calculatorsFor(country).filter((calc) => calc.isCountrySpecific).length,
+          count: calculatorsFor(country).filter((calc) => calc.isCountrySpecific && canonicalCountryToolSlug(calc.slug, country) === calc.slug).length,
         }),
       }))}
     />

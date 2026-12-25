@@ -106,8 +106,7 @@ export default async function LocaleLayout({
     >
       <head>
         <ConsentBootstrap />
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script id="public-agent-tools" src="/agent-tools.js?v=20261212" />
+        <script id="public-agent-tools" src="/agent-tools.js?v=20261212" defer />
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin.636a5ac981f94f8b.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin-ext.9e7b0a821b9dfcb4.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <meta httpEquiv="Content-Security-Policy" content={process.env.CSP_META} />
@@ -122,6 +121,7 @@ export default async function LocaleLayout({
 
         <LocaleDictionaryProvider localeCode={locale.code}>
           <ToastProvider closeLabel={t("common.close")}>
+            <FirstVisitConsent />
             <RouteProgress />
             <WebMCP />
             <SiteHeader ready={ready} menu={navMenu} />
@@ -130,7 +130,6 @@ export default async function LocaleLayout({
               {children}
             </main>
             <SiteFooter ready={ready} popular={popular} />
-            <FirstVisitConsent />
             <RevealObserver />
             <Interactions />
           </ToastProvider>

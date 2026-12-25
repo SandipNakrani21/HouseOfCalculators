@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: resultados com valores diferentes",
+    "change": "Quando “{label}” passa de {from} para {to}, “{result}” passa de {low} para {high}.",
+    "share": "Em média, portanto, {share} da renda adicional vai para esse imposto.",
+    "note": "Só “{label}” muda. Os outros dados são os do exemplo de cálculo. Estimativas."
+  },
   "calculator": {
     "covers": "Esta estimativa segue as regras {country} ({period}).",
     "example": "Com {given}, o cálculo mostra {found}.",

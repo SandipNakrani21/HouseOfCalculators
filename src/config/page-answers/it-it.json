@@ -415,7 +415,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "Per aggiungere l’IVA al 22% moltiplica l’imponibile per 1,22: 100 € diventano 122 €. Per scorporare l’IVA dividi il totale per 1,22: 61 € sono 50 € di imponibile e 11 € di imposta. Con le aliquote ridotte del 10%, 5% e 4% usa 1,10, 1,05 e 1,04."
+    "answer": "Per aggiungere l’IVA al 22% moltiplica l’imponibile per 1,22: 100 € diventano 122 €. Per scorporare l’IVA dividi il totale per 1,22: 61 € sono 50 € di imponibile e 11 € di imposta. Con le aliquote ridotte del 10%, 5% e 4% usa 1,10, 1,05 e 1,04.",
+    "faq": [
+      {
+        "question": "Come trovo l’aliquota IVA partendo da due prezzi?",
+        "answer": "Dividi il prezzo con IVA per quello senza IVA, togli 1 e moltiplica per 100. Se 50 € diventano 54 €, 54 ÷ 50 = 1,08, quindi l’aliquota è dell’8%."
+      },
+      {
+        "question": "Come faccio se una fattura ha più aliquote IVA?",
+        "answer": "Raggruppa gli articoli per aliquota, calcola l’IVA di ogni gruppo e somma i risultati. Con aliquote di esempio del 10% e del 20%, 100 € e 50 € danno 10 € + 10 € = 20 € di IVA. Un’aliquota media del 15% darebbe 22,50 €, che è sbagliato."
+      },
+      {
+        "question": "Lo sconto si toglie prima o dopo l’IVA?",
+        "answer": "Se lo sconto è in percentuale, il totale non cambia. Se è un importo fisso, l’ordine conta. Con un’aliquota di esempio del 20%, 10 € di sconto su 100 € senza IVA danno 108 € se li togli prima dell’IVA e 110 € se li togli dopo."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Dividi il peso in chili per l’altezza in metri al quadrato. Con 70 kg e 1,75 m l’indice di massa corporea (IMC o BMI) è 22,9: normopeso, la fascia da 18,5 a meno di 25 nelle classi dell’OMS. Vale dai 20 anni in su ed è solo indicativo, perché non distingue muscoli e grasso.",

@@ -420,7 +420,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "Aus netto wird brutto, wenn Sie bei 19 % Mehrwertsteuer mit 1,19 multiplizieren: 100 € werden zu 119 €. Zurück zum Nettobetrag teilen Sie durch 1,19. Beim ermäßigten Satz von 7 %, etwa für Bücher und die meisten Lebensmittel, rechnen Sie mit 1,07. Im Gesetz und auf vielen Rechnungen heißt die Mehrwertsteuer Umsatzsteuer (USt.)."
+    "answer": "Aus netto wird brutto, wenn Sie bei 19 % Mehrwertsteuer mit 1,19 multiplizieren: 100 € werden zu 119 €. Zurück zum Nettobetrag teilen Sie durch 1,19. Beim ermäßigten Satz von 7 %, etwa für Bücher und die meisten Lebensmittel, rechnen Sie mit 1,07. Im Gesetz und auf vielen Rechnungen heißt die Mehrwertsteuer Umsatzsteuer (USt.).",
+    "faq": [
+      {
+        "question": "Wie finde ich den Steuersatz aus Netto- und Bruttopreis?",
+        "answer": "Teilen Sie den Bruttopreis durch den Nettopreis, ziehen Sie 1 ab und multiplizieren Sie mit 100. Werden aus 50 € netto 54 € brutto, ist 54 ÷ 50 = 1,08. Der Satz beträgt also 8 %."
+      },
+      {
+        "question": "Wie rechne ich bei verschiedenen Steuersätzen auf einer Rechnung?",
+        "answer": "Fassen Sie die Posten nach Steuersatz zusammen, berechnen Sie die MwSt. je Gruppe und addieren Sie die Ergebnisse. Bei Beispielsätzen von 10 % und 20 % ergeben 100 € und 50 € zusammen 10 € + 10 € = 20 € Steuer. Mit dem Durchschnitt von 15 % kämen Sie auf 22,50 €, und das wäre falsch."
+      },
+      {
+        "question": "Ziehe ich einen Rabatt vor oder nach der Mehrwertsteuer ab?",
+        "answer": "Bei einem Rabatt in Prozent ist der Endbetrag gleich. Bei einem festen Betrag zählt die Reihenfolge. Bei einem Beispielsatz von 20 % und 10 € Rabatt auf 100 € netto zahlen Sie 108 €, wenn der Rabatt vor der Steuer abgeht, und 110 €, wenn er danach abgeht."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Teilen Sie Ihr Gewicht in Kilogramm durch die Körpergröße in Metern zum Quadrat. Bei 75 kg und 1,75 m ergibt das einen BMI von rund 24,5. Nach der Einteilung der Weltgesundheitsorganisation (WHO) gilt bei Erwachsenen ein BMI von 18,5 bis unter 25 als Normalgewicht. Der BMI unterscheidet nicht zwischen Fett und Muskeln.",

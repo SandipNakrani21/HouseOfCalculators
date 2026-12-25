@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}：金額別の計算結果",
+    "change": "「{label}」が{from}から{to}に変わると、「{result}」は{low}から{high}になります。",
+    "share": "増えた収入のうち、平均で{share}がこの税金になる計算です。",
+    "note": "変えているのは「{label}」だけです。ほかの入力は計算例と同じです。結果は概算です。"
+  },
   "calculator": {
     "covers": "{country}の制度で計算する{tool}です（対象：{period}）。",
     "example": "例えば、{given}の場合、{found}です。",

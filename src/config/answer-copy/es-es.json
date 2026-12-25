@@ -41,7 +41,7 @@
     },
     "notes": {
       "length": {
-        "exact": "Sí, el factor es exacto: la pulgada mide 25,4 mm por definición, y de ella salen el pie, la yarda y la milla. En pantalla el resultado se redondea a cuatro decimales.",
+        "exact": "Sí, las definiciones son exactas: la pulgada mide 25,4 mm, y de ella salen el pie, la yarda y la milla. El factor y el resultado pueden aparecer redondeados en pantalla.",
         "use": "Si vas a cortar material, mide en milímetros y redondea solo al final."
       },
       "weight": {
@@ -93,6 +93,12 @@
         "use": "En L/100 km gasta menos el coche con la cifra más baja; en mpg y km/L, el de la cifra más alta."
       }
     }
+  },
+  "comparison": {
+    "title": "{country}: resultados con distintos importes",
+    "change": "Cuando «{label}» pasa de {from} a {to}, «{result}» pasa de {low} a {high}.",
+    "share": "De media, el {share} de los ingresos adicionales se destina a este impuesto.",
+    "note": "Solo cambia «{label}». Los demás datos son los del ejemplo de cálculo. Estimaciones."
   },
   "calculator": {
     "covers": "Esta calculadora hace una estimación para {country} ({period}).",

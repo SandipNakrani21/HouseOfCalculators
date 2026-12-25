@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: resultaten bij verschillende bedragen",
+    "change": "Gaat ‘{label}’ van {from} naar {to}, dan gaat ‘{result}’ van {low} naar {high}.",
+    "share": "Gemiddeld gaat dus {share} van het extra inkomen naar deze belasting.",
+    "note": "Alleen ‘{label}’ verandert. De andere gegevens blijven gelijk aan het rekenvoorbeeld. Schattingen."
+  },
   "calculator": {
     "covers": "Deze calculator voor {country} gebruikt de regels voor {period}.",
     "example": "Het voorbeeld rekent met {given}. De uitkomst is dan {found}.",

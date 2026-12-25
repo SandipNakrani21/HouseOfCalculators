@@ -1,7 +1,7 @@
 import Link from "@/components/ui/Link";
 
 import { answerCopy } from "@/config/answer-copy";
-import { ANSWERS_UPDATED, hasAnswers, type AnswerBar, type AnswerSource, type AnswerTable, type PageAnswer } from "@/config/page-answers";
+import { ANSWERS_UPDATED, answersUpdated, hasAnswers, type AnswerBar, type AnswerSource, type AnswerTable, type PageAnswer } from "@/config/page-answers";
 import { OPERATOR } from "@/config/legal/definitions";
 import type { LocaleCode } from "@/config/locales";
 import { reviewerFor } from "@/config/reviewers";
@@ -11,6 +11,7 @@ export function QuickAnswer({ locale, path, content }: { locale: LocaleCode; pat
   if (!content.answer || !hasAnswers(locale)) return null;
   const { labels } = answerCopy(locale);
   const reviewer = reviewerFor(locale, path);
+  const updated = answersUpdated(locale, path) ?? ANSWERS_UPDATED;
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
   return (
     <section data-quick-answer className="card p-5 sm:p-7">
@@ -18,7 +19,7 @@ export function QuickAnswer({ locale, path, content }: { locale: LocaleCode; pat
       <p className="mt-2 leading-relaxed text-foreground">{content.answer}</p>
       <p className="mt-4 text-xs text-muted">
         {labels.updated}{" "}
-        <time dateTime={ANSWERS_UPDATED}>{date(ANSWERS_UPDATED)}</time>
+        <time dateTime={updated}>{date(updated)}</time>
         {OPERATOR.entity ? (
           <>
             {" · "}

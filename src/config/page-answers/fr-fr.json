@@ -420,7 +420,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "Pour passer du HT au TTC avec la TVA à 20 %, multipliez par 1,2 : 80 € HT font 96 € TTC. Pour revenir au HT, divisez par 1,2. N’enlevez pas 20 % du prix TTC. Les autres taux en métropole sont de 10 %, 5,5 % et 2,1 %."
+    "answer": "Pour passer du HT au TTC avec la TVA à 20 %, multipliez par 1,2 : 80 € HT font 96 € TTC. Pour revenir au HT, divisez par 1,2. N’enlevez pas 20 % du prix TTC. Les autres taux en métropole sont de 10 %, 5,5 % et 2,1 %.",
+    "faq": [
+      {
+        "question": "Comment retrouver le taux de TVA à partir du HT et du TTC ?",
+        "answer": "Divisez le prix TTC par le prix HT, retirez 1 et multipliez par 100. Si 50 € HT deviennent 54 € TTC, 54 ÷ 50 = 1,08 : le taux est de 8 %."
+      },
+      {
+        "question": "Comment faire si une facture contient plusieurs taux de TVA ?",
+        "answer": "Regroupez les articles par taux, calculez la TVA de chaque groupe, puis additionnez. Avec des taux d’exemple de 10 % et 20 %, 100 € et 50 € HT donnent 10 € + 10 € = 20 € de TVA. Un taux moyen de 15 % donnerait 22,50 €, ce qui est faux."
+      },
+      {
+        "question": "Faut-il déduire une remise avant ou après la TVA ?",
+        "answer": "Pour une remise en pourcentage, le total est le même. Pour un montant fixe, l’ordre compte. Avec un taux d’exemple de 20 %, 10 € de remise sur 100 € HT donnent 108 € si on la retire avant la TVA, et 110 € si on la retire après."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Divisez votre poids en kilogrammes par votre taille en mètres au carré. Pour 1,70 m et 68 kg, l’IMC est de 68 ÷ 2,89, soit environ 23,5. Selon les seuils de l’OMS, la corpulence normale d’un adulte va de 18,5 à moins de 25. C’est un repère : l’IMC ne distingue pas les muscles de la graisse.",

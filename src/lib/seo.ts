@@ -108,7 +108,6 @@ export function hreflangAlternates(path: string, alternates: LocaleCode[] = read
     byLanguage.set(language, [...(byLanguage.get(language) ?? []), code]);
   }
   for (const [language, codes] of byLanguage) {
-    if (codes.length < 2) continue;
     const primary = codes.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : codes[0];
     languages[LANGUAGES[language as LanguageCode].intlTag.split("-")[0]] = absoluteUrl(swapLocale(path, primary));
   }
@@ -156,6 +155,10 @@ function operatorSchema(): Record<string, unknown> | undefined {
   };
 }
 
+export function authorRef(): Record<string, unknown> {
+  return operatorSchema() ?? publisherRef();
+}
+
 export function publisherRef(): Record<string, unknown> {
   return { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: absoluteUrl("/") };
 }
@@ -171,7 +174,7 @@ export function organizationSchema(): Record<string, unknown> {
     url: absoluteUrl("/"),
     logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
     slogan: "Every Calculation. One Global Home.",
-    publishingPrinciples: absoluteUrl(`/${LOCALES[DEFAULT_LOCALE].path}/about#how-we-check`),
+    publishingPrinciples: absoluteUrl(`/${LOCALES[DEFAULT_LOCALE].path}/editorial-policy`),
     correctionsPolicy: absoluteUrl(`/${LOCALES[DEFAULT_LOCALE].path}/about#corrections`),
     ...(profiles.length ? { sameAs: profiles } : {}),
     knowsLanguage: readyLocales(),

@@ -28,6 +28,7 @@ import { answersUpdated } from "@/config/page-answers";
 import { PRIORITY_PAGES_UPDATED, priorityPages } from "@/config/priority-pages";
 import { pageLearning } from "@/config/page-learning";
 import { guideDates } from "@/lib/guide-dates";
+import { HUB_NOTES_UPDATED, hubNote } from "@/config/hub-notes";
 
 export type SitemapEntry = {
   url: string;
@@ -50,7 +51,7 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
     lastModified?: string,
     offeredIn: LocaleCode[] = locales,
   ) => {
-    const modified = [lastModified, answersUpdated(locale, path)].filter(Boolean).sort().at(-1);
+    const modified = [lastModified, answersUpdated(locale, path), hubNote(locale, path) ? HUB_NOTES_UPDATED : undefined].filter(Boolean).sort().at(-1);
     entries.push({
       url: absoluteUrl(path),
       ...(modified ? { lastModified: modified } : {}),

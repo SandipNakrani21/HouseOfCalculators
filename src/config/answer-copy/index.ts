@@ -30,6 +30,7 @@ export type AnswerCopy = {
     category: { answer: string; units: { q: string; a: string } };
     notes: Record<string, { exact: string; use: string }>;
   };
+  comparison: { title: string; change: string; share: string; note: string };
   calculator: {
     covers: string;
     example: string;

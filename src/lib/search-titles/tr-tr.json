@@ -119,5 +119,6 @@
   "/tools/utility/dice-roller": "Zar Atma Online: d4, d6, d8, d10, d12 ve d20",
   "/tools/utility/password-generator": "Şifre Oluşturucu: Güçlü ve Rastgele",
   "/tools/utility/random-number": "Rastgele Sayı Üretici: Aralık Seçin",
-  "/tools/utility/random-picker": "Çekiliş Aracı: İsim Seçme, Sıralama ve Takım"
+  "/tools/utility/random-picker": "Çekiliş Aracı: İsim Seçme, Sıralama ve Takım",
+  "/countries/us/social-security-benefit": "ABD Social Security Emekli Aylığı Hesaplayıcı"
 }

@@ -25,6 +25,8 @@ export type PageAnswer = {
   faq?: AnswerFaq[];
   table?: AnswerTable;
   figure?: { caption: string; bars: AnswerBar[] };
+  /** Date (YYYY-MM-DD) this page's own content last changed, if later than ANSWERS_UPDATED. */
+  updated?: string;
 };
 
 export type AnswerSource = { name: string; href: string };
@@ -49,6 +51,9 @@ const ANSWERS: Record<AnswerLocale, Record<string, PageAnswer>> = {
 const SOURCE_KEY = { "en-US": "us", "en-GB": "gb", "de-DE": "de", "fr-FR": "fr", "es-ES": "es", "it-IT": "it", "nl-NL": "nl", "pt-BR": "br", "ru-RU": "ru", "tr-TR": "tr", "ja-JP": "jp", "zh-CN": "cn" } as const;
 
 export const ANSWERS_UPDATED = "2026-12-24";
+
+/** Country tools: the comparison table was added on this date. */
+const COUNTRY_TOOLS_UPDATED = "2026-12-25";
 
 export function hasAnswers(locale: LocaleCode): locale is AnswerLocale {
   return locale in ANSWERS;
@@ -78,5 +83,6 @@ export function answersUpdated(locale: LocaleCode, path: string): string | undef
   if (!hasAnswers(locale)) return undefined;
   const [, section, ...rest] = path.split("/").filter(Boolean);
   const detail = section === "converters" ? rest.length >= 1 : ["calculators", "tools", "charts", "countries"].includes(section) && rest.length === 2;
-  return detail ? ANSWERS_UPDATED : undefined;
+  if (!detail) return undefined;
+  return pageAnswer(locale, path)?.updated ?? (section === "countries" ? COUNTRY_TOOLS_UPDATED : ANSWERS_UPDATED);
 }

@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: risultati con importi diversi",
+    "change": "Quando «{label}» passa da {from} a {to}, «{result}» passa da {low} a {high}.",
+    "share": "In media, quindi, il {share} del reddito aggiuntivo va a questa imposta.",
+    "note": "Cambia solo «{label}». Gli altri dati restano quelli dell’esempio di calcolo. Valori stimati."
+  },
   "calculator": {
     "covers": "Il calcolatore vale per {country} ({period}).",
     "example": "Se inserisci {given}, ottieni questa stima: {found}.",
