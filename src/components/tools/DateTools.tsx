@@ -30,7 +30,6 @@ import {
   workingDaysBetween,
 } from "@/lib/tools/dates";
 
-/** Today in UTC, so the tools agree with their own arithmetic. */
 function today(): Date {
   const now = new Date();
   return new Date(
@@ -417,7 +416,6 @@ export function WeekNumberTool() {
   );
 }
 
-/** "2 years", "1 month", "0 days": each part of a span in its plural form. */
 function spanParams(
   t: TranslateFn,
   fmt: Formatter,

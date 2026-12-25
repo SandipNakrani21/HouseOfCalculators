@@ -2,20 +2,6 @@ import type { CalculatorField, FieldValues } from "@/config/calculators/types";
 import { isCountryCode, type CountryCode } from "@/config/countries";
 import { calculatorFieldError, resolveFields } from "@/lib/validation";
 
-/**
- * A calculator's share link: the page URL with the visitor's inputs in the
- * URL fragment, plus the country they were calculating for, so a ₹30,00,000
- * loan does not open as $3,000,000 on the other end.
- *
- * Fragments are not sent in HTTP requests. Older query links remain readable.
- * Reading a link treats its values as untrusted input. Only keys that are
- * fields of this calculator are used, every value is checked against its
- * field's kind and range, and anything that fails is dropped - the field then
- * keeps its default. These URLs are never canonical (the canonical tag points
- * to the clean page), so they stay out of the index.
- */
-
-/** The query key for the country. No calculator field uses it. */
 export const SHARE_COUNTRY_PARAM = "country";
 
 export function buildShareUrl(href: string, values: FieldValues, country?: CountryCode, version?: number): string {
@@ -33,7 +19,6 @@ export function buildShareUrl(href: string, values: FieldValues, country?: Count
 }
 
 export type SharedInputs = {
-  /** Only the fields present and valid in the link. */
   values: FieldValues;
   country: CountryCode | null;
   obsolete?: boolean;
@@ -47,8 +32,6 @@ export function readShareQuery(
 ): SharedInputs | null {
   if (!search || search === "?") return null;
   const query = new URLSearchParams(search.startsWith("#calc=") ? search.slice(6) : search);
-  // An explicitly reviewed equivalent model can migrate a renamed input.
-  // Other old model versions still take the existing obsolete-link path.
   if (legacy && version !== undefined && query.get("modelVersion") === String(legacy.version)) {
     let migrated = false;
     for (const [oldName, newName] of Object.entries(legacy.fieldAliases)) {

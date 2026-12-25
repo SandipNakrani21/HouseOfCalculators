@@ -1,15 +1,3 @@
-/**
- * Materials estimating and the small amount of physics the engineering
- * calculators need.
- *
- * Everything works in the units it is given. A trade calculator that silently
- * converted would be worse than useless on a site where the visitor's country
- * decides whether they think in metres or feet.
- */
-
-/* ---------------------------------------------------------------- materials */
-
-/** Adds a waste allowance, which every trade orders and no formula includes. */
 export function withWaste(quantity: number, wastePercent: number): number {
   return quantity * (1 + wastePercent / 100);
 }
@@ -18,18 +6,11 @@ export type ConcreteEstimate = {
   volume: number;
   volumeWithWaste: number;
   bags: number;
-  /** Rough constituent split at the given mix ratio. */
   cement: number;
   sand: number;
   aggregate: number;
 };
 
-/**
- * Concrete for a slab or footing.
- *
- * The mix ratio is given as parts cement : sand : aggregate, which is how it
- * is specified on site - 1:2:4 for general work, 1:1.5:3 for structural.
- */
 export function concrete({
   length,
   width,
@@ -42,7 +23,6 @@ export function concrete({
   width: number;
   thickness: number;
   wastePercent?: number;
-  /** Volume one bag of mixed concrete produces, in the same units. */
   bagYield: number;
   mix?: [number, number, number];
 }): ConcreteEstimate {
@@ -50,7 +30,6 @@ export function concrete({
   const volumeWithWaste = withWaste(volume, wastePercent);
 
   const parts = mix[0] + mix[1] + mix[2];
-  // Fixed illustrative dry-volume assumption, not a validated mix design.
   const dry = volumeWithWaste * 1.54;
 
   return {
@@ -70,7 +49,6 @@ export type PaintEstimate = {
   litresPerCoat: number;
 };
 
-/** Paint for a room, allowing for doors and windows and more than one coat. */
 export function paint({
   perimeter,
   height,
@@ -81,9 +59,7 @@ export function paint({
   perimeter: number;
   height: number;
   coats?: number;
-  /** Area one litre covers in a single coat. */
   coveragePerLitre: number;
-  /** Total area of doors and windows to subtract. */
   openings?: number;
 }): PaintEstimate {
   const totalArea = perimeter * height;
@@ -106,7 +82,6 @@ export type TileEstimate = {
   boxes: number;
 };
 
-/** Tiles for a floor or wall, with a waste allowance for cuts and breakages. */
 export function tiles({
   areaLength,
   areaWidth,
@@ -117,7 +92,6 @@ export function tiles({
 }: {
   areaLength: number;
   areaWidth: number;
-  /** Tile dimensions in the same units as the area. */
   tileLength: number;
   tileWidth: number;
   wastePercent?: number;
@@ -131,7 +105,6 @@ export function tiles({
   }
 
   const tilesExact = area / tileArea;
-  // Tiles are bought whole, and the waste allowance is what covers the cuts.
   const needed = Math.ceil(withWaste(tilesExact, wastePercent));
 
   return {
@@ -143,13 +116,6 @@ export function tiles({
   };
 }
 
-/**
- * Roof surface area from its footprint and its pitch.
- *
- * A pitched roof is larger than the building beneath it by a factor that
- * depends only on the slope: √(1 + (rise/run)²). A 6:12 roof is about 12%
- * larger than its footprint, which is the part people forget when ordering.
- */
 export function roofArea({
   footprintLength,
   footprintWidth,
@@ -158,7 +124,6 @@ export function roofArea({
 }: {
   footprintLength: number;
   footprintWidth: number;
-  /** Vertical rise per unit of horizontal run. */
   rise: number;
   run?: number;
 }): { footprint: number; factor: number; area: number; pitchDegrees: number } {
@@ -174,16 +139,8 @@ export function roofArea({
   };
 }
 
-/* ------------------------------------------------------------------ physics */
-
 export type OhmsLaw = { volts: number; amps: number; ohms: number; watts: number };
 
-/**
- * Ohm's law plus power, solved from whichever pair you know.
- *
- * V = IR and P = VI are the whole of it; every other form is a rearrangement,
- * which is why a solver beats four separate calculators.
- */
 export function ohmsLaw(
   known: "vi" | "vr" | "ir" | "pv" | "pi" | "pr",
   a: number,
@@ -221,7 +178,6 @@ export function ohmsLaw(
       break;
     case "pr":
       ohms = b;
-      // P = I²R, so I = √(P/R).
       amps = ohms <= 0 ? 0 : Math.sqrt(a / ohms);
       volts = amps * ohms;
       break;
@@ -232,17 +188,14 @@ export function ohmsLaw(
 
 export const GRAVITY = 9.80665;
 
-/** Newton's second law, with the weight the same mass has under gravity. */
 export function force(mass: number, acceleration: number) {
   return {
     force: mass * acceleration,
     weight: mass * GRAVITY,
-    /** Momentum-free work done over one metre, for context. */
     energyPerMetre: mass * acceleration,
   };
 }
 
-/** Torque from a force applied at a distance, optionally off-axis. */
 export function torque(
   appliedForce: number,
   radius: number,

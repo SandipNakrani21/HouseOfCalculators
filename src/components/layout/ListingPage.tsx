@@ -16,7 +16,6 @@ export type ListingItem = {
   title: string;
   description?: string;
   visual?: Visual;
-  /** In place of the icon tile, e.g. a country's flag. */
   media?: ReactNode;
 };
 
@@ -24,20 +23,10 @@ export type ListingGroup = {
   key: string;
   title: string;
   visual?: Visual;
-  /** Beside the group title, e.g. a "View all" link. */
   action?: ReactNode;
   items: ListingItem[];
 };
 
-/**
- * The template every listing page follows - a section index (/calculators),
- * a category (/tools/date-time) or a country (/countries/us):
- *
- *   Breadcrumb → title and intro → cards (in groups, or one grid)
- *
- * plus the list as schema.org CollectionPage data. Pass `groups` for a page
- * split under subheadings, or `items` for a single grid.
- */
 export function ListingPage({
   locale,
   trail,
@@ -49,7 +38,6 @@ export function ListingPage({
   children,
 }: {
   locale: LocaleCode;
-  /** Home first, this page last (its path is the page's own). */
   trail: Crumb[];
   breadcrumbLabel: string;
   header: {
@@ -58,15 +46,12 @@ export function ListingPage({
     eyebrow?: string;
     visual?: Visual;
     media?: ReactNode;
-    /** Extra content under the intro, e.g. a country's facts. */
     children?: ReactNode;
   };
   groups?: ListingGroup[];
   items?: ListingItem[];
   loadMoreLabel: string;
-  /** Shown instead of an empty grid. */
   emptyLabel?: string;
-  /** Below the cards. */
   children?: ReactNode;
 }) {
   const shownGroups = groups?.filter((group) => group.items.length) ?? [];
@@ -105,7 +90,6 @@ export function ListingPage({
         {children}
         <PageLearning path={trail[trail.length - 1]?.path} className="mt-10" />
 
-        {/* The list above as structured data, for search and answer engines. */}
         <JsonLd
           data={collectionPageSchema({
             name: header.title,

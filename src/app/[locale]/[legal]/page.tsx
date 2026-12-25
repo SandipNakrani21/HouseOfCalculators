@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { legalVisual } from "@/lib/visuals";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 
 import { PrivacyChoices } from "@/components/consent/ConsentBanner";
@@ -54,7 +54,6 @@ export async function generateMetadata({
   });
 }
 
-/** Renders the body keys of one section, plus its bullets and links. */
 function Section({
   section,
   t,
@@ -160,8 +159,6 @@ export default async function LegalPage({
       </PageHeader>
       <div className="container-prose pb-12 sm:pb-16">
         {missing.length > 0 ? (
-          // A placeholder that reads like a real company is the kind of thing
-          // that ships by accident, so an unfilled page says so on its face.
           <aside
             role="note"
             className="mb-8 rounded-sm border border-border bg-surface-muted p-4"

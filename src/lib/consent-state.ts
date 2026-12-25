@@ -20,7 +20,6 @@ const subscribe = (listener: () => void) => {
   return () => { listeners.delete(listener); };
 };
 
-/** Publish the current optional Google Analytics choice. */
 export function publishConsent(purposes: ConsentPurposes, ready = true) {
   if (current.ready === ready && Object.keys(denied).every(key =>
     current.purposes[key as keyof ConsentPurposes] === purposes[key as keyof ConsentPurposes])) return;
@@ -32,12 +31,10 @@ export function useConsentState() {
   return useSyncExternalStore(subscribe, () => current, () => initial);
 }
 
-/** Read the latest choice inside long-lived performance callbacks. */
 export function getConsentState() {
   return current;
 }
 
-/** Revocation removes only this site's GA cookies, including domain cookies. */
 export function clearAnalyticsCookies() {
   const names = document.cookie.split(";").map(cookie => cookie.trim().split("=")[0])
     .filter(name => /^_ga(?:_|$)/.test(name));

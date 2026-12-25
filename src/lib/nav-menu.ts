@@ -12,7 +12,6 @@ import { sectionVisual, type Visual } from "@/lib/visuals";
 
 export type NavMenuLink = { title: string; href: string; visual: Visual };
 
-/** The header's hover menus: the three most visited pages of each section. */
 export type NavMenu = Partial<Record<Section, NavMenuLink[]>>;
 
 const TOP: Record<Exclude<Section, "countries">, string[]> = {

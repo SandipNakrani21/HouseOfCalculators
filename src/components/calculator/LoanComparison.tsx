@@ -34,7 +34,6 @@ export function LoanComparison({ calculator, ctx }: { calculator: CalculatorDef;
     </div>
     <p className="mt-3 text-sm leading-relaxed text-muted">{t("comparison.loan.scope")}</p>
     <p className="mt-3 text-sm leading-relaxed text-muted">{t("comparison.loan.apr")}</p>
-    {/* German, French and Spanish pages list references from their own country instead. */}
     {fmt.locale.startsWith("en") ? <p className="mt-3 text-sm"><a className="text-primary underline" href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" target="_blank" rel="noreferrer">CFPB — Interest rate / APR (US)</a></p> : null}
     {studentSource ? <p className="mt-3 text-sm"><a className="text-primary underline" href={studentSource.href} target="_blank" rel="noreferrer">{t("calc.sources")} — {t(`country.${ctx.countryCode}`)} ({studentSource.name})</a></p> : null}
   </section>;

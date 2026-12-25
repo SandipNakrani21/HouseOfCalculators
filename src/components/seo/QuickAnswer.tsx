@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 import { answerCopy } from "@/config/answer-copy";
 import { ANSWERS_UPDATED, hasAnswers, type AnswerBar, type AnswerSource, type AnswerTable, type PageAnswer } from "@/config/page-answers";
@@ -7,7 +7,6 @@ import type { LocaleCode } from "@/config/locales";
 import { reviewerFor } from "@/config/reviewers";
 import { localeHome } from "@/lib/routes";
 
-/** The page's question answered in a paragraph, with who publishes it and when it changed. */
 export function QuickAnswer({ locale, path, content }: { locale: LocaleCode; path: string; content: PageAnswer }) {
   if (!content.answer || !hasAnswers(locale)) return null;
   const { labels } = answerCopy(locale);
@@ -42,7 +41,6 @@ export function QuickAnswer({ locale, path, content }: { locale: LocaleCode; pat
   );
 }
 
-/** A small server-rendered bar chart. Every value is also written as text. */
 export function BarFigure({ caption, bars }: { caption: string; bars: AnswerBar[] }) {
   const max = Math.max(...bars.map((bar) => bar.value));
   if (bars.length < 2 || !(max > 0)) return null;

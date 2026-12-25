@@ -2,7 +2,6 @@ import type { Formatter } from "@/lib/format";
 import type { TranslateFn } from "@/lib/i18n/core";
 import { debtPayoff } from "@/lib/tools/planning";
 
-/** Static teaching content, rendered on the server without additional client code. */
 export function PlanningExample({ slug, t, fmt }: { slug: string; t: TranslateFn; fmt: Formatter }) {
   if (slug !== "savings-goal" && slug !== "debt-payoff") return null;
   const savings = slug === "savings-goal";

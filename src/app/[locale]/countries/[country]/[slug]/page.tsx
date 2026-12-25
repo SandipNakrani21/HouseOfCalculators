@@ -16,7 +16,6 @@ import { buildMetadata, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; country: string; slug: string };
 
-/** Country tools are the calculators whose rules, not just currency, differ. */
 const COUNTRY_TOOLS = CALCULATORS.filter((calc) => calc.isCountrySpecific);
 
 export function generateStaticParams() {
@@ -56,15 +55,11 @@ export async function generateMetadata({
   return buildMetadata({
     locale: locale.code,
     path: countryToolPath(locale.code, country, canonicalCountryToolSlug(slug, country)),
-    // The country belongs in the title: this page answers a country-specific
-    // question, and that is what people search for.
     title: searchCopy?.metadataTitle ?? titleWithDetail(
       locale.code,
       t("country.tool.title", { country: countryName, tool: t(calculator.titleKey, values) }),
       /^\d{4}/.test(period) ? period : undefined,
     ),
-    // The same tool exists for up to 22 countries; the description says which
-    // one this is (as the page's own badge does), so no two are identical.
     description: searchCopy?.description ?? fitDescription(t(calculator.descKey, values), (description) => t("country.tool.metaDesc", {
       description,
       country: countryName,
@@ -84,8 +79,6 @@ export default async function CountryToolPage({
   const locale = localeFromPath(path);
   const calculator = getCalculator(slug);
 
-  // These are now shared input-driven arithmetic tools, not duplicated
-  // national rule models. Keep incoming country links useful and canonical.
   if (locale && calculator && isCountryCode(country) && ["vat", "pension", "property-tax"].includes(slug)) {
     permanentRedirect(contentPath(locale.code, "calculators", calculator.category, slug));
   }

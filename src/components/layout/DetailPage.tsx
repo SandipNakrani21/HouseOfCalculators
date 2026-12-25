@@ -1,5 +1,5 @@
 import { BookOpen, CircleHelp, Globe2, Lightbulb } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 import { ExplainerVideo } from "@/components/seo/ExplainerVideo";
 import { PageLearning } from "@/components/seo/PageLearning";
@@ -18,17 +18,6 @@ import { answerSources, answersUpdated, hasAnswers, pageAnswer, type PageAnswer 
 import type { LocaleCode } from "@/config/locales";
 import { faqSchema, jsonLd, webApplicationSchema, webPageSchema } from "@/lib/seo";
 import type { Visual } from "@/lib/visuals";
-
-/**
- * The template every calculator, converter and tool page follows:
- *
- *   Breadcrumb → title and intro → the calculator card →
- *   How it works / formula → FAQ → guides → other countries → related grid →
- *   call to action
- *
- * New tool-like pages should use this rather than laying out their
- * own, so they all read as one product.
- */
 
 export type RelatedItem = {
   key: string;
@@ -57,17 +46,11 @@ export function DetailPage({
   quickAnswer,
 }: {
   trail: Crumb[];
-  /** For the structured data: the page's locale. */
   locale: LocaleCode;
-  /** schema.org application category, e.g. "FinanceApplication". */
   appCategory?: string;
-  /** "page" for reference material (tables), which is not an application. */
   schema?: "application" | "page";
-  /** Search identity for a usable alias of an otherwise identical tool. */
   canonicalPath?: string;
-  /** Source URLs already rendered in the explanation, also described in JSON-LD. */
   sources?: readonly string[];
-  /** A calculated answer, for pages without one written in config/page-answers. */
   quickAnswer?: PageAnswer;
   breadcrumbLabel: string;
   header: {
@@ -75,16 +58,12 @@ export function DetailPage({
     description?: string;
     eyebrow?: string;
     visual?: Visual;
-    /** Extra lines under the intro, e.g. a country note. */
     note?: ReactNode;
   };
-  /** The calculator card itself. */
   children: ReactNode;
   howItWorks?: { title: string; body: ReactNode };
   faq?: { title: string; items: { id: string; question: string; answer: string; references?: { name: string; url: string }[]; sourceLink?: { href: string; label: string } }[] };
-  /** The guides that explain this page (see lib/guide-links). */
   guides?: { title: string; items: RelatedItem[] };
-  /** A country tool: the same tool for the other countries that have it. */
   elsewhere?: { title: string; items: { key: string; href: string; label: string; country: CountryCode }[] };
   related?: { title: string; items: RelatedItem[]; viewAll?: { href: string; label: string } };
   cta: { title: string; body: string; cta: string; href: string };
@@ -120,7 +99,6 @@ export function DetailPage({
             <QuickAnswer locale={locale} path={path} content={answer} />
             {children}
 
-            {/* Below the tool, so the calculator stays near the top on a phone. */}
             {answer.figure ? <section className="card p-5 sm:p-7"><BarFigure {...answer.figure} /></section> : null}
             <ExplainerVideo locale={locale} path={path} />
 
@@ -200,7 +178,6 @@ export function DetailPage({
 
         <div data-print-exclude><CTABanner className="mt-16 lg:mt-20" {...cta} /></div>
 
-        {/* What the page is, and the questions it answers, for search and answer engines. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -237,7 +214,6 @@ export function DetailPage({
   );
 }
 
-/** A white card section with a coloured icon beside its heading. */
 export function ContentSection({
   icon,
   tone,

@@ -2,7 +2,7 @@
 
 import { ArrowRight, Coins, Wrench } from "lucide-react";
 import { CountryFlag } from "@/components/ui/CountryBadge";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 
@@ -13,9 +13,7 @@ export type CountryChip = {
   code: CountryCode;
   name: string;
   href: string;
-  /** "$ USD", ready to show. */
   currency: string;
-  /** "7 country tools", already pluralised for the locale. */
   tools: string;
 };
 
@@ -23,17 +21,6 @@ type Active = { chip: CountryChip; x: number; top: number; bottom: number };
 
 const POPUP_WIDTH = 256;
 
-/**
- * Every country the site covers, as big round flags floating across the page
- * in two rows that drift in opposite directions. Hovering (or focusing) a
- * flag lifts it and opens a small card with its currency and how many
- * country-specific tools it has; the rows pause while the pointer or focus is
- * on them, so a flag never slides out from under the card.
- *
- * The card is portalled to <body>: the moving row is transformed and clips its
- * overflow, which would otherwise carry the card along and cut it off.
- * Under reduced motion the rows stand still and wrap (see .marquee).
- */
 export function CountryMarquee({
   rows,
   labels,
@@ -62,8 +49,6 @@ export function CountryMarquee({
     hideTimer.current = setTimeout(hide, 180);
   };
   useEffect(() => () => { cancelHide(); cancelFocus(); }, [cancelHide, cancelFocus]);
-  // Preload every moving flag shortly before the section enters view.
-  // Native lazy loading remains the fallback when IntersectionObserver is absent.
   useEffect(() => {
     if (!root.current || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(entries => {
@@ -75,10 +60,8 @@ export function CountryMarquee({
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
-  // Portals need the document, which only exists after hydration.
   const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
 
-  // The card is placed against the viewport, so it closes on scroll or resize.
   useEffect(() => {
     if (!active) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") hide(); };
@@ -105,8 +88,6 @@ export function CountryMarquee({
           key={index}
           data-reveal={index % 2 ? "right" : "left"}
           className="marquee py-4"
-          // Duration grows with the row, so the drift stays slow however many
-          // countries it carries.
           style={{ "--marquee-duration": `${row.length * 6 + index * 10}s` } as CSSProperties}
         >
           <ul
@@ -115,13 +96,9 @@ export function CountryMarquee({
               index % 2 ? "[animation-direction:reverse]" : ""
             }`}
           >
-            {/* The row twice, so the loop is seamless; the copy is hidden from
-                assistive technology and the tab order. */}
             {[...row, ...row].map((chip, position) => {
               const copy = position >= row.length;
               return (
-                // One ninth of the window on desktop (fewer, wider slots below),
-                // so about nine flags are in view at once.
                 <li
                   key={`${chip.code}-${position}`}
                   aria-hidden={copy || undefined}
@@ -137,7 +114,6 @@ export function CountryMarquee({
                     onFocus={(event) => {
                       const element = event.currentTarget;
                       cancelFocus();
-                      // Measure after keyboard focus has stopped/scrolled the row.
                       focusFrame.current = requestAnimationFrame(() => {
                         focusFrame.current = null;
                         if (document.activeElement === element) show(chip, element);
@@ -147,7 +123,6 @@ export function CountryMarquee({
                     className="group mx-auto flex max-w-full flex-col items-center gap-3 rounded-lg px-2 py-1 outline-none"
                   >
                     <span className="relative transition-transform duration-500 ease-premium group-hover:-translate-y-1 group-hover:scale-[1.04] group-focus-visible:-translate-y-1 group-focus-visible:scale-[1.04]">
-                      {/* The white band round the flag fills with brand blue on hover. */}
                       <span className="relative block h-[5.5rem] w-[5.5rem] rounded-full bg-surface p-1 shadow-[var(--shadow-card)] ring-1 ring-border transition-[box-shadow,background-color] duration-500 group-hover:bg-primary group-hover:shadow-lift group-hover:ring-primary group-focus-visible:bg-primary group-focus-visible:shadow-lift group-focus-visible:ring-primary sm:h-[6.5rem] sm:w-[6.5rem] xl:h-[7rem] xl:w-[7rem]">
                         <CountryFlag
                           code={chip.code}
@@ -156,10 +131,6 @@ export function CountryMarquee({
                           className="h-full w-full rounded-full object-cover"
                         />
                       </span>
-                      {/* Blue ring that draws itself anti-clockwise from the top
-                          on hover and unwinds when the pointer leaves: the
-                          circle is mirrored (anti-clockwise), then turned a
-                          quarter so the stroke starts at twelve o'clock. */}
                       <svg
                         aria-hidden
                         viewBox="0 0 100 100"
@@ -168,8 +139,6 @@ export function CountryMarquee({
                         <circle
                           cx="50"
                           cy="50"
-                          // Wide enough to overlap the flag's blue band, so
-                          // no pale gap shows between band and ring.
                           r="46"
                           pathLength={100}
                           fill="none"
@@ -212,14 +181,10 @@ function Popup({
   labels: { currency: string; tools: string; view: string };
 }) {
   const { chip } = active;
-  // Above the flag, unless it sits too near the top of the viewport.
   const above = active.top > 190;
   const left = Math.min(Math.max(active.x, POPUP_WIDTH / 2 + 8), window.innerWidth - POPUP_WIDTH / 2 - 8);
 
   return (
-    // Positioned by the outer element; the inner one animates in. (The
-    // entrance animation sets its own transform, which would otherwise
-    // replace the centring one.)
     <div
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}

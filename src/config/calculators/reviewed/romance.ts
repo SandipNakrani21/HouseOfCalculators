@@ -18,9 +18,7 @@ const wages = (slug: string, min: number, max = 250_000): CalculatorField[] => {
   return result;
 };
 type Social = { total: number; deductible: number; taxableAdd: number; rows: ResultRow[] };
-/** Annual ceilings (PASS): the income tax tool covers 2025 pay, the others 2026 pay. */
 const FR_PASS = { 2025: 47_100, 2026: 48_060 };
-// Full-year regular remuneration. Monthly bases/components are rounded before summing.
 function frSocial(gross: number, v: FieldValues, year: keyof typeof FR_PASS): Social {
   const pass = FR_PASS[year], pmss = pass / 12;
   const employeeHealth = num(v, "employeeHealth", 360), employerHealth = num(v, "employerHealth", 360);
@@ -60,7 +58,6 @@ function beSocial(gross: number, v: FieldValues): Social {
 }
 const frHealthFields = () => [money("employeeHealth","field.romanceEmployeeHealth",360,0,3000),money("employerHealth","field.romanceEmployerHealth",360,0,3000)];
 const itSocialFields = (): CalculatorField[] => [{id:"insuranceStart",kind:"select",labelKey:"field.romanceInsuranceStart",default:"post1995",options:[{value:"post1995",labelKey:"option.romancePost1995"},{value:"pre1996",labelKey:"option.romancePre1996"}]},money("otherSocial","field.romanceOtherSocial",0,0,10000)];
-/** 2026 full-time minimum wage, 14 payments of 1,221 euros. */
 const SPAIN_MINIMUM_WAGE = 17_094;
 const spainRegionField = (): CalculatorField => ({id:"region",kind:"select",labelKey:"field.esRegion",default:"madrid",options:Object.entries(SPAIN_REGIONS).map(([value,{name}])=>({value,labelKey:"field.esRegion",label:name}))});
 const scope: Record<string,string> = {fr:"review.scope.frEmployment",be:"review.scope.beEmployment",es:"review.scope.esEmployment",it:"review.scope.itEmployment",pt:"review.scope.ptEmployment"};
@@ -100,13 +97,11 @@ function wageTax(country:string,gross:number,v:FieldValues,s:Social):{tax:number
  if(country === "es") {
   const region=SPAIN_REGIONS[str(v,"region","madrid")] ?? SPAIN_REGIONS.madrid;
   const net=cent(positive(gross-s.deductible));
-  // Art. 20 LIRPF compares pay after contributions, before the 2,000 euros of expenses.
   const reduction=cent(net<=14852?7302:net<=17673.52?7302-1.75*(net-14852):positive(2364.34-1.14*(net-17673.52)));
   const taxable=cent(positive(net-2000-reduction));
   const state=cent(positive(band(taxable,[12450,20200,35200,60000,300000,Infinity],[9.5,12,15,18.5,22.5,24.5])-5550*.095));
   const upper=region.scale.map(([limit])=>limit),rates=region.scale.map(([,rate])=>rate);
   const regional=cent(positive(band(taxable,upper,rates)-band(region.minimum,upper,rates)));
-  // Additional provision 61: the 2026 minimum-wage deduction, never more than the tax itself.
   const credit=cent(Math.min(state+regional,Math.min(590.89,positive(590.89-.2*positive(gross-17094)))));
   return {tax:cent(state+regional-credit),taxable,extra:[...(reduction?[row("result.esWorkReduction",reduction)]:[]),row("result.romanceStateTax",state),row("result.esRegionalTax",regional),...(credit?[row("result.romanceTaxCredit",credit)]:[])]};
  }
@@ -120,20 +115,14 @@ function wageTax(country:string,gross:number,v:FieldValues,s:Social):{tax:number
  }
  const taxable=cent(positive(gross-Math.max(4587.09,s.deductible)));
  const upper=[8342,12587,17838,23089,29397,43090,46566,86634,Infinity];
- // Article 68, as amended by Decreto-Lei 212/2026 (4 November), applies
- // retroactively to 2026 income. Use the published average rate on the
- // completed bracket and the normal rate on the excess (paragraph 2).
  const ratesPerThousand=[122,152,207,236,306,346,431,446,480];
  const averagePerHundredThousand=[12200,13212,15416,17277,20136,24732,26103,34658];
  const taxableCents=Math.round(taxable*100),index=upper.findIndex(limit=>taxableCents<limit*100);
  const lowerCents=index===0?0:upper[index-1]*100;
  const ordinary=Math.round((lowerCents*(index===0?0:averagePerHundredThousand[index-1])+(taxableCents-lowerCents)*ratesPerThousand[index]*100)/100000)/100;
- // Keep threshold differences in cents: 80000.20 - 80000 can otherwise
- // turn an exact half-cent component into 0.004999999999… and round down.
  const solidarity=Math.round((Math.max(0,Math.min(taxableCents,25000000)-8000000)+2*Math.max(0,taxableCents-25000000))/40)/100;
  return {tax:cent(positive(cent(ordinary)+solidarity-num(v,"taxCredits"))),taxable,extra:[row("result.romanceSolidarity",solidarity),row("field.romanceTaxCredits",num(v,"taxCredits"))]};
 }
-/** 2026 pay with 2026 contributions. The tax scale for 2026 income was passed on 18 December 2026 but is not yet law. */
 function frSalaryReview() {
  return {...review("fr"),revision:7,period:"2026 wages / 2026 tax scale",reviewed:"2026-12-25",scope:descriptions.fr.replace("2025 metropolitan","2026 metropolitan").replace("EUR47100","EUR48060").replace("2026 assessment uses2025 wage deduction","Income tax is estimated with the scale in force on 25 December 2026, enacted for 2025 income: wage deduction ")+" The 2027 finance act setting the scale for 2026 income was passed 18 December 2026 but not promulgated, so it is not applied.",sources:[...sources.fr,"https://www.justice.fr/fiche/cotisations-salariales-salarie-secteur-prive","https://www.assemblee-nationale.fr/dyn/17/dossiers/PLF_2027"]};
 }

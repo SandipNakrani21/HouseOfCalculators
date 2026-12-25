@@ -17,8 +17,6 @@ const ALL: CountryCode[] = [
   "ru", "cn",
 ];
 
-/* ------------------------------------------------------------ Income tax */
-
 export const incomeTaxCalculator: CalculatorDef = {
   slug: "income-tax",
   icon: "🧾",
@@ -77,8 +75,6 @@ export const incomeTaxCalculator: CalculatorDef = {
       regime: str(values, "regime", rules.defaultRegime),
       deductions: num(values, "deductions"),
     });
-    // A band rate omits allowance/credit withdrawal and contribution changes.
-    // Measure the next annual currency unit with every other input unchanged.
     const nextUnit = rules.compute({
       grossIncome: num(values, "income") + 1,
       regime: str(values, "regime", rules.defaultRegime),
@@ -139,7 +135,6 @@ export const incomeTaxCalculator: CalculatorDef = {
       },
       {
         labelKey: "result.marginalRate",
-        // Whole-ruble NDFL collection steps are not the statutory band rate.
         value: countryCode === "ru" ? result.marginalRate : countryCode === "pl"
           ? polishEmploymentMarginalRate(num(values, "income"))
           : (nextUnit.totalTax - result.totalTax) * 100,
@@ -188,8 +183,6 @@ export const incomeTaxCalculator: CalculatorDef = {
   faqKeys: ["calc.income-tax.faq.1", "calc.income-tax.faq.2"],
 };
 
-/* ------------------------------------------------------- Consumption tax */
-
 const STANDARD_RATE_COUNTRIES = new Set<CountryCode>(["de", "fr", "es", "gb", "it", "nl", "ru", "tr", "jp", "cn"]);
 
 export const consumptionTaxCalculator: CalculatorDef = {
@@ -232,8 +225,6 @@ export const consumptionTaxCalculator: CalculatorDef = {
       max: 100,
       step: 0.01,
       slider: false,
-      // Countries with one confirmed national standard rate start there; the
-      // rest start at 0 because the right rate depends on place or product.
       default: STANDARD_RATE_COUNTRIES.has(countryCode) ? country.consumptionTax.standardRate : 0,
     },
   ],
@@ -242,7 +233,6 @@ export const consumptionTaxCalculator: CalculatorDef = {
     const rate = num(values, "rate");
     const inclusive = str(values, "direction", "exclusive") === "inclusive";
 
-    // Inclusive means the figure entered already contains the tax.
     const net = inclusive ? amount / (1 + rate / 100) : amount;
     const tax = inclusive ? amount - net : (amount * rate) / 100;
 
@@ -273,21 +263,10 @@ export const consumptionTaxCalculator: CalculatorDef = {
   faqKeys: ["calc.vat.faq.1"],
 };
 
-/* -------------------------------------------------------- Capital gains */
-
-/**
- * Long-term capital gains treatment, per country. Systems vary far more than
- * income tax does: some apply a flat rate, some discount the gain and tax it
- * at the marginal rate, some run a separate savings scale.
- */
 type GainsRule = {
-  /** Tax-free amount before anything is charged. */
   allowance: number;
-  /** Flat rate, or a scale applied to the gain. */
   longTerm: Slab[];
-  /** Fraction of the gain that is taxable at all (Canada, Australia). */
   inclusion?: number;
-  /** Months of ownership that qualify for the long-term treatment. */
   longTermMonths: number;
 };
 
@@ -325,7 +304,6 @@ const GAINS_RULES: Partial<Record<CountryCode, GainsRule>> = {
   },
   fr: {
     allowance: 0,
-    // Ordinary 2025 securities gains assessed in 2026: 12.8% IR +18.6% social.
     longTerm: [{ from: 0, rate: 31.4 }],
     longTermMonths: 0,
   },
@@ -436,9 +414,6 @@ export const capitalGainsCalculator: CalculatorDef = {
       ? Math.min(Math.max(num(values, "remainingAllowance"), 0), 1_000)
       : rule.allowance;
     const taxable = Math.max(included - allowance, 0);
-    // The German flat-rate illustration separates the25% component from
-    // SolzG §4's cent-truncated surcharge. Income-tax cent rounding here is
-    // a display convention, not a bank withholding or assessment calculation.
     const germanTaxableCents = Math.round(taxable * 100);
     const germanIncomeTax = Math.round(germanTaxableCents / 4) / 100;
     const germanSolidarity = Math.floor(germanTaxableCents * 11 / 800) / 100;
@@ -447,16 +422,11 @@ export const capitalGainsCalculator: CalculatorDef = {
     if (countryCode === "de") {
       tax = Math.round((germanIncomeTax + germanSolidarity) * 100) / 100;
     } else if (longTerm || ["gb", "it", "es", "fr"].includes(countryCode)) {
-      // Rates that depend on total income are found by locating the gain on
-      // the scale above the income already earned.
       const withIncome = applySlabs(income + taxable, rule.longTerm).tax;
       const withoutGain = applySlabs(income, rule.longTerm).tax;
       tax =
         rule.longTerm.length > 1 ? withIncome - withoutGain : (taxable * rule.longTerm[0].rate) / 100;
     } else {
-      // Retained unreviewed models use this branch; statutory publication is
-      // controlled independently. It is not valid for the reviewed securities
-      // regimes above, regardless of a stale saved holding-period selection.
       const rules = INCOME_TAX_RULES[countryCode];
       const withGain = rules.compute({ grossIncome: income + gain }).incomeTax;
       const withoutGain = rules.compute({ grossIncome: income }).incomeTax;
@@ -519,9 +489,6 @@ export const capitalGainsCalculator: CalculatorDef = {
   explainerKeys: ["calc.capital-gains.explain"],
 };
 
-/* ------------------------------------------------------------ Stamp duty */
-
-// SDLT, England and Northern Ireland, from April 2025.
 const SDLT_STANDARD: Slab[] = [
   { from: 0, rate: 0 },
   { from: 125_000, rate: 2 },
@@ -577,13 +544,11 @@ export const stampDutyCalculator: CalculatorDef = {
     const price = num(values, "price");
     const buyer = str(values, "buyer", "standard");
 
-    // First-time buyer relief only applies below the 500,000 cap.
     const useRelief = buyer === "first" && price <= 500_000;
     const { tax: base, portions } = applySlabs(
       price,
       useRelief ? SDLT_FIRST_TIME : SDLT_STANDARD,
     );
-    // Additional properties pay a flat surcharge on the whole price.
     const surcharge = (buyer === "additional" ? price * 0.05 : 0) + (bool(values, "nonResident") ? price * 0.02 : 0);
     const total = base + surcharge;
 
@@ -642,8 +607,6 @@ export const stampDutyCalculator: CalculatorDef = {
   relatedCalculators: ["mortgage", "property-tax"],
 };
 
-/* ------------------------------------------------------------ Church tax */
-
 export const churchTaxCalculator: CalculatorDef = {
   slug: "church-tax",
   icon: "⛪",
@@ -701,8 +664,6 @@ export const churchTaxCalculator: CalculatorDef = {
   explainerKeys: ["calc.church-tax.explain"],
 };
 
-/* ---------------------------------------------------------- Property tax */
-
 export const propertyTaxCalculator: CalculatorDef = {
   slug: "property-tax",
   icon: "🏡",
@@ -754,7 +715,6 @@ export const propertyTaxCalculator: CalculatorDef = {
   relatedCalculators: ["mortgage", "stamp-duty"],
 };
 
-// Apply only independently source-reviewed country replacements.
 applyReviewedCountry(incomeTaxCalculator);
 applyReviewedCountry(capitalGainsCalculator);
 applyReviewedCountry(churchTaxCalculator);

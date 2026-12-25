@@ -21,14 +21,6 @@ import { localeFromPath } from "@/config/locales";
 import { localeHome } from "@/lib/routes";
 import { TONES } from "@/lib/visuals";
 
-/*
- * The living design system: every token and component, rendered by the real
- * code, so this page cannot drift from what the site uses. It is a developer
- * reference - English only, not indexed, not in the sitemap.
- *
- * docs/DESIGN_SYSTEM.md has the rules; this page shows the result.
- */
-
 export const metadata: Metadata = {
   title: "Design system",
   robots: { index: false, follow: false },

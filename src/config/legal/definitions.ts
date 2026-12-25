@@ -1,17 +1,6 @@
 import { ANALYTICS_ON, GA_SESSION_COOKIE } from "@/config/analytics";
 import { CONSENT_COOKIE, COUNTRY_COOKIE, LOCALE_COOKIE } from "@/lib/preferences";
 
-/**
- * The five supporting pages, built the same way as
- * the guides: structure here, prose in the dictionary. Legal text is exactly
- * the kind of content that rots when it is pasted into a component, so it is
- * keyed and listed like everything else.
- *
- * Links are held as data rather than embedded as HTML inside dictionary
- * strings. A translator should never be handed markup to preserve, and a
- * dictionary value should never be rendered as HTML.
- */
-
 export const LEGAL_SLUGS = [
   "privacy",
   "terms",
@@ -23,15 +12,10 @@ export const LEGAL_SLUGS = [
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
 
 export type LegalSection = {
-  /** Stable anchors for published checking and correction information. */
   id?: string;
-  /** Dictionary key for the heading. */
   titleKey: string;
-  /** Dictionary keys, one paragraph each. */
   body: string[];
-  /** Dictionary keys rendered as a bulleted list beneath the paragraphs. */
   bullets?: string[];
-  /** Outbound references, rendered as a short list under the section. */
   links?: { labelKey: string; href: string }[];
 };
 
@@ -42,22 +26,12 @@ export type LegalPage = {
   descKey: string;
   introKey: string;
   sections: LegalSection[];
-  /** Shown as "last updated" on the page. A real date, not a freshness badge. */
   updated: string;
 };
 
-/**
- * Details only the operator of the site can supply. They are deliberately
- * `null` rather than plausible-looking text: a placeholder that reads like a
- * real company is the kind of thing that ships by accident. While any of them
- * is missing the pages render a visible notice saying so.
- */
 export const OPERATOR: {
-  /** Legal entity or individual publishing the site. */
   entity: string | null;
-  /** Address for privacy requests and general contact. */
   email: string | null;
-  /** Country or state whose law governs the terms. */
   jurisdiction: string | null;
 } = {
   entity: "Sandip Patel",
@@ -65,24 +39,16 @@ export const OPERATOR: {
   jurisdiction: "Gujarat, India",
 };
 
-/** The named publisher is an individual, separate from the site's brand. */
 export const OPERATOR_ENTITY_TYPE: "Person" | "Organization" = "Person";
 
-/** Verified public profiles for the publisher, never the brand's social accounts. */
 export const OPERATOR_PROFILE_URLS: string[] = [];
 
 export function missingOperatorDetails(): (keyof typeof OPERATOR)[] {
   return (Object.keys(OPERATOR) as (keyof typeof OPERATOR)[]).filter(
-    // A public email is optional and may intentionally be withheld.
     (field) => field !== "email" && !OPERATOR[field],
   );
 }
 
-/**
- * Substitutions available to every legal string. The cookie names come from
- * the module that actually sets them, so the page cannot describe a cookie
- * the site does not use.
- */
 export function legalParams(): Record<string, string> {
   return {
     localeCookie: LOCALE_COOKIE,
@@ -99,11 +65,6 @@ const GOOGLE_PRIVACY = "https://business.safety.google/privacy/";
 const ALL_ABOUT_COOKIES = "https://www.allaboutcookies.org";
 const GA_OPTOUT = "https://tools.google.com/dlpage/gaoptout";
 
-/**
- * Sections that exist only while Google Analytics is on (config/analytics), so
- * the pages describe exactly what the site does: no analytics section while
- * there is no analytics, and no "there are no analytics cookies" once there are.
- */
 const whenAnalytics = (section: LegalSection): LegalSection[] => (ANALYTICS_ON ? [section] : []);
 
 const privacy: LegalPage = {

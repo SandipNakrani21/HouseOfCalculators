@@ -1,7 +1,6 @@
 import type { CalcContext, CalculatorDef } from "@/config/calculators/types";
 import { exampleInputs, formatResult } from "@/lib/calculator-example";
 
-/** The published illustration uses the same defaults and engine as the tool. */
 export function WorkedExample({ calculator, ctx, omitNoteKey }: { calculator: CalculatorDef; ctx: CalcContext; omitNoteKey?: string }) {
   const { t } = ctx;
   const { values, inputs } = exampleInputs(calculator, ctx);
@@ -24,7 +23,6 @@ export function WorkedExample({ calculator, ctx, omitNoteKey }: { calculator: Ca
     </div>
     {result.notes?.filter(note => note.key !== omitNoteKey).map((note, index) => <p key={index} className="mt-3 text-sm text-muted">{t(note.key, note.params)}</p>)}
     <p className="mt-4 text-sm leading-relaxed text-muted">{t("quality.assumptions")}</p>
-    {/* The finance text is about interest and payment dates, which tax tools do not have. */}
     {calculator.isCountrySpecific || ["vat", "property-tax", "inflation"].includes(calculator.slug) ? null
       : <p className="mt-3 text-sm leading-relaxed text-muted">{t(`quality.limit.${calculator.category}`)}</p>}
   </section>;

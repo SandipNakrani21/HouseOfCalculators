@@ -3,21 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/**
- * Site-wide pointer and scroll effects, delegated from one listener each so
- * the components that use them can stay server components:
- *
- *   ripple    a press on any .btn draws an ink circle from the pointer
- *   parallax  [data-parallax] layers drift against the scroll by their --depth
- *             (set in their style; negative drifts the other way)
- *
- * Both are skipped under reduced motion. Parallax only writes one CSS variable
- * on <html> (applied through `translate`), inside requestAnimationFrame.
- */
 export function Interactions() {
   const pathname = usePathname();
 
-  // Ripple.
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onPointerDown = (event: PointerEvent) => {
@@ -38,8 +26,6 @@ export function Interactions() {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
-  // Parallax: one variable on <html>; each layer's CSS multiplies it by its
-  // own --depth. Writing to the layers themselves would race hydration.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!document.querySelector("[data-parallax]")) return;
@@ -48,7 +34,6 @@ export function Interactions() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      // Nothing to move once the hero is well out of view.
       const y = Math.min(window.scrollY, window.innerHeight * 1.5);
       root.style.setProperty("--scroll-y", y.toFixed(0));
     };

@@ -4,14 +4,6 @@ import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import type { ChartTable } from "@/config/charts/definitions";
 import { useLocale } from "@/lib/locale-context";
 
-/**
- * The full table is server rendered. A visitor can filter it locally without
- * creating indexed query variants or replacing the published reference data.
- *
- * Wide tables scroll horizontally inside their own container rather than
- * pushing the page sideways, and the first column is the row's label so the
- * table still makes sense when scrolled.
- */
 export function ReferenceTable({ table, caption }: { table: ChartTable; caption: string }) {
   const { t } = useLocale();
   const inputId = useId();

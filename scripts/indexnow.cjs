@@ -17,7 +17,6 @@ const { join } = require("node:path");
 
 const SITE = "https://thecalculatorshouse.com";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
-/** The most URLs the protocol accepts in one request. */
 const BATCH = 10_000;
 const PUBLIC_DIR = join(__dirname, "..", "public");
 

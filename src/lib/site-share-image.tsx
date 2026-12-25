@@ -5,21 +5,11 @@ import { ImageResponse } from "next/og";
 
 import { SITE_NAME } from "@/lib/seo";
 
-/**
- * The card that appears when a page is shared.
- *
- * Served by an explicit route rather than inherited file metadata, so root
- * error documents do not resolve an image against a missing metadataBase.
- * Generated rather than shipped as a file so it cannot drift from the brand
- * colours, and deliberately plain: no screenshot, no stock photography, and
- * nothing that would need redrawing when a calculator changes.
- */
 export const alt = `${SITE_NAME} — Every Calculation. One Global Home.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  // The brand mark (public/logo.png, cut from the logo artwork).
   const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/logo.png"))).toString("base64")}`;
   return new ImageResponse(
     (
@@ -31,7 +21,6 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 90px",
-          // Spec §18: navy ground, brand blue accent.
           background: "#0F172A",
           color: "#F8FAFC",
           fontFamily: "sans-serif",

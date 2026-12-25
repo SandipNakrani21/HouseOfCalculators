@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
@@ -12,16 +12,6 @@ import { useLocale } from "@/lib/locale-context";
 import type { ContentItem } from "@/lib/content";
 import { search } from "@/lib/search";
 
-/**
- * Global search across every section. Results are grouped by section so a
- * query like "EMI" can show the calculator, the guide and the reference table
- * as distinct kinds of answer rather than one flat list.
- *
- * Three sizes: `compact` for the header and menus, `default`, and `hero` for
- * the landing page, which adds the blue Search button from the design.
- * Arrow keys move through the results and Enter opens a selected result.
- * Submitting a broad query keeps its results available for a deliberate choice.
- */
 export function SearchBox({
   variant = "default",
   compact,
@@ -29,10 +19,8 @@ export function SearchBox({
   onNavigate,
 }: {
   variant?: "compact" | "default" | "hero";
-  /** Older call sites pass `compact`; it maps onto the compact variant. */
   compact?: boolean;
   autoFocus?: boolean;
-  /** Called after a result is chosen, e.g. to close a dialog around the box. */
   onNavigate?: () => void;
 }) {
   const size = compact ? "compact" : variant;
@@ -46,7 +34,6 @@ export function SearchBox({
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  // Let the dialog remember its opener before a lazily mounted field takes focus.
   useEffect(() => {
     if (!autoFocus) return;
     const frame = requestAnimationFrame(() => input.current?.focus());
@@ -58,7 +45,6 @@ export function SearchBox({
   const [loadAttempt, setLoadAttempt] = useState(0);
 
   const hasQuery = query.trim().length > 0;
-  // The full site catalogue is needed only once someone starts searching.
   useEffect(() => {
     if (!hasQuery || catalogue) return;
     let cancelled = false;
@@ -89,7 +75,6 @@ export function SearchBox({
     );
   }, [results]);
 
-  // The order the keyboard walks, which is the grouped display order.
   const flat = useMemo(() => grouped.flatMap(([, list]) => list), [grouped]);
 
   const showPanel = open && query.trim().length > 0;
@@ -135,7 +120,6 @@ export function SearchBox({
   const inputClass = {
     compact: "rounded-sm py-2.5 ps-9 pe-3 text-sm",
     default: "rounded-sm py-3.5 ps-11 pe-4 text-base",
-    // Room for the button: icon-only on phones, labelled from sm up.
     hero: "rounded-md py-4 ps-12 pe-16 text-base sm:py-5 sm:ps-14 sm:pe-40 sm:text-lg lg:py-6 lg:text-xl",
   }[size];
 
@@ -172,7 +156,6 @@ export function SearchBox({
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => {
-            // Delay so a click on a result lands before the panel unmounts.
             blurTimer.current = setTimeout(() => setOpen(false), 150);
           }}
           onKeyDown={(event) => {

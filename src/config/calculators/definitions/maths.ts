@@ -18,18 +18,6 @@ import {
   type Shape3D,
 } from "@/lib/maths";
 
-/**
- * Mathematics calculators.
- *
- * None of these are country-specific - a hypotenuse is a hypotenuse - so they
- * live under /calculators/math and the country only affects number formatting.
- *
- * Deliberately not duplicated here: percentages, prime checking, fractions and
- * Roman numerals already exist as tools. Giving each of them a second home
- * under calculators would be two URLs competing for one query, which is the
- * thing the IA is built to avoid.
- */
-
 const EVERYWHERE = COUNTRY_CODES;
 
 export const statisticsCalculator: CalculatorDef = {
@@ -47,7 +35,6 @@ export const statisticsCalculator: CalculatorDef = {
       id: "values",
       labelKey: "field.numberList",
       hintKey: "calc.statistics.listHint",
-      // A set of values, so a text box rather than a slider.
       kind: "text",
       default: "12, 15, 15, 18, 21, 24, 30",
     },
@@ -161,7 +148,6 @@ export const ratioCalculator: CalculatorDef = {
           decimals: 2,
           tone: "returns",
         },
-        // a : b = scaleTo : x
         {
           labelKey: "result.scaledPartner",
           value: solveProportion(a, b, scaleTo),
@@ -269,8 +255,7 @@ export const quadraticCalculator: CalculatorDef = {
         ? `${round(solution.x1)}, ${round(solution.x2)}`
         : solution.kind === "one"
           ? String(round(solution.x1))
-          : // A negative discriminant still has roots; saying "no solution"
-            // would be wrong for anyone who needs them.
+          :
             `${round(solution.real)} ± ${round(solution.imaginary)}i`;
 
     return {
@@ -363,7 +348,6 @@ export const areaCalculator: CalculatorDef = {
       step: 0.1,
       slider: false,
       default: 6,
-      // A circle is defined by its radius alone.
       resolve: values => ({ labelKey: ["triangle", "parallelogram"].includes(str(values, "shape")) ? "field.geometry.height" : "field.geometry.sideB" }),
       visibleWhen: (values) => str(values, "shape", "rectangle") !== "circle",
     },
@@ -378,7 +362,6 @@ export const areaCalculator: CalculatorDef = {
       default: 5,
       resolve: values => ({
         labelKey: str(values, "shape") === "trapezoid" ? "field.geometry.height" : "field.geometry.sideB",
-        // The sloping side cannot be shorter than its perpendicular height.
         min: str(values, "shape") === "parallelogram" ? Math.max(0.1, num(values, "b", 6)) : 0.1,
       }),
       visibleWhen: (values) => {
@@ -437,7 +420,6 @@ export const volumeCalculator: CalculatorDef = {
       step: 0.1,
       slider: false,
       default: 6,
-      // A sphere is defined by its radius alone.
       visibleWhen: (values) => str(values, "shape", "box") !== "sphere",
       resolve: values => ({ labelKey: str(values, "shape", "box") === "box" ? "field.dimensionB" : "field.geometry.height" }),
     },
@@ -466,7 +448,6 @@ export const volumeCalculator: CalculatorDef = {
       rows: [
         { labelKey: "result.surfaceArea", value: surface, kind: "number", decimals: 4, tone: "principal", hintKey: "units.squared" },
         { labelKey: "result.shape", value: `shape.${shape}`, kind: "label", tone: "neutral" },
-        // Handy because a cubic metre is exactly a thousand litres.
         { labelKey: "result.litresIfMetres", value: volume * 1000, kind: "number", decimals: 2, tone: "returns" },
       ],
       notes: [{ key: "calc.volume.note" }],

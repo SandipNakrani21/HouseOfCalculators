@@ -1,7 +1,5 @@
-/** Regional income tax for 2026: [upper bound, marginal rate %] and the personal minimum under 65. */
 export type SpainRegion = { name: string; minimum: number; scale: [number, number][] };
 
-/** Common-regime regions, from the finance ministry's 2026 summary and each region's law. */
 export const SPAIN_REGIONS: Record<string, SpainRegion> = {
   "andalucia": { name: "Andalucía", minimum: 5790, scale: [[13000, 9.5], [21100, 12], [35200, 15], [60000, 18.5], [Infinity, 22.5]] },
   "aragon": { name: "Aragón", minimum: 5550, scale: [[13072.5, 9.5], [21210, 12], [36960, 15], [52500, 18.5], [60000, 20.5], [80000, 23], [90000, 24], [130000, 25], [Infinity, 25.5]] },

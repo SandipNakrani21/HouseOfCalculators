@@ -20,7 +20,6 @@ async function scenario(run, url = 'https://example.test/en-us?private=input#sec
   for (const name of Object.keys(require.cache)) {
     if (/[/\\]src[/\\](components[/\\]consent|lib[/\\](consent-state|preferences))/.test(name)) delete require.cache[name];
   }
-  // No external scripts or network requests execute in these component checks.
   const dom = new JSDOM('<div id="root"></div>', { url });
   global.window = dom.window;
   global.document = dom.window.document;
@@ -34,7 +33,6 @@ async function scenario(run, url = 'https://example.test/en-us?private=input#sec
   const root = createRoot(document.getElementById('root'));
   const events = () => window.dataLayer.filter(row => row[0] === 'event');
   const click = async key => {
-    // The modal makes the notice behind it inert in a browser.
     const scope = document.querySelector('[role="dialog"]') ?? document;
     const button = [...scope.querySelectorAll('button')].find(item => item.textContent === key);
     assert.ok(button, `Missing ${key}`);

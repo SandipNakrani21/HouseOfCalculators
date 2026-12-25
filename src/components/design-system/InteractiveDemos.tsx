@@ -8,7 +8,6 @@ import { Modal } from "@/components/ui/Modal";
 import { TabList } from "@/components/ui/Tabs";
 import { useToast } from "@/components/ui/Toast";
 
-/** The design-system page's live examples of the stateful components. */
 export function FormDemo() {
   const [amount, setAmount] = useState(250000);
   const [rate, setRate] = useState(7.5);

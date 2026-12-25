@@ -33,7 +33,6 @@ import { countryReviewFaqs } from "@/lib/country-review-faq";
 import { calculatorAnswer } from "@/lib/calculator-answer";
 import { hasAnswers, hasLocalSources, pageAnswer } from "@/config/page-answers";
 
-/** schema.org application categories for the calculator subjects. */
 const APP_CATEGORY: Record<string, string> = {
   finance: "FinanceApplication",
   business: "BusinessApplication",
@@ -42,18 +41,12 @@ const APP_CATEGORY: Record<string, string> = {
   math: "EducationalApplication",
 };
 
-/**
- * The calculator page, shared by the subject-category route and the country
- * tool route. Everything except the interactive card is server rendered, so
- * the explanation and FAQ are in the HTML a crawler receives.
- */
 export function CalculatorPageBody({
   locale,
   language,
   calculator,
   country,
   trail,
-  /** Country tools are about one country and do not offer a country switch. */
   lockCountry = false,
 }: {
   locale: LocaleCode;
@@ -74,17 +67,13 @@ export function CalculatorPageBody({
   const ruleYear = calculatorRuleYear(review?.period, t);
   const searchCopy = calculatorSearchCopy(locale, calculator.slug, country, review?.period);
   const replacement = reviewedCalculator(calculator.slug, country);
-  // The reviewed scope already appears beside the inputs/results and in the
-  // source panel. Use this section for worked arithmetic, not another copy.
   const explanationKeys = replacement || hasInterpretation(calculator.slug) ? [] : calculator.explainerKeys;
   const explanationFormula = replacement ? undefined : calculator.formula;
   const pagePath = trail[trail.length - 1]?.path ?? "/";
   const written = pageAnswer(locale, pagePath);
   const method = written?.method;
   const references = healthReferences(calculator.slug);
-  // The BMI categories are international; readers get their own authorities where listed.
   const health = references && calculator.slug === "bmi" && hasLocalSources(locale, pagePath) ? { ...references, sources: [] } : references;
-  // A formula has no national rules, so its reading list can follow the reader's language.
   const reviewSources = review?.kind === "formula" && hasLocalSources(locale, pagePath) ? [] : review?.sources ?? [];
   const faqItems = [
     ...(lockCountry && review && review.kind !== "formula" ? countryReviewFaqs({
@@ -94,7 +83,6 @@ export function CalculatorPageBody({
       period: ruleYear,
       scope: t(reviewScopeKey(calculator.slug, country)),
       sources: review.sources,
-    // Written questions cover the scope; the full text is already beside the result.
     }).filter(item => !written?.faq || item.id !== "review-scope") : []),
     ...(calculator.faqKeys ?? []).map(key => ({
       id: key,
@@ -104,7 +92,6 @@ export function CalculatorPageBody({
   ];
 
   const related = relatedTo(calculator, country, lockCountry)
-    // A tool this language version does not list is noindexed there.
     .filter((item) => item.isCountrySpecific || calculatorLocales(item).includes(locale))
     .filter((item) => !item.isCountrySpecific || canonicalCountryToolSlug(item.slug, country) === item.slug)
     .filter((item) => calculatorPath(locale, item, country) !== calculatorPath(locale, calculator, country))
@@ -116,8 +103,6 @@ export function CalculatorPageBody({
       ...calculatorCopy(item, t, country, language),
     }));
 
-  // A country tool links its versions for the other countries that have it,
-  // so each one is reachable from more than its own country page.
   const elsewhere = lockCountry
     ? calculator.countries
         .filter((other) => other !== country && isCalculatorPublished(calculator, other))
@@ -148,8 +133,6 @@ export function CalculatorPageBody({
         description: searchCopy?.description ?? t(calculator.descKey, params),
         note:
           relevance === "none" ? null : (
-            // Say what the country actually changes here. Claiming a BMI
-            // follows a country's rules for a tax year would be simply untrue.
             <>
               <CalculatorCountryNote relevance={relevance} lockedCountry={lockCountry ? country : undefined} supportedCountries={calculator.countries} year={review?.kind !== "formula" ? ruleYear : undefined} />
             </>
@@ -173,7 +156,6 @@ export function CalculatorPageBody({
                     </p>
                   ))}
                   {explanationFormula ? (
-                    // The same presentation as a guide's formula block.
                     <div className="pt-2">
                       <h3 className="mb-3 text-base font-bold">{t("calc.formula")}</h3>
                       <p className="result-box tabular text-base font-bold sm:text-lg">
@@ -223,7 +205,6 @@ export function CalculatorPageBody({
       }
       guides={{
         title: t("calc.guides"),
-        // Guides link a country tool as "countries", a subject calculator as "calculators".
         items: guideLinksFor(locale, t, lockCountry ? "countries" : "calculators", calculator.slug),
       }}
       elsewhere={{ title: t("calc.elsewhere"), items: elsewhere }}
@@ -247,12 +228,6 @@ export function CalculatorPageBody({
   );
 }
 
-/**
- * Related tools: the ones the definition names first, then (on a country tool)
- * that country's other tools, then others in the same category, then anything
- * else the country offers. Ordering this way keeps the most relevant links at
- * the top where they are actually followed.
- */
 function relatedTo(calculator: CalculatorDef, country: CountryCode, countryTool: boolean) {
   const available = calculatorsFor(country).filter((item) => item.slug !== calculator.slug);
   const named = (calculator.relatedCalculators ?? [])

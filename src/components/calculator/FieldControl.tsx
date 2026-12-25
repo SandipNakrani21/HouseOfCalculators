@@ -13,18 +13,11 @@ type Props = {
   field: CalculatorField;
   value: number | string | boolean;
   onChange: (value: number | string | boolean) => void;
-  /** Placeholders for the label copy, e.g. the country name for its tax. */
   params?: Record<string, string | number>;
-  /** Formatter for the page's country, which may differ from the visitor's. */
   fmt?: Formatter;
   countryCode?: CountryCode;
 };
 
-/**
- * One labelled input. Numeric fields pair an editable box with a slider,
- * the way a finance calculator is usually driven: type an exact figure, or
- * drag to explore.
- */
 export function FieldControl({ field, value, onChange, params, fmt: override, countryCode: overrideCountry }: Props) {
   const { t: translate, fmt: localeFmt, countryCode: preferredCountry } = useLocale();
   const countryCode = overrideCountry ?? preferredCountry;
@@ -47,8 +40,6 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
   }
 
   if (field.kind === "text") {
-    // For inputs that are a list rather than a single number, such as the set
-    // of values a statistics calculator works over.
     return (
       <div className="space-y-2">
         <label htmlFor={id} className="field-label">
@@ -59,7 +50,6 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
           type="text"
           aria-invalid={!!error}
           aria-describedby={[field.hintKey ? hintId : "", error ? errorId : ""].filter(Boolean).join(" ") || undefined}
-          // Bound list size consistently with validation and shared links.
           maxLength={MAX_LIST_CHARACTERS}
           value={String(value ?? "")}
           onChange={(event) => onChange(event.target.value)}
@@ -152,8 +142,6 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
             value={Math.min(Math.max(numeric, min), max)}
             min={min}
             max={max}
-            // Native step snapping can display a different amount from a valid
-            // typed value (e.g. 500 with min=20 and step=100 becomes 520).
             step="any"
             onChange={(event) => onChange(Number(Number(event.target.value).toFixed(rules.decimals)))}
             onKeyDown={(event) => {
@@ -197,7 +185,6 @@ function edgeLabel(
   return fmt.compact(value);
 }
 
-/** Fields can hide themselves based on other answers, e.g. regime-only inputs. */
 export function visibleFields(
   fields: CalculatorField[],
   values: FieldValues,

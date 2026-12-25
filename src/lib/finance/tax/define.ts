@@ -2,9 +2,7 @@ import { applySlabs, marginalRate, type Slab, type SlabPortion } from "./slabs";
 
 export type IncomeTaxInput = {
   grossIncome: number;
-  /** Country-specific regime or filing status, e.g. "new" | "single". */
   regime?: string;
-  /** Deductions the user claims, where the country allows them. */
   deductions?: number;
 };
 
@@ -12,28 +10,20 @@ export type Levy = { labelKey: string; amount: number };
 
 export type IncomeTaxResult = {
   grossIncome: number;
-  /** Allowance or standard deduction the country grants automatically. */
   standardDeduction: number;
   otherDeductions: number;
   taxableIncome: number;
-  /** Tax from the slabs or formula, before credits and add-ons. */
   baseTax: number;
-  /** Credits and rebates subtracted from the base tax. */
   credit: number;
-  /** Surtaxes charged on the tax itself: cess, solidarity, surcharge. */
   surtaxes: Levy[];
-  /** Contributions charged on income: FICA, NI, ZUS, INPS, SGK. */
   social: Levy[];
-  /** Income tax after credits and surtaxes, excluding social contributions. */
   incomeTax: number;
-  /** Everything withheld: income tax plus social contributions. */
   totalTax: number;
   netIncome: number;
   effectiveRate: number;
   marginalRate: number;
   portions: SlabPortion[];
   taxYear: string;
-  /** Dictionary key for the caveat shown under the result. */
   noteKey: string;
 };
 
@@ -41,7 +31,6 @@ export type RegimeOption = { value: string; labelKey: string };
 
 export type IncomeTaxRules = {
   taxYear: string;
-  /** The tax year this rule set was written against, for the audit trail. */
   verifiedFor: string;
   regimes: RegimeOption[];
   defaultRegime: string;
@@ -56,41 +45,21 @@ type Ctx = {
   regime: string;
 };
 
-/**
- * Declarative description of one country's personal income tax.
- *
- * The shape covers every system the site models: flat allowances (UK), standard
- * deductions (US), zero-rate first slabs (AU), credits that phase out (NL),
- * surtaxes on the tax itself (IN cess, DE solidarity), payroll contributions
- * charged separately from income tax (almost everywhere), and closed-form
- * formulas instead of slabs (DE). A country only fills in what applies to it.
- */
 export type RuleSpec = {
   taxYear: string;
   verifiedFor: string;
-  /** Dictionary key for the note shown beneath the result. */
   noteKey: string;
   regimes?: RegimeOption[];
   defaultRegime?: string;
-  /** Whether the form offers a deductions input. Defaults to true. */
   deductions?: boolean | ((regime: string) => boolean);
-  /** US itemised deductions replace the standard deduction, never add to it. */
   deductionMode?: "additional" | "replace-allowance";
-  /** Granted automatically and subtracted before the slabs. */
   allowance?: number | ((gross: number, regime: string) => number);
-  /** Statutory rounding of the taxable base, before applying rates. */
   roundTaxable?: (taxable: number) => number;
-  /** Progressive bands measured on income after the allowance. */
   slabs?: Slab[] | ((regime: string) => Slab[]);
-  /** Replaces the slab engine for formula-based systems such as Germany. */
   formula?: (taxable: number, regime: string) => number;
-  /** Statutory rounding of the calculated tax, without changing marginal bands. */
   roundTax?: (tax: number) => number;
-  /** Non-refundable credits subtracted from the computed tax. */
   credit?: (ctx: Ctx) => number;
-  /** Levies charged on the tax itself. */
   surtax?: (ctx: Ctx) => Levy[];
-  /** Contributions charged on gross income. */
   social?: (ctx: { gross: number; regime: string }) => Levy[];
 };
 
@@ -179,7 +148,6 @@ export function defineRules(spec: RuleSpec): IncomeTaxRules {
   };
 }
 
-/** Numerical marginal rate, for systems whose schedule is a curve not a table. */
 function formulaMarginalRate(
   formula: (taxable: number, regime: string) => number,
   taxable: number,
@@ -189,7 +157,6 @@ function formulaMarginalRate(
   return ((formula(taxable + step, regime) - formula(taxable, regime)) / step) * 100;
 }
 
-/** Contribution charged at `rate` on earnings between `floor` and `ceiling`. */
 export function contribution(
   gross: number,
   rate: number,

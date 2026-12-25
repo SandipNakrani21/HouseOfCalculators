@@ -1,14 +1,6 @@
 import type { CountryCode } from "./countries";
 import type { LanguageCode } from "./languages";
 
-/**
- * A locale is a language plus a market, and it is the only thing that appears
- * in the URL. It is deliberately not the same as the country: the country is a
- * separate, overridable context that drives currency, units and statutory
- * rules, so a visitor can read in English (US) while calculating for the UK.
- *
- *   Language ≠ Country ≠ Currency ≠ Rules ≠ Formatting
- */
 export type LocaleCode =
   | "en-US"
   | "en-GB"
@@ -29,16 +21,12 @@ export type LocaleCode =
 
 export type Locale = {
   code: LocaleCode;
-  /** Lowercase form used in URLs, e.g. `en-us`. */
   path: string;
   language: LanguageCode;
-  /** Country context a visitor gets before choosing one of their own. */
   defaultCountry: CountryCode;
-  /** Name in its own language, for the selector. */
   native: string;
   english: string;
   dir: "ltr" | "rtl";
-  /** One of the twelve launch locales, as opposed to an additional one. */
   launch: boolean;
 };
 
@@ -56,7 +44,6 @@ export const LOCALES: Record<LocaleCode, Locale> = {
   "it-IT": { code: "it-IT", path: "it-it", language: "it", defaultCountry: "it", native: "Italiano", english: "Italian", dir: "ltr", launch: true },
   "nl-NL": { code: "nl-NL", path: "nl-nl", language: "nl", defaultCountry: "nl", native: "Nederlands", english: "Dutch", dir: "ltr", launch: true },
 
-  // Beyond the launch twelve. Already built and translated, so they ship.
   "hi-IN": { code: "hi-IN", path: "hi-in", language: "hi", defaultCountry: "in", native: "हिन्दी", english: "Hindi", dir: "ltr", launch: false },
   "gu-IN": { code: "gu-IN", path: "gu-in", language: "gu", defaultCountry: "in", native: "ગુજરાતી", english: "Gujarati", dir: "ltr", launch: false },
   "mr-IN": { code: "mr-IN", path: "mr-in", language: "mr", defaultCountry: "in", native: "मराठी", english: "Marathi", dir: "ltr", launch: false },
@@ -65,7 +52,6 @@ export const LOCALES: Record<LocaleCode, Locale> = {
 
 export const LOCALE_CODES = Object.keys(LOCALES) as LocaleCode[];
 
-/** The locale a request falls back to, and the target of `hreflang="x-default"`. */
 export const DEFAULT_LOCALE: LocaleCode = "en-US";
 
 const BY_PATH = new Map(
@@ -80,11 +66,6 @@ export function isLocalePath(segment: string): boolean {
   return BY_PATH.has(segment.toLowerCase());
 }
 
-/**
- * Best locale for an `Accept-Language` header. Exact `lang-REGION` matches win;
- * otherwise the first locale sharing the language is used, so a browser asking
- * for `de-AT` still lands on German rather than English.
- */
 export function matchAcceptLanguage(header: string | null): LocaleCode | null {
   if (!header) return null;
 

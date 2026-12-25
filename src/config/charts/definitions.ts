@@ -6,23 +6,13 @@ import type { TranslateFn } from "@/lib/i18n/core";
 import { compoundFutureValue, amortisationSchedule, emi } from "@/lib/finance";
 import { toRoman } from "@/lib/tools/numbers";
 
-/** "Metre (m)", without repeating a symbol the name already carries. */
 const columnLabel = (name: string, symbol: string) => (name.includes(`(${symbol})`) ? name : `${name} (${symbol})`);
 
-/**
- * Reference tables. These are the pages people scan rather than type into, and
- * every one is generated from the same data the calculators use - so a table
- * cannot quietly disagree with the tool it sits next to.
- *
- * Tables render on the server: they need no interaction, so they cost no
- * JavaScript and arrive complete in the HTML.
- */
 export type ChartContext = { t: TranslateFn; fmt: Formatter };
 
 export type ChartTable = {
   columns: { key: string; label: string }[];
   rows: Record<string, string>[];
-  /** Optional note under the table, already translated. */
   note?: string;
 };
 
@@ -34,16 +24,12 @@ export type ChartDefinition = {
   descKey: string;
   explainerKey: string;
   keywords: string;
-  /** Tools this table belongs with, linked in both directions. */
   related: { section: Section; category: string; slug?: string }[];
   build: (ctx: ChartContext) => ChartTable;
 };
 
-/* ------------------------------------------------------- Conversion tables */
-
 const CONVERSION_STEPS = [1, 2, 3, 4, 5, 10, 15, 20, 25, 50, 75, 100, 250, 500, 1000];
 
-/** One table per converter, covering its most-used units side by side. */
 function conversionTable(converterSlug: string, unitIds: string[]) {
   return ({ t, fmt }: ChartContext): ChartTable => {
     const converter = getConverter(converterSlug)!;
@@ -111,7 +97,6 @@ const CONVERSION_TABLES: ChartDefinition[] = [
       const units = ["celsius", "fahrenheit", "kelvin"].map(
         (id) => findUnit(converter, id)!,
       );
-      // A linear ramp through the temperatures people actually look up.
       const degrees = [-40, -20, -10, 0, 10, 20, 25, 30, 37, 40, 50, 75, 100];
 
       return {
@@ -172,8 +157,6 @@ const CONVERSION_TABLES: ChartDefinition[] = [
     build: conversionTable("pressure", ["bar", "psi", "kilopascal", "atmosphere"]),
   },
 ];
-
-/* ------------------------------------------------------------- Math tables */
 
 const MATH_TABLES: ChartDefinition[] = [
   {
@@ -236,7 +219,6 @@ const MATH_TABLES: ChartDefinition[] = [
     keywords: "prime numbers below 500 first 95 primes",
     related: [{ section: "tools", category: "number-math", slug: "prime-checker" }],
     build: ({ t }) => {
-      // Sieve of Eratosthenes up to 500, which covers the first 95 primes.
       const limit = 500;
       const sieve = new Array<boolean>(limit + 1).fill(true);
       sieve[0] = sieve[1] = false;
@@ -354,8 +336,6 @@ const MATH_TABLES: ChartDefinition[] = [
   },
 ];
 
-/* ---------------------------------------------------------- Finance tables */
-
 const FINANCE_TABLES: ChartDefinition[] = [
   {
     slug: "compound-growth-table",
@@ -379,7 +359,6 @@ const FINANCE_TABLES: ChartDefinition[] = [
           ...Object.fromEntries(
             rates.map((rate) => [
               `r${rate}`,
-              // What one unit of currency grows to, so the table works in any.
               fmt.number(compoundFutureValue(1, rate, year, 1), { decimals: 2 }),
             ]),
           ),
@@ -398,7 +377,6 @@ const FINANCE_TABLES: ChartDefinition[] = [
     keywords: "amortization schedule example loan repayment table",
     related: [{ section: "calculators", category: "finance", slug: "mortgage" }],
     build: ({ t, fmt }) => {
-      // A round example so the arithmetic is easy to follow by hand.
       const principal = 100_000;
       const rate = 5;
       const months = 240;
@@ -448,7 +426,6 @@ const FINANCE_TABLES: ChartDefinition[] = [
           ...Object.fromEntries(
             rates.map((rate) => [
               `r${rate}`,
-              // What 100 units of today's money will still buy.
               fmt.number(100 / Math.pow(1 + rate / 100, year), { decimals: 2 }),
             ]),
           ),
@@ -458,8 +435,6 @@ const FINANCE_TABLES: ChartDefinition[] = [
     },
   },
 ];
-
-/* --------------------------------------------------------- Everyday tables */
 
 const EVERYDAY_TABLES: ChartDefinition[] = [
   {

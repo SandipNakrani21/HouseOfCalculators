@@ -1,4 +1,3 @@
-/** Further reading supports the topic; it does not imply endorsement of this site. */
 const compound = { name: "Investor.gov — Compound interest", href: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" };
 const amortisation = { name: "CFPB — Amortization", href: "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/" };
 const sources: Record<string, { name: string; href: string }[]> = {

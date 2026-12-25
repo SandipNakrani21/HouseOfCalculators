@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 import { Logo } from "@/components/layout/Logo";
 import { PackIcon } from "@/components/ui/PackIcon";
@@ -14,10 +14,8 @@ import { useLocale } from "@/lib/locale-context";
 import { PrivacyChoices } from "@/components/consent/ConsentBanner";
 import { sectionPath, swapLocale } from "@/lib/routes";
 
-/** The legal pages the footer lists; the rest are linked from within them. */
 const SUPPORT_PAGES: LegalSlug[] = ["about", "contact", "privacy", "terms", "cookies"];
 
-/** The footer lists Guides last, after the tool sections. */
 const FOOTER_SECTIONS = [...SECTIONS.filter((s) => s !== "guides"), ...SECTIONS.filter((s) => s === "guides")];
 
 /**
@@ -35,20 +33,16 @@ export function SiteFooter({
   popular,
 }: {
   ready: LocaleCode[];
-  /** A handful of high-traffic destinations, resolved by the caller. */
   popular: { title: string; href: string }[];
 }) {
   const { t, base, localeCode } = useLocale();
 
   const heading = "mb-5 text-[0.9375rem] font-bold tracking-wide text-white";
-  // Soft text that turns brand blue (the on-navy shade) and nudges along on
-  // hover; keyboard focus gets a visible ring.
   const link =
     "group inline-flex items-center gap-1.5 rounded-sm text-sm text-on-navy-muted transition-[color,translate] duration-200 hover:translate-x-0.5 hover:text-primary-on-navy rtl:hover:-translate-x-0.5 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-on-navy";
 
   return (
     <footer className="relative mt-20 overflow-hidden bg-navy text-on-navy">
-      {/* A faint glow in the corner, echoing the hero. */}
       <div
         aria-hidden
         className="pointer-events-none absolute -end-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
@@ -56,7 +50,6 @@ export function SiteFooter({
 
       <div className="container-page relative pb-8 pt-16">
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.8fr_1fr_1.25fr_1fr_1fr] lg:gap-10 xl:gap-12">
-          {/* Brand, set apart from the link columns by a faint rule on desktop. */}
           <div className="lg:border-e lg:border-white/10 lg:pe-10">
             <Link
               href={base}
@@ -147,7 +140,6 @@ export function SiteFooter({
                 <li key={code}>
                   <Link
                     href={swapLocale(base, code)}
-                    prefetch={false}
                     hrefLang={code}
                     lang={LOCALES[code].language}
                     className={link}
@@ -176,7 +168,6 @@ export function SiteFooter({
           </nav>
         </div>
 
-        {/* Keep this below every link column, including Privacy choices. */}
         <div className="mt-8 flex justify-end">
           <ScrollToTop label={t("common.backToTop")} inline />
         </div>

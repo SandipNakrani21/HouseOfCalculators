@@ -2,9 +2,7 @@ import "server-only";
 
 import { LOCALES, type LocaleCode } from "@/config/locales";
 
-/** A silent clip. `description` is its text alternative, so it covers everything the clip shows. */
 export type ExplainerVideo = {
-  /** Base name of the .mp4 and .webp poster in public/videos. */
   file: string;
   title: string;
   description: string;
@@ -297,7 +295,6 @@ const CN: Clips = {
   },
 };
 
-/** Brazil has no single VAT, so its set has no tax clip. */
 function byPath(clips: Omit<Clips, "tax"> & Partial<Clips>): Record<string, ExplainerVideo> {
   return {
     "/calculators/finance/loan": clips.loan,
@@ -319,7 +316,6 @@ function withVatGuide(clips: Clips): Record<string, ExplainerVideo> {
   return { ...byPath(clips), "/guides/how-to-calculate/how-to-calculate-vat": clips.tax };
 }
 
-/** Made for these markets only. The US clip covers sales tax, so it stays off the VAT guide. */
 const VIDEOS: Partial<Record<LocaleCode, Record<string, ExplainerVideo>>> = {
   "en-US": byPath(US),
   "en-GB": withVatGuide(GB),
@@ -335,7 +331,6 @@ const VIDEOS: Partial<Record<LocaleCode, Record<string, ExplainerVideo>>> = {
   "zh-CN": withVatGuide(CN),
 };
 
-/** `path` may include the locale prefix, e.g. `/en-us/calculators/finance/loan`. */
 export function explainerVideo(locale: LocaleCode, path: string): ExplainerVideo | undefined {
   const prefix = `/${LOCALES[locale].path}`;
   return VIDEOS[locale]?.[path.startsWith(`${prefix}/`) ? path.slice(prefix.length) : path];

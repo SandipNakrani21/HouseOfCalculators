@@ -5,14 +5,12 @@ import { germanicReviewed } from "./germanic";
 import { asiaReviewed } from "./asia";
 import { romanceReviewed } from "./romance";
 
-// Source-reviewed country replacements are registered here after integration.
 export const reviewedCountries: ReviewedCountryCalculator[] = [...rootReviewed, ...germanicReviewed, ...asiaReviewed, ...romanceReviewed];
 
 export function reviewedCalculator(slug: string, country: string) {
   return reviewedCountries.find(entry => entry.slug === slug && entry.country === country);
 }
 
-/** Keep the original engines available while applying reviewed country models. */
 export function applyReviewedCountry(definition: CalculatorDef) {
   const original = { fields: definition.fields, compute: definition.compute, validate: definition.validate };
   definition.fields = ctx => (reviewedCalculator(definition.slug, ctx.countryCode)?.fields ?? original.fields)(ctx);

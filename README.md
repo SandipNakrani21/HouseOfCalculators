@@ -45,6 +45,11 @@ both path counts and unique file bytes/inodes. Standalone native dependencies
 must be built for the server's OS and architecture.
 Existing release archives are retained; deleting server backups is a separate action.
 
+## Fewer files on the server
+
+- Links use `components/ui/Link`, which does not preload pages. `npm run build` then removes the preload files Next.js would write for every page (about 14,700 files and 20,700 folders). Import `Link` from there, not from `next/link`: a preloading link would ask the server for files that no longer exist.
+- Only the runtime packages are needed after the build. If the host lets you set the build command, use `npm run build && npm prune --omit=dev`. That removes about 12,800 more files. Do not run it on a development computer.
+
 ## Telling Bing about changed pages (IndexNow)
 
 IndexNow notifies Bing and other participating engines about changed URLs.

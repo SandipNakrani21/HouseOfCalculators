@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Menu, Search } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -20,22 +20,8 @@ import type { NavMenu } from "@/lib/nav-menu";
 import { sectionPath } from "@/lib/routes";
 import { sectionVisual } from "@/lib/visuals";
 
-// The full search catalogue is needed only after the header dialog opens.
 const SearchBox = dynamic(() => import("@/components/search/SearchBox").then(module => module.SearchBox));
 
-/**
- * The site header: the navy TopBar, then one sticky white bar - the logo,
- * the sections (xl+), search, and the country and language pickers. Below
- * xl the sections move into the drawer behind the menu button.
- *
- * Past 50px of scroll the bar shrinks and gains a shadow and a stronger blur.
- * Search opens as a dialog; "/" and Ctrl/⌘+K open it from anywhere.
- *
- * On desktop each section opens a menu on hover (or keyboard focus) with its
- * three most used pages and an "Explore all" link.
- */
-
-/** Header order: guides last, country tools just before them. */
 const NAV_SECTIONS: Section[] = ["calculators", "converters", "tools", "charts", "countries", "guides"];
 
 export function SiteHeader({ ready, menu = {} }: { ready: LocaleCode[]; menu?: NavMenu }) {
@@ -43,11 +29,9 @@ export function SiteHeader({ ready, menu = {} }: { ready: LocaleCode[]; menu?: N
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  // A section whose hover menu was just used: kept shut until the pointer leaves.
   const [dismissed, setDismissed] = useState<Section | null>(null);
   const compact = useScrolledPast(50);
 
-  // Keyboard shortcut for search, ignored while typing in a field.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -82,15 +66,11 @@ export function SiteHeader({ ready, menu = {} }: { ready: LocaleCode[]; menu?: N
 
       <header
         className={`sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color,margin] duration-300 ease-premium ${
-          // The bar shrinks, and a bottom margin takes up the difference, so
-          // the page below never moves (no layout shift while scrolling).
           compact
             ? "mb-[calc(var(--header-height)-var(--header-height-compact))] border-border bg-surface/90 shadow-[var(--shadow-header)] backdrop-blur-xl"
             : "border-border bg-surface/80 backdrop-blur"
         }`}
       >
-        {/* One row: logo, menu (xl+), search, pickers; below xl the menu
-            lives in the drawer behind the menu button. */}
         <div className="container-page [--container:var(--container-xwide)]">
           <div
             className={`flex items-center gap-2 transition-[height] duration-300 ease-premium sm:gap-4 xl:gap-3 2xl:gap-5 3xl:gap-6 ${
@@ -133,7 +113,6 @@ export function SiteHeader({ ready, menu = {} }: { ready: LocaleCode[]; menu?: N
                         }`}
                       >
                         {link.label}
-                        {/* The active page's indicator; grows in on hover elsewhere. */}
                         <span
                           aria-hidden
                           className={`absolute inset-x-2 -bottom-1 h-0.5 rounded-full bg-primary transition-transform duration-200 2xl:inset-x-2.5 3xl:inset-x-3 ${
@@ -184,8 +163,6 @@ export function SiteHeader({ ready, menu = {} }: { ready: LocaleCode[]; menu?: N
               </ul>
             </nav>
 
-            {/* Search as a field from lg; an icon button on phones and small
-                tablets. Both open the search dialog. */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -227,7 +204,6 @@ export function SiteHeader({ ready, menu = {} }: { ready: LocaleCode[]; menu?: N
         </div>
       </header>
 
-      {/* Mobile and tablet navigation: a drawer from the end edge. */}
       <Modal
         open={menuOpen}
         onClose={() => setMenuOpen(false)}

@@ -1,18 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 
 import { IconTile } from "@/components/ui/Icon";
 import type { Visual } from "@/lib/visuals";
 
-/**
- * The one link card every grid on the site uses, so sections look like one
- * product: a pastel icon circle, the title, a short description and an arrow
- * that slides on hover. On hover the card lifts, its border turns blue and the
- * icon pops (see .card-link).
- *
- * `CategoryCard` and `CalculatorCard` below are the two named presets.
- */
 export function ContentCard({
   href,
   icon,
@@ -24,21 +16,12 @@ export function ContentCard({
   layout = "row",
 }: {
   href: string;
-  /** Emoji fallback for anything without a visual. */
   icon?: string;
   visual?: Visual;
-  /** Anything to lead with instead of an icon tile, e.g. a flag. */
   media?: ReactNode;
   title: string;
   description?: string;
-  /** Small chip above the title, e.g. a category name. */
   meta?: string;
-  /**
-   * `row` puts the icon beside the text; `stack` puts it above.
-   * `adaptive` sits side by side on one-column phones, stacks in the
-   * two-column phone grid (480px+) and sits side by side again from `sm`,
-   * so the text is never squeezed.
-   */
   layout?: "row" | "stack" | "adaptive";
 }) {
   const tile = media ? (
@@ -95,7 +78,6 @@ export function ContentCard({
   );
 }
 
-/** A category: large pastel circle, name, what it covers. Stacks on phones. */
 export function CategoryCard(props: {
   href: string;
   visual: Visual;
@@ -105,7 +87,6 @@ export function CategoryCard(props: {
   return <ContentCard layout="adaptive" {...props} />;
 }
 
-/** One calculator or tool: small icon, name, one-line description. */
 export function CalculatorCard(props: {
   href: string;
   visual?: Visual;
@@ -117,13 +98,6 @@ export function CalculatorCard(props: {
   return <ContentCard layout="row" {...props} />;
 }
 
-/**
- * The grid cards sit in: 3 → 2 → 1 columns (`dense` keeps 2 from 480px),
- * children cascading in 90ms apart as the grid scrolls into view.
- *
- * Every card remains visible on first render. Directory links must not depend
- * on scrolling or pressing a button to become visible to visitors or crawlers.
- */
 export function CardGrid({
   children,
   columns = 3,
@@ -132,14 +106,12 @@ export function CardGrid({
 }: {
   children: ReactNode;
   columns?: 2 | 3 | 4;
-  /** Two columns even on phones, for grids of adaptive cards. */
   dense?: boolean;
   className?: string;
 }) {
   const grid = {
     2: "sm:grid-cols-2",
     3: "sm:grid-cols-2 lg:grid-cols-3",
-    // No section shows more than three cards across: 4 is kept as an alias.
     4: "sm:grid-cols-2 lg:grid-cols-3",
   }[columns];
   const classes = `grid ${dense ? "grid-cols-1 gap-4 xs:grid-cols-2 sm:gap-5 lg:gap-6" : "gap-4 sm:gap-5 lg:gap-6"} ${grid} ${className}`;

@@ -2,7 +2,6 @@ import type { CalcContext, CalculatorDef, ResultRow } from "@/config/calculators
 import { plural } from "@/lib/i18n/core";
 import { resolveFields } from "@/lib/validation";
 
-/** A calculator's starting inputs, as the tool itself resolves and displays them. */
 export function exampleInputs(calculator: CalculatorDef, ctx: CalcContext) {
   const { t, fmt } = ctx;
   const baseFields = calculator.fields(ctx);

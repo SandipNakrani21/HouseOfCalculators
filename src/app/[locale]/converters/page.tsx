@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ListingPage } from "@/components/layout/ListingPage";
 import { sectionVisual, categoryVisual } from "@/lib/visuals";
 import { notFound } from "next/navigation";
@@ -61,7 +61,6 @@ export default async function ConvertersPage({
         description: t(converter.descKey),
       }))}
     >
-      {/* Every pair page, one click from here instead of only from its own converter. */}
       <section className="section-gap" aria-labelledby="all-pairs">
         <h2 id="all-pairs" className="text-xl font-bold">{t("conv.popular")}</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-2">

@@ -44,11 +44,6 @@ import {
 import type { CalculatorDef } from "./types";
 import { isCalculatorPublished } from "./publication";
 
-/**
- * The registry. Adding a calculator is: write a definition, add its keys to
- * the dictionaries, and list it here. Order is the order on the home grid,
- * so the ones most people arrive looking for come first.
- */
 export const CALCULATORS: CalculatorDef[] = [
   mortgageCalculator,
   incomeTaxCalculator,
@@ -78,8 +73,6 @@ export const CALCULATORS: CalculatorDef[] = [
   severancePayCalculator,
   tipCalculator,
 
-  // Generic, country-independent sets. Grouped rather than interleaved so
-  // the finance tools most visitors arrive for stay at the top of the grid.
   ...HEALTH_CALCULATORS,
   ...MATH_CALCULATORS,
   ...BUSINESS_CALCULATORS,

@@ -12,13 +12,11 @@ import ruRU from "@/lib/search-titles/ru-ru.json";
 import trTR from "@/lib/search-titles/tr-tr.json";
 import zhCN from "@/lib/search-titles/zh-cn.json";
 
-/** Editorial budgets in Latin-character widths; search engines truncate by pixels. */
 export const TITLE_WIDTH = 60;
 const DESCRIPTION_WIDTH = 158;
 const SHORT_DESCRIPTION = 110;
 const VERY_SHORT_DESCRIPTION = 90;
 
-/** Search-result titles, keyed by path within the locale. The page's H1 is separate. */
 const TITLES: Partial<Record<LocaleCode, Record<string, string>>> = {
   "en-US": enUS,
   "en-GB": enGB,
@@ -34,20 +32,17 @@ const TITLES: Partial<Record<LocaleCode, Record<string, string>>> = {
   "nl-NL": nlNL,
 };
 
-/** Full-width characters take about twice the space of Latin ones in a snippet. */
 export function textWidth(text: string): number {
   let width = 0;
   for (const character of text) width += /[\u3000-\u9fff\uff00-\uffef]/.test(character) ? 2 : 1;
   return width;
 }
 
-/** `path` includes the locale, e.g. `/de-de/calculators/finance/loan`. */
 export function searchTitle(locale: LocaleCode, path: string, taxName = ""): string | undefined {
   const key = path.slice(path.indexOf("/", 1));
   return TITLES[locale]?.[key]?.replace("{tax}", taxName);
 }
 
-/** Adds a specific detail to a title, unless the result would be cut off. */
 export function titleWithDetail(locale: LocaleCode, title: string, detail: string | undefined): string {
   if (!detail || title.includes(detail)) return title;
   const fullWidth = locale === "ja-JP" || locale === "zh-CN";
@@ -55,7 +50,6 @@ export function titleWithDetail(locale: LocaleCode, title: string, detail: strin
   return textWidth(joined) <= TITLE_WIDTH ? joined : title;
 }
 
-/** As many of `parts` as fit after the title, e.g. the units a converter covers. */
 export function fittingDetail(locale: LocaleCode, title: string, parts: string[]): string | undefined {
   for (let count = parts.length; count > 1; count--) {
     const detail = parts.slice(0, count).join(", ");
@@ -64,7 +58,6 @@ export function fittingDetail(locale: LocaleCode, title: string, parts: string[]
   return undefined;
 }
 
-/** Drops whole sentences from the end of a description until `build` fits a search snippet. */
 export function fitDescription(description: string, build: (description: string) => string): string {
   const sentences = description.match(/[^.!?。！？]+(?:[.!?](?=\d)[^.!?。！？]*)*[.!?。！？]+\s*/g) ?? [description];
   for (let count = sentences.length; count > 1; count--) {
@@ -74,11 +67,6 @@ export function fitDescription(description: string, build: (description: string)
   return build(sentences[0].trim());
 }
 
-/**
- * Lengthens a short description with whole sentences already shown on the
- * page. Descriptions that say enough, and sentences that do not fit, are left
- * alone.
- */
 export function describeWith(description: string, text: string): string {
   let result = description.trim();
   if (textWidth(result) >= SHORT_DESCRIPTION) return result;
@@ -90,7 +78,6 @@ export function describeWith(description: string, text: string): string {
   return result;
 }
 
-/** The same, listing the pages a hub links to or a converter's example values. */
 export function describeWithNames(description: string, names: string[], separator?: string): string {
   const base = description.trim();
   if (textWidth(base) >= SHORT_DESCRIPTION) return base;

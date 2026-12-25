@@ -1,13 +1,9 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 
 import { CountryBadge } from "@/components/ui/CountryBadge";
 import type { CountryCode } from "@/config/countries";
 
-/**
- * A round flag with the country's name under it, lifting on hover: one item
- * of the countries row. Pass `media` instead of `code` for the "more" item.
- */
 export function CountryFlagItem({
   href,
   label,

@@ -1,6 +1,5 @@
 import type { CalcContext, CalculatorDef } from "@/config/calculators/types";
 
-/** Fixed teaching examples; the interactive result remains in CalculatorRunner. */
 export function RetirementComparison({ calculator, ctx }: { calculator: CalculatorDef; ctx: CalcContext }) {
   if (calculator.slug !== "retirement") return null;
   const { t, fmt } = ctx;

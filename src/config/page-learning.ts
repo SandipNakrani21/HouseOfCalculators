@@ -1,4 +1,3 @@
-/** Focused additions to ten historically visible pages; no generated SEO filler. */
 export type PageLearning = {
   title: string;
   answer: string;

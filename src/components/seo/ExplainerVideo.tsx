@@ -17,7 +17,6 @@ const SILENT_NOTE: Record<string, (seconds: number) => string> = {
   zh: (s) => `无声视频，时长${s}秒。`,
 };
 
-/** A short silent clip with its text alternative. Nothing but the poster loads until it is played. */
 export function ExplainerVideo({ locale, path, className = "" }: { locale: LocaleCode; path: string; className?: string }) {
   const clip = explainerVideo(locale, path);
   if (!clip) return null;

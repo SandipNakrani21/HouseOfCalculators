@@ -6,11 +6,6 @@ import type { TranslateFn } from "@/lib/i18n/core";
 import { contentPath } from "@/lib/routes";
 import { itemVisual } from "@/lib/visuals";
 
-/**
- * The guides that link to a page, as cards for that page: the reverse of a
- * guide's own "related" list, so a calculator links to the guide explaining
- * it without the two lists having to be kept in step by hand.
- */
 export function guideLinksFor(
   locale: LocaleCode,
   t: TranslateFn,

@@ -1,4 +1,3 @@
-/** Public, non-sensitive marker for verifying which release the CDN serves. */
 export const dynamic = "force-static";
 export function GET() {
   const commit = process.env.CALCULATOR_BUILD_COMMIT || null;

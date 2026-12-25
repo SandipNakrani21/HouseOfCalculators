@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 
 import { AmortisationExample } from "@/components/guides/AmortisationExample";
@@ -98,7 +98,6 @@ export default async function GuidePage({
     ...guide.faqKeys.map((key) => ({ id: key, question: t(`${key}.q`), answer: t(`${key}.a`) })),
     ...(extra?.faq ?? []).map((item, index) => ({ id: `answer-${index}`, ...item })),
   ];
-  // Most guides open with the answer itself; the others have one written for them.
   const answer = hasAnswers(code) ? extra?.answer ?? t(guide.introKeys[0]) : undefined;
   const introKeys = answer && !extra?.answer ? guide.introKeys.slice(1) : guide.introKeys;
   const countryCode = locale.defaultCountry;
@@ -109,8 +108,6 @@ export default async function GuidePage({
     : categoryPath(code, link.section, link.category);
   const publishedRelated = guide.related.filter(link => !link.slug || destinations.some(item => item.href === relatedHref(link)));
 
-  // Article markup describes what is actually on the page: a dated, titled
-  // explanation. Nothing is claimed here that a reader cannot see.
   const article = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -119,7 +116,6 @@ export default async function GuidePage({
     inLanguage: code,
     datePublished: dates.published,
     dateModified: reviewed,
-    // The guide's generated share image (opengraph-image.tsx beside this page).
     image: absoluteUrl(`${url}/opengraph-image`),
     mainEntityOfPage: absoluteUrl(url),
     author: publisherRef(),
@@ -148,8 +144,6 @@ export default async function GuidePage({
         description={t(guide.descKey)}
       >
         <p className="mt-3 text-xs font-medium text-muted">
-          {/* Written the way the locale writes dates (September 21, 2026 /
-              21 September 2026); the machine-readable form stays ISO. */}
           <time dateTime={reviewed}>
             {t("guide.reviewed", {
               date: new Intl.DateTimeFormat(code, { dateStyle: "long", timeZone: "UTC" }).format(new Date(reviewed)),

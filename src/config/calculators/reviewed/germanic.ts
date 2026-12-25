@@ -32,7 +32,6 @@ const chSources = [
   "https://www.ahv-iv.ch/p/2.08.d"
 ];
 
-/** 2026 basic tariff: input and resulting income tax are rounded down to euros. */
 export function germanIncomeTax2026(taxable: number): number {
   const x = Math.floor(Math.max(0, taxable));
   if (x <= 12348) return 0;
@@ -43,16 +42,13 @@ export function germanIncomeTax2026(taxable: number): number {
 export function germanSolidarity2026(tax: number): number {
   return downCents(Math.max(0, Math.min(tax * .055, (tax - 20350) * .119)));
 }
-/** Ordinary full-year employee, childless age 23+, outside Saxony; 12 equal payments. */
 export function germanEmployee2026(annual: number, supplement: number) {
   const month = annual / 12, rv = Math.min(month, 8450), kv = Math.min(month, 5812.50);
   const pension = cents(rv * .093) * 12;
   const unemployment = cents(rv * .013) * 12;
-  // General and supplementary health shares have distinct contribution rates.
   const health = (cents(kv * .073) + cents(kv * supplement / 200)) * 12;
   const care = cents(kv * .024) * 12;
   const social = cents(pension + unemployment + health + care);
-  // §10(1)3: 4% reduction of health contributions with sickness-benefit entitlement.
   const taxable = Math.max(0, annual - 1230 - 36 - pension - health * .96 - care);
   const tax = germanIncomeTax2026(taxable), solidarity = germanSolidarity2026(tax);
   return { pension, unemployment, health, care, social, taxable: Math.floor(taxable), tax, solidarity, net: cents(annual - social - tax - solidarity) };
@@ -93,7 +89,6 @@ function wageResult(v: FieldValues, country: "de" | "at", salary: boolean): Calc
   };
 }
 
-/** Official 2026 single-person federal tariff; tax base rounded down to CHF100. */
 export function swissFederal2026(taxable: number): number {
   const x = Math.floor(Math.max(0, taxable) / 100) * 100;
   if (x >= 794000) return Math.floor((x * .115 + 1e-8) * 20) / 20;

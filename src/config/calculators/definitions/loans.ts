@@ -9,12 +9,6 @@ import {
 } from "@/config/calculators/types";
 import { amortisationMonths, amortisationSchedule, emi } from "@/lib/finance";
 
-/**
- * Every level-payment loan on the site shares one engine. What differs between
- * a mortgage, a car loan and a student loan is the sensible range of each
- * input and the default rate, so those are the only things a definition below
- * actually specifies.
- */
 function loanResult(
   principal: number,
   rate: number,
@@ -56,8 +50,6 @@ function loanResult(
       { labelKey: "result.principal", value: principal, tone: "principal" },
       { labelKey: "result.totalInterest", value: interest, tone: "returns" },
     ],
-    // Three views of one schedule: the month-by-month detail, the yearly
-    // summary most people actually read, and the whole-term totals.
     breakdown: [
       {
         id: "monthly",
@@ -101,7 +93,6 @@ function loanResult(
   };
 }
 
-/** Illustrative defaults, not current rates, lender offers or survey data. */
 const DEFAULT_MORTGAGE_RATE: Record<string, number> = {
   in: 8.5,
   us: 6.5,
@@ -131,7 +122,6 @@ function mortgageRate(country: string): number {
   return DEFAULT_MORTGAGE_RATE[country] ?? 5;
 }
 
-/** Car and personal loans are priced above this, except where mortgages move on their own. */
 const CONSUMER_RATE_BASE: Record<string, number> = { jp: 1.5, ru: 22 };
 
 function consumerRate(country: string): number {
@@ -163,7 +153,6 @@ const ALL = [
   "cn",
 ] as const;
 
-/** Usual terms where 25 years would be an odd starting point. */
 const MORTGAGE_YEARS: Partial<Record<CountryCode, number>> = { jp: 35, nl: 30, tr: 10, us: 30 };
 
 export const mortgageCalculator: CalculatorDef = {
@@ -322,12 +311,9 @@ export const personalLoanCalculator: CalculatorDef = {
         id: "principal",
         labelKey: "field.loanAmount",
         kind: "currency",
-        // A personal loan, not a mortgage: starts near 10,000 euros' worth.
         min: scale.lumpStep,
         max: scale.loanMax,
         step: scale.lumpStep,
-        // Turkish rules cap a consumer loan above 250,000 lira at 24 months
-        // (BDDK decision 11620, December 2026), so its example is smaller and shorter.
         default: countryCode === "tr" ? 100_000 : scale.defaults.lump,
       },
       {
@@ -353,7 +339,6 @@ export const personalLoanCalculator: CalculatorDef = {
   compute: (values) =>
     loanResult(num(values, "principal"), num(values, "rate"), num(values, "years")),
   explainerKeys: ["calc.loan.explain", "calc.loan.rateAssumption"],
-  // What emi() computes; a zero rate falls back to amount ÷ months.
   formula: {
     expression: "P = A × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1) (i > 0); P = A ÷ n (i = 0)",
     variables: [

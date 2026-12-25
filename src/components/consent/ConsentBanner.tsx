@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Modal } from "@/components/ui/Modal";
 import { ANALYTICS_ON } from "@/config/analytics";
 import { clearAnalyticsCookies, publishConsent, useConsentState } from "@/lib/consent-state";
@@ -16,7 +16,6 @@ declare global {
 
 const ANALYTICS_CHOICE_EVENT = "hoc:analytics-choice";
 
-/** The same save path is used by the first-visit notice and footer controls. */
 function AnalyticsChoices({ onChoiceSaved }: { onChoiceSaved?: () => void }) {
   const { t } = useLocale();
   const consent = useConsentState();
@@ -37,7 +36,6 @@ function AnalyticsChoices({ onChoiceSaved }: { onChoiceSaved?: () => void }) {
   </>;
 }
 
-/** Non-modal: calculators stay usable while the visitor makes a choice. */
 export function FirstVisitConsent() {
   const { t, locale } = useLocale();
   const consent = useConsentState();
@@ -52,9 +50,8 @@ export function FirstVisitConsent() {
 
 export function AnalyticsConsent() {
   useEffect(() => {
-    // Expire the retired advertising preference; it no longer controls any tag.
     try { document.cookie = "hoc_adsterra_v1=; path=/; max-age=0; samesite=lax"; }
-    catch { /* Browser storage can be disabled; analytics still fails closed. */ }
+    catch {  }
     if (!ANALYTICS_ON) return;
     let timer: number | undefined;
     const refresh = () => {

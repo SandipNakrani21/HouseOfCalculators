@@ -25,12 +25,6 @@ import { calculatorsCta } from "@/lib/cta";
 
 type Params = { locale: string; category: string; slug: string };
 
-/**
- * Two kinds of page share this route: the category converter (any unit to any
- * unit) and a featured pair (meters to feet). Pairs exist only for conversions
- * people actually search for - generating every permutation would produce
- * hundreds of pages with nothing of their own to say.
- */
 export function generateStaticParams() {
   return readyLocales().flatMap((code) =>
     CONVERTERS.flatMap((converter) =>
@@ -50,10 +44,8 @@ function resolve(category: string, slug: string) {
   return pair ? { converter, pair } : null;
 }
 
-/** The caution is about gallons, data prefixes and temperature differences. */
 const CAUTION_CATEGORIES = new Set(["volume", "data", "temperature", "fuel-economy"]);
 
-/** Unit names as they read inside a title: French and Spanish write them in lower case. */
 function pairNames(t: ReturnType<typeof createTranslator>, locale: LocaleCode, from: string, to: string) {
   const name = (key: string) => {
     const label = unitName(t, key, true);
@@ -78,7 +70,6 @@ export async function generateMetadata({
   const fmt = createFormatter(locale.defaultCountry, locale.language, t);
   const equation = (value: number) =>
     conversionEquation(converter, value, pair[0], pair[1], (number, decimals) => fmt.number(number, { decimals }), locale.language);
-  // One degree or one litre per 100 km is not a value anyone looks up.
   const start = ["temperature", "fuel-economy"].includes(converter.category) ? 10 : 1;
   const title = t("conv.pair.title", names);
   const withEquation = titleWithDetail(locale.code, title, equation(start));

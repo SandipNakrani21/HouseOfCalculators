@@ -34,34 +34,20 @@ export type SitemapEntry = {
   lastModified?: string;
   changeFrequency: "daily" | "weekly" | "monthly";
   priority: number;
-  /** hreflang code -> URL, the same set the page head declares (lib/seo). */
   languages: Record<string, string>;
 };
 
-/** The day every country hub gained its rule periods, review dates and sources. */
 const COUNTRY_HUBS_UPDATED = "2026-12-23";
 
-/**
- * Every indexable page of one locale, with `languages` on each entry so the
- * localized versions are declared here as well as in the page head. Served as
- * one sitemap per locale under /sitemaps/, listed by the index at /sitemap.xml.
- *
- * Sections that have no content yet are left out rather than listed as empty
- * pages. Nothing is added to the sitemap that a visitor could not use.
- */
 export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
   const locales = readyLocales();
   const entries: SitemapEntry[] = [];
 
-  // Use genuine editorial/model review dates, including the homepage discovery update.
-  // Stamping every URL with the build time tells search engines that all 700
-  // pages changed on every deploy, and they learn to ignore the field.
   const add = (
     path: string,
     priority: number,
     frequency: "daily" | "weekly" | "monthly",
     lastModified?: string,
-    /** The locales this page is offered in, when not all of them. */
     offeredIn: LocaleCode[] = locales,
   ) => {
     const modified = [lastModified, answersUpdated(locale, path)].filter(Boolean).sort().at(-1);
@@ -74,7 +60,6 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
     });
   };
 
-  // Sections that currently hold content. Empty ones are excluded until they do.
   const liveSections: Section[] = SECTIONS.filter((section) =>
     ["calculators", "converters", "tools", "charts", "guides", "countries"].includes(section),
   );
@@ -142,8 +127,6 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
     }
   }
 
-  // Listed so they are indexable and discoverable, but low priority: they
-  // exist to be found when looked for, not to compete with the tools.
   for (const page of LEGAL_PAGES) {
     add(`${localeHome(locale)}/${page.slug}`, 0.3, "monthly", page.updated);
   }
@@ -151,7 +134,6 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
   for (const calc of CALCULATORS) {
     if (!calc.isCountrySpecific) continue;
     for (const country of calc.countries) {
-      // Editorial publication gate, not a claim that Google requires citations.
       if (!ruleReview(calc.slug, country)) continue;
       if (canonicalCountryToolSlug(calc.slug, country) !== calc.slug) continue;
       add(countryToolPath(locale, country, calc.slug), 0.9, "monthly", ruleReview(calc.slug, country)?.reviewed);
@@ -161,16 +143,13 @@ export function sitemapEntries(locale: LocaleCode): SitemapEntry[] {
   return entries;
 }
 
-
 const xmlEscape = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Where one locale's sitemap lives, e.g. /sitemaps/en-us.xml. */
 export function localeSitemapPath(locale: LocaleCode): string {
   return `/sitemaps/${LOCALES[locale].path}.xml`;
 }
 
-/** One locale's pages as a sitemaps.org urlset, with xhtml:link language alternates. */
 export function localeSitemapXml(locale: LocaleCode): string {
   const urls = sitemapEntries(locale).map((entry) => {
     const alternates = Object.entries(entry.languages)
@@ -197,7 +176,6 @@ export function localeSitemapXml(locale: LocaleCode): string {
   ].join("\n");
 }
 
-/** The index at /sitemap.xml: one child sitemap per ready locale. */
 export function sitemapIndexXml(): string {
   const children = readyLocales().map(
     (locale) => {

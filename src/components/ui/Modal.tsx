@@ -3,16 +3,6 @@
 import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
-/**
- * A dialog over a dimmed, blurred page. `variant="drawer"` slides in from the
- * end edge instead (the mobile menu).
- *
- *   <Modal open={open} onClose={() => setOpen(false)} label="Search" closeLabel="Close">...</Modal>
- *
- * Escape and a click on the backdrop close it; the page behind stops
- * scrolling; focus moves into the dialog on open, stays inside it while Tab is
- * pressed, and returns to what was focused before on close.
- */
 export function Modal({
   open,
   onClose,
@@ -25,10 +15,8 @@ export function Modal({
 }: {
   open: boolean;
   onClose: () => void;
-  /** Accessible name when there is no visible title. */
   label: string;
   closeLabel: string;
-  /** Optional visible heading, with the close button beside it. */
   title?: ReactNode;
   variant?: "dialog" | "drawer";
   children: ReactNode;
@@ -58,7 +46,6 @@ export function Modal({
       if (branch === document.body) break;
     }
 
-    // Focus the first field if there is one (search), else the panel itself.
     const first = panel.current?.querySelector<HTMLElement>('input:not([disabled]), [autofocus]')
       ?? panel.current?.querySelector<HTMLElement>('button:not([disabled]), a[href]');
     (first ?? panel.current)?.focus();

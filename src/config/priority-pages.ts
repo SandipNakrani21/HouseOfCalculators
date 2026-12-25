@@ -1,29 +1,14 @@
 import type { CountryCode } from "@/config/countries";
 import type { LocaleCode } from "@/config/locales";
 
-/**
- * The pages each language version puts first: on the homepage, in the header
- * menus and on the calculators hub. Every id is a `ContentItem` id
- * (lib/content.ts).
- *
- * This is editorial judgement about what visitors in each country need, not
- * search-volume data. Revise it from Search Console once there is enough of
- * it.
- */
 export type PriorityPages = {
-  /** Homepage "Popular calculators" cards: six, to fill the 3 × 2 grid. */
   cards: string[];
-  /** Quick links under the homepage search; each needs a `home.chip.*` label. */
   chips: string[];
-  /** Short link groups under the cards, headed by an existing dictionary key. */
   groups: { headingKey: string; ids: string[] }[];
-  /** The three calculators in the header's hover menu. */
   menu: string[];
-  /** The three countries in the header's hover menu, the visitor's own first. */
   menuCountries: CountryCode[];
 };
 
-/** The day the homepage and calculators hub last changed because of this list. */
 export const PRIORITY_PAGES_UPDATED = "2026-12-25";
 
 const CARDS = [
@@ -44,7 +29,6 @@ const CHIPS = [
 ];
 const MENU = ["calculator:mortgage", "calculator:loan", "calculator:bmi"];
 
-/** Metric markets: their own tax and pay tools first, then the shared everyday ones. */
 function localPages(finance: string[], menuCountries: CountryCode[]): PriorityPages {
   return {
     cards: CARDS,

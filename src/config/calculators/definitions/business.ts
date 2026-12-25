@@ -20,14 +20,6 @@ import {
   roi,
 } from "@/lib/business";
 
-/**
- * Business, pricing and everyday-cost calculators.
- *
- * These are money calculations without statutory rules, so the country sets
- * the currency and the sensible slider range and nothing else - which is
- * exactly what the default `currency` relevance means.
- */
-
 const EVERYWHERE = COUNTRY_CODES;
 
 export const profitMarginCalculator: CalculatorDef = {
@@ -314,8 +306,6 @@ export const roiCalculator: CalculatorDef = {
     const years = Math.max(num(values, "years", 1), 1);
     const total = roi(gain, cost);
 
-    // Annualised so a 40% return over three years is not compared with a 40%
-    // return over one.
     const annualised =
       cost > 0 && gain >= 0 ? ((gain / cost) ** (1 / years) - 1) * 100 : NaN;
 
@@ -404,7 +394,6 @@ export const roasCalculator: CalculatorDef = {
       },
       rows: [
         { labelKey: "result.grossProfit", value: grossProfit, kind: "currency", tone: "returns" },
-        // The figure that decides whether the campaign actually paid.
         { labelKey: "result.profitAfterAds", value: grossProfit - spend, kind: "currency", tone: "principal" },
         { labelKey: "result.breakEvenRoas", value: marginPercent === 0 ? "—" : `${(100 / marginPercent).toFixed(2)}×`, kind: "text", tone: "tax", hintKey: "calc.roas.breakEvenHint" },
         { labelKey: "result.roi", value: roi(grossProfit, spend), kind: "percent", decimals: 2, tone: "neutral" },
@@ -478,8 +467,6 @@ export const growthRateCalculator: CalculatorDef = {
       rows: [
         { labelKey: "result.cagr", value: compound, kind: "percent", decimals: 2, tone: "returns" },
         { labelKey: "result.absoluteChange", value: to - from, kind: "currency", tone: "principal" },
-        // The straight average is shown because people reach for it, and it
-        // overstates growth whenever the series compounds.
         { labelKey: "result.averagePerPeriod", value: total / periods, kind: "percent", decimals: 2, tone: "neutral", hintKey: "calc.growth.averageHint" },
       ],
       notes: [{ key: "calc.growth.note" }],
@@ -488,8 +475,6 @@ export const growthRateCalculator: CalculatorDef = {
   explainerKeys: ["calc.growth.explain.1", "calc.growth.explain.2"],
   faqKeys: ["calc.growth.faq.1", "calc.growth.faq.2"],
 };
-
-/* ------------------------------------------------------------- everyday */
 
 export const discountCalculator: CalculatorDef = {
   slug: "discount",
@@ -537,8 +522,6 @@ export const discountCalculator: CalculatorDef = {
   compute: (values) => {
     const price = num(values, "price");
     const first = applyDiscount(price, num(values, "percent"));
-    // A second "extra 10% off" applies to the already reduced price, which is
-    // why two 20% discounts are 36% off rather than 40%.
     const second = applyDiscount(first.final, num(values, "extra"));
 
     const saved = price - second.final;
@@ -566,7 +549,6 @@ export const discountCalculator: CalculatorDef = {
   faqKeys: ["calc.discount.faq.1", "calc.discount.faq.2"],
 };
 
-/** Where drivers quote kilometres per litre rather than litres per 100 km. */
 const KM_PER_LITRE = new Set<CountryCode>(["jp", "br", "in"]);
 
 export const fuelCostCalculator: CalculatorDef = {
@@ -630,7 +612,6 @@ export const fuelCostCalculator: CalculatorDef = {
     const economy = num(values, "economy");
     const price = num(values, "price");
 
-    // Miles per gallon is distance per unit, like km/L, just in other units.
     const { fuel, cost, costPerDistance } = fuelCost({
       distance,
       economy,
@@ -767,7 +748,6 @@ export const recipeScaleCalculator: CalculatorDef = {
         { labelKey: "result.scaledAmount", value: amount * factor, kind: "number", decimals: 2, tone: "returns" },
         { labelKey: "result.originalAmount", value: amount, kind: "number", decimals: 2, tone: "neutral" },
       ],
-      // Quick reference for the other quantities in the same recipe.
       table: {
         columns: [
           { key: "original", labelKey: "column.original", kind: "number", decimals: 0 },

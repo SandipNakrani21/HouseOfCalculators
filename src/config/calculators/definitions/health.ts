@@ -28,24 +28,8 @@ import {
   waterIntake,
 } from "@/lib/health";
 
-/**
- * Health and fitness calculators.
- *
- * Two things shape every definition here.
- *
- * First, units are a real country difference rather than a cosmetic one, so
- * the unit toggle defaults from the country's `measurementSystem` and the
- * inputs change with it. Someone in the US is asked for pounds and feet;
- * someone in India is asked for kilograms and centimetres. Nothing is silently
- * converted behind them.
- *
- * Second, these are population-level estimates, not diagnoses. Every page
- * carries that in its explainer, and none of them name a condition.
- */
-
 const EVERYWHERE = COUNTRY_CODES;
 
-/** Imperial by default only where people actually use it. */
 function defaultUnits({ country }: CalcContext): string {
   return country.measurementSystem === "us-customary" ? "imperial" : "metric";
 }
@@ -64,7 +48,6 @@ const unitsField = (ctx: CalcContext): CalculatorField => ({
 const isImperial = (values: Record<string, number | string | boolean>) =>
   str(values, "units", "metric") === "imperial";
 
-/** Weight and height inputs in whichever system is selected. */
 function bodyFields(ctx: CalcContext): CalculatorField[] {
   return [
     unitsField(ctx),
@@ -121,7 +104,6 @@ function bodyFields(ctx: CalcContext): CalculatorField[] {
   ];
 }
 
-/** Reads the body inputs back out in metric, whichever way they were entered. */
 function metricBody(values: Record<string, number | string | boolean>): {
   kilograms: number;
   centimetres: number;
@@ -273,7 +255,6 @@ export const tdeeCalculator: CalculatorDef = {
     const maintenance = tdee(basal, str(values, "activity", "moderate") as ActivityLevel);
     const goal = str(values, "goal", "maintain");
     const target = goal === "lose" ? maintenance - 500 : goal === "gain" ? maintenance + 500 : maintenance;
-    // Withhold unsuitable targets; never turn the threshold into a prescribed minimum.
     if (target < 1000 || (goal === "lose" && bmi(kilograms, centimetres) < 18.5)) return "validation.energyTarget";
     return null;
   },
@@ -309,7 +290,6 @@ export const tdeeCalculator: CalculatorDef = {
       0,
     );
 
-    // A fixed shift is an illustration, not a predicted rate of weight change.
     const goal = str(values, "goal", "maintain");
     const target =
       goal === "lose" ? maintenance - 500 : goal === "gain" ? maintenance + 500 : maintenance;
@@ -492,7 +472,6 @@ export const waterIntakeCalculator: CalculatorDef = {
         hintKey: "units.litres",
       },
       rows: [
-        // A US cup is 237 ml; glasses are how people actually count this.
         { labelKey: "result.glasses", value: millilitres / 250, kind: "number", tone: "principal" },
         { labelKey: "result.millilitres", value: millilitres, kind: "number", tone: "neutral" },
       ],
@@ -503,7 +482,6 @@ export const waterIntakeCalculator: CalculatorDef = {
   faqKeys: ["calc.water.faq.1", "calc.water.faq.2"],
 };
 
-/** Common race distances, in kilometres. */
 const RACES: { key: string; km: number }[] = [
   { key: "race.5k", km: 5 },
   { key: "race.10k", km: 10 },
@@ -601,7 +579,6 @@ export const paceCalculator: CalculatorDef = {
           tone: "neutral",
         },
       ],
-      // What that pace would mean over the distances people actually enter.
       table: {
         columns: [
           { key: "race", labelKey: "column.race", kind: "label" },

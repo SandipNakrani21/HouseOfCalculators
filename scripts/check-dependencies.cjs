@@ -5,8 +5,6 @@ const { spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
-// Host scanner findings GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525
-// were not yet returned by npm audit when reported. Keep a separate floor.
 for (const [location, entry] of Object.entries(lock.packages || {})) {
   if (!/(?:^|\/)node_modules\/ws$/.test(location)) continue;
   const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(entry.version || '');

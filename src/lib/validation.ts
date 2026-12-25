@@ -19,7 +19,6 @@ export function currencyDecimals(country: CountryCode): number {
 export function integerDigits(rules: NumberRules): number {
   return rules.maxDigits ?? String(Math.floor(Math.max(Math.abs(rules.min), Math.abs(rules.max)))).length;
 }
-/** Validate the written input as well as its value: exponents and unsafe integers are never silently rounded. */
 export function numberError(raw: string | number, rules: NumberRules): ValidationError | null {
   const text = String(raw).trim();
   if (!text) return "required";
@@ -66,7 +65,6 @@ export function calculatorFieldError(field: CalculatorField, value: number | str
   if (field.kind === "text") return numberListError(String(value));
   return numberError(String(value), calculatorRules(field, country));
 }
-/** Domain failures stay explicit in the UI and exports instead of becoming numeric zero. */
 export function validatedResult(result: CalculatorResult): CalculatorResult {
   let invalid = false;
   const row = (r: ResultRow): ResultRow => {

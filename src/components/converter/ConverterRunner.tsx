@@ -18,17 +18,10 @@ import { downloadCsv } from "@/lib/csv";
 import { useLocale } from "@/lib/locale-context";
 import { integerDigits, numberError, normalizeNumericInput } from "@/lib/validation";
 
-/**
- * The converter UI. Like the calculators, the conversion is deterministic and
- * runs in the browser - typing a number and waiting for a server round trip
- * would be a worse experience for no benefit.
- */
 export function ConverterRunner({
   slug,
-  /** Fixed pair for a dedicated pair page, e.g. meters to feet. */
   initialFrom,
   initialTo,
-  /** Pair pages keep their units; the category page lets you change both. */
   lockUnits = false,
 }: {
   slug: string;
@@ -72,7 +65,6 @@ export function ConverterRunner({
     setTo(initialTo ?? definition.defaultPair[1]);
   };
 
-  /** The conversion table below, as a spreadsheet. */
   const exportCsv = () =>
     downloadCsv(`${fromUnit.symbol}-to-${toUnit.symbol}`, [
       [unitLabel(t(fromUnit.labelKey), fromUnit.symbol, language), unitLabel(t(toUnit.labelKey), toUnit.symbol, language)],
@@ -170,7 +162,6 @@ export function ConverterRunner({
         <ActionBar className="mt-7" onReset={reset} onDownloadCsv={exportCsv} />
       </section>
 
-      {/* Quick reference table: the thing people scan rather than type into. */}
       <section data-reveal="up" className="card p-5 sm:p-7">
         <h2 className="mb-4 text-lg font-bold">
           {t("conv.table.title", {
@@ -211,10 +202,6 @@ const subscribeNever = () => () => {};
 const readInteractive = () => true;
 const readNotInteractive = () => false;
 
-/**
- * Small results need their decimals, large ones do not: showing
- * 3,280.840000 helps nobody, and 0.000000 helps even less.
- */
 function trimDecimals(value: number, max: number): number {
   const magnitude = Math.abs(value);
   if (magnitude === 0) return 0;

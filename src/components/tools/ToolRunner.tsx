@@ -7,18 +7,6 @@ import { ToolResetContext } from "@/components/tools/ToolShell";
 import { ToolValidationProvider } from "@/components/tools/ValidatedInput";
 import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 
-/**
- * Maps a tool slug to its component.
- *
- * Tools do not share an input/result shape the way calculators do, so each one
- * is its own component rather than a definition fed through a generic engine.
- * The registry stays in the definition file; this is only the wiring.
- *
- * Each group of tools is its own chunk, so a page downloads only the file its
- * tool lives in. The server still renders the tool into the HTML; the
- * skeleton only shows during a client-side navigation while the chunk loads.
- */
-
 function ToolSkeleton() {
   return (
     <div aria-hidden className="card space-y-5 p-5 sm:p-8">
@@ -72,7 +60,6 @@ const TOOLS: Record<string, ComponentType> = {
   "random-picker": lazy(random, "RandomPickerTool"),
 };
 
-/** Reset remounts the tool, which puts every input back to its default. */
 export function ToolRunner({ slug }: { slug: string }) {
   const [version, setVersion] = useState(0);
   const Tool = TOOLS[slug];

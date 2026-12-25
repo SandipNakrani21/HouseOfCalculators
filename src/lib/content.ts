@@ -20,23 +20,16 @@ import {
   countryToolPath,
 } from "@/lib/routes";
 
-/**
- * One resolved, localized entry in the site. Grids, search, related-content
- * blocks and the sitemap all read from this so a page can never appear in one
- * place and be missing from another.
- */
 export type ContentItem = {
   id: string;
   section: Section;
   category: string;
   slug: string;
   icon: string;
-  /** Icon and colour family, for cards and search results. */
   visual: Visual;
   title: string;
   description: string;
   href: string;
-  /** Extra words to match on in search, beyond the title and description. */
   keywords: string;
 };
 
@@ -65,8 +58,6 @@ function calculatorItems({
       title: t(calc.titleKey, params),
       description: t(calc.descKey, params),
       href: calculatorPath(locale, calc, country),
-      // The category name ("Math", "Maths", "Health") so a search for the
-      // subject finds its calculators.
       keywords: `${calc.slug.replace(/-/g, " ")} ${t(categoryKey("calculators", calc.category))}`,
     };
   });
@@ -89,8 +80,6 @@ function converterItems({ locale, t }: BuildContext): ContentItem[] {
       keywords: converter.units.map((unit) => unit.symbol).join(" "),
     });
 
-    // The featured pairs are the pages people actually search for: "meters to
-    // feet" rather than "length converter".
     for (const [from, to] of converter.featuredPairs) {
       const fromUnit = findUnit(converter, from);
       const toUnit = findUnit(converter, to);
@@ -124,7 +113,6 @@ function converterItems({ locale, t }: BuildContext): ContentItem[] {
 }
 
 function countryItems({ locale, t }: BuildContext): ContentItem[] {
-  // Country tools are the calculators whose rules, not just currency, differ.
   const specific = CALCULATORS.filter((calc) => calc.isCountrySpecific);
   const items: ContentItem[] = [];
 
@@ -192,7 +180,6 @@ function guideItems({ locale, t }: BuildContext): ContentItem[] {
   }));
 }
 
-/** Everything indexable for one locale and country context. */
 export function allContent(context: BuildContext): ContentItem[] {
   return [
     ...calculatorItems(context),

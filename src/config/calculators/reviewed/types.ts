@@ -2,7 +2,6 @@ import type { CountryCode } from "@/config/countries";
 import type { CalcContext, CalculatorField, CalculatorResult, FieldValues } from "../types";
 import type { RuleReview } from "../provenance";
 
-/** Independently reviewed country-specific replacement; original engines remain. */
 export type ReviewedCountryCalculator = {
   slug: string;
   country: CountryCode;

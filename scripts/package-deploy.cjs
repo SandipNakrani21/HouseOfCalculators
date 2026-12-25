@@ -13,7 +13,6 @@ const allowedSourceDirectories = new Set([
   'src', 'src/config', 'src/config/calculators',
   'src/lib', 'src/lib/i18n', 'src/lib/i18n/dictionaries', 'src/lib/i18n/dictionaries/regional',
 ]);
-// Resume validation of an incomplete package from this build; keep valid releases.
 if (fs.existsSync(destination)) {
   if (fs.existsSync(path.join(destination, 'release-manifest.json'))) throw new Error('Release folder already exists: ' + destination);
   const distRoot = path.resolve(root, 'dist') + path.sep;
@@ -21,8 +20,6 @@ if (fs.existsSync(destination)) {
 }
 if (!fs.existsSync(destination)) {
   fs.mkdirSync(destination, { recursive: true });
-  // Running standalone locally can create an image/runtime cache. Do not
-  // copy that into a release: the validation below deliberately rejects it.
   fs.cpSync(standalone, destination, {
     recursive: true,
     dereference: true,
@@ -31,7 +28,6 @@ if (!fs.existsSync(destination)) {
   fs.cpSync(path.join(root, '.next/static'), path.join(destination, '.next/static'), { recursive: true });
   fs.cpSync(path.join(root, 'public'), path.join(destination, 'public'), { recursive: true });
 }
-// The release needs no install/build step, dev dependencies, tests or source.
 fs.writeFileSync(path.join(destination, 'package.json'), JSON.stringify({
   name: 'calculator-hub-release', private: true,
   scripts: { start: 'node server.js' }, engines: { node: '>=20.9.0' },

@@ -16,7 +16,6 @@ import { buildMetadata, calculatorLocales, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; category: string; slug: string };
 
-/** Only generic calculators live here; country-specific ones are country tools. */
 const GENERIC = CALCULATORS.filter((calc) => !calc.isCountrySpecific);
 
 export function generateStaticParams() {
@@ -48,8 +47,6 @@ export async function generateMetadata({
     fmt,
   });
 
-  // Offered only where the locale's home country is covered (see
-  // calculatorLocales); elsewhere the page still works but stays out of search.
   const offeredIn = calculatorLocales(calculator);
   const searchCopy = calculatorSearchCopy(locale.code, slug, locale.defaultCountry);
   return buildMetadata({
@@ -75,8 +72,6 @@ export default async function CalculatorPage({
   const locale = localeFromPath(path);
   const calculator = getCalculator(slug);
 
-  // A country-specific calculator reached through a subject category is the
-  // wrong URL for it, so it is a miss rather than a second copy of the page.
   if (
     !locale ||
     !calculator ||

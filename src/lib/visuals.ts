@@ -1,16 +1,3 @@
-/**
- * The visual identity of every piece of content: which icon it shows and
- * which colour family it belongs to.
- *
- * Held as plain data (icon *names*, not components) so it can be read from
- * server and client code alike and tested without a renderer. The component
- * that turns a name into an SVG lives in `components/shared/Icon.tsx`.
- *
- * The rule, taken from the landing-page design: a category owns a colour, and
- * everything inside it shares that colour. A calculator may pick its own icon
- * but never its own colour, so a grid of finance tools reads as one family.
- */
-
 export const TONES = [
   "blue",
   "green",
@@ -45,8 +32,6 @@ export type IconName = (typeof ICON_NAMES)[number];
 
 export type Visual = { icon: IconName; tone: Tone };
 
-/* ------------------------------------------------------------ sections */
-
 export const SECTION_VISUALS: Record<string, Visual> = {
   calculators: { icon: "Calculator", tone: "blue" },
   converters: { icon: "ArrowLeftRight", tone: "teal" },
@@ -55,8 +40,6 @@ export const SECTION_VISUALS: Record<string, Visual> = {
   guides: { icon: "BookOpen", tone: "green" },
   countries: { icon: "Globe", tone: "sky" },
 };
-
-/* ---------------------------------------------------------- categories */
 
 const CATEGORY_VISUALS: Record<string, Record<string, Visual>> = {
   calculators: {
@@ -105,11 +88,7 @@ const CATEGORY_VISUALS: Record<string, Record<string, Visual>> = {
   },
 };
 
-/* --------------------------------------------------- individual items */
-
-/** Icons for items whose category icon would be too generic. Colour always comes from the category. */
 const ITEM_ICONS: Record<string, IconName> = {
-  // finance
   mortgage: "Home",
   loan: "Landmark",
   "auto-loan": "Car",
@@ -136,14 +115,12 @@ const ITEM_ICONS: Record<string, IconName> = {
   hecs: "GraduationCap",
   "30-percent-ruling": "Percent",
   "severance-pay": "Briefcase",
-  // health
   bmi: "Scale",
   bmr: "Flame",
   tdee: "Utensils",
   "body-fat": "Activity",
   "water-intake": "Droplets",
   "running-pace": "Footprints",
-  // math
   statistics: "BarChart3",
   ratio: "Divide",
   exponent: "Superscript",
@@ -151,24 +128,20 @@ const ITEM_ICONS: Record<string, IconName> = {
   triangle: "Triangle",
   area: "Grid3x3",
   volume: "Box",
-  // business
   "profit-margin": "TrendingUp",
   markup: "Tag",
   "break-even": "Scale",
   roi: "ChartLine",
   roas: "Megaphone",
   "growth-rate": "BarChart3",
-  // everyday
   tip: "Receipt",
   discount: "Tag",
   "fuel-cost": "Fuel",
   "electricity-cost": "Lightbulb",
   "recipe-scaler": "ChefHat",
-  // education
   gpa: "GraduationCap",
   "weighted-grade": "FileText",
   "final-grade": "Target",
-  // construction / engineering
   concrete: "Columns3",
   paint: "Paintbrush",
   tile: "Grid3x3",
@@ -176,7 +149,6 @@ const ITEM_ICONS: Record<string, IconName> = {
   "ohms-law": "Zap",
   force: "Weight",
   torque: "Wrench",
-  // tools
   "date-difference": "CalendarRange",
   "add-days": "CalendarPlus",
   "working-days": "Briefcase",
@@ -200,7 +172,6 @@ const ITEM_ICONS: Record<string, IconName> = {
   "savings-goal": "PiggyBank",
   "debt-payoff": "Wallet",
   "budget-planner": "PieChart",
-  // legal
   privacy: "Lock",
   terms: "FileText",
   cookies: "Cookie",
@@ -218,7 +189,6 @@ export function categoryVisual(section: string, category: string): Visual {
   return CATEGORY_VISUALS[section]?.[category] ?? sectionVisual(section);
 }
 
-/** An item keeps its category's colour and takes its own icon where it has one. */
 export function itemVisual(section: string, category: string, slug: string): Visual {
   const base = categoryVisual(section, category);
   return { icon: ITEM_ICONS[slug] ?? base.icon, tone: base.tone };

@@ -1,6 +1,5 @@
 import type { CalcContext, CalculatorDef, FieldValues } from "@/config/calculators/types";
 
-/** One-variable illustrations use the published model, never market-rate data. */
 export function loanComparisons(calculator: CalculatorDef, ctx: CalcContext) {
   if (!["mortgage", "loan", "auto-loan", "student-loan"].includes(calculator.slug)) return [];
   const fields = calculator.fields(ctx);

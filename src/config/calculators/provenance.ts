@@ -1,10 +1,8 @@
 import { reviewedCalculator } from "./reviewed";
 import { isCountryCode } from "@/config/countries";
 
-/** Review coverage is deliberately explicit: it does not certify every country tax model. */
 export type RuleReview = { revision: number; period: string; reviewed: string; scope: string; sources: string[]; kind?: "formula" };
 
-/** Keep source-review scope translatable without importing compute engines. */
 export function reviewScopeKey(slug: string, country: string): string {
   const replacement = reviewedCalculator(slug, country);
   if (replacement) return replacement.scopeKey;
@@ -35,7 +33,6 @@ export function reviewScopeKey(slug: string, country: string): string {
   return "review.scope.hecs";
 }
 
-/** Contextual references, never an individual medical assessment. */
 export function healthReferences(slug: string): { scopeKey: string; sources: string[] } | undefined {
   if (slug === "body-fat") return { scopeKey: "calc.bodyFat.explain.source", sources: ["https://escholarship.org/uc/item/9451r851", "https://www.nationalacademies.org/read/6104/chapter/12", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178/", "https://pubmed.ncbi.nlm.nih.gov/37335581/"] };
   if (slug === "bmi") return { scopeKey: "review.health.bmi", sources: ["https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html", "https://www.cdc.gov/bmi/about/index.html"] };

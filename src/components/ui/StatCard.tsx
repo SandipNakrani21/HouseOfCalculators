@@ -6,16 +6,13 @@ import type { IconName, Tone } from "@/lib/visuals";
 
 export type Stat = {
   icon: IconName;
-  /** An icon from the landing icon pack, shown instead of the tile. */
   pack?: PackIconName;
   tone: Tone;
-  /** A real, computed figure. Never a marketing number. */
   value: number;
   suffix?: string;
   label: string;
 };
 
-/** Show the actual figure on first paint without client animation work. */
 export function StatCard({ stat }: { stat: Stat }) {
   return (
     <div className="group flex flex-col items-center gap-2 px-4 py-6 text-center">
@@ -32,7 +29,6 @@ export function StatCard({ stat }: { stat: Stat }) {
   );
 }
 
-/** A row of StatCards in one card, divided: 2 columns on phones, 4 from lg. */
 export function StatsStrip({ stats, label }: { stats: Stat[]; label: string }): ReactNode {
   return (
     <section

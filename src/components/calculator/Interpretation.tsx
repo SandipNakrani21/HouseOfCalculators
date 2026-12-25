@@ -10,7 +10,6 @@ const REFERENCES: Record<string, { name: string; href: string }> = {
 
 export const hasInterpretation = (slug: string) => Boolean(KEYS[slug]);
 
-/** Fixed interpretation examples, with no extra client JavaScript. */
 export function Interpretation({ slug, ctx }: { slug: string; ctx: CalcContext }) {
   const key = KEYS[slug];
   if (!key) return null;

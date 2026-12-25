@@ -7,7 +7,6 @@ export type ReviewFaq = {
   sourceLink?: { href: string; label: string };
 };
 
-/** Reuse the published model's scope and period, without inferring current rules. */
 export function countryReviewFaqs({ t, country, calculator, period, scope, sources = [] }: {
   t: TranslateFn;
   country: string;

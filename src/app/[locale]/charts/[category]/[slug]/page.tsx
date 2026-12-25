@@ -3,7 +3,7 @@ import { ConversionContext, CONVERSION_CONTEXT_SLUGS, CONVERSION_REFERENCE } fro
 import type { Metadata } from "next";
 import { DetailPage } from "@/components/layout/DetailPage";
 import { itemVisual } from "@/lib/visuals";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 
 import { ReferenceTable } from "@/components/charts/ReferenceTable";
@@ -68,14 +68,11 @@ export default async function ChartPage({
   if (!locale || !chart || chart.category !== category) notFound();
 
   const t = createTranslator(locale.language, locale.code);
-  // Tables are reference material rather than a personal calculation, so they
-  // use the locale's own number formatting rather than a chosen country's.
   const fmt = createFormatter(locale.defaultCountry, locale.language, t);
   const code = locale.code;
   const table = chart.build({ t, fmt });
   const title = t(chart.titleKey);
 
-  // "length-conversion-table" charts the length converter's own examples.
   const converter = CONVERTERS.find((item) => slug === `${item.slug}-conversion-table`);
   const related = chartsIn(chart.category).filter((item) => item.slug !== slug);
 
@@ -108,7 +105,6 @@ export default async function ChartPage({
             <p className="text-sm leading-relaxed text-muted">{t(chart.explainerKey)}</p>
             <PrefixContext slug={slug} t={t} />
             <ConversionContext slug={slug} table={table} t={t} />
-            {/* A table always points at the tool it belongs with, and vice versa. */}
             <h3 data-print-exclude className="mb-3 mt-5 text-sm font-semibold text-heading">{t("chart.useInstead")}</h3>
             <ul data-print-exclude className="flex flex-wrap gap-2.5">
               {chart.related.map((link) => (

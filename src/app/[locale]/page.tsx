@@ -1,5 +1,5 @@
 import { ArrowRight, Globe } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
@@ -34,18 +34,6 @@ import { buildMetadata, collectionPageSchema, jsonLd, organizationSchema, websit
 import type { IconName, Tone, Visual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
 
-/*
- * The landing page, assembled only from the shared components in
- * components/ui (plus the three homepage illustrations). Section order follows
- * the design: hero, stats, categories, popular, more ways, why choose,
- * countries, guides, call to action.
- */
-
-/**
- * Where each card of a 3 × 2 grid enters from, and how long after the first:
- * the top row drops in from above (left, centre, right), the bottom row rises
- * from below. Shared by the category and popular grids so both move alike.
- */
 const GRID_REVEAL: { from: string; delay: number }[] = [
   { from: "top-left", delay: 0 },
   { from: "top", delay: 160 },
@@ -55,10 +43,8 @@ const GRID_REVEAL: { from: string; delay: number }[] = [
   { from: "bottom-right", delay: 480 },
 ];
 
-/** The six calculators the popular grid shows, where config/priority-pages has no list of its own. */
 const POPULAR = ["calculator:loan", "calculator:bmi", "tool:age", "calculator:vat", "calculator:sip", "tool:percentage"];
 
-/** Icon-pack artwork for the popular grid. */
 const POPULAR_ART: Record<string, PackIconName> = {
   "calculator:mortgage": "home",
   "calculator:income-tax": "analytics",
@@ -70,7 +56,6 @@ const POPULAR_ART: Record<string, PackIconName> = {
   "tool:percentage": "percent",
 };
 
-/** The six categories the landing page features (all eight are one click away). */
 const CATEGORIES: { category: CalculatorCategory; pack: PackIconName }[] = [
   { category: "finance", pack: "coins" },
   { category: "math", pack: "math" },
@@ -80,17 +65,14 @@ const CATEGORIES: { category: CalculatorCategory; pack: PackIconName }[] = [
   { category: "engineering", pack: "gear" },
 ];
 
-/** The "Popular" quick links under the hero search. */
 const CHIPS = ["calculator:loan", "calculator:bmi", "tool:age", "tool:percentage", "calculator:sip", "calculator:mortgage"];
 
-/** Guide cards, with the subject colour and background glyph for each thumbnail. */
 const GUIDE_CARDS: { id: string; tone: Tone; icon: IconName; pack: PackIconName; glyph: string }[] = [
   { id: "guide:how-to-calculate-loan-payment", tone: "blue", icon: "Landmark", pack: "calculator", glyph: "12×" },
   { id: "guide:what-is-compound-interest", tone: "green", icon: "TrendingUp", pack: "chart", glyph: "%+" },
   { id: "guide:how-to-calculate-percentage", tone: "violet", icon: "Percent", pack: "percent", glyph: "%" },
 ];
 
-/** "More ways to calculate": four sections (guides have their own section below). */
 const MORE_SECTIONS: { section: Section; pack: PackIconName }[] = [
   { section: "converters", pack: "currency_exchange" },
   { section: "tools", pack: "sync" },
@@ -98,7 +80,6 @@ const MORE_SECTIONS: { section: Section; pack: PackIconName }[] = [
   { section: "countries", pack: "globe" },
 ];
 
-/** The "Why choose" points, in the order the design lists them. */
 const WHY: { key: string; visual: Visual; pack: PackIconName }[] = [
   { key: "fast", visual: { icon: "Zap", tone: "amber" }, pack: "bolt" },
   { key: "free", visual: { icon: "ShieldCheck", tone: "green" }, pack: "shield_check" },
@@ -151,9 +132,6 @@ export default async function HomePage({
   }));
   const popularGroups = (priority?.groups ?? []).map(({ headingKey, ids }) => ({ headingKey, items: pick(ids) }));
 
-  // Every figure is counted from the registries, so none can drift from the truth.
-  // Every country, for the floating flag rows: in the locale's alphabetical
-  // order, split into two rows that drift in opposite directions.
   const countryChips: CountryChip[] = COUNTRY_CODES.map((each) => {
     const available = calculatorsFor(each);
     const tools = available.filter((calc) => calc.isCountrySpecific).length;
@@ -191,7 +169,6 @@ export default async function HomePage({
         <SearchBar popularLabel={t("home.hero.popular")} chips={chips} centered />
       </Hero>
 
-
       <div className="container-page">
         <div className="mt-6">
           <StatsStrip
@@ -205,7 +182,6 @@ export default async function HomePage({
           />
         </div>
 
-        {/* ------------------------------------------------------ categories */}
         <section className="section-gap relative isolate">
           <Glow tone="violet" className="-start-56 top-24" />
           <Glow tone="teal" className="-end-56 bottom-0" size={360} delay={6000} />
@@ -227,7 +203,6 @@ export default async function HomePage({
           </ul>
         </section>
 
-        {/* --------------------------------------------------------- popular */}
         <section className="section-gap relative isolate">
           <Glow tone="blue" className="-end-48 top-16" delay={3000} />
           <SectionHeader
@@ -264,7 +239,6 @@ export default async function HomePage({
           ) : null}
         </section>
 
-        {/* ---------------------------------------------------- choose a tool */}
         <section className="section-gap" aria-labelledby="choose-tool-heading">
           <SectionHeader
             id="choose-tool-heading"
@@ -291,7 +265,6 @@ export default async function HomePage({
           </ul>
         </section>
 
-        {/* ------------------------------------------------------- more ways */}
         <section className="section-gap relative isolate">
           <Glow tone="pink" className="-start-48 top-10" size={380} delay={9000} />
           <SectionHeader title={t("home.more.title")} description={t("home.more.subtitle")} />
@@ -316,15 +289,9 @@ export default async function HomePage({
           </ul>
         </section>
 
-        {/* ------------------------------------------------------ why choose */}
-        {/* A black panel inside the page container: top-right and bottom-left
-            rounded, the other two corners square. */}
         <section className="relative isolate mt-20 overflow-hidden rounded-tr-xl rounded-bl-xl bg-black">
           <Glow tone="indigo" className="-end-40 -top-20" size={460} delay={5000} />
           <div className="grid grid-cols-1 items-center gap-14 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:py-24">
-            {/* Light text on the black band: headings white, body a soft
-                grey-white. Scoped to this column so the device mockup keeps its
-                own colours. */}
             <div className="[--heading:#fff] [--muted:var(--color-on-navy-muted)]">
               <div data-reveal="up">
                 <p className="text-base font-semibold text-primary-on-navy">{t("home.why.eyebrow")}</p>
@@ -356,7 +323,6 @@ export default async function HomePage({
           </div>
         </section>
 
-        {/* ------------------------------------------------------- countries */}
         <section className="section-gap relative isolate">
           <Glow tone="sky" className="-end-40 top-0" delay={4000} />
           <Glow tone="green" className="-start-48 bottom-0" size={340} delay={12000} />
@@ -369,8 +335,6 @@ export default async function HomePage({
               </ButtonLink>
             }
           />
-          {/* Full-bleed: the flag rows float across the whole width of the
-              window, out of the page container (main clips the overflow). */}
           <div className="mx-[calc(50%-50vw)] mt-2">
             <CountryMarquee
               rows={countryRows}
@@ -383,7 +347,6 @@ export default async function HomePage({
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- guides */}
         <section className="section-gap relative isolate">
           <Glow tone="amber" className="-start-40 top-20" size={360} delay={7000} />
           <SectionHeader
@@ -422,7 +385,6 @@ export default async function HomePage({
         />
       </div>
 
-      {/* Site-wide structured data: who publishes the site, and its search. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionPageSchema({
         name: t("home.hero.line1") + (/^(ja|zh)/.test(locale.code) ? "" : " ") + t("home.hero.line2"), description: t("home.hero.subtitle"),
         path: "/" + locale.path, locale: code,
@@ -434,14 +396,6 @@ export default async function HomePage({
   );
 }
 
-/**
- * A tall linked card for the homepage's 3 × 2 grids (categories, popular):
- * icon in a soft circle, title, description, arrow. It enters once as the
- * grid scrolls into view, from the side GRID_REVEAL gives its position, with
- * a short stagger; below lg it simply rises (.grid-reveal). Hover (lift,
- * shadow, blue border, icon and arrow nudge) is on the inner link, so it never
- * fights the entrance transform on the list item.
- */
 function RevealCard({
   index,
   href,

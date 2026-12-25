@@ -1,14 +1,5 @@
 import type { ToolCategory } from "@/config/categories";
 
-/**
- * Tools are the utilities that are not really calculations: date arithmetic,
- * number formatting, random draws, simple planners.
- *
- * Unlike calculators they do not share one input/result shape, so a definition
- * carries only its metadata and the runner maps the slug to a component. The
- * set is deliberately small - a few dozen genuinely useful tools rather than
- * thousands of pages that differ by one word.
- */
 export type ToolDefinition = {
   slug: string;
   category: ToolCategory;
@@ -20,7 +11,6 @@ export type ToolDefinition = {
 };
 
 export const TOOLS: ToolDefinition[] = [
-  /* Date and time */
   {
     slug: "date-difference",
     category: "date-time",
@@ -67,7 +57,6 @@ export const TOOLS: ToolDefinition[] = [
     keywords: "iso week number day of week",
   },
 
-  /* Numbers and maths */
   {
     slug: "percentage",
     category: "number-math",
@@ -114,7 +103,6 @@ export const TOOLS: ToolDefinition[] = [
     keywords: "fraction simplify reduce gcd lcm decimal",
   },
 
-  /* Utility */
   {
     slug: "random-number",
     category: "utility",
@@ -134,7 +122,6 @@ export const TOOLS: ToolDefinition[] = [
     keywords: "password generator secure random",
   },
 
-  /* Planning */
   {
     slug: "savings-goal",
     category: "planning",

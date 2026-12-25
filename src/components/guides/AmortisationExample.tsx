@@ -6,7 +6,6 @@ import type { Formatter } from "@/lib/format";
 import type { TranslateFn } from "@/lib/i18n/core";
 import { contentPath } from "@/lib/routes";
 
-/** Server-rendered teaching example, with no separate calculation model. */
 export function AmortisationExample({ example, t, fmt, locale }: {
   example: NonNullable<GuideDefinition["amortisationExample"]>;
   t: TranslateFn;

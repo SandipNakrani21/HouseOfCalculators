@@ -5,7 +5,6 @@ import { divisorsOf, fromRoman, gcd, isPrime, lcm, numberToWords, percentage, pr
 import { debtPayoff, savingsGoal } from "@/lib/tools/planning";
 
 export type ToolExample = { input: string; output: string };
-/** Fixed teaching examples. Random examples describe possible outcomes, not a promised draw. */
 export function toolExamples(slug: string, t: TranslateFn, fmt: Formatter): ToolExample[] {
   const n = (value: number | bigint) => typeof value === "bigint" ? fmt.number(value) : fmt.compact(value, 4);
   const date = (value: string) => parseDate(value)!;

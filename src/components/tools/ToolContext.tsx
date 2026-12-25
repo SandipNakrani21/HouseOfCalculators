@@ -5,7 +5,6 @@ const CONTEXT_TOOLS = new Set(["percentage", "number-to-words", "words-to-number
 
 export const hasToolContext = (slug: string) => CONTEXT_TOOLS.has(slug);
 
-/** Page-specific interpretation, separate from the interactive tool. */
 export function ToolContext({ slug, t }: { slug: string; t: TranslateFn }) {
   if (!CONTEXT_TOOLS.has(slug)) return null;
   return <section className="space-y-3 text-sm leading-relaxed text-muted" data-tool-context={slug}>

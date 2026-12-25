@@ -1,11 +1,5 @@
 import type { ConverterDefinition } from "./units";
 
-/**
- * Unit converters. Factors are exact where the definition is exact (an inch is
- * defined as 25.4 mm, a pound as 0.45359237 kg); only the genuinely
- * approximate ones are rounded.
- */
-
 const length: ConverterDefinition = {
   id: "length",
   category: "length",
@@ -85,7 +79,6 @@ const temperature: ConverterDefinition = {
       id: "fahrenheit",
       labelKey: "unit.temperature.fahrenheit",
       symbol: "°F",
-      // Fahrenheit has an offset as well as a scale, so it cannot be a factor.
       toBase: (value) => ((value - 32) * 5) / 9,
       fromBase: (value) => (value * 9) / 5 + 32,
       decimals: 2,
@@ -207,7 +200,6 @@ const data: ConverterDefinition = {
     { id: "megabyte", labelKey: "unit.data.megabyte", symbol: "MB", urlName: "megabytes", factor: 1 },
     { id: "gigabyte", labelKey: "unit.data.gigabyte", symbol: "GB", urlName: "gigabytes", factor: 1000 },
     { id: "terabyte", labelKey: "unit.data.terabyte", symbol: "TB", urlName: "terabytes", factor: 1_000_000 },
-    // Binary prefixes are a power of two apart from the decimal ones.
     { id: "kibibyte", labelKey: "unit.data.kibibyte", symbol: "KiB", urlName: "kibibytes", factor: 1024 / 1_000_000 },
     { id: "mebibyte", labelKey: "unit.data.mebibyte", symbol: "MiB", urlName: "mebibytes", factor: 1_048_576 / 1_000_000 },
     { id: "gibibyte", labelKey: "unit.data.gibibyte", symbol: "GiB", urlName: "gibibytes", factor: 1_073_741_824 / 1_000_000 },
@@ -237,7 +229,6 @@ const time: ConverterDefinition = {
     { id: "hour", labelKey: "unit.time.hour", symbol: "h", urlName: "hours", factor: 3600 },
     { id: "day", labelKey: "unit.time.day", symbol: "d", urlName: "days", factor: 86_400 },
     { id: "week", labelKey: "unit.time.week", symbol: "wk", urlName: "weeks", factor: 604_800 },
-    // A calendar month and year vary, so these use the average Gregorian year.
     { id: "month", labelKey: "unit.time.month", symbol: "mo", urlName: "months", factor: 2_629_746 },
     { id: "year", labelKey: "unit.time.year", symbol: "yr", urlName: "years", factor: 31_556_952 },
   ],
@@ -369,8 +360,6 @@ const fuelEconomy: ConverterDefinition = {
       id: "liters-per-100km",
       labelKey: "unit.fuel.litersPer100km",
       symbol: "L/100 km",
-      // Consumption is the reciprocal of economy, so more is worse - which is
-      // why this one cannot be a factor like the others.
       toBase: (value) => (value <= 0 ? NaN : 100 / value),
       fromBase: (value) => (value <= 0 ? NaN : 100 / value),
       decimals: 2,
@@ -411,7 +400,6 @@ export function getConverterByCategory(
   return CONVERTERS.find((converter) => converter.category === category);
 }
 
-/** `meters-to-feet` -> the two unit ids, if this pair is a featured one. */
 export function parsePairSlug(
   definition: ConverterDefinition,
   slug: string,
@@ -422,10 +410,6 @@ export function parsePairSlug(
   return null;
 }
 
-/**
- * URL slug for a pair, built from the plural unit names: `meters-to-feet`
- * reads the way the conversion is searched for, where `meter-to-foot` does not.
- */
 export function pairSlug(
   definition: ConverterDefinition,
   from: string,

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- This Node build script installs a CommonJS TypeScript loader. */
-/* Generate function-free discovery metadata and route engine groups from the source registry. */
 require('./load-typescript.cjs');
 const fs = require('node:fs');
 const { CALCULATORS } = require('../src/config/calculators/index.ts');
@@ -24,7 +23,6 @@ const taxOutput=JSON.stringify(Object.fromEntries(Object.entries(INCOME_TAX_RULE
 const taxTarget='src/config/calculators/tax-metadata.json';
 if(process.argv.includes('--check')){if(fs.readFileSync(taxTarget,'utf8')!==taxOutput)throw new Error('Tax metadata is stale.');}else fs.writeFileSync(taxTarget,taxOutput);
 
-// The runner needs review dates and version gates, never every country's engine.
 const { reviewedCountries } = require('../src/config/calculators/reviewed/index.ts');
 const reviewOutput = JSON.stringify(Object.fromEntries(reviewedCountries.map(entry =>
   [entry.slug + ':' + entry.country, { period: entry.review.period }]

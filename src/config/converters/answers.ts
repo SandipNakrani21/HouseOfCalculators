@@ -6,14 +6,11 @@ import { unitName } from "@/lib/i18n/core";
 import { conversionEquation, writtenUnit } from "./examples";
 import { conversionFormula, convert, findUnit, type ConverterDefinition } from "./units";
 
-/** Names that keep their capital inside a sentence; German nouns always do. */
 const PROPER = /^(Celsius|Fahrenheit|Kelvin|BTU|US|UK|Imperial|[KMGT]i?B|[A-Z]{2})/;
-/** English titles capitalise unit names, so callers there keep them as they are. */
 export const inSentence = (name: string, locale: AnswerLocale) =>
   locale === "de-DE" || PROPER.test(name) ? name : name.charAt(0).toLocaleLowerCase(locale) + name.slice(1);
 const capital = (text: string, locale: AnswerLocale) => text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
 
-/** Amounts people look up. Two sets, so the US and UK versions show different examples. */
 type SampleSet = "a" | "b";
 const DEFAULT_SAMPLES: Record<SampleSet, number[]> = { a: [1, 5, 10, 50], b: [2, 3, 15, 25] };
 const SAMPLES: Record<string, Record<SampleSet, number[]>> = {
@@ -28,11 +25,9 @@ const SAMPLES: Record<string, Record<SampleSet, number[]>> = {
 };
 const SAMPLE_SET: Record<AnswerLocale, SampleSet> = { "en-US": "a", "en-GB": "b", "de-DE": "a", "fr-FR": "b", "es-ES": "a", "it-IT": "b", "nl-NL": "a", "pt-BR": "a", "ru-RU": "b", "tr-TR": "b", "ja-JP": "a", "zh-CN": "b" };
 
-/** "L/100 km = 282.481 ÷ mpg (UK)": the working formula without its domain note. */
 const readable = (formula: string) =>
   formula.replace(/ = ([\d.]+) \/ (.+?) \(\2 > 0\)$/, (_, constant: string, unit: string) => ` = ${Number(Number(constant).toFixed(3))} ÷ ${unit}`);
 
-/** The formula as the reader's language writes numbers. */
 export function displayFormula(converter: ConverterDefinition, from: string, to: string, fmt: Formatter): string {
   const language = fmt.locale.slice(0, 2);
   const named = writtenUnit(converter, from, language) !== findUnit(converter, from)!.symbol
@@ -43,7 +38,6 @@ export function displayFormula(converter: ConverterDefinition, from: string, to:
   return fmt.number(1.5, { decimals: 1 }).includes(",") ? formula.replace(/(\d)\.(\d)/g, "$1,$2") : formula;
 }
 
-/** Every value a sentence template may use, calculated by the converter's own engine. */
 function slots(converter: ConverterDefinition, from: string, to: string, t: TranslateFn, fmt: Formatter, locale: AnswerLocale) {
   const name = (id: string) => inSentence(unitName(t, findUnit(converter, id)!.labelKey, true), locale);
   const samples = (id: string) => (SAMPLES[id] ?? DEFAULT_SAMPLES)[SAMPLE_SET[locale]];
@@ -55,7 +49,6 @@ function slots(converter: ConverterDefinition, from: string, to: string, t: Tran
   const equation = (value: number, a: string, b: string) =>
     conversionEquation(converter, value, a, b, number, locale.slice(0, 2)).replace(/ °(?![CF])/g, "°");
   const forward = samples(from).map((sample) => equation(sample, from, to));
-  /** An example in the other direction, scaled so that it never rounds to nothing. */
   const reverse = (index: number) => {
     const value = samples(to)[index];
     return convert(converter, value, to, from) >= 0.05
@@ -81,7 +74,6 @@ function slots(converter: ConverterDefinition, from: string, to: string, t: Tran
     values[`e${index + 1}`] = text;
     values[`amount${index + 1}`] = fmt.number(samples(from)[index]);
   });
-  // "30 °C" where a number cannot stand before the scale's name.
   values.quantity3 = converter.id === "temperature" ? forward[2].split(/ (?:=|≈) /)[0] : `${values.amount3}${sentenceGap(locale)}${values.from}`;
   const bars = samples(from).map((sample, index) => {
     const [label, display] = forward[index].split(/ (?:=|≈) /);
@@ -90,7 +82,6 @@ function slots(converter: ConverterDefinition, from: string, to: string, t: Tran
   return { values, kind, bars, name } as const;
 }
 
-/** The answer, chart and questions for one featured pair. */
 export function pairAnswer(converter: ConverterDefinition, from: string, to: string, t: TranslateFn, fmt: Formatter, locale: AnswerLocale): PageAnswer {
   const copy = answerCopy(locale).converter;
   const { values, kind, bars } = slots(converter, from, to, t, fmt, locale);
@@ -107,7 +98,6 @@ export function pairAnswer(converter: ConverterDefinition, from: string, to: str
   };
 }
 
-/** The same for a converter that offers every unit in its category. */
 export function converterAnswer(converter: ConverterDefinition, t: TranslateFn, fmt: Formatter, locale: AnswerLocale): PageAnswer {
   const copy = answerCopy(locale);
   const [from, to] = converter.defaultPair;

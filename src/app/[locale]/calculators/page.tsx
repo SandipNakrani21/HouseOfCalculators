@@ -42,9 +42,6 @@ export default async function CalculatorsPage({
   const code = locale.code;
   const country = locale.defaultCountry;
   const available = calculatorsFor(country);
-  // Generic calculators have one stable URL; the country-specific ones are
-  // listed under Country Tools. Where the market has a priority list, the home
-  // country's own come first here too: income tax is what many visitors want.
   const calculators = available.filter((calc) => !calc.isCountrySpecific);
   const homeTools = priorityPages(code)
     ? available.filter((calc) => calc.isCountrySpecific && canonicalCountryToolSlug(calc.slug, country) === calc.slug)

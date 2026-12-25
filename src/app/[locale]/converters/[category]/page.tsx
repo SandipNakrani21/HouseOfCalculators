@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { categoryVisual } from "@/lib/visuals";
 import { notFound } from "next/navigation";
 
@@ -29,7 +29,6 @@ const WEIGHT_EXAMPLES = [
 
 type Params = { locale: string; category: string };
 
-/** The category page is the converter itself, at /converters/length. */
 export function generateStaticParams() {
   return readyLocales().flatMap((code) =>
     CONVERTERS.map((converter) => ({
@@ -74,7 +73,6 @@ export default async function ConverterCategoryPage({
   const code = locale.code;
   const format = createFormatter(locale.defaultCountry, locale.language, t);
 
-  // The converter's featured pairs, as cards below the converter.
   const popular = converter.featuredPairs.flatMap(([from, to]) => {
     const a = findUnit(converter, from);
     const b = findUnit(converter, to);

@@ -21,18 +21,12 @@ export type LocaleValue = {
   localeCode: LocaleCode;
   language: Language;
   dir: "ltr" | "rtl";
-  /** Path prefix for links, e.g. `/en-us`. */
   base: string;
   t: TranslateFn;
 
-  /**
-   * Country context. Defaults to the locale's country and can be overridden by
-   * the visitor, so language and country stay independent.
-   */
   country: Country;
   countryCode: CountryCode;
   setCountry: (next: CountryCode) => void;
-  /** True when the visitor picked a country rather than inheriting one. */
   countryIsExplicit: boolean;
 
   fmt: Formatter;
@@ -40,11 +34,6 @@ export type LocaleValue = {
 
 const LocaleContext = createContext<LocaleValue | null>(null);
 
-/**
- * The stored country is read as an external store rather than in an effect, so
- * the server snapshot (the locale's default) renders first and the visitor's
- * override is applied without a hydration mismatch.
- */
 const countryStore = {
   subscribe(onChange: () => void) {
     const handler = () => onChange();
@@ -62,7 +51,6 @@ const countryStore = {
 export function LocaleProvider({
   localeCode,
   dictionary,
-  /** Fixed country for pages that are about one country, e.g. country tools. */
   forcedCountry,
   children,
 }: {
@@ -79,8 +67,6 @@ export function LocaleProvider({
 
   const locale = LOCALES[localeCode];
 
-  // A country tool is about its own country, so the visitor's preference does
-  // not silently change what the page is showing.
   const countryCode: CountryCode =
     forcedCountry ??
     (stored && isCountryCode(stored) ? stored : locale.defaultCountry);

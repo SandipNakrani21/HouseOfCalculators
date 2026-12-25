@@ -8,17 +8,6 @@ import { createTranslator } from "@/lib/i18n";
 import { absoluteUrl, localeHome, sectionPath } from "@/lib/routes";
 import { SITE_NAME, readyLocales } from "@/lib/seo";
 
-/**
- * llms.txt (llmstxt.org): a plain Markdown map of the site for AI answer
- * engines, listing every calculator, converter, tool, table and guide with a
- * one-line description.
- *
- * One per locale, in that locale's language and spelling and for its default
- * country, so readers and agents can use the appropriate regional wording
- * and canonical links. Generated at build time from the same
- * registries as the pages. Keep canonical destinations once, even when the
- * search catalogue also includes a saved-tool alias or a default-country entry.
- */
 export function llmsText(locale: LocaleCode, { root = false } = {}): string {
   const { language, defaultCountry: country } = LOCALES[locale];
   const t = createTranslator(language, locale);
@@ -58,7 +47,6 @@ export function llmsText(locale: LocaleCode, { root = false } = {}): string {
     lines.push("");
   }
 
-  // The other language versions, so an engine can pick the reader's.
   const others = readyLocales().filter((code) => code !== locale);
   if (others.length || root) {
     lines.push(`## ${t("llms.languages")}`, "");

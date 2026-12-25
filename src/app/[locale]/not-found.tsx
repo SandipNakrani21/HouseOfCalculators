@@ -5,11 +5,6 @@ import { ArrowRight, SearchX } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
 
-/**
- * Locale-scoped 404. It cannot read params, but it renders inside the locale
- * layout, so the page's own dictionary is available through `useLocale` and
- * the copy is in the visitor's language. The link goes to that locale's home.
- */
 export default function NotFound() {
   const { t, base } = useLocale();
   return (
