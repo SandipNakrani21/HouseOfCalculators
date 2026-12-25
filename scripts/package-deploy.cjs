@@ -10,8 +10,8 @@ if (!fs.existsSync(path.join(standalone, 'server.js'))) throw new Error('Run npm
 const platform = process.platform + '-' + process.arch;
 const destination = path.join(root, 'dist', `deploy-${buildId}-${platform}`);
 const allowedSourceDirectories = new Set([
-  'src', 'src/config', 'src/config/calculators',
-  'src/lib', 'src/lib/i18n', 'src/lib/i18n/dictionaries', 'src/lib/i18n/dictionaries/regional',
+  'src', 'src/config', 'src/config/answer-copy', 'src/config/calculators', 'src/config/page-answers',
+  'src/lib', 'src/lib/search-titles', 'src/lib/i18n', 'src/lib/i18n/dictionaries', 'src/lib/i18n/dictionaries/regional',
 ]);
 if (fs.existsSync(destination)) {
   if (fs.existsSync(path.join(destination, 'release-manifest.json'))) throw new Error('Release folder already exists: ' + destination);
@@ -54,7 +54,7 @@ function inspect(dir) {
       inspect(file);
     } else {
       if (relative.startsWith('src/')) {
-        const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata|source-labels)\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
+        const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata|source-labels|source-translations)\.json|config\/(?:answer-copy|page-answers)\/[a-z]{2}-[a-z]{2}\.json|config\/page-answers\/sources\.json|lib\/search-titles\/[a-z]{2}-[a-z]{2}\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
         if (!runtimeData) throw new Error('Unexpected source file in runtime package: ' + relative);
       }
       const stat = fs.statSync(file, { bigint: true });
