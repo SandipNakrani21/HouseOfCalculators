@@ -13,18 +13,11 @@ type Props = {
   field: CalculatorField;
   value: number | string | boolean;
   onChange: (value: number | string | boolean) => void;
-  /** Placeholders for the label copy, e.g. the country name for its tax. */
   params?: Record<string, string | number>;
-  /** Formatter for the page's country, which may differ from the visitor's. */
   fmt?: Formatter;
   countryCode?: CountryCode;
 };
 
-/**
- * One labelled input. Numeric fields pair an editable box with a slider,
- * the way a finance calculator is usually driven: type an exact figure, or
- * drag to explore.
- */
 export function FieldControl({ field, value, onChange, params, fmt: override, countryCode: overrideCountry }: Props) {
   const { t: translate, fmt: localeFmt, countryCode: preferredCountry } = useLocale();
   const countryCode = overrideCountry ?? preferredCountry;
@@ -35,7 +28,7 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
   const errorId = `${id}-error`;
   const error = numericFieldError(field, value, countryCode);
   const rules = calculatorRules(field, countryCode);
-  const bound = (value: number) => field.kind === "currency" ? fmt.currency(value) : fmt.number(value, { decimals: Math.min(rules.decimals, (String(value).split(".")[1] ?? "").length) });
+  const bound = (value: number) => field.kind === "currency" ? fmt.currency(value, Number.isInteger(value) ? { decimals: 0 } : undefined) : fmt.number(value, { decimals: Math.min(rules.decimals, (String(value).split(".")[1] ?? "").length) });
   const errorParams = { min: bound(rules.min), max: bound(rules.max), digits: integerDigits(rules), decimals: rules.decimals, count: 100 };
 
   if (field.kind === "select") {
@@ -47,8 +40,6 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
   }
 
   if (field.kind === "text") {
-    // For inputs that are a list rather than a single number, such as the set
-    // of values a statistics calculator works over.
     return (
       <div className="space-y-2">
         <label htmlFor={id} className="field-label">
@@ -59,7 +50,6 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
           type="text"
           aria-invalid={!!error}
           aria-describedby={[field.hintKey ? hintId : "", error ? errorId : ""].filter(Boolean).join(" ") || undefined}
-          // Bound list size consistently with validation and shared links.
           maxLength={MAX_LIST_CHARACTERS}
           value={String(value ?? "")}
           onChange={(event) => onChange(event.target.value)}
@@ -152,8 +142,6 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
             value={Math.min(Math.max(numeric, min), max)}
             min={min}
             max={max}
-            // Native step snapping can display a different amount from a valid
-            // typed value (e.g. 500 with min=20 and step=100 becomes 520).
             step="any"
             onChange={(event) => onChange(Number(Number(event.target.value).toFixed(rules.decimals)))}
             onKeyDown={(event) => {
@@ -170,8 +158,8 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
             style={{ "--fill": `${Math.max(0, Math.min(100, fill))}%` } as React.CSSProperties}
           />
           <div className="flex justify-between text-[0.6875rem] text-muted">
-            <span className="tabular">{edgeLabel(min, field, fmt.currencyShort)}</span>
-            <span className="tabular">{edgeLabel(max, field, fmt.currencyShort)}</span>
+            <span className="tabular">{edgeLabel(min, field, fmt)}</span>
+            <span className="tabular">{edgeLabel(max, field, fmt)}</span>
           </div>
         </div>
       )}
@@ -179,7 +167,7 @@ export function FieldControl({ field, value, onChange, params, fmt: override, co
       {field.hintKey ? (
         <p id={hintId} className="field-hint">{t(field.hintKey)}</p>
       ) : null}
-      <p id={`${id}-bounds`} className="field-hint">{translate("validation.bounds", errorParams)}</p>
+      <p id={`${id}-bounds`} className="field-hint tabular">{field.kind === "percent" ? `${edgeLabel(rules.min, field, fmt)} – ${edgeLabel(rules.max, field, fmt)}` : `${errorParams.min} – ${errorParams.max}`}</p>
       {error ? <p id={errorId} role="status" className="text-sm font-medium text-alert">{translate(`validation.${error}`, errorParams)}</p> : null}
     </div>
   );
@@ -190,14 +178,13 @@ export const numericFieldError = calculatorFieldError;
 function edgeLabel(
   value: number,
   field: CalculatorField,
-  short: (value: number) => string,
+  fmt: Pick<Formatter, "currencyShort" | "compact" | "percent">,
 ): string {
-  if (field.kind === "currency") return short(value);
-  if (field.kind === "percent") return `${value}%`;
-  return String(value);
+  if (field.kind === "currency") return fmt.currencyShort(value);
+  if (field.kind === "percent") return fmt.percent(value, { decimals: String(value).split(".")[1]?.length ?? 0 });
+  return fmt.compact(value);
 }
 
-/** Fields can hide themselves based on other answers, e.g. regime-only inputs. */
 export function visibleFields(
   fields: CalculatorField[],
   values: FieldValues,

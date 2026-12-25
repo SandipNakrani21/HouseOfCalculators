@@ -3,21 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/**
- * Drives every `data-reveal` element on the site from one place.
- *
- * Pages stay server components: they only add an attribute, and this one
- * observer adds `is-visible` as each element scrolls into view and removes it
- * again when the element leaves, so decorative movement can repeat in both
- * directions. Content stays opaque throughout. `data-reveal-once` keeps its
- * final position. A mutation observer picks up elements that arrive later
- * (calculator results, a client-side navigation) without every component
- * wiring its own.
- *
- * If IntersectionObserver is missing, all movement is skipped.
- */
-
-/** How much of an element must show before it fades in. */
 const ENTER_RATIO = 0.08;
 
 export function RevealObserver() {
@@ -40,13 +25,10 @@ export function RevealObserver() {
             element.classList.add("is-visible");
             if (element.hasAttribute("data-reveal-once")) intersection.unobserve(element);
           } else if (!entry.isIntersecting && !element.contains(document.activeElement)) {
-            // Reset movement out of view; CSS keeps the text opaque.
             element.classList.remove("is-visible");
           }
         }
       },
-      // Start slightly before the element is fully on screen, so the motion
-      // is already under way as it arrives rather than after.
       { rootMargin: "0px 0px -6% 0px", threshold: [0, ENTER_RATIO] },
     );
 
@@ -59,7 +41,6 @@ export function RevealObserver() {
     watch();
     document.documentElement.classList.add("reveal-ready");
 
-    // Keyboard focus must never land in a visually hidden animated section.
     const revealFocused = (event: FocusEvent) => {
       if (!(event.target instanceof Element)) return;
       let element: Element | null = event.target;

@@ -11,21 +11,16 @@ const ALL: CountryCode[] = [
   "ru", "cn",
 ];
 
-/** Growth of an existing pot plus ongoing monthly contributions. */
 function projectPot(
   current: number,
   monthly: number,
   rate: number,
   years: number,
 ): { corpus: number; contributed: number; growth: number } {
-  // Existing money and monthly deposits must use the same monthly rate.
-  // Deposits follow sipFutureValue's beginning-of-month convention.
   const corpus = current * Math.pow(1 + rate / 1200, Math.round(years * 12)) + sipFutureValue(monthly, rate, years);
   const contributed = current + monthly * Math.round(years * 12);
   return { corpus, contributed, growth: Math.max(corpus - contributed, 0) };
 }
-
-/* ------------------------------------------------------------ Retirement */
 
 export const retirementCalculator: CalculatorDef = {
   slug: "retirement",
@@ -89,7 +84,6 @@ export const retirementCalculator: CalculatorDef = {
           tone: "neutral",
           hintKey: "calc.retirement.todayHint",
         },
-        // Arithmetic illustration only; not a sustainable-income determination.
         { labelKey: "result.annualIncomeAt4", value: corpus * 0.04, kind: "currency", tone: "returns", hintKey: "calc.retirement.limits" },
       ],
       chart: [
@@ -100,6 +94,7 @@ export const retirementCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.retirement.explain", "calc.retirement.breakdown", "calc.retirement.limits"],
+  relatedCalculators: ["pension", "401k", "social-security-benefit", "inflation", "sip"],
   formula: {
     expression: "t = R − A; n = 12t; i = r / 1200; FV = P(1+i)^n + C × ((1+i)^n − 1) / i × (1+i); PV = FV / (1+f/100)^t",
     variables: [
@@ -112,8 +107,6 @@ export const retirementCalculator: CalculatorDef = {
     ],
   },
 };
-
-/* --------------------------------------------------------------- Pension */
 
 export const pensionCalculator: CalculatorDef = {
   slug: "pension",
@@ -179,6 +172,7 @@ export const pensionCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.pension.explain"],
+  relatedCalculators: ["retirement", "inflation", "salary", "income-tax"],
   formula: {
     expression: "i = r / 1200; n = 12t; FV = P(1+i)^n + C × ((1+i)^n − 1) / i × (1+i); i = 0: FV = P + Cn",
     variables: [
@@ -189,8 +183,6 @@ export const pensionCalculator: CalculatorDef = {
     ],
   },
 };
-
-/* ------------------------------------------------------------- US 401(k) */
 
 export const fourOhOneKCalculator: CalculatorDef = {
   slug: "401k",
@@ -246,11 +238,9 @@ export const fourOhOneKCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.401k.explain"],
+  relatedCalculators: ["retirement", "social-security-benefit", "salary"],
 };
 
-/* ------------------------------------------ US Social Security estimate */
-
-// 2026 first-eligibility cohort. Input is annualised indexed earnings, not wages.
 const PIA_BENDS: Slab[] = [
   { from: 0, rate: 90 },
   { from: 1_286, rate: 32 },
@@ -282,12 +272,9 @@ export const socialSecurityBenefitCalculator: CalculatorDef = {
     },
   ],
   compute: (values) => {
-    // Benefits are built from average indexed *monthly* earnings.
     const aime = Math.floor(num(values, "earnings") / 12);
     const pia = Math.floor((applySlabs(aime, PIA_BENDS).tax + 1e-9) * 10) / 10;
 
-    // Claiming early cuts the benefit; delaying past full retirement age adds
-    // delayed retirement credits.
     const claimAge = num(values, "claimAge", 67);
     const earlyMonths = Math.max((67 - claimAge) * 12, 0);
     const adjustment = claimAge >= 67 ? 1 + Math.min(claimAge - 67, 3) * 0.08
@@ -307,8 +294,6 @@ export const socialSecurityBenefitCalculator: CalculatorDef = {
   explainerKeys: ["calc.social-security-benefit.explain"],
 };
 
-/* ---------------------------------------------- Australian superannuation */
-
 export const superannuationCalculator: CalculatorDef = {
   slug: "superannuation",
   icon: "🦘",
@@ -327,10 +312,8 @@ export const superannuationCalculator: CalculatorDef = {
   ],
   compute: (values) => {
     const salary = num(values, "salary");
-    // Superannuation Guarantee is 12% from 1 July 2025.
     const sgRate = 12;
     const gross = (salary * (sgRate + num(values, "extra"))) / 100;
-    // Concessional contributions are taxed at 15% going in.
     const net = gross * 0.85;
 
     const years = num(values, "years");
@@ -359,14 +342,7 @@ export const superannuationCalculator: CalculatorDef = {
   explainerKeys: ["calc.superannuation.explain"],
 };
 
-/* -------------------------------------------------- Australian HECS-HELP */
-
-// Repayment is marginal from 2025-26: nothing below the threshold, then a
-// rate on each slice of income above it.
 export function helpRepayment(income: number, year = "2025–26"): number {
-  // The ATO publishes a fixed second-band base: do not derive it by
-  // integrating the first band (2026–27 publishes 9028, not 9028.35).
-  // Whole-dollar repayment income makes the published inclusive bands explicit.
   const x = Math.floor(Math.max(0, income));
   const current = year === "2026–27";
   const floor = current ? 69_528 : 67_000;
@@ -405,8 +381,6 @@ export const hecsCalculator: CalculatorDef = {
     let totalRepaid = 0;
     const firstRepayment = Math.min(helpRepayment(income, year), debt * (1 + indexation));
 
-    // Walk forward a year at a time: indexation is applied, then the
-    // compulsory repayment for that year's income.
     while (debt > 0 && years < 40) {
       debt *= 1 + indexation;
       const repayment = Math.min(helpRepayment(income, year), debt);
@@ -441,8 +415,6 @@ export const hecsCalculator: CalculatorDef = {
   },
   explainerKeys: ["calc.hecs.explain"],
 };
-
-/* ------------------------------------------------------ Generic savings */
 
 export const inflationCalculator: CalculatorDef = {
   slug: "inflation",
@@ -528,5 +500,4 @@ export const inflationCalculator: CalculatorDef = {
   explainerKeys: ["calc.inflation.explain"],
 };
 
-// Apply only independently source-reviewed country replacements.
 applyReviewedCountry(superannuationCalculator);

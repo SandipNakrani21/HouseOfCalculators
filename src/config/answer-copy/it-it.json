@@ -1,0 +1,131 @@
+{
+  "labels": {
+    "title": "Risposta rapida",
+    "updated": "Ultimo aggiornamento",
+    "publisher": "Pubblicato e curato da",
+    "reviewer": "Revisione di",
+    "sources": "Fonti",
+    "faq": "Domande frequenti"
+  },
+  "and": "e",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "Per convertire {from} in {to}, moltiplica per {factor}. Per esempio, {e2} e {e3}. Al contrario, {back1}. {use}",
+        "divide": "Per convertire {from} in {to}, dividi per {factor}. Per esempio, {e2} e {e3}. Al contrario, {back1}. {use}",
+        "formula": "Per convertire {from} in {to}, usa la formula {formula}. Per esempio, {e2} e {e3}. Al contrario, {back1}. {use}"
+      },
+      "amount": {
+        "q": "{amount3} {from} in {to}: quanto fa?",
+        "a": "{e3}. Allo stesso modo, {e4}."
+      },
+      "reverse": {
+        "q": "Come si convertono {to} in {from}?",
+        "a": {
+          "multiply": "Dividi il valore per {factor}. Per esempio, {back2}.",
+          "divide": "Moltiplica il valore per {factor}. Per esempio, {back2}.",
+          "formula": "Usa la formula {backFormula}. Per esempio, {back2}."
+        }
+      },
+      "exact": {
+        "q": "La conversione da {from} a {to} è esatta?"
+      },
+      "caption": "{From}: valore corrispondente in {to}"
+    },
+    "category": {
+      "answer": "Scegli l’unità di partenza e quella di arrivo, poi scrivi un valore. Per esempio, {e1} e {e3}. Il convertitore comprende {count} unità: {list}. {use}",
+      "units": {
+        "q": "Quali unità posso convertire qui?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "Sì. Il pollice vale 25,4 mm per definizione e da lì derivano piede, iarda e miglio. Il risultato sullo schermo è arrotondato.",
+        "use": "Se devi tagliare un materiale, misura in millimetri e arrotonda solo alla fine."
+      },
+      "weight": {
+        "exact": "Sì. La libbra vale 0,45359237 kg per definizione. Il risultato che vedi è arrotondato.",
+        "use": "In cucina ricorda che un etto è 100 g; per la valigia lascia un po’ di margine, perché le bilance non sono tutte uguali."
+      },
+      "temperature": {
+        "exact": "Sì, la formula è esatta. Viene arrotondato solo il risultato sullo schermo.",
+        "use": "Per il forno o le previsioni del tempo basta arrotondare al grado."
+      },
+      "area": {
+        "exact": "Sì. Le unità di superficie derivano da lunghezze definite con esattezza. Sullo schermo il risultato è arrotondato.",
+        "use": "Quando confronti due case, controlla se l’annuncio indica la superficie commerciale o quella calpestabile."
+      },
+      "volume": {
+        "exact": "Sì. Il gallone statunitense e quello imperiale hanno un valore esatto in litri. Il risultato è arrotondato.",
+        "use": "Controlla da quale Paese arriva la ricetta o il manuale: il gallone imperiale è circa il 20% più grande di quello americano."
+      },
+      "speed": {
+        "exact": "Le definizioni sono esatte: un miglio è 1,609344 km e un nodo è 1,852 km/h. Il risultato è arrotondato, ma resta più che sufficiente per guidare o navigare.",
+        "use": "Se guidi nel Regno Unito, ricorda che i limiti sui cartelli sono in miglia orarie."
+      },
+      "data": {
+        "exact": "Sì. Le unità decimali aumentano di 1.000 in 1.000, quelle binarie come il GiB di 1.024 in 1.024.",
+        "use": "La velocità della fibra è indicata in megabit al secondo: dividi per otto per avere i megabyte."
+      },
+      "time": {
+        "exact": "Dipende dalle unità. Secondi, minuti, ore, giorni e settimane si convertono con esattezza; mesi e anni sono invece valori medi. Qui l’anno vale 365,2425 giorni, mentre quello del calendario ne ha 365 o 366.",
+        "use": "Se parti da date precise, usa il calcolatore dei giorni tra due date."
+      },
+      "energy": {
+        "exact": "Joule, wattora e la caloria usata qui (4,184 J) sono legati da valori esatti. Del BTU esistono più definizioni, che differiscono di pochissimo.",
+        "use": "Le etichette degli alimenti indicano kJ e kcal, la bolletta della luce i kWh."
+      },
+      "pressure": {
+        "exact": "Bar, pascal e atmosfera sono legati da valori esatti. Anche il fattore del psi deriva da definizioni esatte, ma qui è mostrato arrotondato.",
+        "use": "Per gli pneumatici segui la pressione indicata dal costruttore dell’auto e misurala a freddo."
+      },
+      "power": {
+        "exact": "Tra watt, kilowatt e megawatt sì. Per i cavalli dipende da quale usi: il cavallo vapore (CV) e quello britannico (hp) differiscono di circa l’1,4%.",
+        "use": "In Italia i cavalli delle auto sono CV, mentre il bollo si calcola sui kW scritti nel libretto."
+      },
+      "angle": {
+        "exact": "Tra gradi e gradi centesimali sì. Con i radianti entra in gioco π, che ha infiniti decimali, quindi il risultato è arrotondato.",
+        "use": "Prima di calcolare un seno o un coseno, controlla se la calcolatrice è su DEG (gradi) o RAD (radianti)."
+      },
+      "fuel-economy": {
+        "exact": "Litro, chilometro, miglio e galloni sono legati da valori esatti. Il risultato è arrotondato, ma il consumo reale di un’auto varia molto di più.",
+        "use": "In L/100 km consuma meno l’auto con il numero più basso; in km/l e mpg quella con il numero più alto."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "Il calcolatore vale per {country} ({period}).",
+    "example": "Se inserisci {given}, ottieni questa stima: {found}.",
+    "exampleDefaults": "Con i dati iniziali ottieni questa stima: {found}.",
+    "given": "{value} come {label}",
+    "found": "{label} {value}",
+    "caution": "Cambia i dati per calcolare il tuo caso. È solo una stima: più sotto trovi che cosa non è compreso.",
+    "caption": "Risultati dell’esempio già inserito nel calcolatore",
+    "lowerLabels": true,
+    "countries": {
+      "ae": "gli Emirati Arabi Uniti",
+      "at": "l’Austria",
+      "au": "l’Australia",
+      "be": "il Belgio",
+      "br": "il Brasile",
+      "ca": "il Canada",
+      "ch": "la Svizzera",
+      "cn": "la Cina",
+      "de": "la Germania",
+      "es": "la Spagna",
+      "fr": "la Francia",
+      "gb": "il Regno Unito",
+      "in": "l’India",
+      "it": "l’Italia",
+      "jp": "il Giappone",
+      "mx": "il Messico",
+      "nl": "i Paesi Bassi",
+      "pl": "la Polonia",
+      "pt": "il Portogallo",
+      "ru": "la Russia",
+      "tr": "la Turchia",
+      "us": "gli Stati Uniti"
+    }
+  }
+}

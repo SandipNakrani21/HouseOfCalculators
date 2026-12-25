@@ -1,3 +1,4 @@
+import type { CountryCode } from "@/config/countries";
 import { MONEY_SCALE } from "@/config/calculators/scale";
 import {
   num,
@@ -8,12 +9,6 @@ import {
 } from "@/config/calculators/types";
 import { amortisationMonths, amortisationSchedule, emi } from "@/lib/finance";
 
-/**
- * Every level-payment loan on the site shares one engine. What differs between
- * a mortgage, a car loan and a student loan is the sensible range of each
- * input and the default rate, so those are the only things a definition below
- * actually specifies.
- */
 function loanResult(
   principal: number,
   rate: number,
@@ -55,8 +50,6 @@ function loanResult(
       { labelKey: "result.principal", value: principal, tone: "principal" },
       { labelKey: "result.totalInterest", value: interest, tone: "returns" },
     ],
-    // Three views of one schedule: the month-by-month detail, the yearly
-    // summary most people actually read, and the whole-term totals.
     breakdown: [
       {
         id: "monthly",
@@ -100,7 +93,6 @@ function loanResult(
   };
 }
 
-/** Illustrative defaults, not current rates, lender offers or survey data. */
 const DEFAULT_MORTGAGE_RATE: Record<string, number> = {
   in: 8.5,
   us: 6.5,
@@ -113,7 +105,7 @@ const DEFAULT_MORTGAGE_RATE: Record<string, number> = {
   fr: 3.3,
   be: 3.3,
   nl: 3.8,
-  jp: 1.5,
+  jp: 3.85,
   es: 3.2,
   mx: 11,
   it: 3.4,
@@ -122,12 +114,18 @@ const DEFAULT_MORTGAGE_RATE: Record<string, number> = {
   pl: 7.5,
   tr: 40,
   ae: 4.5,
-  ru: 22,
+  ru: 18.75,
   cn: 3.1,
 };
 
 function mortgageRate(country: string): number {
   return DEFAULT_MORTGAGE_RATE[country] ?? 5;
+}
+
+const CONSUMER_RATE_BASE: Record<string, number> = { jp: 1.5, ru: 22 };
+
+function consumerRate(country: string): number {
+  return CONSUMER_RATE_BASE[country] ?? mortgageRate(country);
 }
 
 const ALL = [
@@ -154,6 +152,8 @@ const ALL = [
   "ru",
   "cn",
 ] as const;
+
+const MORTGAGE_YEARS: Partial<Record<CountryCode, number>> = { jp: 35, nl: 30, tr: 10, us: 30 };
 
 export const mortgageCalculator: CalculatorDef = {
   slug: "mortgage",
@@ -200,7 +200,7 @@ export const mortgageCalculator: CalculatorDef = {
         min: 1,
         max: 40,
         step: 1,
-        default: 25,
+        default: MORTGAGE_YEARS[countryCode] ?? 25,
       },
     ];
   },
@@ -223,6 +223,7 @@ export const mortgageCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.mortgage.explain", "calc.mortgage.costs", "calc.loan.rateAssumption"],
+  relatedCalculators: ["stamp-duty", "property-tax", "loan", "income-tax", "salary", "retirement"],
   formula: {
     expression: "A = V × (1 − d ÷ 100); P = A × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)",
     variables: [
@@ -272,7 +273,7 @@ export const autoLoanCalculator: CalculatorDef = {
         min: 0.5,
         max: 60,
         step: 0.1,
-        default: mortgageRate(countryCode) + 2,
+        default: consumerRate(countryCode) + 2,
       },
       {
         id: "years",
@@ -292,6 +293,7 @@ export const autoLoanCalculator: CalculatorDef = {
       num(values, "years"),
     ),
   explainerKeys: ["calc.auto-loan.explain", "calc.loan.rateAssumption"],
+  relatedCalculators: ["loan", "fuel-cost", "vat", "mortgage"],
 };
 
 export const personalLoanCalculator: CalculatorDef = {
@@ -309,10 +311,10 @@ export const personalLoanCalculator: CalculatorDef = {
         id: "principal",
         labelKey: "field.loanAmount",
         kind: "currency",
-        min: scale.loanMin,
+        min: scale.lumpStep,
         max: scale.loanMax,
-        step: scale.loanStep,
-        default: scale.defaults.loan,
+        step: scale.lumpStep,
+        default: countryCode === "tr" ? 100_000 : scale.defaults.lump,
       },
       {
         id: "rate",
@@ -321,7 +323,7 @@ export const personalLoanCalculator: CalculatorDef = {
         min: 0,
         max: 60,
         step: 0.05,
-        default: mortgageRate(countryCode) + 3,
+        default: consumerRate(countryCode) + 3,
       },
       {
         id: "years",
@@ -330,14 +332,13 @@ export const personalLoanCalculator: CalculatorDef = {
         min: 1,
         max: 30,
         step: 1,
-        default: 5,
+        default: countryCode === "tr" ? 3 : 5,
       },
     ];
   },
   compute: (values) =>
     loanResult(num(values, "principal"), num(values, "rate"), num(values, "years")),
   explainerKeys: ["calc.loan.explain", "calc.loan.rateAssumption"],
-  // What emi() computes; a zero rate falls back to amount ÷ months.
   formula: {
     expression: "P = A × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1) (i > 0); P = A ÷ n (i = 0)",
     variables: [
@@ -355,7 +356,7 @@ export const personalLoanCalculator: CalculatorDef = {
     "calc.loan.faq.1",
     "calc.loan.faq.2",
   ],
-  relatedCalculators: ["mortgage", "auto-loan", "income-tax", "salary", "vat", "retirement"],
+  relatedCalculators: ["mortgage", "auto-loan", "student-loan", "income-tax", "salary", "vat"],
   splitEarly: true,
 };
 
@@ -411,4 +412,5 @@ export const studentLoanCalculator: CalculatorDef = {
         : [{ key: "calc.student-loan.note.generic" }],
   }),
   explainerKeys: ["calc.student-loan.explain", "calc.loan.rateAssumption"],
+  relatedCalculators: ["loan", "salary", "income-tax"],
 };

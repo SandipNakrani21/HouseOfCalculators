@@ -37,7 +37,7 @@ export function NumberInput({ rule = "number", errorKey, value, onValueChange, m
         setEdit({ raw, accepted: invalid ? value : Number(normalized) });
         if (!invalid) onValueChange(Number(normalized));
       }} />
-    <p id={`${key}-bounds`} className="field-hint">{t("validation.bounds", params)}</p>
+    <p id={`${key}-bounds`} className="field-hint">{`${params.min} – ${params.max}`}</p>
     {error || errorKey ? <p id={`${key}-error`} role="status" className="text-sm text-alert">{t(errorKey ?? `validation.${error}`, params)}</p> : null}
   </div>;
 }

@@ -2,10 +2,6 @@ import { ArrowRight } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/Button";
 
-/**
- * Full-width, rounded blue-gradient call to action: heading, a line of
- * subtext and a white button. Ends the homepage and every calculator page.
- */
 export function CTABanner({
   title,
   body,

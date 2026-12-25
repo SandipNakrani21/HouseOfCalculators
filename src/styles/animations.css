@@ -1,9 +1,3 @@
-/*
- * Motion. Transitions use transform and opacity only,
- * so everything runs on the compositor at 60fps and nothing shifts layout.
- * All of it is switched off under prefers-reduced-motion (bottom of file).
- */
-
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: none; }
@@ -79,14 +73,12 @@
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
 }
-/* Result figures brighten softly when they change. Opacity only: it replays on
-   every slider tick, and any movement would jitter while dragging. */
+
 @keyframes value-flash {
   from { opacity: 0.55; }
   to   { opacity: 1; }
 }
 
-/* Entrance on load, for above-the-fold content that should not wait for scroll. */
 .animate-fade-up {
   animation: fade-up 0.7s var(--ease-premium) both;
   animation-delay: var(--delay, 0ms);
@@ -96,11 +88,6 @@
   animation-delay: var(--delay, 0ms);
 }
 
-/*
- * The largest heading only rises; it never fades. Chrome does not count an
- * element at opacity 0 as painted, so fading the LCP element in would delay
- * the metric by the length of the animation.
- */
 .animate-rise { animation: rise 0.7s var(--ease-premium) both; }
 .animate-float {
   animation: float 5.5s ease-in-out infinite;
@@ -118,28 +105,18 @@
 .animate-pop { animation: pop-in 0.35s var(--ease-spring) both; }
 .animate-toast { animation: toast-in 0.35s var(--ease-premium) both; }
 .animate-menu { animation: menu-in 0.18s var(--ease-premium) both; }
-/* Background colour glows: a slow wander, never in the way. */
+
 .animate-drift { animation: drift 18s ease-in-out infinite; animation-delay: var(--delay, 0ms); }
 .animate-dialog { animation: dialog-in 0.55s var(--ease-premium) both; }
-/* Hero rings: one full turn per --orbit-duration. */
+
 .animate-orbit { animation: orbit var(--orbit-duration, 60s) linear infinite; }
 .animate-orbit-reverse { animation: orbit var(--orbit-duration, 60s) linear infinite reverse; }
 .animate-drawer-end { animation: slide-in-end 0.4s var(--ease-premium) both; }
 [dir="rtl"] .animate-drawer-end { animation-name: slide-in-start; }
-/* Client-side navigations only: the first load never fades (see RouteProgress). */
+
 .page-enter { animation: page-enter 0.45s var(--ease-premium) both; }
 .value-flash { animation: value-flash 0.3s ease-out; }
 
-/* ======================================================== scroll reveal */
-
-/*
- * `data-reveal="up|down|left|right|zoom|scale|fade"` moves an element as it
- * enters the viewport; RevealObserver adds `.is-visible`.
- *
- * Text and links stay opaque before and after intersection. Reading content
- * must not require scrolling, hydration, or an observer callback. The observer
- * only controls the decorative movement; data-reveal-once keeps its position.
- */
 @media (scripting: enabled) {
 :where(html.reveal-ready) [data-reveal] {
   opacity: 1;
@@ -156,7 +133,7 @@
 [data-reveal="zoom"],
 [data-reveal="scale"] { transform: scale(0.94); }
 [data-reveal="fade"] { transform: none; }
-/* Corners and edges, for card grids that assemble from all sides. */
+
 [data-reveal="top-left"] { transform: translate(-35px, -30px); }
 [data-reveal="top"] { transform: translateY(-35px); }
 [data-reveal="top-right"] { transform: translate(35px, -30px); }
@@ -168,10 +145,6 @@
   transform: none;
 }
 
-/*
- * Staggered grids: the parent is observed, and its children cascade in by
- * position, --reveal-stagger apart (capped so long lists stay responsive).
- */
 [data-reveal="stagger"] {
   opacity: 1;
   transform: none;
@@ -188,12 +161,11 @@
   opacity: 1;
   transform: none;
 }
-/* The homepage card grids (.grid-reveal) enter from their corners on the
-   3-column desktop grid; on 1-2 columns that reads as a glitch, so they rise. */
+
 @media (max-width: 63.99rem) {
   .grid-reveal[data-reveal]:not(.is-visible) { transform: translateY(36px); }
 }
-} /* scripting: enabled */
+} 
 [data-reveal="stagger"] > :nth-child(2) { --i: 1; }
 [data-reveal="stagger"] > :nth-child(3) { --i: 2; }
 [data-reveal="stagger"] > :nth-child(4) { --i: 3; }
@@ -206,16 +178,9 @@
 [data-reveal="stagger"] > :nth-child(11) { --i: 10; }
 [data-reveal="stagger"] > :nth-child(n + 12) { --i: 11; }
 
-/*
- * Parallax: each layer drifts against the scroll by its --depth (set in its
- * own style). Interactions writes only --scroll-y, on <html>, so no element
- * the server rendered is touched by script.
- */
 [data-parallax] {
   translate: 0 calc(var(--scroll-y, 0) * var(--depth, 0) * -1px);
 }
-
-/* ======================================================= reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

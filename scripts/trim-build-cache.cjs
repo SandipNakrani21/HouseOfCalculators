@@ -21,9 +21,6 @@ function measure(dir) {
   }
 }
 const targets = [];
-// Preserve runtime image caches and all source/user files.
-// Next preserves dev output across production builds. Remove it only when
-// there is no active development-server lock; never touch a running dev server.
 const devRoot = path.resolve(nextRoot, 'dev');
 if (fs.existsSync(devRoot) && !fs.existsSync(path.join(devRoot, 'lock'))) {
   if (fs.lstatSync(devRoot).isSymbolicLink() || !fs.realpathSync(devRoot).startsWith(fs.realpathSync(nextRoot) + path.sep)) {
@@ -40,6 +37,26 @@ for (const compiler of ['webpack', 'swc']) {
   measure(target);
   targets.push(target);
 }
-// Targets have been resolved and checked above; only disposable build caches are removed.
 for (const target of targets) fs.rmSync(target, { recursive: true, force: true });
 console.log(JSON.stringify({ removedBuildCacheBytes: bytes, files, targets }));
+
+// components/ui/Link never prefetches, so the per-segment prefetch files are unused. Kept: every page, its data and metadata.
+const appRoots = [path.join(nextRoot, 'server', 'app'), path.join(nextRoot, 'standalone', '.next', 'server', 'app')].filter(dir => fs.existsSync(dir));
+let segmentFolders = 0;
+let emptyFolders = 0;
+function dropSegments(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isSymbolicLink()) throw new Error('Unexpected link in the build.');
+    if (entry.isDirectory()) {
+      if (entry.name.endsWith('.segments')) { fs.rmSync(file, { recursive: true, force: true }); segmentFolders++; continue; }
+      dropSegments(file);
+      if (!fs.readdirSync(file).length) { fs.rmdirSync(file); emptyFolders++; }
+    } else if (entry.name.endsWith('.meta')) {
+      const meta = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (meta.segmentPaths?.length) fs.writeFileSync(file, JSON.stringify({ ...meta, segmentPaths: [] }));
+    }
+  }
+}
+for (const dir of appRoots) dropSegments(dir);
+console.log(JSON.stringify({ segmentFolders, emptyFolders }));

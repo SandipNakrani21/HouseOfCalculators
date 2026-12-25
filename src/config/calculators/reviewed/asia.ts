@@ -13,7 +13,7 @@ const sources = {
   br: ["https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm","https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"],
   cn: ["https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html", "https://guangdong.chinatax.gov.cn/gdsw/fssw_nsrxt_sex_rdzl/2026-04/15/content_fe1213ad91c4412b8b665af7de3309a7.shtml", "https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3970366/content.html", "https://12366.chinatax.gov.cn/bzds/079/079.html"],
   jp: ["https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm", "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/02_1.htm", "https://www.nta.go.jp/publication/pamph/shotoku/fukko_tokubetsu/pdf/0014060.pdf", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"],
-  mx: ["https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf","https://sidof.segob.gob.mx/notas/docFuente/5777219","https://sidof.segob.gob.mx/notas/docFuente/5777649","https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-acuerda-incremento-de-13-al-salario-minimo-general-en-2026?idiom=es"],
+  mx: ["https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf","https://sidof.segob.gob.mx/notas/docFuente/5777649","https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-acuerda-incremento-de-13-al-salario-minimo-general-en-2026?idiom=es"],
 };
 const scope = (country: string) => `review.scope.asia.${country}`;
 const scopeDescriptions: Record<string, string> = {
@@ -29,7 +29,6 @@ function review(country: keyof typeof sources, description = scopeDescriptions[c
 const defaults = { tr: 600_000, br: 60_000, jp: 6_000_000, cn: 240_000, mx: 300_000 };
 type WageCountry = keyof typeof defaults;
 
-/** Pure full-year calculations; no tariff is annualised from a current monthly table. */
 export function asiaWageAmounts(country: WageCountry, gross: number, actualSocial = 0, other = 0, local = 0) {
   let social = actualSocial, taxable = gross, tax = 0, stamp = 0;
   if (country === "tr") {
@@ -42,7 +41,6 @@ export function asiaWageAmounts(country: WageCountry, gross: number, actualSocia
     let previous = 0, previousMinimum = 0;
     for (let month = 1; month <= 12; month++) {
       const cumulative = scaleTax(cents((monthly - monthlySocial) * month), tariff);
-      // Employee minimum-wage premiums: 4624.20 +330.30 =4954.50 monthly.
       const minimum = scaleTax(cents(28075.50 * month), tariff);
       tax += Math.max(0, cents(cumulative - previous) - cents(minimum - previousMinimum));
       previous = cumulative; previousMinimum = minimum;
@@ -56,8 +54,6 @@ export function asiaWageAmounts(country: WageCountry, gross: number, actualSocia
     const tariff = [[0,0,0],[29145.60,.075,2185.92],[33919.80,.15,4729.91],[45012.60,.225,8105.85],[55976.16,.275,10904.66]];
     const band = tariff.findLast(([floor]) => taxable > floor) ?? tariff[0];
     const ordinary = cents(Math.max(0, taxable * band[1] - band[2]));
-    // The published coefficient leaves an exact half-cent at BRL88200.
-    // Integer units avoid cancellation turning0.015 into0.014999999999.
     const reduction = gross <= 60000 ? ordinary : gross <= 88200
       ? Math.round(Math.max(0,842_973_000_000 - 95_575 * Math.round(gross * 100)) / 1_000_000) / 100 : 0;
     tax = cents(Math.max(0,ordinary - Math.min(ordinary,reduction)));
@@ -69,8 +65,6 @@ export function asiaWageAmounts(country: WageCountry, gross: number, actualSocia
     const basic = income <= 4890000 ? 1040000 : income <= 6550000 ? 670000 : income <= 23500000 ? 620000 : income <= 24000000 ? 480000 : income <= 24500000 ? 320000 : income <= 25000000 ? 160000 : 0;
     taxable = Math.floor(Math.max(0, income - basic - social) / 1000) * 1000;
     const ordinary = scaleTax(taxable, [[0, 5], [1950000, 10], [3300000, 20], [6950000, 23], [9000000, 33], [18000000, 40], [40000000, 45]]);
-    // Tax liability precedes withholding credits. The final balance payable
-    // has its own JPY100 rounding AFTER those credits and is not this output.
     tax = ordinary + Math.floor(ordinary * .021);
   } else {
     const table = [[.01,0,.0192],[10135.12,194.59,.064],[86022.12,5051.37,.1088],[151176.20,12140.13,.16],[175735.67,16069.64,.1792],[210403.70,22282.14,.2136],[424353.98,67981.92,.2352],[668840.15,125485.07,.30],[1276925.99,307910.81,.32],[1702567.98,444116.23,.34],[5107703.93,1601862.46,.35]];
@@ -91,17 +85,15 @@ export function japanSalaryIncome(gross: number): number {
   return gross - 1950000;
 }
 export function brazilMonthlyContribution(gross: number, year: "2025" | "2026" = "2025"): number {
-  // Preserve the explicit historical2025 helper path; current wage and
-  // standalone contribution models request2026 after authority comparison.
   return year === "2026"
     ? cents(scaleTax(Math.min(gross,8475.55),[[0,7.5],[1621,9],[2902.84,12],[4354.27,14]]))
     : cents(scaleTax(Math.min(gross,8157.41),[[0,7.5],[1518,9],[2793.88,12],[4190.83,14]]));
 }
 function wageFields(country: WageCountry, salary: boolean): CalculatorField[] {
   const result = [money(salary ? "salary" : "income", "field.annualIncome", defaults[country], country === "tr" ? 396360 : country === "mx" ? 180000 : country === "br" ? 19452 : 0, country === "jp" ? 100000000 : 10000000, country === "jp" ? 1 : .01)];
-  if (["jp", "cn", "mx"].includes(country)) result.push(money("actualSocial", "asia.field.actualSocial", 0, 0, 100000000, country === "jp" ? 1 : .01));
+  if (["jp", "cn", "mx"].includes(country)) result.push(money("actualSocial", "asia.field.actualSocial", country === "jp" && salary ? 900000 : 0, 0, 100000000, country === "jp" ? 1 : .01));
   if (country === "cn") result.push(money("otherEligible", "asia.field.otherEligible", 0));
-  if (country === "jp" && salary) result.push(money("actualLocalTax", "asia.field.actualLocalTax", 0, 0, 100000000, 1));
+  if (country === "jp" && salary) result.push(money("actualLocalTax", "asia.field.actualLocalTax", 300000, 0, 100000000, 1));
   return result;
 }
 function wageResult(country: WageCountry, salary: boolean, v: FieldValues): CalculatorResult {
@@ -140,8 +132,6 @@ const social: ReviewedCountryCalculator[] = [
   },
 ];
 
-// Values are the formally assessed standard monthly remunerations, not a
-// guessed percentage of current cash pay; annual revisions can lag that pay.
 const jpHealthBases = [58000,68000,78000,88000,98000,104000,110000,118000,126000,134000,142000,150000,160000,170000,180000,190000,200000,220000,240000,260000,280000,300000,320000,340000,360000,380000,410000,440000,470000,500000,530000,560000,590000,620000,650000,680000,710000,750000,790000,830000,880000,930000,980000,1030000,1090000,1150000,1210000,1270000,1330000,1390000];
 const jpPensionBases = [88000,98000,104000,110000,118000,126000,134000,142000,150000,160000,170000,180000,190000,200000,220000,240000,260000,280000,300000,320000,340000,360000,380000,410000,440000,470000,500000,530000,560000,590000,620000,650000];
 const assessedSelect = (id: string, labelKey: string, values: number[]): CalculatorField => ({ id, labelKey, kind: "select", default: "300000", options: values.map(value => ({ value: String(value), labelKey, label: String(value) })) });

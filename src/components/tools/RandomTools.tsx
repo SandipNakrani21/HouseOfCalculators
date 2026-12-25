@@ -24,14 +24,6 @@ import {
   splitTeams,
 } from "@/lib/tools/random";
 
-/**
- * The draw tools.
- *
- * All of them go through the shared CSPRNG helpers rather than Math.random.
- * People use these to settle things, and a visible bias would make them
- * useless for exactly the purpose they are reached for.
- */
-
 const DICE_SIDES = [4, 6, 8, 10, 12, 20, 100];
 
 export function DiceRollerTool() {
@@ -171,7 +163,7 @@ export function CoinFlipTool() {
                 { label: t("tool.result.tails"), value: fmt.number(result.tails) },
                 {
                   label: t("tool.result.headsShare"),
-                  value: `${fmt.number((result.heads / result.flips.length) * 100, { decimals: 1 })}%`,
+                  value: fmt.percent((result.heads / result.flips.length) * 100, { decimals: 1 }),
                 },
               ]}
             />

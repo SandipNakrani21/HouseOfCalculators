@@ -12,16 +12,6 @@ const WIDTH = {
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
-/**
- * The hero every inner page opens with: a full-width dark navy band with soft
- * blue glows and a faint dot grid. The icon, label, title and intro sit on
- * the left; the breadcrumb trail sits on the right (above the title on
- * phones). Render it before the page's content container, not inside it.
- *
- * It animates on load rather than on scroll, because it is always above the
- * fold. The title only rises and never fades: it is usually the page's
- * largest element, and fading it would delay LCP.
- */
 export function PageHeader({
   title,
   description,
@@ -35,17 +25,12 @@ export function PageHeader({
 }: {
   title: ReactNode;
   description?: ReactNode;
-  /** Icon and colour for the tile beside the title. */
   visual?: Visual;
-  /** Anything to show in place of the tile, e.g. a country's flag. */
   media?: ReactNode;
   eyebrow?: string;
-  /** Extra lines under the description: a badge, a date, a note. */
   children?: ReactNode;
-  /** Home first, current page last. */
   trail?: Crumb[];
   breadcrumbLabel?: string;
-  /** Match the width of the content below, so the edges line up. */
   width?: keyof typeof WIDTH;
 }) {
   const lead =
@@ -56,7 +41,6 @@ export function PageHeader({
 
   return (
     <header className="page-hero relative isolate mb-10 overflow-hidden bg-navy text-on-navy sm:mb-14">
-      {/* Static gradients avoid animating large filtered layers on phones. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.35),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.20),transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />

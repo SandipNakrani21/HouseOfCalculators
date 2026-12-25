@@ -2,10 +2,6 @@ import { LOCALES, localeFromPath } from "@/config/locales";
 import { llmsResponse, llmsText } from "@/lib/llms";
 import { readyLocales } from "@/lib/seo";
 
-/*
- * /{locale}/llms.txt: the site map for answer engines, in this locale's
- * language and spelling and for its default country.
- */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

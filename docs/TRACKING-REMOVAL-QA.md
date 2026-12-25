@@ -1,5 +1,7 @@
 # Tracking removal — final local QA
 
+> Superseded on 25 December 2026: at the owner's request, Google Analytics 4 is back with a new property and the consent banner. `check-tracking-removal.cjs` was replaced by `check-analytics-consent.cjs`.
+
 Status: PASS within the scope below. Local Dev worktree only. No push or live deployment. No external account access, DNS token, invitation or property was changed.
 
 ## Removed

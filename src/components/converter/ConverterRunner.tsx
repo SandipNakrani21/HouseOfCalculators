@@ -7,27 +7,21 @@ import {
   getConverter,
 } from "@/config/converters/definitions";
 import {
-  TABLE_STEPS,
+  tableSteps,
   convert,
   findUnit,
   unitRatio,
 } from "@/config/converters/units";
+import { unitLabel, writtenUnit } from "@/config/converters/examples";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { downloadCsv } from "@/lib/csv";
 import { useLocale } from "@/lib/locale-context";
 import { integerDigits, numberError, normalizeNumericInput } from "@/lib/validation";
 
-/**
- * The converter UI. Like the calculators, the conversion is deterministic and
- * runs in the browser - typing a number and waiting for a server round trip
- * would be a worse experience for no benefit.
- */
 export function ConverterRunner({
   slug,
-  /** Fixed pair for a dedicated pair page, e.g. meters to feet. */
   initialFrom,
   initialTo,
-  /** Pair pages keep their units; the category page lets you change both. */
   lockUnits = false,
 }: {
   slug: string;
@@ -62,6 +56,7 @@ export function ConverterRunner({
   const show = (input: number) =>
     fmt.number(input, { decimals: trimDecimals(input, decimals) });
 
+  const language = fmt.locale.slice(0, 2);
   const selectClass = "select font-medium disabled:cursor-default disabled:opacity-80";
 
   const reset = () => {
@@ -70,11 +65,10 @@ export function ConverterRunner({
     setTo(initialTo ?? definition.defaultPair[1]);
   };
 
-  /** The conversion table below, as a spreadsheet. */
   const exportCsv = () =>
     downloadCsv(`${fromUnit.symbol}-to-${toUnit.symbol}`, [
-      [`${t(fromUnit.labelKey)} (${fromUnit.symbol})`, `${t(toUnit.labelKey)} (${toUnit.symbol})`],
-      ...TABLE_STEPS.map((step) => [fmt.number(step), show(convert(definition, step, from, to))]),
+      [unitLabel(t(fromUnit.labelKey), fromUnit.symbol, language), unitLabel(t(toUnit.labelKey), toUnit.symbol, language)],
+      ...tableSteps(definition, from).map((step) => [fmt.number(step), show(convert(definition, step, from, to))]),
     ]);
 
   return (
@@ -100,7 +94,7 @@ export function ConverterRunner({
               onChange={(event) => setValue(normalizeNumericInput(event.target.value, fmt.locale))}
               className="input tabular min-w-0 !px-4 !py-3 !text-xl font-bold"
             />
-            <p id="converter-bounds" className="field-hint">{t("validation.bounds", { min: fmt.number(min, { decimals: min % 1 ? 2 : 0 }), max: fmt.number(rules.max), digits: integerDigits(rules), decimals: rules.decimals })}</p>
+            <p id="converter-bounds" className="field-hint tabular">{`${fmt.number(min, { decimals: min % 1 ? 2 : 0 })} – ${fmt.number(rules.max)}`}</p>
             {error ? <p id="converter-error" role="status" className="text-sm text-alert">{error}</p> : null}
             <select
               aria-label={t("conv.fromUnit")}
@@ -111,7 +105,7 @@ export function ConverterRunner({
             >
               {definition.units.map((unit) => (
                 <option key={unit.id} value={unit.id}>
-                  {t(unit.labelKey)} ({unit.symbol})
+                  {unitLabel(t(unit.labelKey), unit.symbol, language)}
                 </option>
               ))}
             </select>
@@ -151,7 +145,7 @@ export function ConverterRunner({
             >
               {definition.units.map((unit) => (
                 <option key={unit.id} value={unit.id}>
-                  {t(unit.labelKey)} ({unit.symbol})
+                  {unitLabel(t(unit.labelKey), unit.symbol, language)}
                 </option>
               ))}
             </select>
@@ -160,15 +154,14 @@ export function ConverterRunner({
 
         <p className="tabular mt-6 inline-flex rounded-full bg-primary-soft px-4 py-1.5 text-sm font-semibold text-primary">
           {t("conv.rate", {
-            from: `1 ${fromUnit.symbol}`,
-            to: `${show(ratio)} ${toUnit.symbol}`,
-          })}
+            from: `1 ${writtenUnit(definition, from, language, 1)}`,
+            to: `${show(ratio)} ${writtenUnit(definition, to, language, ratio)}`,
+          }).replace(" = ", Math.abs(ratio - Number(ratio.toFixed(trimDecimals(ratio, decimals)))) < 1e-12 ? " = " : " ≈ ")}
         </p>
 
         <ActionBar className="mt-7" onReset={reset} onDownloadCsv={exportCsv} />
       </section>
 
-      {/* Quick reference table: the thing people scan rather than type into. */}
       <section data-reveal="up" className="card p-5 sm:p-7">
         <h2 className="mb-4 text-lg font-bold">
           {t("conv.table.title", {
@@ -181,15 +174,15 @@ export function ConverterRunner({
             <thead>
               <tr>
                 <th scope="col">
-                  {t(fromUnit.labelKey)} ({fromUnit.symbol})
+                  {unitLabel(t(fromUnit.labelKey), fromUnit.symbol, language)}
                 </th>
                 <th scope="col">
-                  {t(toUnit.labelKey)} ({toUnit.symbol})
+                  {unitLabel(t(toUnit.labelKey), toUnit.symbol, language)}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {TABLE_STEPS.map((step) => (
+              {tableSteps(definition, from).map((step) => (
                 <tr key={step}>
                   <td className="tabular">{fmt.number(step)}</td>
                   <td className="tabular font-medium">
@@ -209,10 +202,6 @@ const subscribeNever = () => () => {};
 const readInteractive = () => true;
 const readNotInteractive = () => false;
 
-/**
- * Small results need their decimals, large ones do not: showing
- * 3,280.840000 helps nobody, and 0.000000 helps even less.
- */
 function trimDecimals(value: number, max: number): number {
   const magnitude = Math.abs(value);
   if (magnitude === 0) return 0;

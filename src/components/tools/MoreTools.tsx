@@ -32,11 +32,6 @@ import {
   wordsToNumber,
 } from "@/lib/tools/numbers";
 
-/**
- * A one-second clock for the countdown. The snapshot is rounded to the whole
- * second so React sees a stable value between ticks rather than a new number
- * on every read.
- */
 function subscribeToClock(onTick: () => void): () => void {
   const timer = setInterval(onTick, 1000);
   return () => clearInterval(timer);
@@ -46,7 +41,6 @@ function readClock(): number {
   return Math.floor(Date.now() / 1000) * 1000;
 }
 
-/** Today in UTC, which is the basis every date tool works in. */
 function today(): Date {
   const now = new Date();
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -137,9 +131,6 @@ export function CountdownTool() {
     next.setUTCDate(next.getUTCDate() + 30);
     return toInputValue(next);
   });
-  // The wall clock is an external store: subscribing ticks it once a second,
-  // and the server snapshot is null so the static HTML and the first client
-  // render agree.
   const now = useSyncExternalStore(subscribeToClock, readClock, () => null);
 
   const date = parseDate(target);
@@ -196,8 +187,6 @@ export function CountdownTool() {
           />
         </>
       ) : (
-        // Nothing until the clock starts, so the markup the server sent and
-        // the first client render match.
         <ToolResult label={t("tool.result.timeUntil")} value="—" tone="primary" />
       )}
     </ToolCard>
@@ -369,7 +358,6 @@ const CATEGORY_KEYS = ["budget.needs", "budget.wants", "budget.savings"] as cons
 export function BudgetPlannerTool() {
   const { t, fmt } = useLocale();
   const [income, setIncome] = useState(3000);
-  // The 50/30/20 rule, which is what people look this up for.
   const [split, setSplit] = useState<[number, number, number]>([50, 30, 20]);
 
   const total = split[0] + split[1] + split[2];
@@ -424,7 +412,7 @@ export function BudgetPlannerTool() {
       <ToolFacts
         items={[
           ...CATEGORY_KEYS.map((key, index) => ({
-            label: `${t(key)} — ${fmt.number(split[index])}%`,
+            label: `${t(key)} — ${fmt.percent(split[index], { decimals: 0 })}`,
             value: fmt.currency((income * split[index]) / 100),
           })),
           {

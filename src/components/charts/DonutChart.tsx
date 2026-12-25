@@ -18,12 +18,6 @@ const STROKE = 28;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-/**
- * Donut split of the result. Drawn with dash offsets on concentric circles
- * rather than arc paths: fewer trig edge cases, and it animates cleanly.
- * Hovering a segment, or hovering or focusing its legend entry, thickens that
- * segment, dims the others and pops up its amount and share of the total.
- */
 export function DonutChart({
   slices,
   centerLabel,
@@ -35,9 +29,7 @@ export function DonutChart({
   slices: ChartSlice[];
   centerLabel?: string;
   centerValue?: string;
-  /** Placeholders for the legend copy, resolved per country. */
   params?: Record<string, string | number>;
-  /** Formatter for the page's country, which may differ from the visitor's. */
   fmt?: Formatter;
   formatValue?: (slice: ChartSlice) => string;
 }) {
@@ -50,8 +42,6 @@ export function DonutChart({
 
   const [active, setActive] = useState<string | null>(null);
 
-  // Each segment's start along the ring, and where its tooltip anchors: the
-  // middle of its arc, just outside the ring.
   const lengthOf = (slice: ChartSlice) => (total ? (slice.value / total) * CIRCUMFERENCE : 0);
   const arcs = positive.map((slice, index) => {
     const length = lengthOf(slice);

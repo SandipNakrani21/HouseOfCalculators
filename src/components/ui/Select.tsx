@@ -13,30 +13,10 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-/**
- * The site's dropdown: a button that opens a list of options.
- *
- *   <Select label="Country" value={code} onChange={setCode} options={[...]} searchable />
- *
- * `variant="field"` is full width and input-shaped (forms, the welcome
- * dialog); `variant="pill"` is the compact rounded trigger (header, cards).
- *
- * The list is rendered into <body> and positioned against the trigger, so no
- * card, animation, overflow or stacking context can clip or cover it. It
- * opens below, or above when there is more room there, and follows the
- * trigger on scroll and resize.
- *
- * Keyboard: Enter, Space or the arrow keys open it; arrows, Home and End move;
- * Enter picks; Escape closes and returns focus; typing filters when
- * `searchable`, or jumps to the first match otherwise.
- */
-
 export type SelectOption<T extends string> = {
   value: T;
   label: string;
-  /** Second line or trailing hint, e.g. a currency or locale code. */
   hint?: string;
-  /** Leading visual, e.g. a flag. */
   icon?: ReactNode;
   lang?: string;
   dir?: "ltr" | "rtl";
@@ -68,23 +48,17 @@ export function Select<T extends string>({
   value: T;
   options: SelectOption<T>[];
   onChange: (value: T) => void;
-  /** Accessible name; shown above the trigger with `showLabel`. */
   label: string;
   showLabel?: boolean;
   variant?: "field" | "pill";
-  /** Pill height: `lg` matches a large button; `xl` is the desktop header's. */
   size?: "sm" | "md" | "lg" | "xl";
   searchable?: boolean;
   searchPlaceholder?: string;
   noResults?: string;
-  /** Which edge of the trigger the list lines up with (pill only). */
   align?: "start" | "end";
-  /** Custom trigger content; defaults to the selected option's icon and label. */
   trigger?: (selected: SelectOption<T> | undefined) => ReactNode;
-  /** Minimum list width for the pill variant. */
   menuWidth?: number;
   className?: string;
-  /** Keep dropdowns in a native dialog's top layer when used inside one. */
   portalContainer?: () => HTMLElement | null;
 }) {
   const id = useId();
@@ -164,7 +138,6 @@ export function Select<T extends string>({
     window.addEventListener("scroll", follow, true);
     window.addEventListener("resize", follow);
     document.addEventListener("pointerdown", outside);
-    // Focus the search box, or the list, once it is on screen.
     const frame = requestAnimationFrame(() => (searchable ? search.current : list.current)?.focus());
     return () => {
       window.removeEventListener("scroll", follow, true);
@@ -174,7 +147,6 @@ export function Select<T extends string>({
     };
   }, [open, place, close, searchable]);
 
-  // Keep the highlighted option in view.
   useEffect(() => {
     if (!open) return;
     list.current
@@ -216,17 +188,13 @@ export function Select<T extends string>({
         break;
       case "Escape":
         event.preventDefault();
-        // Keep a surrounding dialog open: this Escape belongs to the list.
         event.stopPropagation();
         close(true);
         break;
       case "Tab":
-        // Let native Tab navigation continue from the trigger, not a menu
-        // element that is about to be removed from the document.
         close(true);
         break;
       default:
-        // Type-ahead when there is no search box.
         if (!searchable && event.key.length === 1) {
           const letter = event.key.toLocaleLowerCase();
           const index = shown.findIndex((option) => option.label.toLocaleLowerCase().startsWith(letter));
@@ -271,8 +239,7 @@ export function Select<T extends string>({
             ? "border-primary shadow-[0_0_0_4px_var(--ring)]"
             : field
               ? "border-border-strong hover:border-primary/50 hover:bg-primary-light/60"
-              : // A dropdown trigger has to read as a control: a firm outline
-                // (the control token, darker than a card's) and a clear chevron.
+              :
                 "border-border-control hover:border-primary hover:bg-primary-light/60"
         }`}
       >

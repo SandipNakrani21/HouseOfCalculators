@@ -1,11 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 import { SearchBox } from "@/components/search/SearchBox";
 
-/**
- * The large rounded search field with its blue Search button, and a row of
- * "Popular" quick-link chips under it.
- */
 export function SearchBar({
   popularLabel,
   chips,
@@ -13,7 +9,6 @@ export function SearchBar({
 }: {
   popularLabel: string;
   chips: { key: string; label: string; href: string }[];
-  /** Centred in its column, chips included (the homepage hero). */
   centered?: boolean;
 }) {
   return (

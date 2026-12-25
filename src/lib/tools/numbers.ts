@@ -1,4 +1,3 @@
-/** Number utilities for the number and maths tools. */
 import { MAX_FACTOR_NUMBER, MAX_WORD_NUMBER } from "@/lib/validation";
 
 const ONES = [
@@ -31,12 +30,6 @@ function underThousand(value: number): string {
   return rest ? `${hundreds} and ${underThousand(rest)}` : hundreds;
 }
 
-/**
- * Spells a number in English words, the way an amount is written on a cheque.
- * Only English is supported: spelling numbers correctly in a language is a
- * language-specific problem, not a formatting one, and a wrong answer here
- * would be worse than no answer.
- */
 export function numberToWords(value: number): string {
   if (!Number.isFinite(value) || Math.abs(value) > MAX_WORD_NUMBER) return "";
   const negative = value < 0;
@@ -62,8 +55,6 @@ export function numberToWords(value: number): string {
   }
 
   const words = parts.join(" ");
-  // The two decimal places are read as written, so a leading zero has to be
-  // spoken: without it 12.05 and 12.5 both came out as "twelve point five".
   const decimal = cents
     ? ` point ${cents < 10 ? `zero ${ONES[cents]}` : underThousand(cents)}`
     : "";
@@ -76,7 +67,6 @@ const ROMAN: [number, string][] = [
   [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
 ];
 
-/** Standard (subtractive) Roman numerals, which only reach 3999. */
 export function toRoman(value: number): string {
   const whole = Math.floor(value);
   if (whole < 1 || whole > 3999) return "";
@@ -104,11 +94,9 @@ export function fromRoman(input: string): number | null {
   for (let i = 0; i < text.length; i += 1) {
     const current = values[text[i]];
     const next = values[text[i + 1]] ?? 0;
-    // A smaller numeral before a larger one is subtracted: IX is 9.
     total += current < next ? -current : current;
   }
 
-  // Round-tripping rejects malformed input such as IIII or IC.
   return toRoman(total) === text ? total : null;
 }
 
@@ -173,7 +161,6 @@ export function simplifyFraction(
 ): { numerator: number; denominator: number; decimal: number } | null {
   if (!denominator) return null;
   const divisor = gcd(numerator, denominator) || 1;
-  // Keep the sign on the numerator so -1/-2 simplifies to 1/2.
   const sign = denominator < 0 ? -1 : 1;
   return {
     numerator: (sign * numerator) / divisor,
@@ -182,15 +169,10 @@ export function simplifyFraction(
   };
 }
 
-/** The four questions a percentage tool is actually asked. */
 export const percentage = {
-  /** What is A% of B? */
   of: (percent: number, value: number) => (value * percent) / 100,
-  /** A is what percent of B? */
   share: (part: number, whole: number) => (whole === 0 ? NaN : (part / whole) * 100),
-  /** Percentage change from A to B. */
   change: (from: number, to: number) => (from === 0 ? NaN : ((to - from) / from) * 100),
-  /** Increase or decrease a value by a percentage. */
   apply: (value: number, percent: number) => value * (1 + percent / 100),
 };
 
@@ -202,7 +184,6 @@ const WORD_VALUES: Record<string, number> = {
   seventy: 70, eighty: 80, ninety: 90,
 };
 
-/** Words that multiply what came before them rather than adding to it. */
 const WORD_SCALES: Record<string, number> = {
   hundred: 100,
   thousand: 1_000,
@@ -211,13 +192,6 @@ const WORD_SCALES: Record<string, number> = {
   trillion: 1_000_000_000_000,
 };
 
-/**
- * Reads an English number back out of words - the inverse of `numberToWords`.
- *
- * Returns null rather than a guess when the input is not a number in words.
- * A tool that silently turned "seventy dogs" into 70 would be worse than one
- * that said it did not understand.
- */
 export function wordsToNumber(input: string): number | null {
   if (/\bpoint\b/i.test(input)) {
     const parts = input.toLowerCase().split(/\bpoint\b/);
@@ -266,10 +240,8 @@ export function wordsToNumber(input: string): number | null {
     if (scale === undefined) return null;
 
     if (scale === 100) {
-      // "two hundred" multiplies the pending amount; "hundred" alone is 100.
       current = (current || 1) * 100;
     } else {
-      // A thousand and above closes off the group before it.
       total += (current || 1) * scale;
       current = 0;
     }

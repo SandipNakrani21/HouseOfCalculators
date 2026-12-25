@@ -11,12 +11,6 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-/**
- * Whether the page has scrolled past `threshold` pixels.
- *
- * Returns a boolean rather than the raw offset, so a component re-renders only
- * when the answer flips, not on every scroll event. Server render is `false`.
- */
 export function useScrolledPast(threshold: number): boolean {
   return useSyncExternalStore(
     subscribe,

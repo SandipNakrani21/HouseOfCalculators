@@ -2,20 +2,10 @@ import { COUNTRY_CODES } from "@/config/countries";
 import { num, str, type CalculatorDef } from "@/config/calculators/types";
 import { gpa, scoreNeeded, weightedGrade } from "@/lib/business";
 
-/**
- * Education calculators.
- *
- * Grading scales genuinely differ by country - a 4.0 GPA, a UK classification
- * and a German 1.0 are not the same scale. GPA uses the fixed mapping below;
- * it does not provide a country scale selector.
- */
-
 const EVERYWHERE = COUNTRY_CODES;
 
-/** Rows are entered as a fixed set of slots rather than a dynamic list. */
 const COURSE_SLOTS = [1, 2, 3, 4, 5, 6];
 
-/** Points per letter on the common 4.0 scale. */
 export const FOUR_POINT: { value: string; points: number; labelKey: string }[] = [
   { value: "a-plus", points: 4.0, labelKey: "grade.aPlus" },
   { value: "a", points: 4.0, labelKey: "grade.a" },
@@ -61,8 +51,6 @@ export const gpaCalculator: CalculatorDef = {
         min: 0,
         max: 12,
         step: 1,
-        // Slots beyond the third start empty, so a three-course term needs no
-        // clearing out before it gives the right answer.
         default: slot <= 3 ? 3 : 0,
       },
     ]),
@@ -154,8 +142,6 @@ export const weightedGradeCalculator: CalculatorDef = {
         { labelKey: "result.weightUsed", value: weightUsed, kind: "percent", decimals: 0, tone: "principal" },
         { labelKey: "result.assessmentsCounted", value: entries.length, kind: "number", tone: "neutral" },
       ],
-      // The weights not adding to 100 is the commonest mistake here, and it
-      // silently changes the answer, so it is called out rather than absorbed.
       notes:
         weightUsed > 0 && Math.abs(weightUsed - 100) > 0.001
           ? [{ key: "calc.weightedGrade.partialNote", params: { weight: Math.round(weightUsed) } }]
@@ -200,8 +186,6 @@ export const finalGradeCalculator: CalculatorDef = {
         { labelKey: "result.remainingWeight", value: result.remainingWeight, kind: "percent", decimals: 0, tone: "principal" },
         { labelKey: "result.alreadyEarned", value: (num(values, "current") * num(values, "completed")) / 100, kind: "percent", decimals: 2, tone: "returns" },
       ],
-      // An honest "you need 112%" beats a clamped 100% that implies it is
-      // still reachable.
       notes: result.possible
         ? [{ key: "calc.finalGrade.note" }]
         : [{ key: "calc.finalGrade.impossibleNote" }],

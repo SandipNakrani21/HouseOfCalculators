@@ -1,11 +1,3 @@
-/**
- * Loading placeholders with a soft shimmer. Shapes match the real components,
- * so nothing jumps when the content arrives.
- *
- *   <Skeleton className="h-4 w-40" />     any block
- *   <SkeletonText lines={3} />            a paragraph
- *   <SkeletonCard />                      one ContentCard
- */
 export function Skeleton({ className = "" }: { className?: string }) {
   return <span aria-hidden className={`skeleton ${className}`} />;
 }

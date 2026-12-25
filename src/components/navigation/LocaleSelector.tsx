@@ -9,7 +9,6 @@ import { useLocale } from "@/lib/locale-context";
 import { storeLocale } from "@/lib/preferences";
 import { swapLocale } from "@/lib/routes";
 
-/** Every ready language as a dropdown option, in its own script. */
 export function localeOptions(ready: LocaleCode[]): SelectOption<LocaleCode>[] {
   return ready.map((code) => ({
     value: code,
@@ -20,11 +19,6 @@ export function localeOptions(ready: LocaleCode[]): SelectOption<LocaleCode>[] {
   }));
 }
 
-/**
- * Language selector. Deliberately separate from the country selector: reading
- * in English while calculating for Germany is a supported combination, so
- * collapsing the two into one control would misrepresent what they do.
- */
 export function LocaleSelector({
   ready,
   size = "md",
@@ -32,7 +26,6 @@ export function LocaleSelector({
 }: {
   ready: LocaleCode[];
   size?: "sm" | "md" | "lg" | "xl";
-  /** In the header: icon only from xl, where the sections share the row. */
   compact?: boolean;
 }) {
   const { t, localeCode } = useLocale();
@@ -42,8 +35,6 @@ export function LocaleSelector({
   const choose = (next: LocaleCode) => {
     if (next === localeCode) return;
     storeLocale(next);
-    // Same logical page, different locale prefix - a client navigation, so
-    // the visitor keeps their place and the app shell is not reloaded.
     router.push(swapLocale(pathname, next) + window.location.search + window.location.hash);
   };
 
@@ -60,8 +51,6 @@ export function LocaleSelector({
       trigger={(selected) => (
         <>
           <Globe aria-hidden className={`h-4 w-4 shrink-0 text-primary ${size === "xl" ? "xl:h-5 xl:w-5" : ""}`} />
-          {/* Icon only on phones, where the name would push the menu button
-              off-screen; the trigger's aria-label names it. */}
           <span
             className={`hidden whitespace-nowrap font-semibold text-heading sm:inline ${compact ? "xl:hidden!" : ""}`}
           >

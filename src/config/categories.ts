@@ -1,13 +1,3 @@
-/**
- * The information architecture. Sections are the six product pillars, and each
- * one has its own set of categories that appear in the URL:
- *
- *   /{locale}/{section}/{category}/{slug}
- *
- * Categories exist to give a page a home and a breadcrumb, so they are a fixed
- * vocabulary rather than free-form tags.
- */
-
 export const SECTIONS = [
   "calculators",
   "converters",
@@ -87,7 +77,6 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
   "practical",
 ];
 
-/** Dictionary key for a category label, namespaced so two sections can reuse a word. */
 export function categoryKey(section: Section, category: string): string {
   return `category.${section}.${category}`;
 }

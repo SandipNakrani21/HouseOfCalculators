@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { ListingPage } from "@/components/layout/ListingPage";
 import { calculatorCopy } from "@/lib/calculator-copy";
+import { calculatorReviewPeriod } from "@/lib/calculator-search-copy";
 import { itemVisual } from "@/lib/visuals";
 import { notFound } from "next/navigation";
 
 import { CountryBadge } from "@/components/ui/CountryBadge";
 import { calculatorsFor } from "@/config/calculators";
+import { ruleReview } from "@/config/calculators/provenance";
 import { canonicalCountryToolSlug } from "@/config/calculators/canonical-slug";
 import { COUNTRIES, COUNTRY_CODES, isCountryCode } from "@/config/countries";
 import { LOCALES, localeFromPath } from "@/config/locales";
+import { longDate } from "@/lib/format";
 import { createTranslator } from "@/lib/i18n";
 import {
   countryPath,
@@ -16,6 +19,8 @@ import {
   localeHome,
   sectionPath,
 } from "@/lib/routes";
+import { TITLE_WIDTH, textWidth } from "@/lib/search-copy";
+import { sourceLabel } from "@/lib/source-label";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; country: string };
@@ -37,10 +42,11 @@ export async function generateMetadata({
 
   const t = createTranslator(locale.language, locale.code);
   const name = t(`country.${country}`);
+  const title = t("country.page.metaTitle", { country: name });
   return buildMetadata({
     locale: locale.code,
     path: countryPath(locale.code, country),
-    title: t("country.page.title", { country: name }),
+    title: textWidth(title) > TITLE_WIDTH ? t("country.page.title", { country: name }) : title,
     description: t("country.page.desc", { country: name }),
     noindex: !calculatorsFor(country).some(calc => calc.isCountrySpecific),
   });
@@ -61,6 +67,12 @@ export default async function CountryPage({
   const config = COUNTRIES[country];
   const tools = calculatorsFor(country).filter((calc) => calc.isCountrySpecific && canonicalCountryToolSlug(calc.slug, country) === calc.slug);
   if (!tools.length) notFound();
+  const reviews = tools.flatMap((calc) => {
+    const review = ruleReview(calc.slug, country);
+    return review && review.kind !== "formula"
+      ? [{ slug: calc.slug, title: calculatorCopy(calc, t, country, locale.language).title, review }]
+      : [];
+  });
 
   return (
     <ListingPage
@@ -104,6 +116,33 @@ export default async function CountryPage({
         ...calculatorCopy(calc, t, country, locale.language),
       }))}
       emptyLabel={t("category.empty")}
-    />
+    >
+      {reviews.length ? (
+        <section className="card mt-10 space-y-5 p-5 sm:p-7">
+          <h2 className="text-lg font-bold text-heading">{t("calc.sources")}</h2>
+          {reviews.map(({ slug, title, review }) => (
+            <div key={slug}>
+              <h3 className="font-semibold text-heading">{title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                {t("calc.ruleReview", {
+                  period: calculatorReviewPeriod(review.period, t) ?? review.period,
+                  revision: review.revision,
+                  date: longDate(code, review.reviewed),
+                })}
+              </p>
+              <ul className="mt-2 space-y-1 text-sm">
+                {review.sources.map((source) => (
+                  <li key={source}>
+                    <a className="text-primary underline underline-offset-4 [overflow-wrap:anywhere]" href={source} target="_blank" rel="noreferrer">
+                      {sourceLabel(source)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ) : null}
+    </ListingPage>
   );
 }

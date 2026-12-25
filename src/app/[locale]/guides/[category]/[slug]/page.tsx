@@ -1,9 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 
 import { AmortisationExample } from "@/components/guides/AmortisationExample";
+import { AnswerTableView, BarFigure, QuickAnswer } from "@/components/seo/QuickAnswer";
+import { answerSources, hasAnswers, hasLocalSources, pageAnswer } from "@/config/page-answers";
+import { ExplainerVideo } from "@/components/seo/ExplainerVideo";
 import { PageLearning } from "@/components/seo/PageLearning";
 import { guideDates } from "@/lib/guide-dates";
 import { Accordion } from "@/components/ui/Accordion";
@@ -89,7 +92,14 @@ export default async function GuidePage({
   const dates = guideDates(guide, url);
   const reviewed = dates.modified;
   const related = guidesIn(guide.category).filter((item) => item.slug !== slug);
-  const sources = guideSources(slug);
+  const sources = [...(hasLocalSources(code, url) ? [] : guideSources(slug)), ...answerSources(code, url)];
+  const extra = pageAnswer(code, url);
+  const faqItems = [
+    ...guide.faqKeys.map((key) => ({ id: key, question: t(`${key}.q`), answer: t(`${key}.a`) })),
+    ...(extra?.faq ?? []).map((item, index) => ({ id: `answer-${index}`, ...item })),
+  ];
+  const answer = hasAnswers(code) ? extra?.answer ?? t(guide.introKeys[0]) : undefined;
+  const introKeys = answer && !extra?.answer ? guide.introKeys.slice(1) : guide.introKeys;
   const countryCode = locale.defaultCountry;
   const destinations = allContent({ locale: code, country: countryCode, t,
     calcContext: { countryCode, country: COUNTRIES[countryCode], t, fmt: createFormatter(countryCode, locale.language, t) } });
@@ -98,8 +108,6 @@ export default async function GuidePage({
     : categoryPath(code, link.section, link.category);
   const publishedRelated = guide.related.filter(link => !link.slug || destinations.some(item => item.href === relatedHref(link)));
 
-  // Article markup describes what is actually on the page: a dated, titled
-  // explanation. Nothing is claimed here that a reader cannot see.
   const article = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -108,7 +116,6 @@ export default async function GuidePage({
     inLanguage: code,
     datePublished: dates.published,
     dateModified: reviewed,
-    // The guide's generated share image (opengraph-image.tsx beside this page).
     image: absoluteUrl(`${url}/opengraph-image`),
     mainEntityOfPage: absoluteUrl(url),
     author: publisherRef(),
@@ -137,8 +144,6 @@ export default async function GuidePage({
         description={t(guide.descKey)}
       >
         <p className="mt-3 text-xs font-medium text-muted">
-          {/* Written the way the locale writes dates (September 21, 2026 /
-              21 September 2026); the machine-readable form stays ISO. */}
           <time dateTime={reviewed}>
             {t("guide.reviewed", {
               date: new Intl.DateTimeFormat(code, { dateStyle: "long", timeZone: "UTC" }).format(new Date(reviewed)),
@@ -151,8 +156,9 @@ export default async function GuidePage({
       </PageHeader>
       <div className="container-prose pb-12 sm:pb-16">
         <article>
+          {answer ? <div className="mb-8"><QuickAnswer locale={code} path={url} content={{ answer }} /></div> : null}
           <div className="space-y-4">
-            {guide.introKeys.map((key) => (
+            {introKeys.map((key) => (
               <p key={key} className="text-base leading-relaxed">
                 {t(key)}
               </p>
@@ -160,6 +166,10 @@ export default async function GuidePage({
           </div>
 
           <PageLearning path={url} className="mt-10" />
+
+          {extra?.table ? <section className="mt-10"><AnswerTableView table={extra.table} />{extra.figure ? <div className="mt-8"><BarFigure {...extra.figure} /></div> : null}</section> : null}
+
+          <ExplainerVideo locale={code} path={url} className="mt-10" />
 
           {guide.amortisationExample ? <AmortisationExample
             example={guide.amortisationExample}
@@ -277,7 +287,7 @@ export default async function GuidePage({
           <section data-reveal="up" className="mt-10">
             <h2 className="mb-3 text-xl font-bold">{t("calc.faq")}</h2>
             <Accordion
-              items={guide.faqKeys.map((key) => ({ id: key, question: t(`${key}.q`), answer: t(`${key}.a`) }))}
+              items={faqItems}
             />
           </section>
         </article>
@@ -312,16 +322,11 @@ export default async function GuidePage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(article) }}
         />
-        {guide.faqKeys.length ? (
+        {faqItems.length ? (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: jsonLd(
-                faqSchema(
-                  guide.faqKeys.map((key) => ({ question: t(`${key}.q`), answer: t(`${key}.a`) })),
-                  code,
-                ),
-              ),
+              __html: jsonLd(faqSchema(faqItems, code)),
             }}
           />
         ) : null}

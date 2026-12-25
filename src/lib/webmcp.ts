@@ -1,4 +1,3 @@
-/** Browser-native WebMCP; no polyfill, global data store or remote API required. */
 type ToolContext = {
   registerTool: (tool: {
     name: string;
@@ -23,7 +22,6 @@ export function registerCatalogueTool(
   let registered = false;
   const cleanup = () => {
     controller.abort();
-    // Pre-Chrome-148 implementations do not support signal-based removal.
     if (registered) model?.unregisterTool?.(NAME);
     registered = false;
   };

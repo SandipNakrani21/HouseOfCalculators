@@ -10,15 +10,6 @@ import type { CountryCode } from "@/config/countries";
 import { downloadCsv } from "@/lib/csv";
 import { buildShareUrl } from "@/lib/share-link";
 
-/**
- * Reset, print, export and share for a calculator: the shared ActionBar, with
- * the calculator's own CSV (headline, rows, breakdown tables) and a share
- * link that carries its inputs.
- *
- * The share link carries the inputs in its URL fragment, which are the
- * visitor's own numbers - so the link is only created when they ask for it,
- * and the parameters are deliberately not part of any canonical URL.
- */
 export function ResultActions({
   title,
   values,
@@ -34,7 +25,6 @@ export function ResultActions({
   result: CalculatorResult;
   format: (value: number | string, kind: ResultKind, decimals?: number) => string;
   t: (key: string, params?: Record<string, string | number>) => string;
-  /** Carried in the link when the answer depends on the country. */
   country?: CountryCode;
   version?: number;
   onReset: () => void;

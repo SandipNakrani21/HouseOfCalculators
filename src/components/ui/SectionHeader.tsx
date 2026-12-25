@@ -1,16 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 
 import { IconTile } from "@/components/ui/Icon";
 import type { Visual } from "@/lib/visuals";
 
-/**
- * The heading every section opens with: title (and optional eyebrow, icon and
- * intro) on the left, a "View all →" link on the right.
- *
- *   <SectionHeader title="Popular calculators" action={<ViewAllLink href=... label="View all" />} />
- */
 export function SectionHeader({
   title,
   description,
@@ -23,12 +17,9 @@ export function SectionHeader({
   title: string;
   description?: string;
   action?: ReactNode;
-  /** Small line above the title, e.g. "Why choose". */
   eyebrow?: string;
-  /** A small icon tile beside the title, for category headings. */
   visual?: Visual;
   align?: "start" | "center";
-  /** For aria-labelledby on the enclosing section. */
   id?: string;
 }) {
   const centered = align === "center";
@@ -56,7 +47,6 @@ export function SectionHeader({
   );
 }
 
-/** The "View all →" link that sits beside a section heading. */
 export function ViewAllLink({ href, label }: { href: string; label: string }) {
   return (
     <Link

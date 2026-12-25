@@ -26,46 +26,21 @@ export type CountryCode =
 
 export type Country = {
   code: CountryCode;
-  /** English name; localized names live in the dictionaries under `country.<code>`. */
   name: string;
   currency: {
-    /** ISO 4217 code handed to Intl.NumberFormat. */
     code: string;
     symbol: string;
-    /** Minor units shown by default (0 for whole-yen/rupee style display). */
     decimals: number;
   };
-  /**
-   * Grouping style for large numbers.
-   * `indian` gives 12,34,567 and abbreviates to Lakh / Crore,
-   * `western` gives 1,234,567 and abbreviates to K / M / B.
-   */
   numbering: "indian" | "western";
-  /**
-   * Which units a person there actually uses day to day. Drives whether a
-   * health or construction calculator offers kilograms or pounds, metres or
-   * feet. `mixed` is real rather than a hedge: the UK weighs people in
-   * stones, drives in miles, and buys petrol in litres.
-   */
   measurementSystem: "metric" | "us-customary" | "mixed";
-  /** BCP 47 region tag used to build the Intl locale, e.g. `hi` + `IN` -> `hi-IN`. */
   region: string;
-  /**
-   * Languages offered for this country, in picker order. First entry is the
-   * default. English is offered everywhere as a fallback that always has full
-   * coverage; multilingual countries list their own languages first.
-   */
   languages: LanguageCode[];
-  /** Label and rates of the consumption tax, which differs per country. */
   consumptionTax: {
-    /** Key into the dictionary, e.g. `tax.gst` / `tax.vat` / `tax.salesTax`. */
     labelKey: string;
-    /** Standard rate as a percentage. */
     standardRate: number;
-    /** Every rate slab the picker offers. */
     rates: number[];
   };
-  /** How the tax year is written, e.g. "2025-26" (IN) vs "2025" (DE). */
   fiscalYear: { start: string; label: string };
 };
 
@@ -111,7 +86,6 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     measurementSystem: "mixed",
     region: "CA",
     languages: ["en", "fr"],
-    // GST alone is 5%; HST provinces combine it with the provincial share.
     consumptionTax: { labelKey: "tax.gstHst", standardRate: 13, rates: [5, 13, 14, 15] },
     fiscalYear: { start: "01-01", label: "2025" },
   },
@@ -255,8 +229,6 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     measurementSystem: "metric",
     region: "BR",
     languages: ["pt", "en"],
-    // Brazil layers ICMS, ISS, PIS and COFINS rather than charging one VAT;
-    // these are the common ICMS rates, and the calculator says as much.
     consumptionTax: { labelKey: "tax.icms", standardRate: 18, rates: [7, 12, 17, 18, 20] },
     fiscalYear: { start: "01-01", label: "2025" },
   },
@@ -290,7 +262,7 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     measurementSystem: "metric",
     region: "RU",
     languages: ["ru", "en"],
-    consumptionTax: { labelKey: "tax.vat", standardRate: 20, rates: [0, 10, 20] },
+    consumptionTax: { labelKey: "tax.vat", standardRate: 22, rates: [0, 10, 22] },
     fiscalYear: { start: "01-01", label: "2025" },
   },
   cn: {

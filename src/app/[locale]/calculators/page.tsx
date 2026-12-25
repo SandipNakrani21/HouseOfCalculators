@@ -6,10 +6,12 @@ import { notFound } from "next/navigation";
 
 import { ViewAllLink } from "@/components/ui/SectionHeader";
 import { calculatorsFor } from "@/config/calculators";
+import { canonicalCountryToolSlug } from "@/config/calculators/canonical-slug";
 import { CALCULATOR_CATEGORIES, categoryKey } from "@/config/categories";
 import { localeFromPath } from "@/config/locales";
+import { priorityPages } from "@/config/priority-pages";
 import { createTranslator } from "@/lib/i18n";
-import { categoryPath, contentPath, localeHome, sectionPath } from "@/lib/routes";
+import { categoryPath, contentPath, countryPath, countryToolPath, localeHome, sectionPath } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -38,11 +40,12 @@ export default async function CalculatorsPage({
 
   const t = createTranslator(locale.language, locale.code);
   const code = locale.code;
-  // Generic calculators have one stable URL; the country-specific ones are
-  // listed under Country Tools instead, so nothing appears twice.
-  const calculators = calculatorsFor(locale.defaultCountry).filter(
-    (calc) => !calc.isCountrySpecific,
-  );
+  const country = locale.defaultCountry;
+  const available = calculatorsFor(country);
+  const calculators = available.filter((calc) => !calc.isCountrySpecific);
+  const homeTools = priorityPages(code)
+    ? available.filter((calc) => calc.isCountrySpecific && canonicalCountryToolSlug(calc.slug, country) === calc.slug)
+    : [];
 
   return (
     <ListingPage
@@ -58,7 +61,18 @@ export default async function CalculatorsPage({
         title: t("section.calculators"),
         description: t("section.calculators.intro"),
       }}
-      groups={CALCULATOR_CATEGORIES.map((category) => ({
+      groups={[{
+        key: "country",
+        title: t("country.page.title", { country: t(`country.${country}`) }),
+        visual: sectionVisual("countries"),
+        action: <ViewAllLink href={countryPath(code, country)} label={t("common.viewAll")} />,
+        items: homeTools.map((calc) => ({
+          key: calc.slug,
+          href: countryToolPath(code, country, calc.slug),
+          visual: itemVisual("calculators", calc.category, calc.slug),
+          ...calculatorCopy(calc, t, country, locale.language),
+        })),
+      }, ...CALCULATOR_CATEGORIES.map((category) => ({
         key: category,
         title: t(categoryKey("calculators", category)),
         visual: categoryVisual("calculators", category),
@@ -69,9 +83,9 @@ export default async function CalculatorsPage({
             key: calc.slug,
             href: contentPath(code, "calculators", category, calc.slug),
             visual: itemVisual("calculators", category, calc.slug),
-            ...calculatorCopy(calc, t, locale.defaultCountry, locale.language),
+            ...calculatorCopy(calc, t, country, locale.language),
           })),
-      }))}
+      }))]}
     />
   );
 }

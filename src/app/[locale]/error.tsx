@@ -5,12 +5,6 @@ import { ArrowRight, RotateCcw, TriangleAlert } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
 
-/**
- * What a visitor sees if a page throws. It never shows the error itself:
- * in production React replaces server error messages with a `digest`, and
- * that opaque reference is all this page repeats, so a report can be matched
- * to the server log (instrumentation.ts) without exposing anything.
- */
 export default function PageError({
   error,
   retry,

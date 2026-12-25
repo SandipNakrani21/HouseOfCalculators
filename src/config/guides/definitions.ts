@@ -1,13 +1,5 @@
 import type { GuideCategory, Section } from "@/config/categories";
 
-/**
- * Guides are structured explanations tied to a tool, not blog posts.
- *
- * A formula guide follows one shape: the formula, what each symbol means, the
- * steps, a worked example with real numbers, the calculator, related tools and
- * the questions people actually ask. The shape is enforced by the type so a
- * guide cannot ship as an untethered essay.
- */
 export type GuideLink = { section: Section; category: string; slug?: string };
 
 export type GuideDefinition = {
@@ -17,41 +9,25 @@ export type GuideDefinition = {
   titleKey: string;
   descKey: string;
   keywords: string;
-  /** Intro paragraphs, before any formula. */
   introKeys: string[];
   formula?: {
-    /** Written as plain text so it reads the same everywhere. */
     expression: string;
-    /** Symbol plus the dictionary key describing it. */
     variables: { symbol: string; key: string }[];
   };
-  /** Numbered steps, in order. */
   stepKeys?: string[];
   stepsTitleKey?: string;
   notesTitleKey?: string;
-  /** Selected payment rows generated from the same loan engine as the tool. */
   amortisationExample?: { principal: number; annualRate: number; months: number };
-  /** A worked example: each row is a label key and a literal value. */
   workedExample?: {
     introKey: string;
     rows: { key: string; value: string }[];
     resultKey: string;
     resultValue: string;
   };
-  /** Paragraphs after the example: caveats, common mistakes. */
   notesKeys?: string[];
   faqKeys: string[];
   related: GuideLink[];
-  /**
-   * When the content was last reviewed. Used honestly: it is a review date,
-   * not a freshness badge to bump for its own sake.
-   */
   reviewed: string;
-  /**
-   * When the guide was first published, if different from `reviewed`. The
-   * first guides went live on the day they were first reviewed, so this is
-   * only set for a guide re-reviewed after publication.
-   */
   published?: string;
 };
 
@@ -153,10 +129,10 @@ export const GUIDES: GuideDefinition[] = [
     keywords: "percentage of change increase decrease formula",
     introKeys: ["guide.percentage.intro.1", "guide.percentage.intro.2"],
     formula: {
-      expression: "change % = (new − old) ÷ old × 100",
+      expression: "% = (b − a) ÷ a × 100",
       variables: [
-        { symbol: "old", key: "guide.percentage.var.old" },
-        { symbol: "new", key: "guide.percentage.var.new" },
+        { symbol: "a", key: "guide.percentage.var.old" },
+        { symbol: "b", key: "guide.percentage.var.new" },
       ],
     },
     stepKeys: [
@@ -220,7 +196,6 @@ export const GUIDES: GuideDefinition[] = [
     reviewed: "2026-10-27",
   },
 
-  /* What is */
   {
     slug: "what-is-compound-interest",
     category: "what-is",
@@ -307,7 +282,6 @@ export const GUIDES: GuideDefinition[] = [
     reviewed: "2026-10-27",
   },
 
-  /* Practical */
   {
     slug: "how-to-compare-loan-offers",
     category: "practical",
@@ -381,7 +355,6 @@ export const GUIDES: GuideDefinition[] = [
     reviewed: "2026-10-27",
   },
 
-  /* Formulas */
   {
     slug: "future-value-formula",
     category: "formulas",
@@ -429,7 +402,6 @@ export function guidesIn(category: GuideCategory): GuideDefinition[] {
   return GUIDES.filter((guide) => guide.category === category);
 }
 
-/** Guides that point at a given tool, for the reverse link on its page. */
 export function guidesFor(section: Section, slug: string): GuideDefinition[] {
   return GUIDES.filter((guide) =>
     guide.related.some((link) => link.section === section && link.slug === slug),

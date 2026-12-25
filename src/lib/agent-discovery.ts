@@ -1,7 +1,6 @@
 import { SITE_ORIGIN } from "@/config/site";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "@/config/locales";
 
-/** Explicit Markdown preference; normal browsers and RSC requests keep HTML. */
 export function prefersMarkdown(accept: string | null): boolean {
   const quality = (type: string) => Math.max(0, ...(accept ?? "").split(",").flatMap(part => {
     const [media, ...parameters] = part.trim().toLowerCase().split(";");

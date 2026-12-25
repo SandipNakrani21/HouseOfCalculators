@@ -4,11 +4,6 @@ import { ArrowUp } from "lucide-react";
 
 import { useScrolledPast } from "@/hooks/useScrollY";
 
-/**
- * Back to the top of the page. By default a button fixed in the corner that
- * appears after scrolling a screen or so; `inline` places it in the flow
- * (the footer's bottom bar), always visible, with a small lift on hover.
- */
 export function ScrollToTop({ label, inline = false }: { label: string; inline?: boolean }) {
   const scrolled = useScrolledPast(700);
   const shown = inline || scrolled;

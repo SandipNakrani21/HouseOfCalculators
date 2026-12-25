@@ -1,0 +1,131 @@
+{
+  "labels": {
+    "title": "Réponse rapide",
+    "updated": "Dernière mise à jour",
+    "publisher": "Publié et mis à jour par",
+    "reviewer": "Relu par",
+    "sources": "Sources",
+    "faq": "Questions fréquentes"
+  },
+  "and": "et",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "Conversion {from} en {to} : multipliez par {factor}. Par exemple, {e1}, {e2} et {e3}. Dans l’autre sens, {back2}. {use}",
+        "divide": "Conversion {from} en {to} : divisez par {factor}. Par exemple, {e1}, {e2} et {e3}. Dans l’autre sens, {back2}. {use}",
+        "formula": "Conversion {from} en {to} : la formule est {formula}. Par exemple, {e1}, {e2} et {e3}. Dans l’autre sens, {back2}. {use}"
+      },
+      "amount": {
+        "q": "Combien font {amount3} {from} en {to} ?",
+        "a": "{e3}. Pour comparer, {e4}."
+      },
+      "reverse": {
+        "q": "Comment faire la conversion inverse, {to} en {from} ?",
+        "a": {
+          "multiply": "Divisez par {factor} la valeur en {to}. Pour vérifier, {back1}.",
+          "divide": "Multipliez par {factor} la valeur en {to}. Pour vérifier, {back1}.",
+          "formula": "Appliquez la formule {backFormula}. Pour vérifier, {back1}."
+        }
+      },
+      "exact": {
+        "q": "La conversion {from} en {to} est-elle exacte ?"
+      },
+      "caption": "{From} : équivalences en {to}"
+    },
+    "category": {
+      "answer": "Choisissez une unité de chaque côté, puis saisissez une valeur : le résultat s’affiche aussitôt. Par exemple, {e2}. Ce convertisseur propose {count} unités : {list}. {use}",
+      "units": {
+        "q": "Quelles unités ce convertisseur propose-t-il ?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "La définition est exacte : un pouce vaut 25,4 mm depuis 1959, et les autres unités en découlent. Seul l’affichage est arrondi, à quatre décimales au maximum.",
+        "use": "Pour un meuble ou des travaux, mesurez en millimètres et arrondissez seulement à la fin."
+      },
+      "weight": {
+        "exact": "La livre anglo-saxonne vaut exactement 0,45359237 kg. Le résultat affiché est arrondi à quatre décimales au maximum.",
+        "use": "Au marché, « une livre » veut dire 500 g : ce n’est pas la livre anglo-saxonne de 453,6 g."
+      },
+      "temperature": {
+        "exact": "La formule est exacte. L’écran affiche quatre décimales au maximum.",
+        "use": "Pour la météo ou un four, arrondir au degré le plus proche suffit."
+      },
+      "area": {
+        "exact": "Les unités de surface viennent de longueurs définies exactement, donc le facteur est exact. L’affichage est arrondi à quatre décimales au maximum.",
+        "use": "Dans une annonce immobilière, vérifiez s’il s’agit de la surface habitable ou de la surface du terrain."
+      },
+      "volume": {
+        "exact": "Les gallons américain et impérial ont chacun une définition exacte en litres. Seul l’affichage est arrondi, à quatre décimales au maximum.",
+        "use": "Les mesures américaines et britanniques diffèrent, alors vérifiez l’origine de la recette ou de la notice."
+      },
+      "speed": {
+        "exact": "Le mile vaut exactement 1,609344 km et le mille marin 1,852 km. Les résultats sont arrondis à quatre décimales au maximum.",
+        "use": "Au Royaume-Uni et aux États-Unis, les limitations de vitesse sont indiquées en miles par heure."
+      },
+      "data": {
+        "exact": "Ces rapports sont des nombres entiers : 1 000 pour les unités décimales et 1 024 pour les unités binaires comme le gibioctet (Gio).",
+        "use": "Les débits Internet sont donnés en bits et les fichiers en octets : divisez par huit pour estimer un téléchargement."
+      },
+      "time": {
+        "exact": "Les semaines, jours, heures, minutes et secondes sont exacts. Les mois et les années sont ici des moyennes, car leur durée réelle varie.",
+        "use": "Pour compter les jours entre deux dates précises, utilisez plutôt le calculateur d’écart entre deux dates."
+      },
+      "energy": {
+        "exact": "Le joule et le kilowattheure sont liés par un rapport exact. La valeur du BTU varie légèrement selon sa définition, et l’affichage est arrondi à quatre décimales au maximum.",
+        "use": "Les étiquettes alimentaires indiquent les kJ et les kcal, tandis que la facture d’électricité est en kWh."
+      },
+      "pressure": {
+        "exact": "Le bar vaut exactement 100 000 pascals, et le psi se calcule à partir d’unités exactes. L’affichage est arrondi à quatre décimales au maximum.",
+        "use": "Pour vos pneus, suivez la valeur du constructeur et mesurez la pression à froid."
+      },
+      "power": {
+        "exact": "Un kilowatt vaut exactement 1 000 watts. Le cheval-vapeur métrique (ch) et le horsepower mécanique (hp) diffèrent d’environ 1,4 % : choisissez la bonne unité.",
+        "use": "En France, la puissance d’une voiture se donne en kW ou en ch, à ne pas confondre avec les chevaux fiscaux (CV)."
+      },
+      "angle": {
+        "exact": "Le passage des degrés aux grades est exact. Avec les radians, le calcul utilise π, dont les décimales ne s’arrêtent jamais : le résultat est donc arrondi.",
+        "use": "Avant un contrôle, vérifiez si votre calculatrice est réglée en degrés ou en radians."
+      },
+      "fuel-economy": {
+        "exact": "Toutes les unités utilisées ont une définition exacte. L’affichage à quatre décimales est bien plus fin que la précision d’une consommation réelle.",
+        "use": "Vérifiez de quel gallon il s’agit : pour une même voiture, la valeur en mpg britanniques dépasse d’environ 20 % la valeur américaine."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "Ce calcul concerne {country} ({period}).",
+    "example": "Exemple avec {given} : {found}.",
+    "exampleDefaults": "Exemple avec les valeurs de départ : {found}.",
+    "given": "{value} pour « {label} »",
+    "found": "{label}, {value}",
+    "caution": "Saisissez vos propres montants pour obtenir votre estimation, et vérifiez plus bas les situations prises en compte.",
+    "caption": "Résultats de l’exemple déjà saisi",
+    "lowerLabels": true,
+    "countries": {
+      "us": "les États-Unis",
+      "gb": "le Royaume-Uni",
+      "nl": "les Pays-Bas",
+      "ae": "les Émirats arabes unis",
+      "at": "l’Autriche",
+      "au": "l’Australie",
+      "be": "la Belgique",
+      "br": "le Brésil",
+      "ca": "le Canada",
+      "ch": "la Suisse",
+      "cn": "la Chine",
+      "de": "l’Allemagne",
+      "es": "l’Espagne",
+      "fr": "la France",
+      "in": "l’Inde",
+      "it": "l’Italie",
+      "jp": "le Japon",
+      "mx": "le Mexique",
+      "pl": "la Pologne",
+      "pt": "le Portugal",
+      "ru": "la Russie",
+      "tr": "la Turquie"
+    }
+  }
+}

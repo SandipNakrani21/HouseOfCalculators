@@ -2,14 +2,6 @@
 
 import type { KeyboardEvent } from "react";
 
-/**
- * A pill tab strip. Controlled: the parent owns which tab is active and
- * renders the matching panel.
- *
- *   <TabList label="Breakdown" tabs={[{ id: "year", label: "Yearly" }, ...]} value={id} onChange={setId} />
- *
- * Arrow keys, Home and End move between tabs, as the ARIA tabs pattern expects.
- */
 export function TabList<T extends string>({
   label,
   tabs,
@@ -21,7 +13,6 @@ export function TabList<T extends string>({
   tabs: { id: T; label: string }[];
   value: T;
   onChange: (id: T) => void;
-  /** Prefix for tab ids, so panels can point back with aria-labelledby. */
   idPrefix?: string;
 }) {
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

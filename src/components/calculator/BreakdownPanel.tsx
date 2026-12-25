@@ -7,8 +7,6 @@ import type { BreakdownView, ResultKind } from "@/config/calculators/types";
 
 const PAGE_SIZE = 24;
 const mobileQuery = "(max-width: 639px)";
-// Printing uses the paper's width. Keep the last screen pagination so a phone's
-// selected six-row page does not silently become a different 24-row page.
 let screenMobile = false;
 const subscribeSize = (callback: () => void) => {
   const query = window.matchMedia(mobileQuery);
@@ -28,15 +26,6 @@ const subscribeSize = (callback: () => void) => {
 };
 const isMobile = () => screenMobile;
 
-/**
- * Tabbed breakdown. The tab strip and table are shared by every calculator;
- * only the rows differ, which is what keeps a monthly amortisation schedule
- * and a tax band table looking like the same product.
- *
- * On narrow screens each row becomes a stacked card rather than a table that
- * scrolls sideways, because a horizontally scrolling table on a phone is
- * technically responsive and practically unusable.
- */
 export function BreakdownPanel({
   views,
   format,
@@ -57,8 +46,6 @@ export function BreakdownPanel({
   const paginated = active.paginate === true;
   const pageCount = paginated ? Math.max(1, Math.ceil(active.rows.length / pageSize)) : 1;
   const currentPage = Math.min(page, pageCount - 1);
-  // A shorter schedule can remove the selected page. Persist the correction
-  // before rendering so growing it again does not restore a stale page index.
   if (page !== currentPage) setPage(currentPage);
   const rows = paginated
     ? active.rows.slice(currentPage * pageSize, (currentPage + 1) * pageSize)
@@ -114,7 +101,6 @@ export function BreakdownPanel({
 
       <div className="mb-4">{pagination}</div>
 
-      {/* Table for tablet and up */}
       <div data-print-table className="hidden overflow-x-auto sm:block">
         <table className="data-table">
           <caption className="sr-only">{t(active.labelKey)}{pageCount > 1 ? ` — ${t("common.pageOf", { current: currentPage + 1, total: pageCount })}` : ""}</caption>
@@ -144,7 +130,6 @@ export function BreakdownPanel({
         </table>
       </div>
 
-      {/* Stacked cards on phones */}
       <ul data-print-exclude className="space-y-3 sm:hidden">
         {rows.map((row, index) => (
           <li

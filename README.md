@@ -45,6 +45,21 @@ both path counts and unique file bytes/inodes. Standalone native dependencies
 must be built for the server's OS and architecture.
 Existing release archives are retained; deleting server backups is a separate action.
 
+## Fewer files on the server
+
+- Links use `components/ui/Link`, which does not preload pages. `npm run build` then removes the preload files Next.js would write for every page (about 14,700 files and 20,700 folders). Import `Link` from there, not from `next/link`: a preloading link would ask the server for files that no longer exist.
+- Only the runtime packages are needed after the build. If the host lets you set the build command, use `npm run build && npm prune --omit=dev`. That removes about 12,800 more files. Do not run it on a development computer.
+
+## Telling Bing about changed pages (IndexNow)
+
+IndexNow notifies Bing and other participating engines about changed URLs.
+Google does not use it. `npm run indexnow -- 2026-12-24` reads the live
+sitemaps and lists the pages whose `lastmod` is on or after that date. It is a
+dry run: nothing is submitted unless `--send` is added, which should only be
+done after a deploy. Optional: `--locale=en-us` for one language, and
+`--origin=http://localhost:3000` to preview against a local copy (dry run only).
+The key file, `public/<key>.txt`, is public by design and must stay in place.
+
 ## What is in it
 
 | Section | Contents |

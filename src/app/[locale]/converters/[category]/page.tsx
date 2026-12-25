@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { categoryVisual } from "@/lib/visuals";
 import { notFound } from "next/navigation";
 
@@ -10,13 +10,16 @@ import {
   getConverterByCategory,
   pairSlug,
 } from "@/config/converters/definitions";
+import { converterAnswer, displayFormula, inSentence } from "@/config/converters/answers";
+import { hasAnswers } from "@/config/page-answers";
 import { convert, findUnit } from "@/config/converters/units";
-import { CONVERSION_SOURCES } from "@/config/converters/examples";
+import { CONVERSION_SOURCES, conversionEquation, conversionExamples } from "@/config/converters/examples";
 import { LOCALES, localeFromPath } from "@/config/locales";
 import { calculatorsCta } from "@/lib/cta";
 import { createFormatter } from "@/lib/format";
 import { createTranslator } from "@/lib/i18n";
 import { categoryPath, contentPath, localeHome, sectionPath } from "@/lib/routes";
+import { describeWith, fittingDetail, titleWithDetail } from "@/lib/search-copy";
 import { buildMetadata, readyLocales } from "@/lib/seo";
 
 const WEIGHT_EXAMPLES = [
@@ -26,7 +29,6 @@ const WEIGHT_EXAMPLES = [
 
 type Params = { locale: string; category: string };
 
-/** The category page is the converter itself, at /converters/length. */
 export function generateStaticParams() {
   return readyLocales().flatMap((code) =>
     CONVERTERS.map((converter) => ({
@@ -47,11 +49,13 @@ export async function generateMetadata({
   if (!locale || !converter) return {};
 
   const t = createTranslator(locale.language, locale.code);
+  const title = t(converter.titleKey);
+  const units = [...new Set(converter.units.map((unit) => unit.symbol))];
   return buildMetadata({
     locale: locale.code,
     path: categoryPath(locale.code, "converters", category),
-    title: t(converter.titleKey),
-    description: t(converter.descKey),
+    title: titleWithDetail(locale.code, title, fittingDetail(locale.code, title, units)),
+    description: describeWith(t(converter.descKey), t(converter.explainerKey)),
   });
 }
 
@@ -69,7 +73,6 @@ export default async function ConverterCategoryPage({
   const code = locale.code;
   const format = createFormatter(locale.defaultCountry, locale.language, t);
 
-  // The converter's featured pairs, as cards below the converter.
   const popular = converter.featuredPairs.flatMap(([from, to]) => {
     const a = findUnit(converter, from);
     const b = findUnit(converter, to);
@@ -87,6 +90,7 @@ export default async function ConverterCategoryPage({
   return (
     <DetailPage
       locale={code}
+      quickAnswer={hasAnswers(code) ? converterAnswer(converter, t, format, code) : undefined}
       breadcrumbLabel={t("a11y.breadcrumb")}
       trail={[
         { name: t("nav.home"), path: localeHome(code) },
@@ -106,7 +110,7 @@ export default async function ConverterCategoryPage({
             <p className="text-sm leading-relaxed text-muted">{t(converter.explainerKey)}</p>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {t("conv.baseUnit", {
-                unit: t(findUnit(converter, converter.baseUnit)!.labelKey),
+                unit: hasAnswers(code) && !code.startsWith("en") ? inSentence(t(findUnit(converter, converter.baseUnit)!.labelKey), code) : t(findUnit(converter, converter.baseUnit)!.labelKey),
               })}
             </p>
             {converter.id === "weight" ? (
@@ -136,7 +140,26 @@ export default async function ConverterCategoryPage({
                   ))}
                 </ul>
               </>
-            ) : null}
+            ) : (
+              <>
+                <h3 className="mt-6 font-semibold">{t("conv.pair.examples")}</h3>
+                <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {converter.featuredPairs.slice(0, 6).map(([from, to]) => (
+                    <li key={`${from}-${to}`} className="rounded-md bg-bg-soft p-4 text-sm">
+                      <h4 className="font-semibold text-heading">
+                        {t("conv.pair.short", { from: t(findUnit(converter, from)!.labelKey), to: t(findUnit(converter, to)!.labelKey) })}
+                      </h4>
+                      <p className="tabular mt-2 text-heading [overflow-wrap:anywhere]" dir="ltr">{displayFormula(converter, from, to, format)}</p>
+                      {conversionExamples(converter, from, to).filter((value) => value > 0).slice(-2).map((value) => (
+                        <p key={value} className="tabular mt-1 text-muted" dir="ltr">
+                          {conversionEquation(converter, value, from, to, (amount, decimals) => format.number(amount, { decimals: decimals || Math.min(String(amount).split(".")[1]?.length ?? 0, 4) }), locale.language).replace(/ °(?![CF])/g, "°")}
+                        </p>
+                      ))}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </>
         ),
       }}

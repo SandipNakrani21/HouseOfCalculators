@@ -9,19 +9,12 @@ import { createTranslator } from "@/lib/i18n";
 import { ogFont } from "@/lib/og-font";
 import { SITE_NAME, readyLocales } from "@/lib/seo";
 
-/**
- * Each guide's share image, also its Article `image` for Google: the guide's
- * title in the page's own language on the brand's navy, with the logo. 16:9 at
- * 1200 wide, the shape and size Google asks for in article results and
- * Discover. Generated at build time for every guide in every language.
- */
 export const alt = `${SITE_NAME} guide`;
 export const size = { width: 1200, height: 675 };
 export const contentType = "image/png";
 
 type Params = { locale: string; category: string; slug: string };
 
-// Built once per guide and language at build time, like the pages themselves.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -40,8 +33,6 @@ export default async function GuideImage({ params }: { params: Promise<Params> }
   const label = t ? t("section.guides") : "Guides";
 
   const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/logo.png"))).toString("base64")}`;
-  // Only the characters drawn on the image, so the font fetch stays tiny. The
-  // label is drawn in capitals, so it is the capitals that must be in the font.
   const font = await ogFont(locale?.language ?? "en", `${title}${label.toUpperCase()}${SITE_NAME}thecalculatorshouse.com`);
 
   return new ImageResponse(

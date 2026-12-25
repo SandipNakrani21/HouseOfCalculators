@@ -1,0 +1,131 @@
+{
+  "labels": {
+    "title": "Respuesta rápida",
+    "updated": "Última actualización",
+    "publisher": "Publicado y mantenido por",
+    "reviewer": "Revisado por",
+    "sources": "Fuentes",
+    "faq": "Preguntas frecuentes"
+  },
+  "and": "y",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "Conversión de {from} a {to}: multiplica por {factor}. Por ejemplo, {e2} y {e3}. En sentido contrario, {back1}. {use}",
+        "divide": "Conversión de {from} a {to}: divide entre {factor}. Por ejemplo, {e2} y {e3}. En sentido contrario, {back1}. {use}",
+        "formula": "Conversión de {from} a {to}: usa la fórmula {formula}. Por ejemplo, {e2} y {e3}. En sentido contrario, {back1}. {use}"
+      },
+      "amount": {
+        "q": "De {from} a {to}: ¿cuánto es {amount3}?",
+        "a": "{e3}. Si el valor es {amount4}, la equivalencia es {e4}."
+      },
+      "reverse": {
+        "q": "¿Cómo se pasa de {to} a {from}?",
+        "a": {
+          "multiply": "Divide el valor entre {factor}. Por ejemplo, {back2}.",
+          "divide": "Multiplica el valor por {factor}. Por ejemplo, {back2}.",
+          "formula": "Usa la fórmula {backFormula}. Por ejemplo, {back2}."
+        }
+      },
+      "exact": {
+        "q": "¿Es exacta la conversión de {from} a {to}?"
+      },
+      "caption": "{From}: equivalencia en {to}"
+    },
+    "category": {
+      "answer": "Elige la unidad de partida y la de destino, y escribe una cantidad. Por ejemplo, {e1} y {e3}. El conversor incluye {count} unidades: {list}. {use}",
+      "units": {
+        "q": "¿Qué unidades puedo convertir aquí?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "Sí, el factor es exacto: la pulgada mide 25,4 mm por definición, y de ella salen el pie, la yarda y la milla. En pantalla el resultado se redondea a cuatro decimales.",
+        "use": "Si vas a cortar material, mide en milímetros y redondea solo al final."
+      },
+      "weight": {
+        "exact": "Sí. La libra equivale a 0,45359237 kg por definición. El resultado que ves está redondeado a cuatro decimales.",
+        "use": "Si preparas una maleta, deja algo de margen, porque la báscula de casa y la del aeropuerto pueden no coincidir."
+      },
+      "temperature": {
+        "exact": "Sí, la fórmula es exacta. Solo se redondea el resultado en pantalla, a cuatro decimales como máximo.",
+        "use": "Para cocinar o consultar el tiempo basta con redondear al grado."
+      },
+      "area": {
+        "exact": "Sí. Las unidades de superficie se obtienen de longitudes definidas con exactitud. En pantalla se redondea a cuatro decimales.",
+        "use": "Al comparar viviendas, comprueba si el anuncio indica metros construidos o útiles."
+      },
+      "volume": {
+        "exact": "Sí. El litro y los dos galones, el estadounidense y el imperial, tienen una equivalencia exacta. El resultado se redondea a cuatro decimales.",
+        "use": "Mira de qué país es la receta o el manual, porque el galón británico es un 20 % mayor que el estadounidense."
+      },
+      "speed": {
+        "exact": "La milla son 1,609344 km exactos y el nudo, 1,852 km/h. Los resultados se muestran con cuatro decimales como máximo, más que suficiente para conducir o navegar.",
+        "use": "Si conduces en el Reino Unido, recuerda que las señales están en millas por hora."
+      },
+      "data": {
+        "exact": "Sí. Las unidades decimales van de 1.000 en 1.000 y las binarias, como el GiB, de 1.024 en 1.024.",
+        "use": "La velocidad de la fibra se anuncia en megabits: divide entre ocho para saber los megabytes por segundo."
+      },
+      "time": {
+        "exact": "De semanas a segundos, sí. Los meses y los años son valores medios, porque su duración real varía.",
+        "use": "Para contar entre dos fechas concretas, usa la calculadora de días entre fechas."
+      },
+      "energy": {
+        "exact": "El julio, el vatio hora y la caloría usada aquí (4,184 J) se relacionan de forma exacta. La BTU tiene varias definiciones que difieren muy poco.",
+        "use": "Las etiquetas de los alimentos indican kJ y kcal, y la factura de la luz, kWh."
+      },
+      "pressure": {
+        "exact": "El bar, el pascal y la atmósfera tienen equivalencias exactas. El factor del psi sale de definiciones exactas, pero se muestra redondeado.",
+        "use": "Para los neumáticos, sigue la presión que indica el fabricante del coche y mídela en frío."
+      },
+      "power": {
+        "exact": "Entre vatios, kilovatios y megavatios, sí. Con los caballos depende de cuál uses: el hp y el CV se diferencian en torno a un 1,4 %.",
+        "use": "En España la potencia de los coches se da en CV, que aquí aparece con el símbolo PS."
+      },
+      "angle": {
+        "exact": "De grados a gradianes, sí. Con radianes interviene π, que tiene infinitos decimales, así que el resultado se redondea.",
+        "use": "Antes de calcular un seno o un coseno, comprueba si tu calculadora está en DEG (grados) o en RAD (radianes)."
+      },
+      "fuel-economy": {
+        "exact": "El litro, el kilómetro, la milla y los galones tienen equivalencias exactas. El resultado se redondea, y el consumo real de un coche varía mucho más que ese redondeo.",
+        "use": "En L/100 km gasta menos el coche con la cifra más baja; en mpg y km/L, el de la cifra más alta."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "Esta calculadora hace una estimación para {country} ({period}).",
+    "example": "Por ejemplo, con {given}, estos son los resultados principales: {found}.",
+    "exampleDefaults": "Con los datos iniciales, estos son los resultados principales: {found}.",
+    "given": "{value} de {label}",
+    "found": "{label}, {value}",
+    "caution": "Pon tus datos para ver tu caso. Es una cifra orientativa: en la nota de alcance tienes lo que no se incluye.",
+    "caption": "Resultados del ejemplo que aparece en la calculadora",
+    "lowerLabels": true,
+    "countries": {
+      "ae": "los Emiratos Árabes Unidos",
+      "at": "Austria",
+      "au": "Australia",
+      "be": "Bélgica",
+      "br": "Brasil",
+      "ca": "Canadá",
+      "ch": "Suiza",
+      "cn": "China",
+      "de": "Alemania",
+      "es": "España",
+      "fr": "Francia",
+      "gb": "el Reino Unido",
+      "in": "la India",
+      "it": "Italia",
+      "jp": "Japón",
+      "mx": "México",
+      "nl": "los Países Bajos",
+      "pl": "Polonia",
+      "pt": "Portugal",
+      "ru": "Rusia",
+      "tr": "Turquía",
+      "us": "Estados Unidos"
+    }
+  }
+}

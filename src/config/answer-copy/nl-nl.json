@@ -1,0 +1,131 @@
+{
+  "labels": {
+    "title": "Kort antwoord",
+    "updated": "Laatst bijgewerkt:",
+    "publisher": "Gepubliceerd en onderhouden door",
+    "reviewer": "Gecontroleerd door",
+    "sources": "Bronnen",
+    "faq": "Veelgestelde vragen"
+  },
+  "and": "en",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "{From} omrekenen naar {to} doe je door te vermenigvuldigen met {factor}. Een paar voorbeelden: {e1}, {e2} en {e3}. Andersom geldt: {back2}. {use}",
+        "divide": "{From} omrekenen naar {to} doe je door te delen door {factor}. Een paar voorbeelden: {e1}, {e2} en {e3}. Andersom geldt: {back2}. {use}",
+        "formula": "{From} omrekenen naar {to} doe je met deze formule: {formula}. Een paar voorbeelden: {e1}, {e2} en {e3}. Andersom geldt: {back2}. {use}"
+      },
+      "amount": {
+        "q": "{From} omrekenen naar {to}: wat is de uitkomst bij {amount3}?",
+        "a": "{e3}. Ter vergelijking: {e4}."
+      },
+      "reverse": {
+        "q": "Hoe reken je {to} om naar {from}?",
+        "a": {
+          "multiply": "Deel door {factor}. Bijvoorbeeld: {back1}.",
+          "divide": "Vermenigvuldig met {factor}. Bijvoorbeeld: {back1}.",
+          "formula": "Gebruik deze formule: {backFormula}. Bijvoorbeeld: {back1}."
+        }
+      },
+      "exact": {
+        "q": "Hoe nauwkeurig is de omrekening van {from} naar {to}?"
+      },
+      "caption": "{From} omgerekend naar {to}"
+    },
+    "category": {
+      "answer": "Kies de eenheid die je hebt, kies de eenheid die je zoekt en typ een getal. De uitkomst zie je meteen, bijvoorbeeld {e2}. Je kunt kiezen uit {count} eenheden: {list}. {use}",
+      "units": {
+        "q": "Welke eenheden kan ik hier omrekenen?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "De omrekening ligt precies vast: een inch is sinds 1959 exact 25,4 mm. Alleen de uitkomst op het scherm is afgerond.",
+        "use": "Handig om te onthouden: de lange kant van een A4 is 29,7 cm, bijna één voet. Rond pas aan het einde van je berekening af."
+      },
+      "weight": {
+        "exact": "Het Engelse pond (lb) is vastgelegd op precies 0,45359237 kg. De uitkomst op het scherm is afgerond.",
+        "use": "Met een pond bedoelen we in Nederland meestal 500 gram en met een ons 100 gram. Deze omrekenaar gebruikt het Engelse pond van ongeveer 454 gram."
+      },
+      "temperature": {
+        "exact": "De formule is exact. Alleen de uitkomst op het scherm kan afgerond zijn.",
+        "use": "Voor de oven of het weerbericht kun je gewoon op hele graden afronden."
+      },
+      "area": {
+        "exact": "Oppervlaktematen zijn afgeleid van lengtematen die precies vastliggen, dus de factor is ook exact. De uitkomst op het scherm is afgerond.",
+        "use": "Bij grond helpt dit: een are is 100 m² en een hectare is 10.000 m²."
+      },
+      "volume": {
+        "exact": "De Amerikaanse en de Britse gallon zijn precies vastgelegd in liters. Alleen de uitkomst op het scherm is afgerond.",
+        "use": "Kijk bij recepten en gebruiksaanwijzingen uit welk land ze komen, want een Britse gallon is ongeveer 20% groter dan een Amerikaanse."
+      },
+      "speed": {
+        "exact": "Een mijl is precies 1,609344 km, dus in de factor zit geen fout. De uitkomst op het scherm is afgerond.",
+        "use": "In het Verenigd Koninkrijk en de Verenigde Staten staat de maximumsnelheid in mijl per uur op de borden. Die getallen zijn dus lager dan bij ons."
+      },
+      "data": {
+        "exact": "De verhoudingen zijn hele getallen en dus exact: eenheden zoals GB gaan in stappen van 1.000, binaire eenheden zoals GiB in stappen van 1.024.",
+        "use": "Internetproviders noemen megabit per seconde, bestanden meet je in megabyte. Deel de snelheid daarom door acht."
+      },
+      "time": {
+        "exact": "Seconden, minuten, uren, dagen en weken zijn exact. Een gewoon jaar heeft 365 dagen en een schrikkeljaar 366. De omrekenaar gebruikt het gemiddelde van 365,2425 dagen, en voor een maand een twaalfde daarvan.",
+        "use": "Wil je de tijd tussen twee echte datums weten, gebruik dan de tool voor het verschil tussen datums."
+      },
+      "energy": {
+        "exact": "Joule en kilowattuur hebben een exacte verhouding. Voor de BTU bestaan definities die iets van elkaar verschillen. De uitkomst op het scherm is afgerond.",
+        "use": "Op voedsel staat de energie in kilojoule en kilocalorieën, op je stroomrekening in kilowattuur."
+      },
+      "pressure": {
+        "exact": "Bar en pascal hebben een exacte verhouding, en psi volgt uit eenheden die precies vastliggen. De uitkomst op het scherm is afgerond.",
+        "use": "De juiste bandenspanning staat in het instructieboekje of op een sticker in de auto. Meet als de banden koud zijn."
+      },
+      "power": {
+        "exact": "Watt en kilowatt zijn exact. Een metrische paardenkracht (pk) is 735,49875 W, de Engelse horsepower (hp) is ongeveer 1,4% groter.",
+        "use": "Op het kentekenbewijs staat het vermogen in kilowatt. Kijk bij buitenlandse specificaties of er pk of hp wordt bedoeld."
+      },
+      "angle": {
+        "exact": "Graden en gon kun je exact omrekenen. Bij radialen speelt π een rol, daarom is die uitkomst altijd afgerond.",
+        "use": "Controleer voordat je sinus of cosinus gebruikt of je rekenmachine op graden (DEG) of radialen (RAD) staat."
+      },
+      "fuel-economy": {
+        "exact": "Alle eenheden liggen precies vast. De uitkomst is veel nauwkeuriger dan je je verbruik in het echt kunt meten.",
+        "use": "Rijdt een auto 1 op 20, dan gebruikt hij 5 liter per 100 km. Bij liters per 100 km is lager zuiniger, bij kilometer per liter en mpg juist hoger."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "Deze calculator voor {country} gebruikt de regels voor {period}.",
+    "example": "Het voorbeeld rekent met {given}. De uitkomst is dan {found}.",
+    "exampleDefaults": "Met de vooraf ingevulde waarden is de uitkomst {found}.",
+    "given": "{value} {label}",
+    "found": "{value} {label}",
+    "caution": "Vul hieronder je eigen bedragen in. In de toelichting staat voor wie de berekening geldt en wat niet is meegerekend. Het resultaat is een schatting, geen belastingadvies.",
+    "caption": "Uitkomst van het vooraf ingevulde voorbeeld",
+    "lowerLabels": true,
+    "countries": {
+      "ae": "de Verenigde Arabische Emiraten",
+      "at": "Oostenrijk",
+      "au": "Australië",
+      "be": "België",
+      "br": "Brazilië",
+      "ca": "Canada",
+      "ch": "Zwitserland",
+      "cn": "China",
+      "de": "Duitsland",
+      "es": "Spanje",
+      "fr": "Frankrijk",
+      "gb": "het Verenigd Koninkrijk",
+      "in": "India",
+      "it": "Italië",
+      "jp": "Japan",
+      "mx": "Mexico",
+      "nl": "Nederland",
+      "pl": "Polen",
+      "pt": "Portugal",
+      "ru": "Rusland",
+      "tr": "Turkije",
+      "us": "de Verenigde Staten"
+    }
+  }
+}

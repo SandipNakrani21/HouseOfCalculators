@@ -231,8 +231,6 @@ export function PrimeCheckerTool() {
           { label: t("tool.result.divisorCount"), value: fmt.number(divisors.length) },
           {
             label: t("tool.result.divisors"),
-            // A highly composite number has a lot of divisors; showing the
-            // first dozen is enough to be useful without flooding the card.
             value:
               divisors.slice(0, 12).join(", ") +
               (divisors.length > 12 ? ` …` : ""),

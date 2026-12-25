@@ -2,18 +2,17 @@ import type { CountryCode } from "@/config/countries";
 import type { LocaleCode } from "@/config/locales";
 import type { TranslateFn } from "@/lib/i18n/core";
 
-/** A compact source period for metadata; detailed scope stays on the page. */
 export function calculatorMetadataPeriod(period: string): string {
   return period.match(/(?<!\d)(?:19|20)\d{2}(?:[–\/-](?:\d{4}|\d{2}))?\b/)?.[0] ?? period;
 }
 
-/** Translate source periods without changing their years, eligibility or geography. */
 const REVIEW_PERIODS: [RegExp, string, string[]][] = [
   [/^(\d{4}) (?:full-year ordinary|ordinary full-year) employment$/, "fullYearEmployment", ["year"]],
   [/^Tax year\s*(\d{4}[–-]\d{2})$/, "taxYear", ["period"]],
   [/^(\d{4}) regular pay, 12 equal payments$/, "regularPay", ["year"]],
   [/^(\d{4}) single-person federal assessment$/, "federalSingle", ["year"]],
   [/^(\d{4}) wages \/ (\d{4}) assessment$/, "wagesAssessment", ["year", "assessment"]],
+  [/^(\d{4}) wages \/ (\d{4}) tax scale$/, "wagesScale", ["year", "scale"]],
   [/^(\d{4}) income \/ (\d{4}) assessment$/, "incomeAssessment", ["year", "assessment"]],
   [/^(\d{4}); single resident$/, "singleResident", ["year"]],
   [/^(\d{4}); federal only$/, "federalOnly", ["year"]],
@@ -45,11 +44,14 @@ export function calculatorReviewPeriod(period: string | undefined, t: TranslateF
     const match = period.match(pattern);
     if (match) return t(`review.period.${key}`, Object.fromEntries(names.map((name, index) => [name, match[index + 1]])));
   }
-  // Bare years and ranges need no translation; unknown source periods stay intact.
   return period;
 }
 
-/** Copy for the two exact pages reviewed against the October 2026 GSC exports. */
+export function calculatorRuleYear(period: string | undefined, t: TranslateFn): string | undefined {
+  if (!period || /^\d{4}-\d{2} to /.test(period)) return calculatorReviewPeriod(period, t);
+  return calculatorMetadataPeriod(period);
+}
+
 export function calculatorSearchCopy(
   locale: LocaleCode,
   slug: string,
@@ -68,7 +70,6 @@ export function calculatorSearchCopy(
   }
 
   if (slug === "income-tax" && country === "pl") {
-    // Take the year from the reviewed model, never the current calendar date.
     const year = reviewedPeriod?.match(/^\d{4}\b/)?.[0];
     if (!year) return undefined;
     return {

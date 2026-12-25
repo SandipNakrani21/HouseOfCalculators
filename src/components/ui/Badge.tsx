@@ -2,13 +2,6 @@ import type { ReactNode } from "react";
 
 import type { Tone } from "@/lib/visuals";
 
-/**
- * A small rounded label.
- *
- *   <Badge>New</Badge>                              soft blue
- *   <Badge tone="green" size="sm">Health</Badge>    category colours, uppercase
- *   <Badge variant="outline" icon={<Globe />}>...</Badge>   the hero badge
- */
 export function Badge({
   children,
   tone,
@@ -18,7 +11,6 @@ export function Badge({
   className = "",
 }: {
   children: ReactNode;
-  /** Category colour. Implies variant "tone". */
   tone?: Tone;
   variant?: "soft" | "tone" | "outline";
   size?: "sm" | "md" | "lg";

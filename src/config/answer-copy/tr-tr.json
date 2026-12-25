@@ -1,0 +1,131 @@
+{
+  "labels": {
+    "title": "Kısa yanıt",
+    "updated": "Son güncelleme:",
+    "publisher": "Yayımlayan ve güncelleyen:",
+    "reviewer": "Kontrol eden:",
+    "sources": "Kaynaklar",
+    "faq": "Sık sorulan sorular"
+  },
+  "and": "ve",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "{From} – {to} dönüşümü için değeri {factor} ile çarpın. Örnekler: {e1}, {e2} ve {e3}. Ters yönde: {back2}. {use}",
+        "divide": "{From} – {to} dönüşümü için değeri {factor} sayısına bölün. Örnekler: {e1}, {e2} ve {e3}. Ters yönde: {back2}. {use}",
+        "formula": "{From} – {to} dönüşümünün formülü şudur: {formula}. Örnekler: {e1}, {e2} ve {e3}. Ters yönde: {back2}. {use}"
+      },
+      "amount": {
+        "q": "{amount3} {from} kaç {to} eder?",
+        "a": "{e3}. Karşılaştırmak için: {e4}."
+      },
+      "reverse": {
+        "q": "{To} – {from} dönüşümü nasıl yapılır?",
+        "a": {
+          "multiply": "Değeri {factor} sayısına bölün. Sağlama için: {back1}.",
+          "divide": "Değeri {factor} ile çarpın. Sağlama için: {back1}.",
+          "formula": "Şu formülü kullanın: {backFormula}. Sağlama için: {back1}."
+        }
+      },
+      "exact": {
+        "q": "{From} – {to} dönüşümünün sonucu ne kadar kesin?"
+      },
+      "caption": "{From} – {to} karşılıkları"
+    },
+    "category": {
+      "answer": "Elinizdeki birimi ve çevirmek istediğiniz birimi seçin, sonra değeri yazın. Sonuç hemen görünür, örneğin {e2}. Listede {count} birim var: {list}. {use}",
+      "units": {
+        "q": "Hangi birimleri çevirebilirim?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "Dönüşüm kesindir: 1959’dan beri bir inç tam 25,4 mm kabul edilir. Yalnızca ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Televizyon ve monitör boyutu ekranın köşegenidir ve inçle verilir. Ara adımlarda yuvarlamayın, yalnızca son sonucu yuvarlayın. Boy ölçülerinde bir fit 12 inçtir."
+      },
+      "weight": {
+        "exact": "Libre tam 0,45359237 kg olarak tanımlanmıştır. Ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Kuyumcudaki ons troy onstur ve yaklaşık 31,1 g gelir. Buradaki ons ise yaklaşık 28,35 g’dır, altın hesabında kullanmayın."
+      },
+      "temperature": {
+        "exact": "Formül kesindir. Sonuç en çok dört ondalık basamakla gösterilir.",
+        "use": "Fırın ayarı veya hava durumu için sonucu tam dereceye yuvarlamak yeterlidir."
+      },
+      "area": {
+        "exact": "Alan birimleri kesin tanımlı uzunluklardan türetilir, bu yüzden katsayı da kesindir. Ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Arsa ve tarlada işinizi kolaylaştırır: 1 dönüm 1.000 m², 1 hektar 10 dönümdür."
+      },
+      "volume": {
+        "exact": "ABD galonu ile İngiliz galonunun litre karşılığı kesin olarak tanımlıdır. Yalnızca ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Tarifin hangi ülkeden olduğuna bakın: ABD bardağı (cup) yaklaşık 237 ml, bizdeki su bardağı ise çoğunlukla 200 ml’dir."
+      },
+      "speed": {
+        "exact": "Bir mil tam 1,609344 km olduğu için katsayı kesindir. Ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "İngiltere ve ABD’de hız sınırı levhaları saatte mil cinsindendir. Araç kiralarken göstergenin hangi birimi kullandığına bakın. Denizcilikte ve havacılıkta hız knot ile verilir; bir knot saatte 1,852 km’dir."
+      },
+      "data": {
+        "exact": "Oranlar tam sayıdır ve kesindir: GB gibi ondalık birimler 1.000, GiB gibi ikili birimler 1.024 katıyla ilerler.",
+        "use": "İnternet hızı megabit, dosya boyutu megabayt ile verilir. Saniyede kaç megabayt indirebileceğinizi bulmak için hızı sekize bölün."
+      },
+      "time": {
+        "exact": "Saniye, dakika, saat, gün ve hafta kesindir. Normal yıl 365, artık yıl 366 gündür. Dönüştürücü ortalama yılı 365,2425 gün, ayı da bunun on ikide biri kabul eder.",
+        "use": "Belirli iki tarih arasındaki süre için Tarih Farkı Hesaplayıcı daha doğru sonuç verir. Kabaca bir hesapta bir yıl 52 hafta ve bir gün eder."
+      },
+      "energy": {
+        "exact": "Joule ile kilovatsaat arasındaki oran kesindir. BTU’nun birbirine çok yakın birkaç tanımı vardır. Ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Gıda etiketlerinde kJ ve kcal birlikte yazar, elektrik faturası ise kilovatsaat üzerinden hesaplanır. Klima kapasitesi genellikle BTU/saat ile verilir."
+      },
+      "pressure": {
+        "exact": "Bar ile paskal arasındaki oran kesindir, psi de kesin tanımlı birimlerden hesaplanır. Ekrandaki sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Doğru lastik basıncı aracın kullanım kılavuzunda veya kapı içindeki etikette yazar. Ölçümü lastikler soğukken yapın."
+      },
+      "power": {
+        "exact": "Watt ile kilowatt arasındaki oran kesindir. Metrik beygir gücü (BG) 735,49875 W’tır, mekanik beygir gücü (hp) bundan yaklaşık %1,4 büyüktür.",
+        "use": "Araç ruhsatında motor gücü kilowatt olarak yazar. Yabancı kaynaklarda verilen gücün hp mi metrik beygir mi olduğuna dikkat edin."
+      },
+      "angle": {
+        "exact": "Derece ile grad arasındaki dönüşüm kesindir. Radyanda π sayısı kullanıldığı için sonuç dört ondalık basamağa yuvarlanır.",
+        "use": "Sinüs veya kosinüs hesabından önce hesap makinenizin derece (DEG) modunda mı radyan (RAD) modunda mı olduğuna bakın. Tam bir tur 360 derece, 400 grad veya 2π radyandır; dik açı 90 derecedir. Bir derece 60 yay dakikasına bölünür."
+      },
+      "fuel-economy": {
+        "exact": "Kullanılan birimlerin hepsi kesin tanımlıdır. Dört ondalık basamaklı sonuç, günlük hayattaki tüketim ölçümlerinden çok daha hassastır.",
+        "use": "Türkiye’de tüketim 100 km’de litre olarak söylenir ve küçük değer daha iyidir. Galon başına milde ise büyük değer daha iyidir."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "Bu sayfadaki hesap {country} içindir. Kuralların dönemi: {period}.",
+    "example": "Örnek hesapta {given} alınmıştır. Sonuçlar şöyledir: {found}.",
+    "exampleDefaults": "Hazır gelen değerlerle sonuçlar şöyledir: {found}.",
+    "given": "{label} {value}",
+    "found": "{label} {value}",
+    "caution": "Kendi değerlerinizi aşağıya girin. Hesabın kimler için geçerli olduğu ve neleri içermediği sayfadaki notlarda yazar. Sonuç bir tahmindir, vergi danışmanlığı değildir.",
+    "caption": "Hazır örneğin sonuçları",
+    "lowerLabels": true,
+    "countries": {
+      "ae": "Birleşik Arap Emirlikleri",
+      "at": "Avusturya",
+      "au": "Avustralya",
+      "be": "Belçika",
+      "br": "Brezilya",
+      "ca": "Kanada",
+      "ch": "İsviçre",
+      "cn": "Çin",
+      "de": "Almanya",
+      "es": "İspanya",
+      "fr": "Fransa",
+      "gb": "Birleşik Krallık",
+      "in": "Hindistan",
+      "it": "İtalya",
+      "jp": "Japonya",
+      "mx": "Meksika",
+      "nl": "Hollanda",
+      "pl": "Polonya",
+      "pt": "Portekiz",
+      "ru": "Rusya",
+      "tr": "Türkiye",
+      "us": "Amerika Birleşik Devletleri"
+    }
+  }
+}

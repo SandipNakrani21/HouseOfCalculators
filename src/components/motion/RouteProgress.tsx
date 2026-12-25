@@ -3,25 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-/**
- * The thin bar across the top while a page loads, and the soft fade-in of the
- * page that arrives.
- *
- * The bar starts when an internal link to another page is clicked, creeps
- * towards 90% and completes when the new path renders. The fade-in runs only
- * on client-side navigations: on a first load the page is already painted,
- * and fading it in would delay Largest Contentful Paint for nothing.
- *
- * Everything is done on the DOM through refs, so no state updates run on
- * every navigation.
- */
 export function RouteProgress() {
   const pathname = usePathname();
   const bar = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
   const safety = useRef(0);
 
-  // Start on internal link clicks.
   useEffect(() => {
     const start = () => {
       const element = bar.current;
@@ -54,7 +41,6 @@ export function RouteProgress() {
     };
   }, []);
 
-  // Finish, and fade the new page in, when the path changes.
   useEffect(() => {
     const element = bar.current;
     if (element) finish(element);

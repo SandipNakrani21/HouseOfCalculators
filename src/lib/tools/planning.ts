@@ -1,9 +1,3 @@
-/** Planning tools: reaching a savings target, and clearing a debt. */
-
-/**
- * How long a target takes at a given monthly deposit, and what deposit would
- * reach it by a chosen date. Interest compounds monthly.
- */
 export function savingsGoal({
   target,
   current,
@@ -20,8 +14,6 @@ export function savingsGoal({
   let deposited = 0;
   let months = 0;
 
-  // 60 years is well past the point where the answer is useful; beyond it the
-  // honest answer is "not at this rate" rather than a number.
   const LIMIT = 720;
 
   while (balance < target && months < LIMIT) {
@@ -40,7 +32,6 @@ export function savingsGoal({
   };
 }
 
-/** Monthly deposit needed to hit a target in a fixed number of months. */
 export function depositForGoal({
   target,
   current,
@@ -60,7 +51,6 @@ export function depositForGoal({
   if (shortfall <= 0) return 0;
 
   if (rate === 0) return shortfall / months;
-  // Future value of an ordinary annuity, rearranged for the payment.
   return (shortfall * rate) / (Math.pow(1 + rate, months) - 1);
 }
 
@@ -70,7 +60,6 @@ export type PayoffResult = {
   months: number;
   totalInterest: number;
   totalPaid: number;
-  /** True when the payment does not even cover the monthly interest. */
   neverClears: boolean;
   schedule: {
     month: number;
@@ -81,12 +70,6 @@ export type PayoffResult = {
   }[];
 };
 
-/**
- * Pays a fixed amount against a balance each month.
- *
- * A payment below the monthly interest never clears the debt, and saying so is
- * more useful than returning a number that quietly assumes it does.
- */
 export function debtPayoff({
   balance,
   annualRate,

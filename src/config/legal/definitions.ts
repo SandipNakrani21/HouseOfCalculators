@@ -1,15 +1,5 @@
-import { COUNTRY_COOKIE, LOCALE_COOKIE } from "@/lib/preferences";
-
-/**
- * The five supporting pages, built the same way as
- * the guides: structure here, prose in the dictionary. Legal text is exactly
- * the kind of content that rots when it is pasted into a component, so it is
- * keyed and listed like everything else.
- *
- * Links are held as data rather than embedded as HTML inside dictionary
- * strings. A translator should never be handed markup to preserve, and a
- * dictionary value should never be rendered as HTML.
- */
+import { ANALYTICS_ON, GA_SESSION_COOKIE } from "@/config/analytics";
+import { CONSENT_COOKIE, COUNTRY_COOKIE, LOCALE_COOKIE } from "@/lib/preferences";
 
 export const LEGAL_SLUGS = [
   "privacy",
@@ -22,15 +12,10 @@ export const LEGAL_SLUGS = [
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
 
 export type LegalSection = {
-  /** Stable anchors for published checking and correction information. */
   id?: string;
-  /** Dictionary key for the heading. */
   titleKey: string;
-  /** Dictionary keys, one paragraph each. */
   body: string[];
-  /** Dictionary keys rendered as a bulleted list beneath the paragraphs. */
   bullets?: string[];
-  /** Outbound references, rendered as a short list under the section. */
   links?: { labelKey: string; href: string }[];
 };
 
@@ -41,22 +26,12 @@ export type LegalPage = {
   descKey: string;
   introKey: string;
   sections: LegalSection[];
-  /** Shown as "last updated" on the page. A real date, not a freshness badge. */
   updated: string;
 };
 
-/**
- * Details only the operator of the site can supply. They are deliberately
- * `null` rather than plausible-looking text: a placeholder that reads like a
- * real company is the kind of thing that ships by accident. While any of them
- * is missing the pages render a visible notice saying so.
- */
 export const OPERATOR: {
-  /** Legal entity or individual publishing the site. */
   entity: string | null;
-  /** Address for privacy requests and general contact. */
   email: string | null;
-  /** Country or state whose law governs the terms. */
   jurisdiction: string | null;
 } = {
   entity: "Sandip Patel",
@@ -64,36 +39,33 @@ export const OPERATOR: {
   jurisdiction: "Gujarat, India",
 };
 
-/** The named publisher is an individual, separate from the site's brand. */
 export const OPERATOR_ENTITY_TYPE: "Person" | "Organization" = "Person";
 
-/** Verified public profiles for the publisher, never the brand's social accounts. */
 export const OPERATOR_PROFILE_URLS: string[] = [];
 
 export function missingOperatorDetails(): (keyof typeof OPERATOR)[] {
   return (Object.keys(OPERATOR) as (keyof typeof OPERATOR)[]).filter(
-    // A public email is optional and may intentionally be withheld.
     (field) => field !== "email" && !OPERATOR[field],
   );
 }
 
-/**
- * Substitutions available to every legal string. The cookie names come from
- * the module that actually sets them, so the page cannot describe a cookie
- * the site does not use.
- */
 export function legalParams(): Record<string, string> {
   return {
     localeCookie: LOCALE_COOKIE,
     countryCookie: COUNTRY_COOKIE,
+    consentCookie: CONSENT_COOKIE,
+    analyticsCookie: GA_SESSION_COOKIE,
     entity: OPERATOR.entity ?? "[ENTITY NAME]",
     email: OPERATOR.email ?? "",
     jurisdiction: OPERATOR.jurisdiction ?? "[JURISDICTION]",
   };
 }
 
+const GOOGLE_PRIVACY = "https://business.safety.google/privacy/";
 const ALL_ABOUT_COOKIES = "https://www.allaboutcookies.org";
+const GA_OPTOUT = "https://tools.google.com/dlpage/gaoptout";
 
+const whenAnalytics = (section: LegalSection): LegalSection[] => (ANALYTICS_ON ? [section] : []);
 
 const privacy: LegalPage = {
   slug: "privacy",
@@ -101,7 +73,7 @@ const privacy: LegalPage = {
   titleKey: "legal.privacy.title",
   descKey: "legal.privacy.desc",
   introKey: "legal.privacy.intro",
-  updated: "2026-12-23",
+  updated: "2026-12-25",
   sections: [
     {
       titleKey: "legal.privacy.summary.title",
@@ -110,6 +82,7 @@ const privacy: LegalPage = {
         "legal.privacy.summary.b1",
         "legal.cookies.own.b1",
         "legal.cookies.own.b2",
+        ...(ANALYTICS_ON ? ["legal.cookies.analytics.1"] : []),
       ],
     },
     {
@@ -126,6 +99,14 @@ const privacy: LegalPage = {
         "legal.privacy.notCollected.b3",
       ],
     },
+    ...whenAnalytics({
+      titleKey: "legal.privacy.analytics.title",
+      body: ["legal.privacy.analytics.1", "legal.privacy.analytics.2", "legal.privacy.analytics.3"],
+      links: [
+        { labelKey: "legal.link.googlePrivacy", href: GOOGLE_PRIVACY },
+        { labelKey: "legal.link.gaOptout", href: GA_OPTOUT },
+      ],
+    }),
     {
       titleKey: "legal.privacy.hosting.title",
       body: ["legal.privacy.hosting.1", "legal.privacy.hosting.2"],
@@ -144,7 +125,7 @@ const privacy: LegalPage = {
     },
     {
       titleKey: "legal.privacy.changes.title",
-      body: ["legal.privacy.changes.1"],
+      body: [ANALYTICS_ON ? "legal.privacy.changes.withAnalytics" : "legal.privacy.changes.1"],
     },
     {
       titleKey: "legal.privacy.contact.title",
@@ -159,16 +140,22 @@ const cookies: LegalPage = {
   titleKey: "legal.cookies.title",
   descKey: "legal.cookies.desc",
   introKey: "legal.cookies.intro",
-  updated: "2026-12-23",
+  updated: "2026-12-25",
   sections: [
     {
       titleKey: "legal.cookies.own.title",
-      body: ["legal.cookies.noTracking.1"],
-      bullets: ["legal.cookies.own.b1", "legal.cookies.own.b2"],
+      body: [ANALYTICS_ON ? "legal.cookies.noTracking.withAnalytics" : "legal.cookies.noTracking.1"],
+      bullets: ["legal.cookies.own.b1", "legal.cookies.own.b2", ...(ANALYTICS_ON ? ["legal.cookies.own.b3"] : [])],
     },
+    ...whenAnalytics({
+      titleKey: "legal.cookies.analytics.title",
+      body: ["legal.cookies.analytics.1"],
+      bullets: ["legal.cookies.analytics.b1", "legal.cookies.analytics.b2"],
+      links: [{ labelKey: "legal.link.gaOptout", href: GA_OPTOUT }],
+    }),
     {
       titleKey: "legal.cookies.noTracking.title",
-      body: ["legal.cookies.noTracking.1"],
+      body: [ANALYTICS_ON ? "legal.cookies.noTracking.withAnalytics" : "legal.cookies.noTracking.1"],
     },
     {
       titleKey: "legal.cookies.control.title",

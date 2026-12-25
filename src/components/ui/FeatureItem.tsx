@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { IconTile } from "@/components/ui/Icon";
 import type { Visual } from "@/lib/visuals";
 
-/** Icon circle, title and a line of text: the "Why choose" points. */
 export function FeatureItem({
   visual,
   media,
@@ -11,7 +10,6 @@ export function FeatureItem({
   text,
 }: {
   visual: Visual;
-  /** Artwork to show instead of the icon tile, e.g. a PackIcon. */
   media?: ReactNode;
   title: string;
   text: string;

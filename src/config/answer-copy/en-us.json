@@ -1,0 +1,113 @@
+{
+  "labels": {
+    "title": "Quick answer",
+    "updated": "Last updated",
+    "publisher": "Published and maintained by",
+    "reviewer": "Reviewed by",
+    "sources": "Sources",
+    "faq": "Frequently asked questions"
+  },
+  "and": "and",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "To convert {from} to {to}, multiply by {factor}. For example, {e2} and {e3}. Going the other way, {back1}. {use}",
+        "divide": "To convert {from} to {to}, divide by {factor}. For example, {e2} and {e3}. Going the other way, {back1}. {use}",
+        "formula": "To convert {from} to {to}, use {formula}. For example, {e2} and {e3}. Going the other way, {back1}. {use}"
+      },
+      "amount": {
+        "q": "What is {amount3} {from} in {to}?",
+        "a": "{e3}. For {amount4} {from}, it is {e4}."
+      },
+      "reverse": {
+        "q": "How do I convert {to} to {from}?",
+        "a": {
+          "multiply": "Divide {to} by {factor}. For example, {back2}.",
+          "divide": "Multiply {to} by {factor}. For example, {back2}.",
+          "formula": "Use {backFormula}. For example, {back2}."
+        }
+      },
+      "exact": {
+        "q": "Is the {from} to {to} conversion exact?"
+      },
+      "caption": "{From} and the same amount in {to}"
+    },
+    "category": {
+      "answer": "Pick the unit you have, pick the unit you want and type a number. For example, {e1} and {e3}. This converter covers {count} units: {list}. {use}",
+      "units": {
+        "q": "Which units can I convert here?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "The factor is exact, because inches, feet, yards and miles are all defined in meters. The result shown is rounded to four decimals.",
+        "use": "Use the table for quick lookups, and keep extra decimals when you are cutting materials or adding several measurements together."
+      },
+      "weight": {
+        "exact": "The pound is defined as exactly 0.45359237 kilograms, so the factor has no uncertainty. The displayed result is rounded to four decimals.",
+        "use": "Shipping companies and airlines often round up, so leave a little room if you are close to a limit."
+      },
+      "temperature": {
+        "exact": "Yes. The formula is exact, and results are rounded to four decimals only for display.",
+        "use": "Weather forecasts and ovens rarely need more than whole degrees, but lab work may."
+      },
+      "area": {
+        "exact": "The factors are exact, because area units come from exact length units. Displayed values are rounded to four decimals.",
+        "use": "Real estate listings usually round to whole square feet, so small differences between sources are normal."
+      },
+      "volume": {
+        "exact": "US and imperial gallons are defined exactly in liters. The result on screen is rounded to four decimals.",
+        "use": "Check whether a label means US or imperial units, since an imperial gallon is about 20% larger."
+      },
+      "speed": {
+        "exact": "Miles and kilometers have an exact relationship, so the speed factor is exact too. Results are rounded to four decimals.",
+        "use": "Speedometers are allowed some error, so do not treat a converted number as your precise driving speed."
+      },
+      "data": {
+        "exact": "Yes. Decimal units step by 1,000 and binary units, such as GiB, step by 1,024. Neither involves rounding.",
+        "use": "Drive makers use decimal units while some software uses binary ones, which is why a new drive can look smaller than advertised."
+      },
+      "time": {
+        "exact": "Seconds, minutes, hours, days and weeks convert exactly. Months and years use an average length, so those are approximate.",
+        "use": "For a specific start and end date, use the date difference calculator, because real months have different lengths."
+      },
+      "energy": {
+        "exact": "Joules, watt-hours and calories have fixed definitions. A BTU has more than one definition, and results are rounded to four decimals.",
+        "use": "Food labels use kilocalories, usually written as Calories, while utility bills use kilowatt-hours."
+      },
+      "pressure": {
+        "exact": "Bar, pascal and atmosphere are linked exactly. The psi factor comes from exact definitions of the pound and inch, rounded here for display.",
+        "use": "Follow the pressure on the door-jamb sticker for tires, not the maximum printed on the sidewall."
+      },
+      "power": {
+        "exact": "Watts and kilowatts convert exactly. Horsepower has two common versions, mechanical and metric, that differ by about 1.4%.",
+        "use": "Check which horsepower a spec sheet uses, because European car figures are often in metric horsepower."
+      },
+      "angle": {
+        "exact": "Degrees and gradians convert exactly. Radians involve π, so those results are rounded to four decimals.",
+        "use": "Most calculators and spreadsheets have a degree or radian setting, so confirm it before using sine or cosine."
+      },
+      "fuel-economy": {
+        "exact": "The gallon, mile and liter are all exactly defined. Results are rounded to four decimals, far finer than any real driving test.",
+        "use": "Remember that higher mpg is better, while a lower L/100 km figure is better."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "This page covers the {tool} for {country}, using rules for {period}.",
+    "example": "With {given}, the results are {found}.",
+    "exampleDefaults": "With the starting inputs, the results are {found}.",
+    "given": "{label} of {value}",
+    "found": "{label}: {value}",
+    "caution": "Enter your own figures below. The scope note lists what is left out, so treat the result as an estimate and not as tax advice.",
+    "caption": "Results for the example already entered in the calculator",
+    "lowerLabels": true,
+    "countries": {
+      "us": "the United States",
+      "gb": "the United Kingdom",
+      "nl": "the Netherlands",
+      "ae": "the United Arab Emirates"
+    }
+  }
+}

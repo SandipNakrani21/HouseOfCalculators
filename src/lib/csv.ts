@@ -1,7 +1,3 @@
-/**
- * CSV export for the "Download CSV" button: every field quoted, so separators
- * inside formatted numbers stay put, with a BOM so Excel reads it as UTF-8.
- */
 export function downloadCsv(name: string, rows: string[][]): void {
   const csv = rows
     .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))

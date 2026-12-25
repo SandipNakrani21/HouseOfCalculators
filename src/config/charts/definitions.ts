@@ -6,20 +6,13 @@ import type { TranslateFn } from "@/lib/i18n/core";
 import { compoundFutureValue, amortisationSchedule, emi } from "@/lib/finance";
 import { toRoman } from "@/lib/tools/numbers";
 
-/**
- * Reference tables. These are the pages people scan rather than type into, and
- * every one is generated from the same data the calculators use - so a table
- * cannot quietly disagree with the tool it sits next to.
- *
- * Tables render on the server: they need no interaction, so they cost no
- * JavaScript and arrive complete in the HTML.
- */
+const columnLabel = (name: string, symbol: string) => (name.includes(`(${symbol})`) ? name : `${name} (${symbol})`);
+
 export type ChartContext = { t: TranslateFn; fmt: Formatter };
 
 export type ChartTable = {
   columns: { key: string; label: string }[];
   rows: Record<string, string>[];
-  /** Optional note under the table, already translated. */
   note?: string;
 };
 
@@ -31,16 +24,12 @@ export type ChartDefinition = {
   descKey: string;
   explainerKey: string;
   keywords: string;
-  /** Tools this table belongs with, linked in both directions. */
   related: { section: Section; category: string; slug?: string }[];
   build: (ctx: ChartContext) => ChartTable;
 };
 
-/* ------------------------------------------------------- Conversion tables */
-
 const CONVERSION_STEPS = [1, 2, 3, 4, 5, 10, 15, 20, 25, 50, 75, 100, 250, 500, 1000];
 
-/** One table per converter, covering its most-used units side by side. */
 function conversionTable(converterSlug: string, unitIds: string[]) {
   return ({ t, fmt }: ChartContext): ChartTable => {
     const converter = getConverter(converterSlug)!;
@@ -53,7 +42,7 @@ function conversionTable(converterSlug: string, unitIds: string[]) {
     return {
       columns: units.map((unit) => ({
         key: unit.id,
-        label: `${t(unit.labelKey)} (${unit.symbol})`,
+        label: columnLabel(t(unit.labelKey), unit.symbol),
       })),
       rows: CONVERSION_STEPS.map((step) => {
         const row: Record<string, string> = {
@@ -108,13 +97,12 @@ const CONVERSION_TABLES: ChartDefinition[] = [
       const units = ["celsius", "fahrenheit", "kelvin"].map(
         (id) => findUnit(converter, id)!,
       );
-      // A linear ramp through the temperatures people actually look up.
       const degrees = [-40, -20, -10, 0, 10, 20, 25, 30, 37, 40, 50, 75, 100];
 
       return {
         columns: units.map((unit) => ({
           key: unit.id,
-          label: `${t(unit.labelKey)} (${unit.symbol})`,
+          label: columnLabel(t(unit.labelKey), unit.symbol),
         })),
         rows: degrees.map((celsius) => ({
           celsius: fmt.number(celsius, { decimals: 0 }),
@@ -169,8 +157,6 @@ const CONVERSION_TABLES: ChartDefinition[] = [
     build: conversionTable("pressure", ["bar", "psi", "kilopascal", "atmosphere"]),
   },
 ];
-
-/* ------------------------------------------------------------- Math tables */
 
 const MATH_TABLES: ChartDefinition[] = [
   {
@@ -233,7 +219,6 @@ const MATH_TABLES: ChartDefinition[] = [
     keywords: "prime numbers below 500 first 95 primes",
     related: [{ section: "tools", category: "number-math", slug: "prime-checker" }],
     build: ({ t }) => {
-      // Sieve of Eratosthenes up to 500, which covers the first 95 primes.
       const limit = 500;
       const sieve = new Array<boolean>(limit + 1).fill(true);
       sieve[0] = sieve[1] = false;
@@ -296,12 +281,13 @@ const MATH_TABLES: ChartDefinition[] = [
     keywords: "si prefixes kilo mega giga milli micro nano",
     related: [{ section: "converters", category: "length" }],
     build: ({ t }) => {
-      const prefixes: [string, string, number][] = [
-        ["Tera", "T", 12], ["Giga", "G", 9], ["Mega", "M", 6], ["Kilo", "k", 3],
-        ["Hecto", "h", 2], ["Deca", "da", 1], ["—", "", 0], ["Deci", "d", -1],
-        ["Centi", "c", -2], ["Milli", "m", -3], ["Micro", "µ", -6],
-        ["Nano", "n", -9], ["Pico", "p", -12],
+      const symbols: [string, number][] = [
+        ["T", 12], ["G", 9], ["M", 6], ["k", 3], ["h", 2], ["da", 1],
+        ["d", -1], ["c", -2], ["m", -3], ["µ", -6], ["n", -9], ["p", -12],
       ];
+      const names = t("chart.prefixes.names").split(",");
+      const prefixes = symbols.map(([symbol, power], index): [string, string, number] => [names[index], symbol, power]);
+      prefixes.splice(6, 0, ["—", "", 0]);
       return {
         columns: [
           { key: "name", label: t("chart.col.prefix") },
@@ -350,8 +336,6 @@ const MATH_TABLES: ChartDefinition[] = [
   },
 ];
 
-/* ---------------------------------------------------------- Finance tables */
-
 const FINANCE_TABLES: ChartDefinition[] = [
   {
     slug: "compound-growth-table",
@@ -368,14 +352,13 @@ const FINANCE_TABLES: ChartDefinition[] = [
       return {
         columns: [
           { key: "years", label: t("chart.col.years") },
-          ...rates.map((rate) => ({ key: `r${rate}`, label: `${rate}%` })),
+          ...rates.map((rate) => ({ key: `r${rate}`, label: fmt.percent(rate, { decimals: 0 }) })),
         ],
         rows: years.map((year) => ({
           years: String(year),
           ...Object.fromEntries(
             rates.map((rate) => [
               `r${rate}`,
-              // What one unit of currency grows to, so the table works in any.
               fmt.number(compoundFutureValue(1, rate, year, 1), { decimals: 2 }),
             ]),
           ),
@@ -394,7 +377,6 @@ const FINANCE_TABLES: ChartDefinition[] = [
     keywords: "amortization schedule example loan repayment table",
     related: [{ section: "calculators", category: "finance", slug: "mortgage" }],
     build: ({ t, fmt }) => {
-      // A round example so the arithmetic is easy to follow by hand.
       const principal = 100_000;
       const rate = 5;
       const months = 240;
@@ -415,7 +397,7 @@ const FINANCE_TABLES: ChartDefinition[] = [
         })),
         note: t("chart.amortisation.note", {
           principal: fmt.number(principal),
-          rate: `${rate}%`,
+          rate: fmt.percent(rate, { decimals: 0 }),
           years: months / 12,
           payment: fmt.number(emi(principal, rate, months), { decimals: 2 }),
         }),
@@ -437,14 +419,13 @@ const FINANCE_TABLES: ChartDefinition[] = [
       return {
         columns: [
           { key: "years", label: t("chart.col.years") },
-          ...rates.map((rate) => ({ key: `r${rate}`, label: `${rate}%` })),
+          ...rates.map((rate) => ({ key: `r${rate}`, label: fmt.percent(rate, { decimals: 0 }) })),
         ],
         rows: years.map((year) => ({
           years: String(year),
           ...Object.fromEntries(
             rates.map((rate) => [
               `r${rate}`,
-              // What 100 units of today's money will still buy.
               fmt.number(100 / Math.pow(1 + rate / 100, year), { decimals: 2 }),
             ]),
           ),
@@ -454,8 +435,6 @@ const FINANCE_TABLES: ChartDefinition[] = [
     },
   },
 ];
-
-/* --------------------------------------------------------- Everyday tables */
 
 const EVERYDAY_TABLES: ChartDefinition[] = [
   {

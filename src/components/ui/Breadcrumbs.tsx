@@ -1,24 +1,16 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 
 export type Crumb = { name: string; path: string };
 
-/**
- * Visible breadcrumbs plus matching BreadcrumbList structured data. The two
- * are generated from one list so the markup can never describe a hierarchy
- * different from the one on the page.
- */
 export function Breadcrumbs({
   trail,
   label,
   tone = "light",
 }: {
-  /** Home first, current page last. */
   trail: Crumb[];
-  /** Accessible name for the nav landmark, localized. */
   label: string;
-  /** "dark" for the navy page hero. */
   tone?: "light" | "dark";
 }) {
   const dark = tone === "dark";

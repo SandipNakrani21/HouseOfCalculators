@@ -10,15 +10,6 @@ import {
   torque,
 } from "@/lib/construction";
 
-/**
- * Construction and engineering calculators.
- *
- * The construction ones work in whatever units they are given rather than
- * converting: a trade calculator that silently turned feet into metres would
- * be worse than useless. The country therefore sets the defaults, and the
- * page says the units are yours.
- */
-
 const EVERYWHERE = COUNTRY_CODES;
 
 export const concreteCalculator: CalculatorDef = {
@@ -93,7 +84,6 @@ export const concreteCalculator: CalculatorDef = {
         hintKey: "units.cubed",
       },
       rows: [
-        // Remove one floating-point rounding unit before ceiling an exact bag ratio.
         { labelKey: "result.bagsNeeded", value: Math.ceil(result.bags - Number.EPSILON * Math.max(1, result.bags)), kind: "number", tone: "returns" },
         { labelKey: "result.volumeBeforeWaste", value: result.volume, kind: "number", decimals: 3, tone: "neutral" },
         { labelKey: "result.cementPart", value: result.cement, kind: "number", decimals: 3, tone: "principal" },
@@ -245,7 +235,6 @@ export const roofAreaCalculator: CalculatorDef = {
   compute: (values) => {
     const overhang = num(values, "overhang");
     const result = roofArea({
-      // The overhang runs all the way round, so it adds twice to each side.
       footprintLength: num(values, "length") + overhang * 2,
       footprintWidth: num(values, "width") + overhang * 2,
       rise: num(values, "rise"),
@@ -265,7 +254,6 @@ export const roofAreaCalculator: CalculatorDef = {
         { labelKey: "result.footprint", value: result.footprint, kind: "number", decimals: 2, tone: "principal" },
         { labelKey: "result.pitchFactor", value: result.factor, kind: "number", decimals: 4, tone: "returns" },
         { labelKey: "result.pitchDegrees", value: result.pitchDegrees, kind: "number", decimals: 1, tone: "neutral", hintKey: "units.degrees" },
-        // Roofing is ordered in squares in some markets: 100 sq ft each.
         { labelKey: "result.roofingSquares", value: result.area / 100, kind: "number", decimals: 2, tone: "neutral", hintKey: "calc.roof.squaresHint" },
       ],
       notes: [{ key: "calc.roof.note" }],
@@ -274,8 +262,6 @@ export const roofAreaCalculator: CalculatorDef = {
   explainerKeys: ["calc.roof.explain.1", "calc.roof.explain.2"],
   faqKeys: ["calc.roof.faq.1", "calc.roof.faq.2"],
 };
-
-/* ---------------------------------------------------------- engineering */
 
 export const ohmsLawCalculator: CalculatorDef = {
   slug: "ohms-law",
@@ -365,7 +351,6 @@ export const forceCalculator: CalculatorDef = {
       rows: [
         { labelKey: "result.weightOnEarth", value: result.weight, kind: "number", decimals: 3, tone: "principal", hintKey: "units.newtons" },
         { labelKey: "result.mass", value: mass, kind: "number", decimals: 2, tone: "neutral", hintKey: "units.kilograms" },
-        // Kilogram-force is still how a lot of equipment is labelled.
         { labelKey: "result.kilogramForce", value: result.force / 9.80665, kind: "number", decimals: 3, tone: "returns" },
       ],
       notes: [{ key: "calc.force.note" }],
@@ -408,7 +393,6 @@ export const torqueCalculator: CalculatorDef = {
       },
       rows: [
         { labelKey: "result.effectiveForce", value: result.effectiveForce, kind: "number", decimals: 3, tone: "principal", hintKey: "units.newtons" },
-        // 1 N·m is 0.7376 lb·ft; torque wrenches are sold in both.
         { labelKey: "result.poundFeet", value: result.torque * 0.737562149, kind: "number", decimals: 3, tone: "returns" },
       ],
       notes: [{ key: "calc.torque.note" }],

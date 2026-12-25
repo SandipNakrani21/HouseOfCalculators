@@ -1,16 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
-/**
- * Last-resort error page, for a failure in the root layout itself. It
- * replaces the whole document and deliberately loads no stylesheet: importing
- * the site CSS here makes every page preload an unused second copy of it, for
- * a page that should never appear. So it is plain, readable HTML with layout
- * only (no colours outside the design tokens), in English, because the locale
- * and its dictionary live in the layout that just broke. Like the page-level
- * boundary, it shows only the opaque `digest`, never the error.
- */
 export default function GlobalError({
   error,
   retry,

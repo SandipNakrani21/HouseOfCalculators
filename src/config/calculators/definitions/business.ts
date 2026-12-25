@@ -1,4 +1,5 @@
-import { MONEY_SCALE } from "@/config/calculators/scale";
+import type { CountryCode } from "@/config/countries";
+import { MONEY_SCALE, UNIT_PRICE } from "@/config/calculators/scale";
 import { COUNTRY_CODES } from "@/config/countries";
 import { num, str, type CalculatorDef } from "@/config/calculators/types";
 import {
@@ -18,14 +19,6 @@ import {
   roas,
   roi,
 } from "@/lib/business";
-
-/**
- * Business, pricing and everyday-cost calculators.
- *
- * These are money calculations without statutory rules, so the country sets
- * the currency and the sensible slider range and nothing else - which is
- * exactly what the default `currency` relevance means.
- */
 
 const EVERYWHERE = COUNTRY_CODES;
 
@@ -313,8 +306,6 @@ export const roiCalculator: CalculatorDef = {
     const years = Math.max(num(values, "years", 1), 1);
     const total = roi(gain, cost);
 
-    // Annualised so a 40% return over three years is not compared with a 40%
-    // return over one.
     const annualised =
       cost > 0 && gain >= 0 ? ((gain / cost) ** (1 / years) - 1) * 100 : NaN;
 
@@ -403,7 +394,6 @@ export const roasCalculator: CalculatorDef = {
       },
       rows: [
         { labelKey: "result.grossProfit", value: grossProfit, kind: "currency", tone: "returns" },
-        // The figure that decides whether the campaign actually paid.
         { labelKey: "result.profitAfterAds", value: grossProfit - spend, kind: "currency", tone: "principal" },
         { labelKey: "result.breakEvenRoas", value: marginPercent === 0 ? "—" : `${(100 / marginPercent).toFixed(2)}×`, kind: "text", tone: "tax", hintKey: "calc.roas.breakEvenHint" },
         { labelKey: "result.roi", value: roi(grossProfit, spend), kind: "percent", decimals: 2, tone: "neutral" },
@@ -477,8 +467,6 @@ export const growthRateCalculator: CalculatorDef = {
       rows: [
         { labelKey: "result.cagr", value: compound, kind: "percent", decimals: 2, tone: "returns" },
         { labelKey: "result.absoluteChange", value: to - from, kind: "currency", tone: "principal" },
-        // The straight average is shown because people reach for it, and it
-        // overstates growth whenever the series compounds.
         { labelKey: "result.averagePerPeriod", value: total / periods, kind: "percent", decimals: 2, tone: "neutral", hintKey: "calc.growth.averageHint" },
       ],
       notes: [{ key: "calc.growth.note" }],
@@ -487,8 +475,6 @@ export const growthRateCalculator: CalculatorDef = {
   explainerKeys: ["calc.growth.explain.1", "calc.growth.explain.2"],
   faqKeys: ["calc.growth.faq.1", "calc.growth.faq.2"],
 };
-
-/* ------------------------------------------------------------- everyday */
 
 export const discountCalculator: CalculatorDef = {
   slug: "discount",
@@ -536,8 +522,6 @@ export const discountCalculator: CalculatorDef = {
   compute: (values) => {
     const price = num(values, "price");
     const first = applyDiscount(price, num(values, "percent"));
-    // A second "extra 10% off" applies to the already reduced price, which is
-    // why two 20% discounts are 36% off rather than 40%.
     const second = applyDiscount(first.final, num(values, "extra"));
 
     const saved = price - second.final;
@@ -565,6 +549,8 @@ export const discountCalculator: CalculatorDef = {
   faqKeys: ["calc.discount.faq.1", "calc.discount.faq.2"],
 };
 
+const KM_PER_LITRE = new Set<CountryCode>(["jp", "br", "in"]);
+
 export const fuelCostCalculator: CalculatorDef = {
   slug: "fuel-cost",
   icon: "⛽",
@@ -575,16 +561,15 @@ export const fuelCostCalculator: CalculatorDef = {
   countries: EVERYWHERE,
   countryRelevance: "units",
   relatedCalculators: ["electricity-cost", "discount"],
-  fields: ({ country, countryCode }) => {
+  fields: ({ countryCode }) => {
     const scale = MONEY_SCALE[countryCode];
-    const imperial = country.measurementSystem === "us-customary";
+    const style = countryCode === "us" || countryCode === "gb" ? "mpg" : KM_PER_LITRE.has(countryCode) ? "kmPerL" : "per100";
     return [
       {
         id: "style",
         labelKey: "field.economyStyle",
         kind: "select",
-        // The US quotes miles per gallon; most of Europe quotes L/100 km.
-        default: imperial ? "mpg" : country.measurementSystem === "mixed" ? "mpg" : "per100",
+        default: style,
         options: [
           { value: "per100", labelKey: "option.litresPer100" },
           { value: "kmPerL", labelKey: "option.kmPerLitre" },
@@ -607,7 +592,7 @@ export const fuelCostCalculator: CalculatorDef = {
         min: 1,
         max: 100,
         step: 0.5,
-        default: 7,
+        default: { per100: 7, kmPerL: 14, mpg: countryCode === "gb" ? 40 : 30 }[style],
       },
       {
         id: "price",
@@ -615,9 +600,9 @@ export const fuelCostCalculator: CalculatorDef = {
         kind: "currency",
         min: 0,
         max: Math.max(scale.monthlyStep * 40, 100),
-        step: scale.monthlyStep / 25 || 0.01,
+        step: 0.01,
         slider: false,
-        default: Math.max(Math.round(scale.defaults.monthly / 200), 1),
+        default: UNIT_PRICE[countryCode].fuel,
       },
     ];
   },
@@ -627,7 +612,6 @@ export const fuelCostCalculator: CalculatorDef = {
     const economy = num(values, "economy");
     const price = num(values, "price");
 
-    // Miles per gallon is distance per unit, like km/L, just in other units.
     const { fuel, cost, costPerDistance } = fuelCost({
       distance,
       economy,
@@ -691,9 +675,9 @@ export const electricityCostCalculator: CalculatorDef = {
         kind: "currency",
         min: 0,
         max: Math.max(scale.monthlyStep * 40, 100),
-        step: scale.monthlyStep / 25 || 0.01,
+        step: 0.01,
         slider: false,
-        default: Math.max(Math.round(scale.defaults.monthly / 1000), 1),
+        default: UNIT_PRICE[countryCode].electricity,
       },
       {
         id: "days",
@@ -764,7 +748,6 @@ export const recipeScaleCalculator: CalculatorDef = {
         { labelKey: "result.scaledAmount", value: amount * factor, kind: "number", decimals: 2, tone: "returns" },
         { labelKey: "result.originalAmount", value: amount, kind: "number", decimals: 2, tone: "neutral" },
       ],
-      // Quick reference for the other quantities in the same recipe.
       table: {
         columns: [
           { key: "original", labelKey: "column.original", kind: "number", decimals: 0 },

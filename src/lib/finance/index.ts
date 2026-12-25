@@ -1,16 +1,5 @@
-/**
- * Pure money maths. Nothing here knows about countries, currencies or copy -
- * country rules live in the calculator definitions that call these.
- * Rates are always passed as percentages (12 means 12%), never fractions.
- */
-
 const pct = (rate: number) => rate / 100;
 
-/**
- * Future value of a monthly SIP, treated as an annuity due:
- * each instalment goes in at the start of the month, so it earns
- * one extra period of growth.
- */
 export function sipFutureValue(
   monthly: number,
   annualRate: number,
@@ -23,7 +12,6 @@ export function sipFutureValue(
   return monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
 }
 
-/** SIP where the instalment rises by a fixed percentage every year. */
 export function stepUpSipFutureValue(
   monthly: number,
   annualRate: number,
@@ -42,7 +30,6 @@ export function stepUpSipFutureValue(
   return balance;
 }
 
-/** Total actually paid into a step-up SIP, needed to split invested vs returns. */
 export function stepUpSipInvested(
   monthly: number,
   years: number,
@@ -59,7 +46,6 @@ export function stepUpSipInvested(
   return invested;
 }
 
-/** Compound interest with an explicit compounding frequency per year. */
 export function compoundFutureValue(
   principal: number,
   annualRate: number,
@@ -71,7 +57,6 @@ export function compoundFutureValue(
   return principal * Math.pow(1 + i, compoundsPerYear * years);
 }
 
-/** Equated monthly instalment for a level-payment loan. */
 export function emi(
   principal: number,
   annualRate: number,
@@ -92,7 +77,6 @@ export type AmortisationYear = {
   balance: number;
 };
 
-/** Year-by-year amortisation, used for the loan breakdown table. */
 export function amortisationSchedule(
   principal: number,
   annualRate: number,
@@ -130,7 +114,6 @@ export function amortisationSchedule(
   return schedule;
 }
 
-/** Value of `amount` after `years` of inflation, and what it buys in today's money. */
 export function inflationAdjusted(
   amount: number,
   inflationRate: number,
@@ -148,7 +131,6 @@ export type AmortisationMonth = {
   balance: number;
 };
 
-/** Month-by-month amortisation, for the monthly breakdown view. */
 export function amortisationMonths(
   principal: number,
   annualRate: number,

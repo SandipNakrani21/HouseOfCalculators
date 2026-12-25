@@ -1,7 +1,3 @@
-/**
- * Progressive-slab engine shared by every country's income tax rules.
- * A slab runs from `from` (inclusive) up to the next slab's `from`.
- */
 export type Slab = { from: number; rate: number };
 
 export type SlabPortion = {
@@ -38,7 +34,6 @@ export function applySlabs(
   return { tax, portions };
 }
 
-/** Marginal rate that applies to the next unit of income. */
 export function marginalRate(taxableIncome: number, slabs: Slab[]): number {
   const ordered = [...slabs].sort((a, b) => a.from - b.from);
   let rate = 0;

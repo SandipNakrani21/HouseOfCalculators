@@ -9,6 +9,7 @@ import { COUNTRY_CODES } from "@/config/countries";
 import { localeFromPath } from "@/config/locales";
 import { createTranslator } from "@/lib/i18n";
 import { countryPath, localeHome, sectionPath } from "@/lib/routes";
+import { describeWith } from "@/lib/search-copy";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -23,7 +24,7 @@ export async function generateMetadata({
     locale: locale.code,
     path: sectionPath(locale.code, "countries"),
     title: t("section.countries"),
-    description: t("section.countries.desc"),
+    description: describeWith(t("section.countries.desc"), t("section.countries.intro")),
   });
 }
 

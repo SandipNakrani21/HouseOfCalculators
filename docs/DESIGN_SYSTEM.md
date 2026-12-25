@@ -21,7 +21,7 @@ and not in the sitemap.
 | `src/components/ui/` | The component library (below) |
 | `src/components/layout/` | `SiteHeader`, `TopBar`, `SiteFooter`, `Logo`, `DetailPage` (the calculator template) |
 | `src/components/motion/` | `RevealObserver`, `Interactions` (ripple, parallax), `RouteProgress`, `CountUp` |
-| `src/hooks/` | `useScrolledPast`, `useInView` |
+| `src/hooks/` | `useScrolledPast` |
 | `src/app/[locale]/layout.tsx` | The main layout: TopBar + Header, `<main>`, Footer, toasts, back-to-top |
 
 **Never** write a hex colour, a pixel radius or a one-off shadow in a component.

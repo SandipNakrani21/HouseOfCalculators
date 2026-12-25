@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ListingPage } from "@/components/layout/ListingPage";
 import { sectionVisual, categoryVisual } from "@/lib/visuals";
 import { notFound } from "next/navigation";
 
-import { CONVERTERS, getConverterByCategory, pairSlug } from "@/config/converters/definitions";
+import { CONVERTERS, pairSlug } from "@/config/converters/definitions";
 import { findUnit } from "@/config/converters/units";
 import { localeFromPath } from "@/config/locales";
 import { createTranslator } from "@/lib/i18n";
 import { categoryPath, contentPath, localeHome, sectionPath } from "@/lib/routes";
+import { describeWith } from "@/lib/search-copy";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -23,7 +24,7 @@ export async function generateMetadata({
     locale: locale.code,
     path: sectionPath(locale.code, "converters"),
     title: t("section.converters"),
-    description: t("section.converters.desc"),
+    description: describeWith(t("section.converters.desc"), t("section.converters.intro")),
   });
 }
 
@@ -37,13 +38,6 @@ export default async function ConvertersPage({
 
   const t = createTranslator(locale.language, locale.code);
   const code = locale.code;
-  const popular = ["weight", "length", "temperature"].flatMap(category => {
-    const converter = getConverterByCategory(category)!;
-    return converter.featuredPairs.slice(0, category === "weight" ? 2 : 1).map(([from, to]) => ({
-      href: contentPath(code, "converters", category, pairSlug(converter, from, to)),
-      label: t("conv.pair.short", { from: t(findUnit(converter, from)!.labelKey), to: t(findUnit(converter, to)!.labelKey) }),
-    }));
-  });
 
   return (
     <ListingPage
@@ -58,16 +52,6 @@ export default async function ConvertersPage({
         visual: sectionVisual("converters"),
         title: t("section.converters"),
         description: t("section.converters.intro"),
-        children: (
-          <div className="mt-4">
-            <p className="mb-2 text-sm font-semibold">{t("conv.popular")}</p>
-            <ul className="flex flex-wrap gap-2">
-              {popular.map(({ href, label }) => (
-                <li key={href}><Link href={href} className="chip chip-outline">{label}</Link></li>
-              ))}
-            </ul>
-          </div>
-        ),
       }}
       items={CONVERTERS.map((converter) => ({
         key: converter.slug,
@@ -76,6 +60,26 @@ export default async function ConvertersPage({
         title: t(converter.titleKey),
         description: t(converter.descKey),
       }))}
-    />
+    >
+      <section className="section-gap" aria-labelledby="all-pairs">
+        <h2 id="all-pairs" className="text-xl font-bold">{t("conv.popular")}</h2>
+        <div className="mt-6 grid gap-8 md:grid-cols-2">
+          {CONVERTERS.map((converter) => (
+            <div key={converter.slug}>
+              <h3 className="text-base font-bold">{t(converter.titleKey)}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {converter.featuredPairs.map(([from, to]) => (
+                  <li key={`${from}-${to}`}>
+                    <Link href={contentPath(code, "converters", converter.category, pairSlug(converter, from, to))} className="chip chip-outline">
+                      {t("conv.pair.short", { from: t(findUnit(converter, from)!.labelKey), to: t(findUnit(converter, to)!.labelKey) })}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </ListingPage>
   );
 }

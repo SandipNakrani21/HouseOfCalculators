@@ -3,17 +3,6 @@
 import { CheckCircle2, Info, X } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 
-/**
- * Short notifications in the corner: "Link copied", "Downloaded".
- *
- *   const toast = useToast();
- *   toast.show(t("common.copied"));              // success
- *   toast.show("Something to know", "info");
- *
- * ToastProvider is mounted once in the locale layout. Messages are announced
- * through a polite live region and dismiss themselves after four seconds.
- */
-
 type Kind = "success" | "info";
 type Message = { id: number; text: string; kind: Kind };
 type ToastApi = { show: (text: string, kind?: Kind) => void };
@@ -35,7 +24,6 @@ export function ToastProvider({ children, closeLabel }: { children: ReactNode; c
   const show = useCallback(
     (text: string, kind: Kind = "success") => {
       const id = ++next.current;
-      // At most three at once; the oldest makes way.
       setMessages((current) => [...current.slice(-2), { id, text, kind }]);
       window.setTimeout(() => dismiss(id), 4000);
     },

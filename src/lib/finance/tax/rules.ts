@@ -4,19 +4,6 @@ import { contribution, defineRules, type IncomeTaxRules } from "./define";
 import { applySlabs, type Slab } from "./slabs";
 import { polishEmployeeContributions } from "./poland";
 
-/**
- * Personal income tax, one rule set per country.
- *
- * Every figure here is statutory and changes at least yearly. `verifiedFor`
- * records the tax year each set was written against - treat that field as the
- * checklist when rates are refreshed. Where a country's real system has parts
- * this cannot model (US state tax, Swiss cantonal tax, Indian regime choices
- * beyond the two below), the `noteKey` says so on the page rather than letting
- * the number pass for the whole answer.
- */
-
-/* ------------------------------------------------------------------ India */
-
 const IN_NEW_SLABS: Slab[] = [
   { from: 0, rate: 0 },
   { from: 400_000, rate: 5 },
@@ -53,7 +40,6 @@ const india = defineRules({
   deductions: (regime) => regime === "old",
   allowance: (_gross, regime) => (regime === "new" ? 75_000 : 50_000),
   slabs: (regime) => (regime === "new" ? IN_NEW_SLABS : IN_OLD_SLABS),
-  // Section156 of the Income-tax Act2025: full relief up to the regime's threshold.
   credit: ({ taxable, tax, regime }) => {
     const ceiling = regime === "new" ? 1_200_000 : 500_000;
     const cap = regime === "new" ? 60_000 : 12_500;
@@ -61,7 +47,6 @@ const india = defineRules({
     return regime === "new" ? Math.max(tax - (taxable - ceiling), 0) : 0;
   },
   surtax: ({ taxable, tax, regime }) => {
-    // The new regime caps surcharge at 25 percent.
     const bands = regime === "new" ? IN_SURCHARGE.filter((b) => b.rate <= 25) : IN_SURCHARGE;
     const band = bands.find((entry) => taxable > entry.threshold);
     let surcharge = band ? (tax * band.rate) / 100 : 0;
@@ -78,8 +63,6 @@ const india = defineRules({
     ];
   },
 });
-
-/* ----------------------------------------------------------- United States */
 
 const US_SINGLE: Slab[] = [
   { from: 0, rate: 10 },
@@ -131,8 +114,6 @@ const unitedStates = defineRules({
   slabs: (regime) =>
     regime === "joint" ? US_JOINT : regime === "head" ? US_HEAD : US_SINGLE,
   social: ({ gross, regime }) => [
-    // Annual Additional Medicare liability follows filing status; employer
-    // withholding's universal $200,000 threshold is a different calculation.
     { labelKey: "levy.socialSecurity", amount: contribution(gross, 6.2, { ceiling: 184_500 }) },
     {
       labelKey: "levy.medicare",
@@ -141,9 +122,6 @@ const unitedStates = defineRules({
   ],
 });
 
-/* --------------------------------------------------------- United Kingdom */
-
-// Bands measured above the personal allowance.
 const GB_SLABS: Slab[] = [
   { from: 0, rate: 20 },
   { from: 37_700, rate: 40 },
@@ -154,14 +132,11 @@ const unitedKingdom = defineRules({
   taxYear: "2026/27",
   verifiedFor: "Tax year 2026/27, England, Wales and Northern Ireland",
   noteKey: "calc.income-tax.note.gb",
-  // Pension/Gift Aid relief changes adjusted net income and band widths;
-  // a generic subtraction would misstate those rules. No such relief is modelled.
   deductions: false,
   regimes: [
     { value: "employee", labelKey: "calc.income-tax.status.employee" },
     { value: "selfEmployed", labelKey: "calc.income-tax.status.selfEmployed" },
   ],
-  // The personal allowance tapers by 1 for every 2 above 100,000.
   allowance: (gross) => Math.max(12_570 - Math.max(gross - 100_000, 0) / 2, 0),
   slabs: GB_SLABS,
   social: ({ gross, regime }) => [
@@ -176,8 +151,6 @@ const unitedKingdom = defineRules({
   ],
 });
 
-/* ----------------------------------------------------------------- Canada */
-
 const CA_FEDERAL: Slab[] = [
   { from: 0, rate: 14 },
   { from: 58_523, rate: 20.5 },
@@ -191,8 +164,6 @@ const canada = defineRules({
   verifiedFor: "Tax year 2026, federal only - provincial tax not included",
   noteKey: "calc.income-tax.note.ca",
   credit: ({ taxable }) => {
-    // TD1-WS uses net income, not gross wages. In this wage-only model,
-    // entered RRSP/other income deductions reduce both net and taxable income.
     const phaseOut = Math.min(Math.max((taxable - 181_440) / (258_482 - 181_440), 0), 1);
     return (16_452 - 1_623 * phaseOut) * 0.14;
   },
@@ -207,8 +178,6 @@ const canada = defineRules({
     { labelKey: "levy.ei", amount: contribution(gross, 1.63, { ceiling: 68_900 }) },
   ],
 });
-
-/* -------------------------------------------------------------- Australia */
 
 const AU_SLABS: Slab[] = [
   { from: 0, rate: 0 },
@@ -227,20 +196,11 @@ const australia = defineRules({
     : taxable <= 45_000 ? 700 - (taxable - 37_500) * 0.05
     : 325 - (taxable - 45_000) * 0.015),
   surtax: ({ taxable }) => [
-    // Medicare Levy Act ss 3, 6–7; current compilation1July2026 and s11 continuing levy.
-    // Ordinary single-person reduction only, not SAPTO/family/exemptions/MLS.
     { labelKey: "levy.medicareLevy", amount: taxable <= 28_011 ? 0
       : taxable <= 35_013 ? (taxable - 28_011) * 0.1 : taxable * 0.02 },
   ],
 });
 
-/* ---------------------------------------------------------------- Germany */
-
-/**
- * Einkommensteuer follows a closed-form schedule (EStG §32a), not a table of
- * bands: the marginal rate rises continuously through the two progression
- * zones before flattening at 42 and then 45 percent.
- */
 function germanIncomeTax(taxable: number): number {
   const zvE = Math.floor(taxable);
   if (zvE <= 12_096) return 0;
@@ -260,10 +220,9 @@ const germany = defineRules({
   taxYear: "2025",
   verifiedFor: "2025, tax class I, EStG §32a basic schedule",
   noteKey: "calc.income-tax.note.de",
-  allowance: 1_230, // Arbeitnehmer-Pauschbetrag; the Grundfreibetrag sits in the schedule.
+  allowance: 1_230,
   formula: germanIncomeTax,
   surtax: ({ tax }) => [
-    // Solidaritätszuschlag only applies above the exemption limit.
     { labelKey: "levy.solidarity", amount: tax > 19_950 ? tax * 0.055 : 0 },
   ],
   social: ({ gross }) => [
@@ -273,8 +232,6 @@ const germany = defineRules({
     { labelKey: "levy.careInsurance", amount: contribution(gross, 1.8, { ceiling: 66_150 }) },
   ],
 });
-
-/* ---------------------------------------------------------------- Austria */
 
 const AT_SLABS: Slab[] = [
   { from: 0, rate: 0 },
@@ -296,10 +253,6 @@ const austria = defineRules({
   ],
 });
 
-/* ------------------------------------------------------------ Switzerland */
-
-// Federal direct tax, single taxpayer. Cantonal and communal tax is typically
-// larger than this and is not modelled.
 const CH_SLABS: Slab[] = [
   { from: 0, rate: 0 },
   { from: 15_000, rate: 0.77 },
@@ -324,8 +277,6 @@ const switzerland = defineRules({
   ],
 });
 
-/* ----------------------------------------------------------------- France */
-
 const FR_SLABS: Slab[] = [
   { from: 0, rate: 0 },
   { from: 11_497, rate: 11 },
@@ -338,7 +289,6 @@ const france = defineRules({
   taxYear: "2025",
   verifiedFor: "2025 barème, single share (one part), salaried",
   noteKey: "calc.income-tax.note.fr",
-  // Abattement of 10% on salary, floored and capped.
   allowance: (gross) => Math.min(Math.max(gross * 0.1, 504), 14_426),
   slabs: FR_SLABS,
   social: ({ gross }) => [
@@ -346,8 +296,6 @@ const france = defineRules({
     { labelKey: "levy.csgCrds", amount: contribution(gross * 0.9825, 9.7) },
   ],
 });
-
-/* ---------------------------------------------------------------- Belgium */
 
 const BE_SLABS: Slab[] = [
   { from: 0, rate: 25 },
@@ -370,8 +318,6 @@ const belgium = defineRules({
   ],
 });
 
-/* ------------------------------------------------------------ Netherlands */
-
 const NL_SLABS: Slab[] = [
   { from: 0, rate: 35.75 },
   { from: 38_883, rate: 37.56 },
@@ -383,9 +329,6 @@ const netherlands = defineRules({
   noteKey: "calc.income-tax.note.nl",
   deductions: false,
   slabs: NL_SLABS,
-  // Annual table estimate before payslip/assessment rounding. Aggregate income
-  // equals wages; no other Box1/2/3 income. Current web table resolves the PDF's
-  // transposed132290 cutoff: the employment credit ends at132920.
   credit: ({ gross }) => {
     const general = gross >= 78_426 ? 0 : Math.max(3_115 - Math.max(gross - 29_736, 0) * 0.06398, 0);
     const labour = gross >= 132_920 ? 0 : gross <= 11_965 ? Math.min(gross * 0.08324, 996)
@@ -395,8 +338,6 @@ const netherlands = defineRules({
     return general + labour;
   },
 });
-
-/* ------------------------------------------------------------------ Japan */
 
 const JP_SLABS: Slab[] = [
   { from: 0, rate: 5 },
@@ -408,7 +349,6 @@ const JP_SLABS: Slab[] = [
   { from: 40_000_000, rate: 45 },
 ];
 
-/** 給与所得控除 - the employment income deduction, by income band. */
 function japanEmploymentDeduction(gross: number): number {
   if (gross <= 1_625_000) return 550_000;
   if (gross <= 1_800_000) return gross * 0.4 - 100_000;
@@ -426,15 +366,12 @@ const japan = defineRules({
   slabs: JP_SLABS,
   surtax: ({ taxable, tax }) => [
     { labelKey: "levy.reconstructionSurtax", amount: tax * 0.021 },
-    // Residents pay a broadly flat 10% local tax on much the same base.
     { labelKey: "levy.residentTax", amount: taxable * 0.1 },
   ],
   social: ({ gross }) => [
     { labelKey: "levy.socialInsurance", amount: contribution(gross, 15, { ceiling: 16_500_000 }) },
   ],
 });
-
-/* ------------------------------------------------------------------ Spain */
 
 const ES_SLABS: Slab[] = [
   { from: 0, rate: 19 },
@@ -449,14 +386,12 @@ const spain = defineRules({
   taxYear: "2025",
   verifiedFor: "2025, state plus indicative regional scale, single taxpayer",
   noteKey: "calc.income-tax.note.es",
-  allowance: 5_550, // Mínimo personal.
+  allowance: 5_550,
   slabs: ES_SLABS,
   social: ({ gross }) => [
     { labelKey: "levy.socialSecurity", amount: contribution(gross, 6.48, { ceiling: 58_908 }) },
   ],
 });
-
-/* ----------------------------------------------------------------- Mexico */
 
 const MX_SLABS: Slab[] = [
   { from: 0, rate: 1.92 },
@@ -482,8 +417,6 @@ const mexico = defineRules({
   ],
 });
 
-/* ------------------------------------------------------------------ Italy */
-
 const IT_SLABS: Slab[] = [
   { from: 0, rate: 23 },
   { from: 28_000, rate: 35 },
@@ -504,8 +437,6 @@ const italy = defineRules({
   ],
 });
 
-/* --------------------------------------------------------------- Portugal */
-
 const PT_SLABS: Slab[] = [
   { from: 0, rate: 13 },
   { from: 8_059, rate: 16.5 },
@@ -522,7 +453,7 @@ const portugal = defineRules({
   taxYear: "2025",
   verifiedFor: "2025 IRS, mainland Portugal, single taxpayer without dependants",
   noteKey: "calc.income-tax.note.pt",
-  allowance: 4_462, // Dedução específica.
+  allowance: 4_462,
   slabs: PT_SLABS,
   surtax: ({ taxable }) => [
     {
@@ -536,8 +467,6 @@ const portugal = defineRules({
     { labelKey: "levy.socialSecurity", amount: contribution(gross, 11) },
   ],
 });
-
-/* ----------------------------------------------------------------- Brazil */
 
 const BR_SLABS: Slab[] = [
   { from: 0, rate: 0 },
@@ -556,7 +485,6 @@ const brazil = defineRules({
   social: ({ gross }) => [
     {
       labelKey: "levy.inss",
-      // INSS is banded, and each band applies only to the slice inside it.
       amount:
         contribution(gross, 7.5, { ceiling: 18_216 }) +
         contribution(gross, 9, { floor: 18_216, ceiling: 33_526.56 }) +
@@ -565,8 +493,6 @@ const brazil = defineRules({
     },
   ],
 });
-
-/* ----------------------------------------------------------------- Poland */
 
 const PL_SLABS: Slab[] = [
   { from: 0, rate: 12 },
@@ -581,8 +507,6 @@ const poland = defineRules({
   allowance: (gross) => polishEmployeeContributions(gross).social + 3_000,
   roundTaxable: Math.round,
   slabs: PL_SLABS,
-  // Rounding the tax before subtracting an integer credit gives the same
-  // final whole-zloty liability. Public wage scope is capped at PLN1m gross.
   formula: (taxable) => Math.round(applySlabs(taxable, PL_SLABS).tax),
   credit: () => 3_600,
   social: ({ gross }) => {
@@ -593,8 +517,6 @@ const poland = defineRules({
     ];
   },
 });
-
-/* ---------------------------------------------------------------- Türkiye */
 
 const TR_SLABS: Slab[] = [
   { from: 0, rate: 15 },
@@ -615,8 +537,6 @@ const turkiye = defineRules({
   ],
 });
 
-/* -------------------------------------------------------------------- UAE */
-
 const uae = defineRules({
   taxYear: "2026",
   verifiedFor: "2026 - the UAE levies no personal income tax on salaries",
@@ -625,9 +545,6 @@ const uae = defineRules({
   slabs: [{ from: 0, rate: 0 }],
 });
 
-/* ----------------------------------------------------------------- Russia */
-
-// NDFL became progressive in 2025; before that it was a flat 13 percent.
 const RU_SLABS: Slab[] = [
   { from: 0, rate: 13 },
   { from: 2_400_000, rate: 15 },
@@ -642,11 +559,7 @@ const russia = defineRules({
   noteKey: "calc.income-tax.note.ru",
   slabs: RU_SLABS,
   roundTax: (tax) => Math.round(tax + 1e-9),
-  // Social contributions in Russia are paid by the employer, not withheld
-  // from the employee, so nothing is deducted here.
 });
-
-/* ------------------------------------------------------------------ China */
 
 const CN_SLABS: Slab[] = [
   { from: 0, rate: 3 },
@@ -662,11 +575,9 @@ const china = defineRules({
   taxYear: "2025",
   verifiedFor: "2025 annual IIT scale, resident employee",
   noteKey: "calc.income-tax.note.cn",
-  allowance: 60_000, // Standard basic deduction.
+  allowance: 60_000,
   slabs: CN_SLABS,
   social: ({ gross }) => [
-    // Rates and the contribution ceiling are set city by city; these are
-    // common Beijing-style figures.
     { labelKey: "levy.pensionInsurance", amount: contribution(gross, 8, { ceiling: 400_000 }) },
     { labelKey: "levy.healthInsurance", amount: contribution(gross, 2, { ceiling: 400_000 }) },
     { labelKey: "levy.unemploymentInsurance", amount: contribution(gross, 0.5, { ceiling: 400_000 }) },

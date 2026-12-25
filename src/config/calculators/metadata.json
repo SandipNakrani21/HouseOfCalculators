@@ -30,6 +30,14 @@
       "ru",
       "cn"
     ],
+    "relatedCalculators": [
+      "stamp-duty",
+      "property-tax",
+      "loan",
+      "income-tax",
+      "salary",
+      "retirement"
+    ],
     "engineGroup": "loans",
     "taxName": false
   },
@@ -100,6 +108,13 @@
       "cn"
     ],
     "isCountrySpecific": true,
+    "relatedCalculators": [
+      "income-tax",
+      "national-insurance",
+      "social-security",
+      "pension",
+      "student-loan"
+    ],
     "engineGroup": "income",
     "taxName": false
   },
@@ -137,10 +152,10 @@
     "relatedCalculators": [
       "mortgage",
       "auto-loan",
+      "student-loan",
       "income-tax",
       "salary",
-      "vat",
-      "retirement"
+      "vat"
     ],
     "engineGroup": "loans",
     "taxName": false
@@ -175,6 +190,12 @@
       "tr",
       "ru",
       "cn"
+    ],
+    "relatedCalculators": [
+      "loan",
+      "fuel-cost",
+      "vat",
+      "mortgage"
     ],
     "engineGroup": "loans",
     "taxName": false
@@ -245,6 +266,13 @@
       "ru",
       "cn"
     ],
+    "relatedCalculators": [
+      "pension",
+      "401k",
+      "social-security-benefit",
+      "inflation",
+      "sip"
+    ],
     "engineGroup": "retirement",
     "taxName": false
   },
@@ -280,6 +308,12 @@
       "cn"
     ],
     "countryRelevance": "currency",
+    "relatedCalculators": [
+      "retirement",
+      "inflation",
+      "salary",
+      "income-tax"
+    ],
     "engineGroup": "retirement",
     "taxName": false
   },
@@ -336,6 +370,11 @@
       "ca",
       "au",
       "in"
+    ],
+    "relatedCalculators": [
+      "loan",
+      "salary",
+      "income-tax"
     ],
     "engineGroup": "loans",
     "taxName": false
@@ -427,6 +466,11 @@
       "us"
     ],
     "isCountrySpecific": true,
+    "relatedCalculators": [
+      "retirement",
+      "social-security-benefit",
+      "salary"
+    ],
     "engineGroup": "retirement",
     "taxName": false
   },
@@ -511,6 +555,10 @@
       "gb"
     ],
     "isCountrySpecific": true,
+    "relatedCalculators": [
+      "mortgage",
+      "property-tax"
+    ],
     "engineGroup": "tax",
     "taxName": false
   },
@@ -562,6 +610,10 @@
       "cn"
     ],
     "countryRelevance": "currency",
+    "relatedCalculators": [
+      "mortgage",
+      "stamp-duty"
+    ],
     "engineGroup": "tax",
     "taxName": false
   },

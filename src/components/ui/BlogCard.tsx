@@ -1,17 +1,9 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 
 import type { Tone } from "@/lib/visuals";
 
-/**
- * An article card: picture, category tag, title and "Read more →".
- *
- * `image` is any node - an illustration component, or an <img> with
- * loading="lazy" and explicit width/height so nothing shifts as it loads.
- * `layout="row"` puts the picture beside the text (the homepage), "stack"
- * above it (listing grids).
- */
 export function BlogCard({
   href,
   image,

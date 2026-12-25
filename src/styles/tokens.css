@@ -1,81 +1,58 @@
-/*
- * Design tokens: the ONLY place colours, radii, shadows, type sizes and
- * motion timings are defined. Everything else - component classes, Tailwind
- * utilities, inline styles - reads from these.
- *
- *   Raw tokens live on :root. The site has one theme: light, on white.
- *   `@theme inline` at the bottom exposes them to Tailwind, so `bg-primary`,
- *   `text-heading`, `rounded-lg`, `shadow-card`, `text-h2` and friends all
- *   resolve here.
- *
- * Reference: docs/DESIGN_SYSTEM.md.
- */
-
 :root {
-  /* ------------------------------------------------------------ brand */
-  --primary: #2563eb;          /* buttons, links, active nav */
-  --primary-dark: #1d4ed8;     /* hover */
-  --primary-light: #eff6ff;    /* tints, badges, hero glow */
+  
+  --primary: #2563eb;          
+  --primary-dark: #1d4ed8;     
+  --primary-light: #eff6ff;    
   --primary-contrast: #ffffff;
-  --brand-sky: #3b82f6;        /* the lighter end of every blue gradient */
+  --brand-sky: #3b82f6;        
 
-  --navy: #0f1b3d;             /* top bar and footer */
+  --navy: #0f1b3d;             
   --navy-soft: #182a57;
   --on-navy: #e6ecf8;
   --on-navy-muted: #a3b0cc;
 
-  /* ------------------------------------------------------------- text */
   --heading: #0f172a;
   --text: #475569;
-  /*
-   * The spec's muted grey (#94a3b8) is 2.6:1 on white, below WCAG AA for
-   * text. It is kept as --subtle for placeholders, icons and dividers; small
-   * secondary copy uses --muted with extra contrast on the tinted page surface.
-   */
+  
   --muted: #536278;
   --subtle: #94a3b8;
-  --alert: #dc2626;            /* required-field style asterisks, errors */
-  --alert-on-navy: #f87171;    /* the same, readable on the navy bar */
-  --primary-on-navy: #60a5fa;  /* brand blue for text on navy (the brand blue itself is ~3:1 there) */
+  --alert: #dc2626;            
+  --alert-on-navy: #f87171;    
+  --primary-on-navy: #60a5fa;  
 
-  /* ------------------------------------------------------- surfaces */
-  --bg: #f5f8ff;               /* page: a soft blue tint, so white cards stand out */
-  --bg-soft: #f8fafc;          /* alternate sections */
-  --bg-tint: #eaf1ff;          /* blue-cast alternate sections */
-  --surface: #ffffff;          /* cards */
+  --bg: #f5f8ff;               
+  --bg-soft: #f8fafc;          
+  --bg-tint: #eaf1ff;          
+  --surface: #ffffff;          
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
-  --border-control: #94a3b8;   /* dropdown triggers: clearly a control, not a card */
+  --border-control: #94a3b8;   
 
   --gradient-cta: linear-gradient(90deg, #1d4ed8, #3b82f6);
   --gradient-result: linear-gradient(135deg, var(--navy), var(--primary-dark));
 
-  /* --------------------------------------- category accent pairs (fg/bg) */
   --tone-blue-fg: #1d4ed8;   --tone-blue-bg: #dbeafe;
   --tone-green-fg: #15803d;  --tone-green-bg: #dcfce7;
-  --tone-violet-fg: #6d28d9; --tone-violet-bg: #ede9fe;  /* "purple" */
+  --tone-violet-fg: #6d28d9; --tone-violet-bg: #ede9fe;  
   --tone-orange-fg: #c2410c; --tone-orange-bg: #ffedd5;
   --tone-pink-fg: #be185d;   --tone-pink-bg: #fce7f3;
   --tone-teal-fg: #0f766e;   --tone-teal-bg: #ccfbf1;
-  --tone-rose-fg: #be123c;   --tone-rose-bg: #ffe4e6;    /* "red" */
-  --tone-amber-fg: #854d0e;  --tone-amber-bg: #fef9c3;   /* "yellow" */
+  --tone-rose-fg: #be123c;   --tone-rose-bg: #ffe4e6;    
+  --tone-amber-fg: #854d0e;  --tone-amber-bg: #fef9c3;   
   --tone-sky-fg: #0369a1;    --tone-sky-bg: #e0f2fe;
   --tone-indigo-fg: #4338ca; --tone-indigo-bg: #e0e7ff;
 
-  /* Chart series. `principal` is money put in, `returns` what it grew by. */
   --tone-principal: #93c5fd;
   --tone-returns: #14b8a6;
   --tone-tax: #f97316;
   --tone-neutral: #94a3b8;
 
-  /* --------------------------------------------------------- effects */
   --ring: #2563eb33;
   --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
   --shadow-lift: 0 16px 36px -10px rgba(37, 99, 235, 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
   --shadow-primary: 0 10px 24px -10px rgba(37, 99, 235, 0.65);
   --shadow-header: 0 8px 30px -18px rgba(15, 23, 42, 0.35);
 
-  /* ---------------------------------------------------------- motion */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-fast: 200ms;
@@ -86,25 +63,17 @@
   --reveal-ease: cubic-bezier(0.25, 0.75, 0.25, 1);
   --reveal-stagger: 160ms;
 
-  /* ---------------------------------------------------------- layout */
   --container: 1120px;
   --gutter: 16px;
-  --container-wide: 1360px;    /* the header, which carries more than a page row */
-  --container-xwide: 1560px;   /* the header on very wide screens (1680px+) */
+  --container-wide: 1360px;    
+  --container-xwide: 1560px;   
   --header-height: 5.75rem;
   --header-height-compact: 4.75rem;
 
-  /* --------------------------------------------------------- spacing */
-  /* The 4-based scale. Tailwind's p-1/2/3/4/6/8/12/16/24 are the same steps. */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
   --space-4: 16px; --space-5: 24px; --space-6: 32px;
   --space-7: 48px; --space-8: 64px; --space-9: 96px;
 
-  /* ----------------------------------------------------------- fonts */
-  /*
-   * Bundled font subsets and metric-adjusted fallbacks are in fonts.css.
-   * Scripts outside those subsets use the system fonts below.
-   */
   --font-jakarta: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback";
   --font-caveat: "Caveat", "Caveat Fallback";
   --font-app-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont,
@@ -114,7 +83,6 @@
     Arial, sans-serif;
   --font-app-script: var(--font-caveat), "Segoe Print", "Bradley Hand", cursive;
 
-  /* Legacy names, kept so older markup keeps resolving. Prefer the above. */
   --background: var(--bg);
   --foreground: var(--text);
   --surface-muted: var(--bg-soft);
@@ -126,12 +94,6 @@
   color-scheme: light;
 }
 
-/*
- * Han characters are shared by Japanese and Chinese but drawn differently, so
- * each gets its own system faces ahead of the other's. Jakarta still leads for
- * Latin letters and digits. Caveat has no CJK glyphs, so the handwritten line
- * uses the page face instead of an arbitrary system "cursive".
- */
 :root:lang(ja) {
   --font-app-sans: var(--font-jakarta), "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo,
@@ -145,9 +107,6 @@
   --font-app-script: var(--font-app-sans);
 }
 
-/*
- * Tailwind's view of the tokens. `inline` makes utilities use var(...) directly.
- */
 @theme inline {
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
@@ -176,7 +135,6 @@
   --color-tone-tax: var(--tone-tax);
   --color-tone-neutral: var(--tone-neutral);
 
-  /* Legacy utility names (bg-background, text-foreground, ...). */
   --color-background: var(--bg);
   --color-foreground: var(--text);
   --color-surface-muted: var(--bg-soft);
@@ -196,26 +154,17 @@
   --ease-spring: var(--ease-spring);
 }
 
-/*
- * Scales Tailwind generates utilities from. Not `inline`: these are fixed
- * values.
- */
 @theme {
-  /* Radius: sm 8 / md 12 / lg 16 / xl 24 / pill. */
+  
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-pill: 999px;
 
-  /* Breakpoints: 480 / 640 / 768 / 1024 / 1280 / 1536 / 1600. `xs` is the
-     extra phone step; `3xl` is where the header has room for a search field
-     beside the menu (its container stops growing there). */
   --breakpoint-xs: 30rem;
   --breakpoint-3xl: 100rem;
 
-  /* Fluid type. Size, line height and weight travel together. */
-  /* The homepage hero heading only: the one place type is this large. */
   --text-hero: clamp(2.5rem, 1.1rem + 5.6vw, 6.25rem);
   --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.03em;

@@ -6,6 +6,7 @@ import { CALCULATORS, getCalculator } from "@/config/calculators";
 import { categoryKey } from "@/config/categories";
 import { calculatorCopy } from "@/lib/calculator-copy";
 import { calculatorSearchCopy } from "@/lib/calculator-search-copy";
+import { describeWith } from "@/lib/search-copy";
 import { COUNTRIES } from "@/config/countries";
 import { LOCALES, localeFromPath } from "@/config/locales";
 import { createFormatter } from "@/lib/format";
@@ -15,7 +16,6 @@ import { buildMetadata, calculatorLocales, readyLocales } from "@/lib/seo";
 
 type Params = { locale: string; category: string; slug: string };
 
-/** Only generic calculators live here; country-specific ones are country tools. */
 const GENERIC = CALCULATORS.filter((calc) => !calc.isCountrySpecific);
 
 export function generateStaticParams() {
@@ -47,15 +47,17 @@ export async function generateMetadata({
     fmt,
   });
 
-  // Offered only where the locale's home country is covered (see
-  // calculatorLocales); elsewhere the page still works but stays out of search.
   const offeredIn = calculatorLocales(calculator);
   const searchCopy = calculatorSearchCopy(locale.code, slug, locale.defaultCountry);
   return buildMetadata({
     locale: locale.code,
     path: contentPath(locale.code, "calculators", category, slug),
     title: searchCopy?.metadataTitle ?? t(calculator.titleKey, values),
-    description: searchCopy?.description ?? t(calculator.descKey, values),
+    taxName: values?.tax === undefined ? undefined : String(values.tax),
+    description: searchCopy?.description ?? describeWith(
+      t(calculator.descKey, values),
+      (calculator.explainerKeys ?? []).map((key) => t(key, values)).join(" "),
+    ),
     availableIn: offeredIn,
     noindex: !offeredIn.includes(locale.code),
   });
@@ -70,8 +72,6 @@ export default async function CalculatorPage({
   const locale = localeFromPath(path);
   const calculator = getCalculator(slug);
 
-  // A country-specific calculator reached through a subject category is the
-  // wrong URL for it, so it is a miss rather than a second copy of the page.
   if (
     !locale ||
     !calculator ||

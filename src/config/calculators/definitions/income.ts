@@ -18,8 +18,6 @@ const ALL: CountryCode[] = [
   "ru", "cn",
 ];
 
-/* ---------------------------------------------------------------- Salary */
-
 export const salaryCalculator: CalculatorDef = {
   slug: "salary",
   icon: "💼",
@@ -76,7 +74,6 @@ export const salaryCalculator: CalculatorDef = {
   compute: (values, { countryCode }) => {
     const rules = INCOME_TAX_RULES[countryCode];
     const entered = num(values, "salary");
-    // The slider works in annual money; a monthly figure is scaled up to match.
     const annual = str(values, "period", "year") === "month" ? entered * 12 : entered;
 
     const result = rules.compute({
@@ -134,16 +131,9 @@ export const salaryCalculator: CalculatorDef = {
     };
   },
   explainerKeys: ["calc.salary.explain"],
+  relatedCalculators: ["income-tax", "national-insurance", "social-security", "pension", "student-loan"],
 };
 
-/* ------------------------------------------ Social contributions, by name */
-
-/**
- * The same underlying contributions, presented as the calculator each country
- * actually searches for: National Insurance in the UK, CPP and EI in Canada,
- * Sozialversicherung in Germany. Each one filters the payroll levies its own
- * page is about.
- */
 function contributionsCalculator({
   slug,
   icon,
@@ -157,7 +147,6 @@ function contributionsCalculator({
   countries: CountryCode[];
   titleKey: string;
   descKey: string;
-  /** Which levy labels this page shows. Omit to show all of them. */
   keep?: string[];
 }): CalculatorDef {
   return {
@@ -186,8 +175,6 @@ function contributionsCalculator({
     },
     compute: (values, { countryCode }) => {
       const salary = num(values, "salary");
-      // These independently reviewed contribution models do not depend on the
-      // unreviewed Swiss/Portuguese income-tax calculations.
       const social = slug === "social-security" && countryCode === "ch"
         ? [
             { labelKey: "levy.ahv", amount: contribution(salary, 5.3) },
@@ -280,8 +267,6 @@ export const socialSecurityCalculator = contributionsCalculator({
   descKey: "calc.social-security.desc",
 });
 
-/* ------------------------------------------------ Netherlands 30% ruling */
-
 export const thirtyPercentRulingCalculator: CalculatorDef = {
   slug: "30-percent-ruling",
   icon: "🧳",
@@ -319,9 +304,6 @@ export const thirtyPercentRulingCalculator: CalculatorDef = {
   compute: (values) => {
     const salary = num(values, "salary");
     const norm = str(values, "qualification", "standard") === "masters" ? 36_497 : 48_013;
-    // 2026: at most30% of the package, WNT ceiling EUR262,000, and
-    // remaining taxable wages must be strictly greater than the salary norm.
-    // Work in cents so the boundary does not drift below the statutory norm.
     const packageCents = Math.round(salary * 100);
     const exempt = Math.max(0, Math.min(Math.floor(packageCents * 3 / 10), 7_860_000, packageCents - norm * 100 - 1)) / 100;
     const taxableSalary = salary - exempt;
@@ -356,8 +338,6 @@ export const thirtyPercentRulingCalculator: CalculatorDef = {
   },
   explainerKeys: ["calc.30-percent-ruling.explain"],
 };
-
-/* ------------------------------------------------------ Dutch employer cost */
 
 export const payrollCalculator: CalculatorDef = {
   slug: "payroll",
@@ -396,7 +376,6 @@ export const payrollCalculator: CalculatorDef = {
     const holiday = (salary * num(values, "holidayPay")) / 100;
     const base = salary + holiday;
 
-    // Indicative employer social charges as a share of gross pay.
     const employerRate: Record<string, number> = { nl: 20, de: 21, be: 25, fr: 42 };
     const employer = contribution(base, employerRate[countryCode] ?? 20);
     const employee = INCOME_TAX_RULES[countryCode].compute({ grossIncome: base });
@@ -433,8 +412,6 @@ export const payrollCalculator: CalculatorDef = {
   },
   explainerKeys: ["calc.payroll.explain"],
 };
-
-/* ------------------------------------------------- Türkiye severance pay */
 
 export const severancePayCalculator: CalculatorDef = {
   slug: "severance-pay",
@@ -478,18 +455,15 @@ export const severancePayCalculator: CalculatorDef = {
     const salary = num(values, "salary");
     const years = num(values, "years");
 
-    // One month's gross pay per year of service, capped per year.
     const ceilings: Record<string, number> = { "2025-h1": 46_655.43, "2025-h2": 53_919.68, "2026-h1": 64_948.77, "2026-h2": 73_729.87 };
     const CEILING = ceilings[str(values, "period", "2026-h2")];
     const perYear = Math.min(salary, CEILING);
     const roundKurus = (amount: number) => Math.round((amount + Number.EPSILON * Math.max(1, Math.abs(amount))) * 100) / 100;
     const severance = roundKurus(perYear * years);
 
-    // Statutory notice pay rises in steps with tenure.
     const noticeWeeks = years <= 1.5 ? 4 : years <= 3 ? 6 : 8;
     const notice = (salary / 30) * noticeWeeks * 7;
 
-    // Severance pay is exempt from income tax but bears stamp duty.
     const stampDuty = roundKurus(severance * 0.00759);
 
     return {
@@ -520,8 +494,6 @@ export const severancePayCalculator: CalculatorDef = {
   },
   explainerKeys: ["calc.severance-pay.explain"],
 };
-
-/* --------------------------------------------------------- Tip splitting */
 
 export const tipCalculator: CalculatorDef = {
   slug: "tip",
@@ -588,7 +560,6 @@ export const tipCalculator: CalculatorDef = {
   explainerKeys: ["calc.tip.explain"],
 };
 
-// Apply only independently source-reviewed country replacements.
 applyReviewedCountry(salaryCalculator);
 applyReviewedCountry(socialSecurityCalculator);
 applyReviewedCountry(payrollCalculator);

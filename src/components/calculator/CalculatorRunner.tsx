@@ -33,17 +33,9 @@ const TONE_VAR: Record<NonNullable<ResultRow["tone"]>, string> = {
   neutral: "var(--tone-neutral)",
 };
 
-/**
- * Renders a calculator definition supplied by its client engine group. The
- * server passes a slug to CalculatorEntry, which loads the relevant group.
- *
- * Calculation is deterministic and runs here, in the browser. There is no
- * round trip between moving a slider and seeing the answer.
- */
 export function CalculatorRunner({
   slug,
   calculator,
-  /** Country tools are about one country and ignore the visitor's preference. */
   lockedCountry,
   allowedCountries,
 }: {
@@ -64,8 +56,6 @@ export function CalculatorRunner({
   const requestedCountry = lockedCountry ?? preferredCountry;
   const countryCode = supported.includes(requestedCountry) ? requestedCountry : supported[0];
   const country = COUNTRIES[countryCode];
-  // A locked country needs its own formatter: the provider's one follows the
-  // visitor's preference, which a country tool deliberately ignores.
   const localeFmt = useMemo(
     () =>
       countryCode !== preferredCountry
@@ -79,8 +69,6 @@ export function CalculatorRunner({
     [countryCode, country, translate, localeFmt],
   );
 
-  // Copy such as "{tax} amount" resolves to GST, VAT or sales tax depending on
-  // the country, so every label on this page goes through the same params.
   const params = useMemo(() => calculator?.params?.(ctx), [calculator, ctx]);
   const t = useCallback(
     (key: string, extra?: Record<string, string | number>) =>
@@ -88,8 +76,6 @@ export function CalculatorRunner({
     [translate, params],
   );
   const fmt = localeFmt;
-  // Static HTML arrives before handlers are attached. Keep controls disabled
-  // until hydration so an early edit cannot be overwritten by initial state.
   const interactive = useSyncExternalStore(subscribeNever, readInteractive, readNotInteractive);
 
   const baseFields = useMemo(() => calculator?.fields(ctx) ?? [], [calculator, ctx]);
@@ -102,16 +88,12 @@ export function CalculatorRunner({
   }, [resetGeneration]);
   const fields = useMemo(() => resolveFields(baseFields, values), [baseFields, values]);
 
-  // Formatting-only country changes preserve the entered scenario.
   const [signature, setSignature] = useState(countryCode);
   if (signature !== countryCode) {
     setSignature(countryCode);
     if (calculator && ["rules", "units"].includes(countryRelevanceOf(calculator))) setValues(initial);
   }
 
-  // A share link: the sender's inputs, and the country they calculated for.
-  // Read after hydration (the page is static, so the server sees no query);
-  // the defaults paint first and the shared values replace them at once.
   const search = useSyncExternalStore(subscribeNever, readSearch, readNoSearch);
   const changedEarlier = (slug === "capital-gains" && ["fr", "de"].includes(countryCode))
     || (["income-tax", "salary", "social-security"].includes(slug) && countryCode === "pl")
@@ -121,8 +103,6 @@ export function CalculatorRunner({
   const review = (REVIEW_METADATA as Record<string, { period: string }>)[`${slug}:${countryCode}`];
   const shareVersion = review || changedEarlier ? calculator.version : undefined;
   const shared = useMemo(() => readShareQuery(search, baseFields, shareVersion,
-    // Only these four wage-only v16 salary models equal the v18 income model.
-    // Pin both revisions so a later rule change cannot silently reuse old inputs.
     slug === "income-tax" && shareVersion === 18 && ["tr", "br", "cn", "mx"].includes(countryCode)
       ? { version: 16, fieldAliases: { salary: "income" } } : undefined,
   ), [search, baseFields, shareVersion, slug, countryCode]);
@@ -135,8 +115,6 @@ export function CalculatorRunner({
       ? shared.country
       : null;
 
-  // Switch to the link's country once. Never again: the visitor may change
-  // it afterwards, and the link must not keep pulling it back.
   const countrySwitched = useRef(false);
   useEffect(() => {
     if (!sharedCountry || countrySwitched.current) return;
@@ -144,8 +122,6 @@ export function CalculatorRunner({
     if (sharedCountry !== countryCode) setCountry(sharedCountry);
   }, [sharedCountry, countryCode, setCountry]);
 
-  // Then the values, once the fields are that country's. After the reset
-  // above, so a country switch in the same render does not wipe them.
   const [restored, setRestored] = useState(false);
   if (!restored && shared && (!sharedCountry || sharedCountry === countryCode)) {
     setRestored(true);
@@ -187,8 +163,6 @@ export function CalculatorRunner({
   const resetInputs = () => {
     setValues(initial);
     setOldLinkDismissed(true);
-    // Recreate the reset card to discard field-local state and stale layout
-    // after validation recovery, then return keyboard focus to its first input.
     setResetGeneration(generation => generation + 1);
   };
 
@@ -207,9 +181,6 @@ export function CalculatorRunner({
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
             <div>
               <h2 className="text-sm font-semibold">{t("calc.countryContext")}</h2>
-              {/* Says what the country changes here, for the same reason the
-                  badge above does: "currency, formatting and rules" is wrong
-                  on a calculator where it only sets the units. */}
               <p className="text-xs text-muted">
                 {t(`calc.countryContextHint.${countryRelevanceOf(calculator)}`)}
               </p>
@@ -219,8 +190,6 @@ export function CalculatorRunner({
           </div>
         )}
 
-        {/* Intrinsic columns adapt to the card width without size containment,
-            which can leave this editable grid without layout after recovery. */}
         <div
           className={
             calculator.splitEarly
@@ -257,7 +226,6 @@ export function CalculatorRunner({
             className="min-w-0 space-y-4"
           >
             <h2 className="sr-only">{t("calc.results")}</h2>
-            {/* The headline answer, announced to assistive technology when it changes. */}
             <ResultBox
               label={result ? t(result.primary.labelKey) : t("calc.results")}
               value={result ? format(result.primary.value, result.primary.kind, result.primary.decimals) : t("calc.validation.incomplete")}
@@ -295,9 +263,6 @@ export function CalculatorRunner({
                     return format(slice.value, kind, row?.decimals ?? 2) + (unit ? ` (${t(unit)})` : "");
                   }}
                   centerLabel={t(result.primary.labelKey)}
-                  // Money is abbreviated so a long figure fits inside the ring.
-                  // Anything else is formatted normally: rendering a 40% margin
-                  // through the currency formatter produced "$40".
                   centerValue={
                     result.primary.kind === "currency" &&
                     typeof result.primary.value === "number"
@@ -358,12 +323,6 @@ export function CalculatorRunner({
   );
 }
 
-/**
- * The line under the page title saying what the country changes here. It
- * follows the country picked in the calculator (or the tool's fixed one), so
- * it never says "USD" above a rupee result. The server renders the page's
- * default country; the visitor's choice replaces it after hydration.
- */
 export function CalculatorCountryNote({
   relevance,
   lockedCountry,

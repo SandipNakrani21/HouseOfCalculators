@@ -11,7 +11,6 @@ const allowed = resolved === path.join(root, '.next') ||
 if (!allowed || !fs.realpathSync(resolved).startsWith(fs.realpathSync(root) + path.sep)) throw new Error('Refusing deduplication outside a build or packaged release.');
 buildRoot = resolved;
 const manifest = JSON.parse(fs.readFileSync(path.join(buildRoot, 'prerender-manifest.json'), 'utf8'));
-// Never share files that ISR could rewrite in place.
 if (Object.values(manifest.routes).some(route => route.initialRevalidateSeconds !== false)) {
   console.log(JSON.stringify({ skipped: 'Build contains revalidating routes; files left independent.' }));
   return { skipped: 'Build contains revalidating routes; files left independent.' };

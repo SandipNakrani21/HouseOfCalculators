@@ -1,4 +1,3 @@
-/** Preserve the entire translated scope while separating its clauses for scanning. */
 export function ScopeList({ text, language }: { text: string; language: string }) {
   const sentences = Array.from(new Intl.Segmenter(language, { granularity: "sentence" }).segment(text), part => part.segment);
   const clauses = sentences.flatMap(sentence => sentence.match(/[^;；]+[;；]?/gu) ?? []).filter(part => part.trim());

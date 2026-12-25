@@ -1,0 +1,113 @@
+{
+  "labels": {
+    "title": "Quick answer",
+    "updated": "Last updated",
+    "publisher": "Published and maintained by",
+    "reviewer": "Reviewed by",
+    "sources": "Sources",
+    "faq": "Frequently asked questions"
+  },
+  "and": "and",
+  "converter": {
+    "pair": {
+      "answer": {
+        "multiply": "Multiply {from} by {factor} to get {to}. That means {e1}, {e2} and {e3}. In the other direction, {back2}. {use}",
+        "divide": "Divide {from} by {factor} to get {to}. That means {e1}, {e2} and {e3}. In the other direction, {back2}. {use}",
+        "formula": "The formula for {from} to {to} is {formula}. That means {e1}, {e2} and {e3}. In the other direction, {back2}. {use}"
+      },
+      "amount": {
+        "q": "How many {to} is {amount3} {from}?",
+        "a": "{e3}. Compare that with {amount4} {from}, where {e4}."
+      },
+      "reverse": {
+        "q": "How do I turn {to} back into {from}?",
+        "a": {
+          "multiply": "Divide {to} by {factor}. As a check, {back1}.",
+          "divide": "Multiply {to} by {factor}. As a check, {back1}.",
+          "formula": "Use {backFormula}. As a check, {back1}."
+        }
+      },
+      "exact": {
+        "q": "How accurate is the {from} to {to} figure?"
+      },
+      "caption": "{From} and the same amount in {to}"
+    },
+    "category": {
+      "answer": "Choose a unit on each side and enter an amount to see it converted straight away. As an example, {e2}. You can switch between {count} units: {list}. {use}",
+      "units": {
+        "q": "What units does this converter include?",
+        "a": "{List}."
+      }
+    },
+    "notes": {
+      "length": {
+        "exact": "Exact at source: an inch has been defined as 25.4 mm since 1959. Only the figures on screen are rounded, to four decimal places.",
+        "use": "For woodwork or fitting, measure in millimetres and round at the end, as small errors add up over several cuts."
+      },
+      "weight": {
+        "exact": "The pound is fixed at 0.45359237 kg, and a stone is 14 pounds. Results are shown to four decimal places.",
+        "use": "Kitchen and bathroom scales are far less precise than this, so one decimal place is normally plenty."
+      },
+      "temperature": {
+        "exact": "The formula itself is exact. The screen shows up to four decimal places.",
+        "use": "For cooking or the weather, rounding to the nearest degree is close enough."
+      },
+      "area": {
+        "exact": "Area units are built from exact lengths, so the factor is exact. You see it rounded to four decimal places.",
+        "use": "Land and floor areas are usually quoted as rounded figures, so treat them as approximate."
+      },
+      "volume": {
+        "exact": "Both gallons have exact definitions in litres. Only the display is rounded, to four decimal places.",
+        "use": "American cups, pints and gallons are smaller than British ones, so check where a recipe or manual comes from."
+      },
+      "speed": {
+        "exact": "The mile is exactly 1.609344 km, so there is no error in the factor. The page rounds results to four decimal places.",
+        "use": "Road signs abroad are in km/h almost everywhere in Europe, so check them before you set off."
+      },
+      "data": {
+        "exact": "These are whole-number relationships: 1,000 for decimal units and 1,024 for binary ones such as GiB.",
+        "use": "Broadband speeds are given in bits and files in bytes, so divide by eight when you estimate a download."
+      },
+      "time": {
+        "exact": "Weeks, days, hours, minutes and seconds are exact. A month or year here is an average, as real ones differ in length.",
+        "use": "To count between two real dates, use the date difference calculator instead."
+      },
+      "energy": {
+        "exact": "Joules and kilowatt-hours are linked exactly. BTU values vary very slightly by definition, and results show four decimal places.",
+        "use": "Food packets in the UK list both kJ and kcal, and your energy bill uses kWh."
+      },
+      "pressure": {
+        "exact": "Bar and pascal are linked exactly, and psi is worked out from exact units. The page shows four decimal places.",
+        "use": "For tyres, use the figure in the handbook or on the door frame, and check them when cold."
+      },
+      "power": {
+        "exact": "Kilowatts and watts are exact. Mechanical horsepower and metric horsepower (PS) differ by about 1.4%, so choose the right one.",
+        "use": "UK car adverts may quote bhp or PS, which are close but not the same."
+      },
+      "angle": {
+        "exact": "Degrees to gradians is exact. Anything with radians uses π, which never ends, so it is shown to four decimal places.",
+        "use": "Check that your calculator is in the right mode, degrees or radians, before an exam question."
+      },
+      "fuel-economy": {
+        "exact": "All the units involved are defined exactly. The answer is shown to four decimal places, much finer than real driving can match.",
+        "use": "Make sure you know which gallon is meant, because UK mpg figures are about 20% higher than US ones for the same car."
+      }
+    }
+  },
+  "calculator": {
+    "covers": "For {country}, this {tool} uses the rules for {period}.",
+    "example": "As an example, take {given}. The page then shows {found}.",
+    "exampleDefaults": "As an example, take the starting figures. The page then shows {found}.",
+    "given": "{label} of {value}",
+    "found": "{label}: {value}",
+    "caution": "Change the figures to match your own situation. The scope note explains who the result does and does not cover, so use it as a guide.",
+    "caption": "The example already filled in above works out to",
+    "lowerLabels": true,
+    "countries": {
+      "us": "the United States",
+      "gb": "the United Kingdom",
+      "nl": "the Netherlands",
+      "ae": "the United Arab Emirates"
+    }
+  }
+}

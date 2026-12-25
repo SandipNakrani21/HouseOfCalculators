@@ -1,16 +1,3 @@
-/*
- * The site's stylesheet, assembled from src/styles. Edit the part files, not
- * this one:
- *
- *   tokens.css      colours, radius, shadows, type scale, motion, layout
- *   base.css        element defaults (layered)
- *   components.css  .card, .btn-*, .badge, .input, .result-box, ... (layered)
- *   utilities.css   container-page, section-gap, text-gradient
- *   animations.css  keyframes, scroll reveal, stagger, reduced motion
- *
- * docs/DESIGN_SYSTEM.md explains how the pieces fit together.
- */
-/* Generate utilities from application source, not saved audits or previews. */
 @import "tailwindcss" source("../");
 @import "../styles/fonts.css";
 @import "../styles/tokens.css";

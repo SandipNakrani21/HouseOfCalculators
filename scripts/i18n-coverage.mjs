@@ -1,13 +1,3 @@
-/**
- * Dictionary coverage report.
- *
- *   node scripts/i18n-coverage.mjs
- *
- * Walks the source for every translation key it can see statically, checks the
- * English dictionary defines all of them, and reports how much of English each
- * other language covers. Missing keys fall back to English at runtime, so this
- * is a progress report rather than a build failure.
- */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -42,9 +32,6 @@ for (const dir of SOURCE_DIRS) {
 const english = JSON.parse(readFileSync(join(DICT_DIR, "en.json"), "utf8"));
 const englishKeys = Object.keys(english);
 
-// FAQ entries are referenced by their base key and rendered as `<key>.q` and
-// `<key>.a`, and counted phrases as `<key>.one` / `<key>.other` (see
-// `plural` in src/lib/i18n/core.ts), so either form counts as present.
 const missingFromEnglish = [...referenced]
   .filter((key) => !(key in english) && !(`${key}.q` in english) && !(`${key}.other` in english))
   .sort();
@@ -71,8 +58,6 @@ for (const file of readdirSync(DICT_DIR).sort()) {
     `  ${lang.padEnd(3)} ${bar} ${String(percent).padStart(3)}%  ${translated}/${englishKeys.length}`,
   );
 
-  // A language may add plural categories English lacks (Russian `few` /
-  // `many`, Arabic `zero` / `two`): valid wherever English has `<key>.other`.
   const stale = Object.keys(dict).filter((key) => {
     if (key in english) return false;
     const extra = key.match(/^(.*)\.(zero|two|few|many)$/);
@@ -83,9 +68,6 @@ for (const file of readdirSync(DICT_DIR).sort()) {
   }
 }
 
-// Regional overrides (en-US, en-GB, ...) reword keys for one market. A key
-// English does not define would silently do nothing, so it fails the check,
-// as does a placeholder the English version does not have.
 const REGIONAL_DIR = join(DICT_DIR, "regional");
 let regionalProblems = 0;
 console.log("\nRegional overrides:");
@@ -102,9 +84,6 @@ for (const file of readdirSync(REGIONAL_DIR).sort()) {
   regionalProblems += unknown.length + mismatched.length;
 }
 
-// en-US is derived from the British base (scripts/en-us-spelling.mjs). If
-// English copy changed without regenerating it, US pages would show British
-// spelling (or stale text), so the check fails until it is rerun.
 const expectedUs = buildEnUs();
 const actualUs = JSON.parse(readFileSync(EN_US_FILE, "utf8"));
 const staleUs = [

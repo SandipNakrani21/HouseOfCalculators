@@ -1,6 +1,7 @@
 import type { ReviewedCountryCalculator } from "./types";
 import { num, str, type CalculatorField, type FieldValues, type ResultRow } from "../types";
 import type { CountryCode } from "@/config/countries";
+import { SPAIN_REGIONS } from "./spain-regions";
 
 const cent = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 const positive = (n: number) => Math.max(0, n);
@@ -17,9 +18,9 @@ const wages = (slug: string, min: number, max = 250_000): CalculatorField[] => {
   return result;
 };
 type Social = { total: number; deductible: number; taxableAdd: number; rows: ResultRow[] };
-// Full-year regular remuneration. Monthly bases/components are rounded before summing.
-function frSocial(gross: number, v: FieldValues, current = false): Social {
-  const pass = current ? 48060 : 47100, pmss = pass / 12;
+const FR_PASS = { 2025: 47_100, 2026: 48_060 };
+function frSocial(gross: number, v: FieldValues, year: keyof typeof FR_PASS): Social {
+  const pass = FR_PASS[year], pmss = pass / 12;
   const employeeHealth = num(v, "employeeHealth", 360), employerHealth = num(v, "employerHealth", 360);
   const totalCents = Math.round(gross * 100), healthCents = Math.round(employerHealth * 100);
   let pension = 0, arrco = 0, ceg = 0, cet = 0, csgD = 0, csgN = 0, crds = 0;
@@ -52,29 +53,31 @@ function itSocial(gross: number, v: FieldValues): Social {
   return {total,deductible:total,taxableAdd:0,rows:[row("result.romancePension",ivs),row("result.romanceExtraIvs",additional),row("field.romanceOtherSocial",other)]};
 }
 function beSocial(gross: number, v: FieldValues): Social {
-  const onss=cent(cent(gross/12*.1307)*12), special=num(v,"specialSocial",731.28);
+  const onss=cent(cent(gross/12*.1307)*12), special=num(v,"specialSocial",594.12);
   return { total:cent(onss+special),deductible:onss,taxableAdd:0,rows:[row("result.romanceOnss",onss),row("field.romanceSpecialSocial",special)] };
 }
 const frHealthFields = () => [money("employeeHealth","field.romanceEmployeeHealth",360,0,3000),money("employerHealth","field.romanceEmployerHealth",360,0,3000)];
 const itSocialFields = (): CalculatorField[] => [{id:"insuranceStart",kind:"select",labelKey:"field.romanceInsuranceStart",default:"post1995",options:[{value:"post1995",labelKey:"option.romancePost1995"},{value:"pre1996",labelKey:"option.romancePre1996"}]},money("otherSocial","field.romanceOtherSocial",0,0,10000)];
-const scope: Record<string,string> = {fr:"review.scope.frEmployment",be:"review.scope.beEmployment",es:"review.scope.esMadridEmployment",it:"review.scope.itEmployment",pt:"review.scope.ptEmployment"};
+const SPAIN_MINIMUM_WAGE = 17_094;
+const spainRegionField = (): CalculatorField => ({id:"region",kind:"select",labelKey:"field.esRegion",default:"madrid",options:Object.entries(SPAIN_REGIONS).map(([value,{name}])=>({value,labelKey:"field.esRegion",label:name}))});
+const scope: Record<string,string> = {fr:"review.scope.frEmployment",be:"review.scope.beEmployment",es:"review.scope.esEmployment",it:"review.scope.itEmployment",pt:"review.scope.ptEmployment"};
 const sources: Record<string,string[]> = {
  fr:["https://bofip.impots.gouv.fr/bofip/5956-PGP.html","https://www.service-public.gouv.fr/particuliers/vosdroits/F1989","https://www.service-public.gouv.fr/particuliers/vosdroits/F1419","https://www.service-public.gouv.fr/particuliers/vosdroits/F34328","https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/aides/frais.htm","https://www.service-public.gouv.fr/particuliers/vosdroits/F2302","https://www.agirc-arrco.fr/entreprises/gerer-une-entreprise/calculer-et-declarer/le-calcul-des-cotisations-de-retraite-complementaire/","https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/DSS/2025/Chiffres-cles-DSS-2024-ed25.pdf"],
  be:["https://www.ejustice.just.fgov.be/mopdf/2026/08/12_1.pdf","https://fin.belgium.be/fr/particuliers/declaration-impot/revenus/taux-imposition","https://finances.belgium.be/fr/particuliers/declaration_impot/taux-imposition-revenus/revenus/revenus-professionnels","https://www.socialsecurity.be/site_fr/employer/infos/employers_nsso/which-contributions.htm","https://www.ksz-bcss.fgov.be/fr/project/cotisation-speciale-de-securite-sociale"],
- es:["https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&p=20260710&tn=1","https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico/comunidad-madrid.html","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/8-cumplimentacion-irpf/8_3-adecuacion-impuesto-circunstancias-personales-familiares/8_3_2-minimo-contribuyente.html","https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&lang=es&p=20260101&tn=1"],
+ es:["https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-IV-Tributacion-Autonomica-2026.pdf","https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&lang=es&p=20260101&tn=1","https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3810","https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815","https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296"],
  it:["https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.riduzione-irpef-e-incremento-delle-maggiorazioni-sociali.html","https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html","https://www.gazzettaufficiale.it/eli/gu/2026/01/21/16/so/2/sg/pdf","https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/01/Circolare_14806/Allegati/15874_Circolare-numero-26-del-30-01-2025.pdf","https://servizi2.inps.it/servizi/Bussola/visualizzadoc.aspx?sVirtuaLURL=%2Fcircolari%2FCircolare+numero+23+del+24-1-2007.htm","https://documenti.camera.it/leg19/dossier/pdf/VQ2112BIS.pdf","https://www.gazzettaufficiale.it/eli/id/2024/12/31/24G00229/sg","https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2025-12-31"],
  pt:["https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei-212-2026.pdf","https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/SFP-Taxas-2026.pdf","https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx","https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs25.aspx","https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68a.aspx","https://diariodarepublica.pt/dr/detalhe/portaria/480-a-2025-993056222","https://www.gov.pt/servicos/obter-informacoes-sobre-as-contribuicoes-para-a-seguranca-social-pagamento-de-entidade-empregadora-por-trabalhador-por-conta-de-outrem"]
 };
 const descriptions: Record<string,string> = {
  fr:"2025 metropolitan resident single, one tax share, ordinary non-executive private employee for all12 months, standard Agirc-Arrco split, no Alsace-Moselle. Annual gross includes all subject remuneration,12 near-equal payments; annual ceiling EUR47100. Capped/uncapped pension, Arrco T1/T2, CEG/CET, CSG/CRDS; actual annual qualifying mandatory mutual-health employee/employer amounts required. Employee health deduction capped at min(5%PASS+2%gross,8%PASS); excess added back. Combined plan contributions limited to social-exemption ceiling min(6%PASS+1.5%gross,12%PASS) by validation. No other benefits/pension/protection plans. Taxable wages add employer health and nondeductible CSG; 2026 assessment uses2025 wage deduction509–14555, bands11600/29579/84577/181917, single décote897−45.25% and EUR61 collection threshold. Whole-euro tax declaration approximation, no credits, other income, expenses election, dependants or high-income levy; gross capped250000. Social-only excludes income tax. Monthly net is annual/12, not payslip withholding.",
  be:"2026 income / 2027 assessment; resident single, no dependants, ordinary private profit-sector white-collar employment,12 equal annual contributory wage payments, gross at least EUR48000 to exclude low-wage work bonus. Ordinary employee ONSS13.07%, annual special social contribution is entered from final household assessment (not inferred from salary); municipal surcharge percentage entered for2026 municipality. Standard professional costs30% capped6070, tax bands16720/29510/51070 and11550 basic exempt slice per Gazette12August2026 tablesI/III.A; allowance tax reduction2887.50. Annual components rounded cents for illustration, not final-return settlement. No other income, benefits, special salary payments/holiday double-pay, expense election, regional credits or withholding. Social-only shows ONSS plus entered assessed special charge and excludes PIT. Annual net/12 is only an average.",
- es:"2026 ordinary permanent full-time Spanish General Regime employee with regular prorated extra pay and12 equal contribution months, annual contributory pay at least30000, no overtime/benefits/exemptions. Employee common4.7%, unemployment1.55%, training.1%, MEI.15%, monthly base capped5101.20; employee solidarity.19/.21/.24% above100/110/150% of cap. Monthly components rounded cents then summed. Income/salary additionally Madrid resident under65, single no dependants/disability, wage-only: social deduction plus2000 expense, state and Madrid scales minus separate minimum tax5550/5956.65. No other deductions/credits/other income, regional eligibility or payslip withholding. Social tool is national regime; income/salary limited to Madrid. Annual net/12 is average.",
+ es:"2026 ordinary permanent full-time Spanish General Regime employee with regular prorated extra pay and 12 equal contribution months, annual contributory pay at least the 2026 minimum wage 17094, no overtime/benefits/exemptions. Employee common 4.7%, unemployment 1.55%, training .1%, MEI .15%, monthly base capped 5101.20; employee solidarity .19/.21/.24% above 100/110/150% of cap. Higher minimum bases of contribution groups 1-3 not applied. Monthly components rounded cents then summed. Income/salary: resident in one of the 15 common-regime regions, under 65, single, no dependants/disability, wage-only. Art. 20 work-income reduction (7302 to net 14852, tapering to 19747.50), 2000 expenses, state and regional 2026 scales minus separate minimum tax, additional provision 61 deduction 590.89 tapering from gross 17094 to 20048.45. Regional scales in force 24 December 2026; cuts passed in Andalucia and Canarias but not yet published, and Galicia's bill, are not applied. No regional credits, other income, Basque Country/Navarre/Ceuta/Melilla or payslip withholding. Annual net/12 is average.",
  it:"2026 full-year resident ordinary FPLD employee, one wage source, no dependants/special reliefs. Employee IVS9.19%, additional1% above56224,122295 pension base cap only for first compulsory insurance after1995. Enter actual annual other compulsory employee contributions and actual assessed regional/municipal surtax; these are not inferred from national rate. Wage taxable income must exceed20000 (enforced), avoiding low-income cash-bonus/integrativo models. IRPEF23/33/43%, full365-day employment credit with statutory four-decimal ratios and65 increase, additional1000 credit through32000 tapering to40000. No expense/pension election, other income, special sectors, exempt bonuses, mothers/other contribution relief special2026 contract-renewal/shift/bonus substitute taxes or withholding. Standalone social excludes IRPEF/local tax. Annual estimates rounded cents, not return or pay-period reconciliation.",
  pt:"2026 mainland Portugal adult full-year ordinary employee, single no dependants, only categoryA wage income, gross at least30000 to exclude minimum-existence cases. Employee social11% on entered annual subject remuneration including holiday/Christmas payments; salary period monthly means annual/12 average. Deduction greater of4587.09 and mandatory social; Article68 normal/average IRS rates amended4November2026, retroactive to2026 income and solidarity2.5% above80000/5% above250000. Enter independently determined tax-credit/municipal-refund total already subject to eligibility/caps; default0 gives tax before those adjustments. No regional island rates, IRS Jovem/NHR/IFICI, disability, joint assessment, other income, benefit in kind or payslip withholding. Does not determine credit entitlement."
 };
-function review(country: string) { return {revision:["es","it","fr","be"].includes(country)?6:country === "pt"?7:5,period:country === "be"?"2026 income / 2027 assessment":["pt","es","it"].includes(country)?"2026 full-year ordinary employment":country === "fr"?"2025 wages / 2026 assessment":"2025 full-year ordinary employment",reviewed:["es","it","fr","be"].includes(country)?"2026-10-22":country === "pt"?"2026-12-08":"2026-10-19",scope:descriptions[country],sources:sources[country]}; }
-function social(country: string,gross:number,v:FieldValues):Social {
- if(country ==="fr")return frSocial(gross,v); if(country==="es")return esSocial(gross); if(country==="it")return itSocial(gross,v); if(country==="be")return beSocial(gross,v);
+function review(country: string) { return {revision:country==="es"?7:["it","fr","be"].includes(country)?6:country === "pt"?7:5,period:country === "be"?"2026 income / 2027 assessment":["pt","es","it"].includes(country)?"2026 full-year ordinary employment":country === "fr"?"2025 wages / 2026 assessment":"2025 full-year ordinary employment",reviewed:country==="es"?"2026-12-24":["it","fr","be"].includes(country)?"2026-10-22":country === "pt"?"2026-12-08":"2026-10-19",scope:descriptions[country],sources:sources[country]}; }
+function social(country: string,gross:number,v:FieldValues,slug="social-security"):Social {
+ if(country ==="fr")return frSocial(gross,v,slug==="income-tax"?2025:2026); if(country==="es")return esSocial(gross); if(country==="it")return itSocial(gross,v); if(country==="be")return beSocial(gross,v);
  const amount=cent(gross*.11);return {total:amount,deductible:amount,taxableAdd:0,rows:[row("result.socialContributions",amount)]};
 }
 function wageTax(country:string,gross:number,v:FieldValues,s:Social):{tax:number;taxable:number;extra:ResultRow[]} {
@@ -92,13 +95,15 @@ function wageTax(country:string,gross:number,v:FieldValues,s:Social):{tax:number
   return {tax:cent(federal+municipal),taxable,extra:[row("result.romanceEmploymentDeduction",costs),row("result.romanceLocalTax",municipal)]};
  }
  if(country === "es") {
-  const taxable=cent(positive(gross-s.deductible-2000));
+  const region=SPAIN_REGIONS[str(v,"region","madrid")] ?? SPAIN_REGIONS.madrid;
+  const net=cent(positive(gross-s.deductible));
+  const reduction=cent(net<=14852?7302:net<=17673.52?7302-1.75*(net-14852):positive(2364.34-1.14*(net-17673.52)));
+  const taxable=cent(positive(net-2000-reduction));
   const state=cent(positive(band(taxable,[12450,20200,35200,60000,300000,Infinity],[9.5,12,15,18.5,22.5,24.5])-5550*.095));
-  // The official Madrid scale publishes rounded accumulated quotas at each threshold.
-  const madridBase=[0,13362.22,19004.63,35425.68,57320.4],quota=[0,1135.79,1739.53,3841.42,7651.1],rates=[.085,.107,.128,.174,.205];
-  let i=0;while(i<4&&taxable>madridBase[i+1])i++;
-  const regional=cent(positive(quota[i]+(taxable-madridBase[i])*rates[i]-cent(5956.65*.085)));
-  return {tax:cent(state+regional),taxable,extra:[row("result.romanceStateTax",state),row("result.romanceLocalTax",regional)]};
+  const upper=region.scale.map(([limit])=>limit),rates=region.scale.map(([,rate])=>rate);
+  const regional=cent(positive(band(taxable,upper,rates)-band(region.minimum,upper,rates)));
+  const credit=cent(Math.min(state+regional,Math.min(590.89,positive(590.89-.2*positive(gross-17094)))));
+  return {tax:cent(state+regional-credit),taxable,extra:[...(reduction?[row("result.esWorkReduction",reduction)]:[]),row("result.romanceStateTax",state),row("result.esRegionalTax",regional),...(credit?[row("result.romanceTaxCredit",credit)]:[])]};
  }
  if(country === "it") {
   const taxable=cent(positive(gross-s.deductible));const ratio=(a:number)=>Math.floor(positive(a)*10000)/10000;
@@ -110,40 +115,40 @@ function wageTax(country:string,gross:number,v:FieldValues,s:Social):{tax:number
  }
  const taxable=cent(positive(gross-Math.max(4587.09,s.deductible)));
  const upper=[8342,12587,17838,23089,29397,43090,46566,86634,Infinity];
- // Article 68, as amended by Decreto-Lei 212/2026 (4 November), applies
- // retroactively to 2026 income. Use the published average rate on the
- // completed bracket and the normal rate on the excess (paragraph 2).
  const ratesPerThousand=[122,152,207,236,306,346,431,446,480];
  const averagePerHundredThousand=[12200,13212,15416,17277,20136,24732,26103,34658];
  const taxableCents=Math.round(taxable*100),index=upper.findIndex(limit=>taxableCents<limit*100);
  const lowerCents=index===0?0:upper[index-1]*100;
  const ordinary=Math.round((lowerCents*(index===0?0:averagePerHundredThousand[index-1])+(taxableCents-lowerCents)*ratesPerThousand[index]*100)/100000)/100;
- // Keep threshold differences in cents: 80000.20 - 80000 can otherwise
- // turn an exact half-cent component into 0.004999999999… and round down.
  const solidarity=Math.round((Math.max(0,Math.min(taxableCents,25000000)-8000000)+2*Math.max(0,taxableCents-25000000))/40)/100;
  return {tax:cent(positive(cent(ordinary)+solidarity-num(v,"taxCredits"))),taxable,extra:[row("result.romanceSolidarity",solidarity),row("field.romanceTaxCredits",num(v,"taxCredits"))]};
 }
+function frSalaryReview() {
+ return {...review("fr"),revision:7,period:"2026 wages / 2026 tax scale",reviewed:"2026-12-25",scope:descriptions.fr.replace("2025 metropolitan","2026 metropolitan").replace("EUR47100","EUR48060").replace("2026 assessment uses2025 wage deduction","Income tax is estimated with the scale in force on 25 December 2026, enacted for 2025 income: wage deduction ")+" The 2027 finance act setting the scale for 2026 income was passed 18 December 2026 but not promulgated, so it is not applied.",sources:[...sources.fr,"https://www.justice.fr/fiche/cotisations-salariales-salarie-secteur-prive","https://www.assemblee-nationale.fr/dyn/17/dossiers/PLF_2027"]};
+}
 function wageEntry(country:CountryCode,slug:string):ReviewedCountryCalculator {
- return {slug,country,scopeKey:scope[country],review:review(country),fields:()=>[
-  ...wages(slug,country==="be"?48000:country==="fr"?22000:30000,country==="fr"?250000:1_000_000),
+ const current=country==="fr"&&slug==="salary",scopeKey=current?"review.scope.frSalary2026":scope[country];
+ return {slug,country,scopeKey,review:current?frSalaryReview():review(country),fields:()=>[
+  ...wages(slug,country==="be"?48000:country==="fr"?22000:country==="es"?SPAIN_MINIMUM_WAGE:30000,country==="fr"?250000:1_000_000),
+  ...(country==="es"?[spainRegionField()]:[]),
   ...(country==="fr"?frHealthFields():country==="it"?itSocialFields():[]),
-  ...(country==="be"?[money("specialSocial","field.romanceSpecialSocial",731.28,0,731.28),{id:"municipalRate",kind:"percent" as const,labelKey:"field.romanceMunicipalRate",default:7,min:0,max:10,step:.01}]:[]),
+  ...(country==="be"?[money("specialSocial","field.romanceSpecialSocial",594.12,0,731.28),{id:"municipalRate",kind:"percent" as const,labelKey:"field.romanceMunicipalRate",default:7,min:0,max:10,step:.01}]:[]),
   ...(country==="it"?[money("localTax","field.romanceLocalTax",1000,0,100000)]:[]),
   ...(country==="pt"?[money("taxCredits","field.romanceTaxCredits",0,0,100000)]:[])
  ],validate:v=>{
-  const gross=annual(v,slug),s=social(country,gross,v);
+  const gross=annual(v,slug),s=social(country,gross,v,slug);
   if(s.total>gross)return "error.romanceDeductions";
   if(country==="it"&&gross-s.deductible<=20000)return "error.romanceItMinimum";
-  if(country==="fr"&&(num(v,"employerHealth",360)<num(v,"employeeHealth",360)||num(v,"employerHealth",360)+num(v,"employeeHealth",360)>Math.min(5652,2826+.015*gross)))return "error.romanceHealth";
+  if(country==="fr"&&(num(v,"employerHealth",360)<num(v,"employeeHealth",360)||num(v,"employerHealth",360)+num(v,"employeeHealth",360)>(slug==="income-tax"?Math.min(5652,2826+.015*gross):Math.min(5767.2,2883.6+.015*gross))))return "error.romanceHealth";
   return null;
  },compute:v=>{
-  const gross=annual(v,slug),s=social(country,gross,v),tax=wageTax(country,gross,v,s),net=cent(gross-s.total-tax.tax);
-  return {primary:row("result.romanceRemainder",net,"principal"),rows:[row("result.grossAnnual",gross),row("result.taxableIncome",tax.taxable),...s.rows,row("result.incomeTax",tax.tax,"tax"),...tax.extra,row("result.totalDeductions",s.total+tax.tax,"tax"),row("result.romanceMonthlyRemainder",net/12,"principal")],chart:[{labelKey:"result.romanceRemainder",value:net,tone:"principal"},{labelKey:"result.incomeTax",value:tax.tax,tone:"tax"},{labelKey:"result.socialContributions",value:s.total,tone:"neutral"}],notes:[{key:scope[country]}]};
+  const gross=annual(v,slug),s=social(country,gross,v,slug),tax=wageTax(country,gross,v,s),net=cent(gross-s.total-tax.tax);
+  return {primary:row("result.romanceRemainder",net,"principal"),rows:[row("result.grossAnnual",gross),row("result.taxableIncome",tax.taxable),...s.rows,row("result.incomeTax",tax.tax,"tax"),...tax.extra,row("result.totalDeductions",s.total+tax.tax,"tax"),row("result.romanceMonthlyRemainder",net/12,"principal")],chart:[{labelKey:"result.romanceRemainder",value:net,tone:"principal"},{labelKey:"result.incomeTax",value:tax.tax,tone:"tax"},{labelKey:"result.socialContributions",value:s.total,tone:"neutral"}],notes:[{key:scopeKey}]};
  }};
 }
 function socialEntry(country:CountryCode):ReviewedCountryCalculator {
- return {slug:"social-security",country,scopeKey:country==="fr"?"review.scope.frSocial2026":country==="be"?"review.scope.beSocial2026":scope[country],review:country==="fr"?{...review(country),revision:6,period:"2026 ordinary employee contributions",reviewed:"2026-10-22",scope:"2026 metropolitan ordinary non-executive employee,12 regular monthly payments, PASS48060/PMSS4005. Standard employee pension/Agirc-Arrco/CEG/CET,CSG/CRDS and actual qualifying health premiums; no income tax, benefits, exemptions, Alsace-Moselle or employer contributions. Health limits updated to current PASS. Annual approximation with each monthly component rounded cents.",sources:[...sources.fr,"https://www.legifrance.gouv.fr/eli/arrete/2025/12/22/CPPS2536168A/jo/texte"]}:country==="be"?{...review(country),revision:6,period:"2026 ordinary employee contributions",reviewed:"2026-10-22",scope:"2026 ordinary profit-sector white-collar employee,12 equal payments,gross at least48000; employee ONSS13.07%, entered actual final household special contribution0–731.28. No PIT, work bonus, benefits, special wages or payslip assessment; monthly components rounded cents and annualized.",sources:[...sources.be,"https://www.socialsecurity.be/employer/instructions/dmfa/fr/latest/instructions/socialsecuritycontributions/contributions/ordinarycontributions.html"]}:review(country),fields:()=>[money("salary","field.annualContributionBase",60000,country==="be"?48000:country==="fr"?22000:30000),...(country==="fr"?frHealthFields():country==="it"?itSocialFields():country==="be"?[money("specialSocial","field.romanceSpecialSocial",731.28,0,731.28)]:[])],validate:v=>(country==="fr"?frSocial(num(v,"salary"),v,true):social(country,num(v,"salary"),v)).total>num(v,"salary")?"error.romanceDeductions":country==="fr"&&(num(v,"employerHealth",360)<num(v,"employeeHealth",360)||num(v,"employerHealth",360)+num(v,"employeeHealth",360)>Math.min(5767.2,2883.6+.015*num(v,"salary")))?"error.romanceHealth":null,compute:v=>{
- const s=(country==="fr"?frSocial(num(v,"salary"),v,true):social(country,num(v,"salary"),v));return {primary:row("result.annualContribution",s.total,"tax"),rows:[...s.rows,row("result.averageMonthlyContribution",s.total/12)],notes:[{key:country==="fr"?"review.scope.frSocial2026":country==="be"?"review.scope.beSocial2026":scope[country]}]};
+ return {slug:"social-security",country,scopeKey:country==="fr"?"review.scope.frSocial2026":country==="be"?"review.scope.beSocial2026":scope[country],review:country==="fr"?{...review(country),revision:6,period:"2026 ordinary employee contributions",reviewed:"2026-10-22",scope:"2026 metropolitan ordinary non-executive employee,12 regular monthly payments, PASS48060/PMSS4005. Standard employee pension/Agirc-Arrco/CEG/CET,CSG/CRDS and actual qualifying health premiums; no income tax, benefits, exemptions, Alsace-Moselle or employer contributions. Health limits updated to current PASS. Annual approximation with each monthly component rounded cents.",sources:[...sources.fr,"https://www.legifrance.gouv.fr/eli/arrete/2025/12/22/CPPS2536168A/jo/texte"]}:country==="be"?{...review(country),revision:6,period:"2026 ordinary employee contributions",reviewed:"2026-10-22",scope:"2026 ordinary profit-sector white-collar employee,12 equal payments,gross at least48000; employee ONSS13.07%, entered actual final household special contribution0–731.28. No PIT, work bonus, benefits, special wages or payslip assessment; monthly components rounded cents and annualized.",sources:[...sources.be,"https://www.socialsecurity.be/employer/instructions/dmfa/fr/latest/instructions/socialsecuritycontributions/contributions/ordinarycontributions.html"]}:review(country),fields:()=>[money("salary","field.annualContributionBase",60000,country==="be"?48000:country==="fr"?22000:country==="es"?SPAIN_MINIMUM_WAGE:30000),...(country==="fr"?frHealthFields():country==="it"?itSocialFields():country==="be"?[money("specialSocial","field.romanceSpecialSocial",594.12,0,731.28)]:[])],validate:v=>social(country,num(v,"salary"),v).total>num(v,"salary")?"error.romanceDeductions":country==="fr"&&(num(v,"employerHealth",360)<num(v,"employeeHealth",360)||num(v,"employerHealth",360)+num(v,"employeeHealth",360)>Math.min(5767.2,2883.6+.015*num(v,"salary")))?"error.romanceHealth":null,compute:v=>{
+ const s=social(country,num(v,"salary"),v);return {primary:row("result.annualContribution",s.total,"tax"),rows:[...s.rows,row("result.averageMonthlyContribution",s.total/12)],notes:[{key:country==="fr"?"review.scope.frSocial2026":country==="be"?"review.scope.beSocial2026":scope[country]}]};
  }};
 }
 export const romanceReviewed: ReviewedCountryCalculator[] = [
@@ -172,7 +177,7 @@ for(const country of ["fr","be"] as const) {
  money("salary","field.annualContributionBase",country==="fr"?90000:60000,country==="fr"?80000:48000,250000),
  ...(country==="fr"?[{id:"accidentRate",kind:"percent" as const,labelKey:"field.romanceAccidentRate",default:1,min:0,max:20,step:.01},money("employerHealth","field.romanceEmployerHealth",360,0,3000)]:[money("nonSubjectPay","field.romanceNonSubjectPay",4600,0,100000)]),
  money("otherEmployerCosts","field.romanceOtherEmployerCosts",0,0,100000),
- {id:"actualCostsConfirmed",kind:"toggle" as const,labelKey:"field.romanceCostsConfirmed",default:false}
+ {id:"actualCostsConfirmed",kind:"toggle" as const,labelKey:"field.romanceCostsConfirmed",default:false,example:true}
  ],validate:v=>country==="fr"&&num(v,"employerHealth",360)>Math.min(5767.2,2883.6+.015*num(v,"salary"))?"error.romanceHealth":v.actualCostsConfirmed===true?null:"error.romanceActualCosts",compute:v=>{
  const gross=num(v,"salary"),base=country==="fr"?frEmployer(gross,v):{total:cent(gross*.25),rows:[row("result.romanceOnss",gross*.25)]};
  const other=num(v,"otherEmployerCosts")+(country==="fr"?num(v,"employerHealth",360):num(v,"nonSubjectPay",4600));

@@ -1,4 +1,3 @@
-/** Focused additions to ten historically visible pages; no generated SEO filler. */
 export type PageLearning = {
   title: string;
   answer: string;
@@ -205,5 +204,3 @@ const pages: Record<string, PageLearning> = {
 export function pageLearning(path?: string): PageLearning | undefined {
   return path ? pages[path] : undefined;
 }
-
-export const PAGE_LEARNING_PATHS = Object.keys(pages);

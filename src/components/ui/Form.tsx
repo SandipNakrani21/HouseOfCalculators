@@ -2,23 +2,9 @@
 
 import { cloneElement, isValidElement, useId, type ComponentProps, type ReactNode } from "react";
 
-/**
- * Form elements every calculator, converter and tool is built from.
- *
- *   <Field label="Amount" hint="Before tax">{(id) => <Input id={id} ... />}</Field>
- *   <Select id=... value=... onChange=...>...</Select>
- *   <SegmentedControl label="Frequency" value=... options=[...] onChange=... />
- *   <Switch checked=... onChange=... />
- *   <Slider min max step value onChange />          (fill tracks the value)
- *   <ResultBox label="Monthly payment" value="$1,234" />
- *   <FactList items={[{ label, value }]} />
- */
-
-/** CSS class names, for native elements that cannot use the components. */
 export const inputClass = "input";
 export const selectClass = "select";
 
-/** A label, a control and an optional hint, tied together for assistive tech. */
 export function Field({
   label,
   hint,
@@ -29,7 +15,6 @@ export function Field({
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
-  /** Receives the id to put on the control. */
   children: (id: string) => ReactNode;
   className?: string;
 }) {
@@ -57,7 +42,6 @@ export function Select({ className = "", ...rest }: ComponentProps<"select">) {
   return <select className={`select ${className}`} {...rest} />;
 }
 
-/** A radio group drawn as a row of option buttons. */
 export function SegmentedControl<T extends string>({
   label,
   value,
@@ -89,7 +73,6 @@ export function SegmentedControl<T extends string>({
               tabIndex={checked ? 0 : -1}
               onClick={() => onChange(option.value)}
               onKeyDown={(event) => {
-                // Arrow keys move the selection, as in a native radio group.
                 const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
                 if (!step) return;
                 event.preventDefault();
@@ -142,7 +125,6 @@ export function Switch({
   );
 }
 
-/** Range input whose filled track follows the value. */
 export function Slider({
   min,
   max,
@@ -169,11 +151,6 @@ export function Slider({
   );
 }
 
-/**
- * The headline answer. Announced politely, so a screen reader hears the new
- * value without being interrupted on every keystroke. The value flashes
- * softly each time it changes.
- */
 export function ResultBox({
   label,
   value,
@@ -186,9 +163,7 @@ export function ResultBox({
   label: ReactNode;
   value: string;
   detail?: ReactNode;
-  /** "md" for long answers such as dates or words. */
   size?: "md" | "lg";
-  /** "quiet" is the neutral box, for warnings and empty states. */
   tone?: "primary" | "quiet";
   className?: string;
   live?: "polite" | "off";
@@ -214,7 +189,6 @@ export function ResultBox({
   );
 }
 
-/** Label/value rows under a result. */
 export function FactList({
   items,
   className = "",

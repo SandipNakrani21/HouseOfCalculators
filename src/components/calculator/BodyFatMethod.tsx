@@ -1,6 +1,5 @@
 import type { TranslateFn } from "@/lib/i18n/core";
 
-/** Centimetre density equations used by navyBodyFat, not an official fitness test. */
 export function BodyFatMethod({ slug, t }: { slug: string; t: TranslateFn }) {
   if (slug !== "body-fat") return null;
   return <section className="space-y-3" data-body-fat-method>

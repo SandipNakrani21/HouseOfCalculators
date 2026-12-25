@@ -3,7 +3,6 @@ import { llmsText } from "@/lib/llms";
 import { absoluteUrl } from "@/lib/routes";
 import { readyLocales, SITE_NAME } from "@/lib/seo";
 
-// A public, read-only catalogue; no user inputs, credentials or remote fetches.
 export const MCP_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 export const MCP_INFO = { name: "com.thecalculatorshouse/catalog", title: SITE_NAME + " catalogue", version: "1.0.0" };
 export const MCP_CAPABILITIES = { resources: { subscribe: false, listChanged: false } };
@@ -14,7 +13,6 @@ export function catalogResources() {
     description: "Public tool directory and source links; calculator inputs are not collected.", mimeType: "text/plain",
   }));
 }
-/** Experimental SEP-1649 discovery, matching the implemented protocol and endpoint. */
 export function mcpServerCard() {
   return {
     $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",

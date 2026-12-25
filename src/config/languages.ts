@@ -1,7 +1,3 @@
-/**
- * Every language the site can render in.
- * `dir` drives the html[dir] attribute so RTL languages lay out correctly.
- */
 export type LanguageCode =
   | "en"
   | "hi"
@@ -22,12 +18,9 @@ export type LanguageCode =
 
 export type Language = {
   code: LanguageCode;
-  /** Name written in the language itself - what we show in the picker. */
   native: string;
-  /** English name, used for search and aria labels. */
   english: string;
   dir: "ltr" | "rtl";
-  /** BCP 47 tag handed to Intl.NumberFormat / Intl.DateTimeFormat. */
   intlTag: string;
 };
 

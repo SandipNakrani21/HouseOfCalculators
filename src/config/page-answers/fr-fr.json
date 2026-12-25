@@ -1,0 +1,2496 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Divisez vos charges fixes par la marge sur coût variable de chaque vente. Un food truck supporte 3 000 € de charges fixes par mois et vend ses menus 12 €, dont 4 € de coût variable. Il gagne 8 € par menu : son seuil de rentabilité est de 375 menus par mois."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Soustrayez l’ancienne valeur de la nouvelle, puis divisez par l’ancienne. Un chiffre d’affaires qui passe de 120 000 € à 150 000 € augmente de 25 %. Sur trois ans, cela fait environ 7,7 % par an en taux composé, et non 8,3 % comme le donnerait une simple division par trois.",
+    "figure": {
+      "caption": "120 000 € avec environ 7,7 % de croissance par an",
+      "bars": [
+        {
+          "label": "Départ",
+          "value": 120000,
+          "display": "120 000 €"
+        },
+        {
+          "label": "Année 1",
+          "value": 129266.0814,
+          "display": "129 266 €"
+        },
+        {
+          "label": "Année 2",
+          "value": 139247.665,
+          "display": "139 248 €"
+        },
+        {
+          "label": "Année 3",
+          "value": 150000,
+          "display": "150 000 €"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Pour ajouter 30 % à un article acheté 20 € HT, multipliez par 1,3 : le prix de vente est de 26 € HT. C’est un taux de marge de 30 %. Pour obtenir un taux de marque de 30 %, calculé sur le prix de vente, divisez par 0,7 : il faut vendre environ 28,57 € HT."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Retirez le coût du prix de vente, puis divisez par le prix de vente. Un article acheté 15 € HT et vendu 25 € HT rapporte 10 €, soit 40 % du prix de vente. En France, ce ratio s’appelle taux de marque. Travaillez toujours hors taxes, car la TVA n’est pas un revenu."
+  },
+  "/calculators/business/roas": {
+    "answer": "Le ROAS est le chiffre d’affaires généré par la publicité, divisé par son coût. Une campagne de 400 € qui rapporte 2 000 € de ventes a un ROAS de 5. Pour connaître le seuil d’équilibre, divisez 1 par votre marge : avec 40 % de marge, il faut au moins 2,5 pour couvrir la publicité."
+  },
+  "/calculators/business/roi": {
+    "answer": "Le retour sur investissement est le gain rapporté au coût. Vous investissez 8 000 € et récupérez 9 200 € : le gain est de 1 200 €, soit 15 %. Si l’opération a duré trois ans, cela représente environ 4,8 % par an. Ce taux annuel permet de mieux comparer deux projets."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Multipliez la longueur par la largeur et l’épaisseur, en mètres. Une dalle de terrasse de 5 m × 3 m sur 12 cm demande 5 × 3 × 0,12 = 1,8 m³ de béton. Avec 10 % de marge, prévoyez environ 1,98 m³. L’épaisseur et le ferraillage dépendent du sol et de l’usage."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Multipliez le périmètre de la pièce par la hauteur des murs. Une chambre de 4 m × 3,5 m avec 2,5 m sous plafond a 37,5 m² de murs. À 10 m² par litre, deux couches demandent 7,5 litres. Déduisez les portes et les fenêtres, et vérifiez le rendement sur le pot.",
+    "figure": {
+      "caption": "Peinture pour 37,5 m² à 10 m² par litre",
+      "bars": [
+        {
+          "label": "1 couche",
+          "value": 3.75,
+          "display": "3,75 litres"
+        },
+        {
+          "label": "2 couches",
+          "value": 7.5,
+          "display": "7,50 litres"
+        },
+        {
+          "label": "3 couches",
+          "value": 11.25,
+          "display": "11,25 litres"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Partez de l’emprise au sol, débords compris, et appliquez la pente. Pour un toit à 35°, divisez par le cosinus de 35°, soit environ 0,819 : une emprise de 80 m² donne 97,7 m² de toiture. Le calculateur attend la montée pour 12 unités horizontales ; 35° correspondent à environ 8,4.",
+    "figure": {
+      "caption": "Toiture pour 80 m² d’emprise",
+      "bars": [
+        {
+          "label": "Pente de 20°",
+          "value": 85.1342,
+          "display": "85,1 m²"
+        },
+        {
+          "label": "Pente de 30°",
+          "value": 92.376,
+          "display": "92,4 m²"
+        },
+        {
+          "label": "Pente de 35°",
+          "value": 97.662,
+          "display": "97,7 m²"
+        },
+        {
+          "label": "Pente de 45°",
+          "value": 113.1371,
+          "display": "113,1 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Divisez la surface à couvrir par celle d’un carreau. Pour 12 m² en carreaux de 60 cm × 60 cm, il faut 34 carreaux, ou 37 avec 10 % de marge pour les coupes. Achetez tout en une fois : la teinte peut changer d’un bain de fabrication à l’autre.",
+    "figure": {
+      "caption": "Carreaux 60 × 60 cm, avec 10 % de marge",
+      "bars": [
+        {
+          "label": "8 m²",
+          "value": 25,
+          "display": "25 carreaux"
+        },
+        {
+          "label": "12 m²",
+          "value": 37,
+          "display": "37 carreaux"
+        },
+        {
+          "label": "20 m²",
+          "value": 62,
+          "display": "62 carreaux"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Retirez de votre objectif les points déjà acquis, puis divisez par le poids restant. Avec 11/20 sur 60 % du semestre, viser 12/20 demande (12 − 6,6) ÷ 0,4 = 13,5/20 à l’examen final. Le calculateur travaille en pourcentage : multipliez vos notes sur 20 par 5 avant de les saisir.",
+    "figure": {
+      "caption": "Note finale (40 %) à obtenir après 11/20",
+      "bars": [
+        {
+          "label": "Pour finir à 10/20",
+          "value": 8.5,
+          "display": "8,5/20"
+        },
+        {
+          "label": "Pour finir à 11/20",
+          "value": 11,
+          "display": "11/20"
+        },
+        {
+          "label": "Pour finir à 12/20",
+          "value": 13.5,
+          "display": "13,5/20"
+        },
+        {
+          "label": "Pour finir à 13/20",
+          "value": 16,
+          "display": "16/20"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "Le GPA est une moyenne américaine sur 4,0, pondérée par les crédits. Un A et un C dans deux cours de 3 crédits donnent (12 + 6) ÷ 6 = 3,0. Il n’existe pas de conversion officielle entre une moyenne sur 20 et un GPA : suivez la méthode indiquée par l’université où vous postulez.",
+    "figure": {
+      "caption": "GPA avec deux cours de 3 crédits",
+      "bars": [
+        {
+          "label": "A et A",
+          "value": 4,
+          "display": "4,0"
+        },
+        {
+          "label": "A et B",
+          "value": 3.5,
+          "display": "3,5"
+        },
+        {
+          "label": "A et C",
+          "value": 3,
+          "display": "3,0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Multipliez chaque note par son coefficient, additionnez, puis divisez par la somme des coefficients. Un 12/20 coefficient 3 et un 15/20 coefficient 5 donnent (36 + 75) ÷ 8 = 13,88/20. Dans l’outil, saisissez vos notes en pourcentage : 12/20 devient 60 %. Divisez ensuite le résultat par 5 pour revenir sur 20.",
+    "figure": {
+      "caption": "Points apportés par chaque note",
+      "bars": [
+        {
+          "label": "15/20, coefficient 5",
+          "value": 75,
+          "display": "75 points"
+        },
+        {
+          "label": "12/20, coefficient 3",
+          "value": 36,
+          "display": "36 points"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Multipliez la masse en kilogrammes par l’accélération en m/s² pour obtenir des newtons : F = m × a. Une voiture de 1 200 kg qui accélère à 2 m/s² subit une force résultante de 2 400 N. Le moteur doit fournir davantage, car il faut aussi vaincre les frottements et la résistance de l’air.",
+    "figure": {
+      "caption": "Force résultante sur une voiture de 1 200 kg",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1200,
+          "display": "1 200 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2400,
+          "display": "2 400 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3600,
+          "display": "3 600 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "La loi d’Ohm s’écrit U = R × I. Pour trouver l’intensité, divisez la tension par la résistance : 230 V aux bornes de 46 Ω donnent 5 A. La puissance vaut alors 230 × 5 = 1 150 W. Ce calcul concerne les circuits résistifs simples. Confiez votre installation électrique à un professionnel.",
+    "figure": {
+      "caption": "Intensité sous 230 V",
+      "bars": [
+        {
+          "label": "46 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "92 Ω",
+          "value": 2.5,
+          "display": "2,5 A"
+        },
+        {
+          "label": "230 Ω",
+          "value": 1,
+          "display": "1 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Multipliez la force par la longueur du bras de levier. Une force de 300 N au bout d’une clé de 0,4 m produit un couple de 120 N·m, si vous tirez à angle droit. À 60° de la clé, le couple n’est plus que de 103,9 N·m environ. Pour vos roues, suivez la valeur du constructeur.",
+    "figure": {
+      "caption": "Couple pour une force de 300 N",
+      "bars": [
+        {
+          "label": "Levier de 0,2 m",
+          "value": 60,
+          "display": "60 N·m"
+        },
+        {
+          "label": "Levier de 0,4 m",
+          "value": 120,
+          "display": "120 N·m"
+        },
+        {
+          "label": "Levier de 0,6 m",
+          "value": 180,
+          "display": "180 N·m"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "Multipliez le prix par le pourcentage de remise, puis soustrayez. Un manteau à 120 € soldé à −30 % coûte 84 €, soit 36 € d’économie. Avec une deuxième démarque de 20 % sur le prix soldé, vous payez 67,20 €. La remise totale est de 44 %, et non de 50 %."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Multipliez les watts par les heures, puis divisez par 1 000 pour obtenir des kWh. Un radiateur de 1 500 W allumé 4 heures par jour consomme 6 kWh. Avec un prix d’exemple de 0,20 € le kWh, cela fait 1,20 € par jour et 36 € sur 30 jours, sans l’abonnement."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Multipliez la distance par la consommation, divisez par 100, puis multipliez par le prix du litre. Un trajet de 450 km à 6 L/100 km demande 27 litres. À 1,75 € le litre, comptez 47,25 € de carburant, sans les péages. À trois en covoiturage, cela fait 15,75 € par personne."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Divisez le nombre de personnes prévu par celui de la recette. Pour passer de 4 à 6 personnes, multipliez chaque ingrédient par 1,5 : 200 g de farine deviennent 300 g et 2 œufs en deviennent 3. Le temps de cuisson ne suit pas la même règle, alors surveillez le four.",
+    "figure": {
+      "caption": "200 g pour 4 personnes, adaptés",
+      "bars": [
+        {
+          "label": "2 personnes",
+          "value": 100,
+          "display": "100 g"
+        },
+        {
+          "label": "4 personnes",
+          "value": 200,
+          "display": "200 g"
+        },
+        {
+          "label": "6 personnes",
+          "value": 300,
+          "display": "300 g"
+        },
+        {
+          "label": "8 personnes",
+          "value": 400,
+          "display": "400 g"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "Pour 15 000 € empruntés à 5 % sur quatre ans, la mensualité est d’environ 345 € et les intérêts atteignent 1 581 €. Le calcul vaut pour un crédit auto classique à taux fixe. Il ne reproduit pas une LOA ou une LLD, qui sont des contrats de location.",
+    "faq": [
+      {
+        "question": "Quelle est la différence entre un crédit auto et une LOA ?",
+        "answer": "Avec un crédit auto, la voiture est à vous dès l’achat et vous remboursez le prêt. Avec une LOA, vous louez le véhicule et vous pouvez l’acheter à la fin du contrat en payant l’option d’achat."
+      },
+      {
+        "question": "Combien fait économiser un apport ?",
+        "answer": "L’apport réduit le montant emprunté, donc les intérêts. Avec 3 000 € d’apport sur une voiture à 15 000 €, vous empruntez 12 000 € : à 5 % sur quatre ans, la mensualité passe d’environ 345 € à 276 €."
+      },
+      {
+        "question": "Puis-je me rétracter après avoir signé un crédit auto ?",
+        "answer": "Pour un crédit affecté à l’achat d’une voiture, vous avez 14 jours calendaires après la signature pour vous rétracter. Ce délai peut être plus court si vous demandez à être livré tout de suite."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "Si les prix montent de 2 % par an, l’objectif de la Banque centrale européenne, un panier de 100 € coûtera environ 122 € dans dix ans. À 4 %, il coûterait 148 €. Changez le taux pour voir ce que votre épargne permettrait encore d’acheter.",
+    "faq": [
+      {
+        "question": "Ce calculateur utilise-t-il l’inflation officielle de l’Insee ?",
+        "answer": "Non, vous choisissez un taux constant. L’Insee publie chaque mois l’indice des prix à la consommation. Pour comparer deux années passées, utilisez plutôt son convertisseur franc-euro, qui s’appuie sur les prix réellement observés."
+      },
+      {
+        "question": "Combien vaudront 1 000 € dans 20 ans ?",
+        "answer": "Tout dépend du taux. À 2 % d’inflation par an, 1 000 € permettront d’acheter ce que 673 € achètent aujourd’hui. À 4 %, ce serait environ 456 €."
+      },
+      {
+        "question": "Pourquoi ma propre inflation est-elle différente ?",
+        "answer": "L’indice mesure un panier moyen. Si vous roulez beaucoup ou si vous chauffez une grande maison, l’énergie pèse plus lourd dans vos dépenses que dans la moyenne nationale."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "Pour 10 000 € empruntés à 6 % sur cinq ans, la mensualité est d’environ 193 € et les intérêts totalisent 1 600 €. Sur trois ans, vous payez 304 € par mois, mais seulement 952 € d’intérêts. Le tableau d’amortissement détaille la répartition entre capital et intérêts."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "Un prêt immobilier de 200 000 € à 3,5 % sur 20 ans donne une mensualité d’environ 1 160 € et 78 381 € d’intérêts. Ce simulateur de prêt ne compte ni l’assurance emprunteur, ni les frais de notaire, ni la garantie. Ajoutez-les pour connaître le coût réel de votre projet.",
+    "faq": [
+      {
+        "question": "L’assurance emprunteur est-elle comprise dans la mensualité ?",
+        "answer": "Non. L’outil calcule seulement le capital et les intérêts. La banque peut exiger une assurance décès et invalidité : ajoutez sa cotisation à la mensualité affichée. Vous pouvez choisir un autre assureur si les garanties sont équivalentes."
+      },
+      {
+        "question": "Quelles sont les limites d’endettement et de durée pour un prêt immobilier ?",
+        "answer": "Selon les règles du Haut Conseil de stabilité financière (HCSF), les charges d’emprunt, assurance comprise, ne doivent en principe pas dépasser 35 % des revenus nets avant impôt, et la durée 25 ans. Jusqu’à deux ans de différé peuvent s’y ajouter, par exemple pour un logement en construction. Les banques peuvent accorder un nombre limité de dérogations."
+      },
+      {
+        "question": "Puis-je rembourser mon prêt immobilier par anticipation ?",
+        "answer": "Oui, en totalité ou en partie. Les indemnités prévues au contrat ne peuvent dépasser ni six mois d’intérêts sur le capital remboursé, ni 3 % du capital restant dû. Ce calculateur ne simule pas les remboursements anticipés."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "Avec un salaire de 32 000 €, 2 % versés par vous et 3 % par l’employeur font 1 600 € d’épargne retraite par an. Au bout de 25 ans, avec un rendement supposé constant de 4 %, le capital serait d’environ 68 800 €. Les pensions des régimes obligatoires ne sont pas comptées.",
+    "faq": [
+      {
+        "question": "Ce calculateur estime-t-il ma retraite de base ?",
+        "answer": "Non. Il projette une épargne personnelle ou d’entreprise. Pour vos droits dans tous les régimes, consultez votre relevé de carrière et le simulateur du site public info-retraite.fr."
+      },
+      {
+        "question": "Peut-on l’utiliser pour un PER ?",
+        "answer": "Oui, pour une première idée du capital. Saisissez vos versements, ceux de l’employeur s’il y en a et un rendement prudent. L’outil ne calcule ni les frais du plan, ni la fiscalité à la sortie."
+      },
+      {
+        "question": "Les versements sur un PER sont-ils déductibles des impôts ?",
+        "answer": "Les versements volontaires sont en principe déductibles du revenu imposable, dans la limite d’un plafond, sauf si vous y renoncez. L’économie d’impôt n’est pas comprise dans le résultat affiché ici."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "Ce calculateur applique un simple pourcentage à une valeur. La taxe foncière française ne se calcule pas sur le prix du logement. Elle dépend de la valeur locative cadastrale, réduite de moitié pour un bien bâti, et des taux votés localement. Une base de 2 500 € taxée à 40 % donne 1 000 € par an.",
+    "faq": [
+      {
+        "question": "Comment est calculée la taxe foncière en France ?",
+        "answer": "L’administration part de la valeur locative cadastrale, un loyer annuel théorique. Pour un logement, elle en retient 50 %, puis applique les taux votés par les collectivités. La taxe d’enlèvement des ordures ménagères peut s’y ajouter."
+      },
+      {
+        "question": "Où trouver ma base d’imposition et mon taux ?",
+        "answer": "Ils figurent sur votre avis de taxe foncière, disponible dans votre espace sur impots.gouv.fr. Vous pouvez saisir ici la base et le taux total, mais le montant de l’avis reste le seul valable."
+      },
+      {
+        "question": "Puis-je saisir le prix d’achat de ma maison ?",
+        "answer": "Pas pour estimer une taxe foncière française : le résultat serait faux. Saisir une valeur de marché n’a de sens que dans les pays où la taxe est un pourcentage de cette valeur."
+      }
+    ],
+    "figure": {
+      "caption": "Taxe annuelle pour une base de 2 500 €",
+      "bars": [
+        {
+          "label": "Taux total de 30 %",
+          "value": 750,
+          "display": "750 €"
+        },
+        {
+          "label": "Taux total de 40 %",
+          "value": 1000,
+          "display": "1 000 €"
+        },
+        {
+          "label": "Taux total de 50 %",
+          "value": 1250,
+          "display": "1 250 €"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "En versant 250 € par mois pendant 25 ans à un rendement supposé de 4 %, vous auriez environ 129 000 €, dont 75 000 € de versements. Avec 2 % d’inflation, cette somme vaudrait 78 600 € d’aujourd’hui. Vos pensions de base et complémentaire viendraient s’ajouter à ce capital.",
+    "faq": [
+      {
+        "question": "Combien faut-il épargner pour la retraite ?",
+        "answer": "Partez du revenu mensuel souhaité et retirez la pension estimée sur info-retraite.fr. La différence est ce que votre épargne doit financer. Essayez aussi un rendement plus faible pour garder une marge."
+      },
+      {
+        "question": "La pension de l’Assurance retraite est-elle incluse ?",
+        "answer": "Non, ni la retraite de base ni la complémentaire Agirc-Arrco. L’outil montre uniquement ce que peuvent devenir votre épargne actuelle et vos versements."
+      },
+      {
+        "question": "Que veut dire « en euros d’aujourd’hui » ?",
+        "answer": "C’est le pouvoir d’achat de la somme future aux prix actuels. À 2 % d’inflation, 100 000 € reçus dans 25 ans permettraient d’acheter ce que 60 953 € achètent maintenant."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "Pour passer du HT au TTC avec la TVA à 20 %, multipliez par 1,2 : 80 € HT font 96 € TTC. Pour revenir au HT, divisez par 1,2. N’enlevez pas 20 % du prix TTC. Les autres taux en métropole sont de 10 %, 5,5 % et 2,1 %."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Divisez votre poids en kilogrammes par votre taille en mètres au carré. Pour 1,70 m et 68 kg, l’IMC est de 68 ÷ 2,89, soit environ 23,5. Selon les seuils de l’OMS, la corpulence normale d’un adulte va de 18,5 à moins de 25. C’est un repère : l’IMC ne distingue pas les muscles de la graisse.",
+    "figure": {
+      "caption": "IMC pour une taille de 1,70 m",
+      "bars": [
+        {
+          "label": "55 kg",
+          "value": 19.0311,
+          "display": "19,0"
+        },
+        {
+          "label": "68 kg",
+          "value": 23.5294,
+          "display": "23,5"
+        },
+        {
+          "label": "75 kg",
+          "value": 25.9516,
+          "display": "26,0"
+        },
+        {
+          "label": "90 kg",
+          "value": 31.1419,
+          "display": "31,1"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "Une femme de 35 ans qui pèse 62 kg et mesure 1,65 m a un métabolisme de base estimé à environ 1 315 kcal par jour. C’est l’énergie dépensée au repos complet, selon la formule de Mifflin-St Jeor. Les déplacements, le travail et le sport s’y ajoutent : ce chiffre n’est pas un objectif de régime.",
+    "figure": {
+      "caption": "Métabolisme de base, femme, 35 ans, 1,65 m",
+      "bars": [
+        {
+          "label": "55 kg",
+          "value": 1245.25,
+          "display": "1 245 kcal"
+        },
+        {
+          "label": "62 kg",
+          "value": 1315.25,
+          "display": "1 315 kcal"
+        },
+        {
+          "label": "70 kg",
+          "value": 1395.25,
+          "display": "1 395 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "Un mètre ruban suffit pour estimer votre masse grasse. L’outil utilise la taille, le tour de cou et le tour de taille, ainsi que le tour de hanches pour les femmes. Il applique la formule de l’US Navy. Le résultat reste approximatif : comparez surtout des mesures prises de la même façon, à plusieurs semaines d’écart."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Divisez votre temps par la distance. Un 10 km couru en 55 minutes correspond à une allure de 5 min 30 s par kilomètre, soit 10,9 km/h. À la même allure, un semi-marathon prendrait environ 1 h 56 min. C’est une simple équivalence, pas une prévision de performance.",
+    "figure": {
+      "caption": "Temps d’arrivée à 5 min 30 s par km",
+      "bars": [
+        {
+          "label": "5 km",
+          "value": 27.5,
+          "display": "27 min 30 s"
+        },
+        {
+          "label": "10 km",
+          "value": 55,
+          "display": "55 min"
+        },
+        {
+          "label": "Semi-marathon",
+          "value": 116.0362,
+          "display": "1 h 56 min"
+        },
+        {
+          "label": "Marathon",
+          "value": 232.0725,
+          "display": "3 h 52 min"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Multipliez votre métabolisme de base par un coefficient d’activité. Avec 1 500 kcal au repos et une activité légère (1,375), la dépense totale est d’environ 2 063 kcal par jour. C’est une estimation moyenne, et vos besoins réels peuvent être différents. Demandez conseil à un professionnel de santé avant un régime."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "L’Autorité européenne de sécurité des aliments retient 2 litres d’eau par jour pour les femmes et 2,5 litres pour les hommes, aliments compris. Ce calculateur part plutôt du poids : à 35 ml par kilogramme, une personne de 70 kg arrive à 2,45 litres. Vos besoins varient avec la chaleur et l’effort.",
+    "figure": {
+      "caption": "Estimation à 35 ml par kilogramme",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2,10 litres"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2,45 litres"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2,80 litres"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3,15 litres"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "Pour un rectangle, multipliez la longueur par la largeur : une chambre de 4 m sur 3,5 m fait 14 m². Un triangle vaut la base fois la hauteur, divisée par deux. Un disque vaut π × rayon² : une table ronde de 1,20 m de diamètre couvre environ 1,13 m².",
+    "figure": {
+      "caption": "Aire de figures de 2 m de côté",
+      "bars": [
+        {
+          "label": "Carré",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Disque",
+          "value": 3.1416,
+          "display": "3,14 m²"
+        },
+        {
+          "label": "Triangle",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Élever un nombre à une puissance, c’est le multiplier par lui-même : 5³ = 5 × 5 × 5 = 125. La racine cubique de 125 ramène à 5. Le logarithme de base 5 de 125 vaut 3, c’est-à-dire l’exposant de départ. Tout nombre non nul à la puissance 0 vaut 1.",
+    "figure": {
+      "caption": "Puissances de 5",
+      "bars": [
+        {
+          "label": "5 puissance 1",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "5 puissance 2",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "5 puissance 3",
+          "value": 125,
+          "display": "125"
+        },
+        {
+          "label": "5 puissance 4",
+          "value": 625,
+          "display": "625"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Calculez le discriminant Δ = b² − 4ac. Pour 2x² + 3x − 2 = 0, on trouve Δ = 9 + 16 = 25, puis x = 0,5 et x = −2. Si Δ est positif, il y a deux solutions réelles. S’il est nul, une seule. S’il est négatif, aucune solution réelle."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Pour simplifier un rapport, divisez les deux termes par leur PGCD : 20:35 devient 4:7. Pour partager 88 € dans le rapport 4:7, additionnez les parts, soit 11. Une part vaut donc 8 €, et le partage donne 32 € et 56 €. Vérifiez que la somme redonne bien 88 €."
+  },
+  "/calculators/math/statistics": {
+    "answer": "Prenons les valeurs 52, 60, 60, 68 et 75. La moyenne est de 63, la médiane de 60, le mode de 60 et l’étendue de 23. Si la première valeur était 20 au lieu de 52, la moyenne tomberait à 56,6, mais la médiane resterait à 60. Elle résiste mieux aux valeurs extrêmes.",
+    "figure": {
+      "caption": "Résumé de 52, 60, 60, 68 et 75",
+      "bars": [
+        {
+          "label": "Moyenne",
+          "value": 63,
+          "display": "63"
+        },
+        {
+          "label": "Médiane",
+          "value": 60,
+          "display": "60"
+        },
+        {
+          "label": "Étendue",
+          "value": 23,
+          "display": "23"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "Dans un triangle rectangle, le théorème de Pythagore dit que a² + b² = c². Avec des côtés de 5 cm et 12 cm, l’hypoténuse vaut √(25 + 144) = √169 = 13 cm. L’aire est de 5 × 12 ÷ 2 = 30 cm² et le périmètre de 5 + 12 + 13 = 30 cm.",
+    "figure": {
+      "caption": "Côtés d’un triangle rectangle 5-12-13",
+      "bars": [
+        {
+          "label": "Côté a",
+          "value": 5,
+          "display": "5 cm"
+        },
+        {
+          "label": "Côté b",
+          "value": 12,
+          "display": "12 cm"
+        },
+        {
+          "label": "Hypoténuse",
+          "value": 13,
+          "display": "13 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "Pour un pavé droit, multipliez longueur, largeur et hauteur. Un aquarium de 80 cm × 35 cm × 40 cm contient 112 000 cm³, soit 112 litres, car un litre vaut 1 000 cm³. Pour un cylindre, utilisez π × rayon² × hauteur : un tuyau de 5 cm de rayon et 1 m de long contient environ 7,85 litres.",
+    "figure": {
+      "caption": "Solides de 20 cm de large et de haut",
+      "bars": [
+        {
+          "label": "Cube",
+          "value": 8,
+          "display": "8 litres"
+        },
+        {
+          "label": "Cylindre",
+          "value": 6.2832,
+          "display": "6,28 litres"
+        },
+        {
+          "label": "Boule",
+          "value": 4.1888,
+          "display": "4,19 litres"
+        },
+        {
+          "label": "Cône",
+          "value": 2.0944,
+          "display": "2,09 litres"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "Un hectare vaut 10 000 m², soit un carré de 100 m de côté. L’acre anglo-saxonne vaut environ 4 047 m². Pour un logement à l’étranger, retenez qu’un mètre carré vaut environ 10,76 pieds carrés : un appartement de 75 m² fait à peu près 807 pieds carrés.",
+    "faq": [
+      {
+        "question": "Combien de mètres carrés dans un hectare ?",
+        "answer": "Un hectare compte 10 000 m². Un are en compte 100 et un centiare, unité que l’on trouve au cadastre, vaut 1 m²."
+      },
+      {
+        "question": "Quelle est la différence entre un acre et un hectare ?",
+        "answer": "Un acre vaut environ 0,405 hectare. Il faut donc près de 2,5 acres pour faire un hectare."
+      },
+      {
+        "question": "Pourquoi 1 m² ne vaut-il pas 3,28 pieds carrés ?",
+        "answer": "Parce qu’il faut convertir la longueur et la largeur. 3,28 × 3,28 donne environ 10,76."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "Un pouce vaut exactement 2,54 cm, un pied 30,48 cm et un yard 91,44 cm. Un mètre fait donc environ 3,28 pieds ou 39,37 pouces. Un écran de 55 pouces mesure ainsi environ 140 cm de diagonale. Le tableau met les longueurs métriques en face des unités anglo-saxonnes.",
+    "faq": [
+      {
+        "question": "Combien mesure 6 pieds en mètres ?",
+        "answer": "Environ 1,83 m, soit 6 × 0,3048. C’est une taille souvent citée dans les films et les fiches de sportifs américains."
+      },
+      {
+        "question": "Comment convertir des pouces en centimètres ?",
+        "answer": "Multipliez par 2,54. Un écran d’ordinateur de 24 pouces a donc une diagonale d’environ 61 cm."
+      },
+      {
+        "question": "Les valeurs du tableau sont-elles exactes ?",
+        "answer": "Les définitions le sont : le pouce vaut 25,4 mm depuis 1959. Les valeurs affichées sont arrondies pour rester lisibles."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "Un bar vaut environ 14,5 psi. Pour passer des psi aux bars, divisez par 14,5 : un pneu gonflé à 32 psi est à environ 2,2 bars. Le bar vaut aussi exactement 100 kPa. Pour votre voiture, suivez toujours la pression indiquée par le constructeur.",
+    "faq": [
+      {
+        "question": "Combien font 2,5 bars en psi ?",
+        "answer": "Environ 36 psi. Multipliez les bars par 14,5."
+      },
+      {
+        "question": "Où trouver la bonne pression de mes pneus ?",
+        "answer": "Dans le carnet d’entretien, sur le montant de la portière ou à l’intérieur de la trappe à carburant. Mesurez-la pneus froids, car elle augmente en roulant."
+      },
+      {
+        "question": "Un manomètre indique-t-il la pression absolue ?",
+        "answer": "En général, non. Un manomètre de pneu affiche zéro quand le pneu est à plat, alors que l’air ambiant est à environ 1 bar."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "Un mile par heure vaut 1,609 km/h. La limite de 130 km/h sur autoroute correspond à environ 81 mph, et 50 km/h en agglomération à 31 mph. Au Royaume-Uni, où les panneaux sont en miles, 70 mph font environ 113 km/h. Vérifiez l’unité avant de prendre la route.",
+    "faq": [
+      {
+        "question": "Combien font 100 km/h en mph ?",
+        "answer": "Environ 62,1 mph. Divisez les km/h par 1,609."
+      },
+      {
+        "question": "Combien vaut un nœud en km/h ?",
+        "answer": "Un nœud vaut exactement 1,852 km/h. Un vent de 20 nœuds souffle donc à environ 37 km/h."
+      },
+      {
+        "question": "Comment passer des km/h aux m/s ?",
+        "answer": "Divisez par 3,6. À 90 km/h, vous parcourez 25 mètres par seconde."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Pour convertir des degrés Fahrenheit en Celsius, retirez 32 puis divisez par 1,8. Une recette américaine à 350 °F se cuit à environ 177 °C, que l’on arrondit à 180 °C. Dans l’autre sens, multipliez par 1,8 et ajoutez 32 : 30 °C font 86 °F.",
+    "faq": [
+      {
+        "question": "À combien de degrés correspond le thermostat 6 ?",
+        "answer": "À environ 180 °C. Sur beaucoup de fours, il suffit de multiplier le thermostat par 30 : le thermostat 7 correspond à 210 °C."
+      },
+      {
+        "question": "Combien font 100 °F en Celsius ?",
+        "answer": "Environ 37,8 °C, une température proche de celle du corps humain."
+      },
+      {
+        "question": "Quel est le zéro absolu ?",
+        "answer": "C’est la limite basse de l’échelle des températures : 0 K, soit −273,15 °C."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "Un litre vaut 1 000 ml, ou 1 dm³. Le gallon américain fait environ 3,785 litres et le gallon impérial britannique 4,546 litres, soit 20 % de plus. La tasse américaine contient environ 237 ml. Regardez donc d’où vient la recette ou la notice avant de choisir la colonne.",
+    "faq": [
+      {
+        "question": "Combien de litres dans un mètre cube ?",
+        "answer": "1 000 litres. Votre facture d’eau est en mètres cubes : 10 m³ font donc 10 000 litres."
+      },
+      {
+        "question": "Combien de centilitres dans une tasse américaine ?",
+        "answer": "Environ 23,7 cl. Un verre doseur gradué en millilitres donne un résultat plus sûr qu’une tasse de cuisine ordinaire."
+      },
+      {
+        "question": "Combien de litres fait un gallon d’essence aux États-Unis ?",
+        "answer": "Environ 3,785 litres. Un réservoir de 50 litres contient donc à peu près 13,2 gallons américains."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "Une livre anglo-saxonne vaut environ 453,6 g, et une once 28,35 g. Une personne de 70 kg pèse donc à peu près 154 livres. En France, « une livre » au marché désigne plutôt 500 g : ne confondez pas les deux dans une recette américaine traduite en français.",
+    "faq": [
+      {
+        "question": "Combien pèse une livre en grammes ?",
+        "answer": "La livre anglo-saxonne pèse exactement 453,59237 g. Dans le langage courant français, une livre signifie un demi-kilo, soit 500 g."
+      },
+      {
+        "question": "Combien de grammes dans une once ?",
+        "answer": "Environ 28,35 g. Une recette qui demande 8 onces de beurre en veut donc 227 g."
+      },
+      {
+        "question": "Un quintal, c’est combien de kilos ?",
+        "answer": "100 kg. Une tonne compte 1 000 kg, soit dix quintaux."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "Les recettes américaines mesurent en tasses et en cuillères. Une tasse américaine contient environ 237 ml, une cuillère à soupe 15 ml et une cuillère à café 5 ml. Pour la farine, comptez souvent 120 à 125 g par tasse. Pesez les ingrédients dès que possible, car leur densité varie beaucoup.",
+    "faq": [
+      {
+        "question": "Combien de grammes dans un « stick » de beurre américain ?",
+        "answer": "Environ 113 g, soit 8 cuillères à soupe. Une plaquette française de 250 g en vaut un peu plus de deux."
+      },
+      {
+        "question": "Combien de millilitres dans une cuillère à soupe ?",
+        "answer": "15 ml, ou trois cuillères à café de 5 ml. Les cuillères de table ordinaires contiennent souvent un peu plus ou un peu moins."
+      },
+      {
+        "question": "Puis-je remplacer une « cup » par un mug ?",
+        "answer": "Mieux vaut éviter, car les mugs ont des tailles très différentes. Mesurez environ 240 ml dans un verre doseur."
+      }
+    ],
+    "figure": {
+      "caption": "Mesures américaines en millilitres",
+      "bars": [
+        {
+          "label": "1 cuillère à café",
+          "value": 4.9289,
+          "display": "4,9 ml"
+        },
+        {
+          "label": "1 cuillère à soupe",
+          "value": 14.7868,
+          "display": "14,8 ml"
+        },
+        {
+          "label": "1/4 de tasse",
+          "value": 59.1471,
+          "display": "59,1 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "Une feuille A4 mesure 21 × 29,7 cm. Pliée en deux, elle donne un A5 de 14,8 × 21 cm ; deux A4 côte à côte forment un A3 de 29,7 × 42 cm. Tous les formats A gardent presque les mêmes proportions, ce qui permet d’agrandir ou de réduire sans couper.",
+    "faq": [
+      {
+        "question": "Pourquoi une feuille A4 mesure-t-elle 21 × 29,7 cm ?",
+        "answer": "La feuille A0 a une surface de 1 m², et chaque format suivant en fait la moitié. Après quatre divisions, on arrive au format A4."
+      },
+      {
+        "question": "Quelle enveloppe choisir pour une feuille A4 ?",
+        "answer": "Une C4 pour l’envoyer à plat, une C5 si elle est pliée en deux et une DL si elle est pliée en trois."
+      },
+      {
+        "question": "Le format « Letter » américain est-il identique au format A4 ?",
+        "answer": "Non. Il mesure 21,59 × 27,94 cm : il est un peu plus large et plus court. Choisissez le bon format avant d’imprimer un document venu des États-Unis."
+      }
+    ],
+    "figure": {
+      "caption": "Surface des formats A",
+      "bars": [
+        {
+          "label": "A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "A3",
+          "value": 1247.4,
+          "display": "1 247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "La définition d’un écran est son nombre de pixels en largeur et en hauteur. La HD compte 1280 × 720 pixels, la Full HD 1920 × 1080 et la 4K 3840 × 2160. La 4K affiche donc quatre fois plus de pixels que la Full HD, même si la différence se voit peu de loin.",
+    "faq": [
+      {
+        "question": "Quelle est la différence entre définition et résolution ?",
+        "answer": "La définition est le nombre total de pixels, comme 1920 × 1080. La résolution est leur densité, en pixels par pouce. Dans la vie courante, on emploie souvent les deux mots l’un pour l’autre."
+      },
+      {
+        "question": "Que veut dire le « p » de 1080p ?",
+        "answer": "Il signifie « progressif » : toutes les lignes de l’image sont affichées à chaque fois. Le nombre indique les lignes de haut en bas."
+      },
+      {
+        "question": "Combien de mégapixels compte une image 4K ?",
+        "answer": "Environ 8,3. Le calcul est 3840 × 2160 = 8 294 400 pixels."
+      }
+    ],
+    "figure": {
+      "caption": "Nombre de lignes de haut en bas",
+      "bars": [
+        {
+          "label": "HD",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1 080"
+        },
+        {
+          "label": "4K",
+          "value": 2160,
+          "display": "2 160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Un tableau d’amortissement montre, échéance après échéance, la part des intérêts, celle du capital et le capital restant dû. Ici, 100 000 € empruntés à 5 % sur 20 ans se remboursent 659,96 € par mois. Après dix ans, il reste encore 62 222 € à rembourser, soit plus de la moitié.",
+    "faq": [
+      {
+        "question": "Où trouver le tableau d’amortissement de mon prêt ?",
+        "answer": "Votre banque le joint à l’offre de prêt à taux fixe et peut vous en fournir un nouveau. Le calculateur de prêt permet aussi d’en établir un avec votre capital, votre taux et votre durée."
+      },
+      {
+        "question": "Que devient le tableau après un remboursement anticipé ?",
+        "answer": "Le capital restant dû baisse, donc les intérêts futurs aussi. Selon votre contrat et votre choix, la durée raccourcit ou la mensualité diminue. Demandez un tableau mis à jour à la banque."
+      },
+      {
+        "question": "L’assurance emprunteur figure-t-elle dans cet exemple ?",
+        "answer": "Non. L’exemple couvre seulement le capital et les intérêts. Dans le tableau de votre banque, l’assurance occupe souvent une colonne à part."
+      }
+    ],
+    "figure": {
+      "caption": "Capital restant dû sur l’exemple",
+      "bars": [
+        {
+          "label": "Départ",
+          "value": 100000,
+          "display": "100 000 €"
+        },
+        {
+          "label": "Après 5 ans",
+          "value": 83454.8632,
+          "display": "83 455 €"
+        },
+        {
+          "label": "Après 10 ans",
+          "value": 62221.5183,
+          "display": "62 222 €"
+        },
+        {
+          "label": "Après 15 ans",
+          "value": 34971.5208,
+          "display": "34 972 €"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Chaque case indique ce que devient 1 € placé à un taux annuel constant. À 3 % pendant 20 ans, on lit environ 1,81 : 2 000 € deviendraient donc près de 3 612 €. Ce calcul ignore les frais, les prélèvements et les changements de taux.",
+    "faq": [
+      {
+        "question": "En combien de temps un placement double-t-il ?",
+        "answer": "Divisez 72 par le taux pour avoir un ordre de grandeur. À 3 %, il faut environ 24 ans, et à 4 %, environ 18 ans."
+      },
+      {
+        "question": "Le tableau convient-il au Livret A ?",
+        "answer": "Seulement comme approximation. Le taux du Livret A est révisé régulièrement, alors que le tableau suppose un taux qui ne change jamais."
+      },
+      {
+        "question": "L’inflation est-elle prise en compte ?",
+        "answer": "Non. Si votre épargne rapporte 3 % et que les prix montent de 2 %, votre pouvoir d’achat ne progresse que d’environ 1,0 % par an."
+      }
+    ],
+    "figure": {
+      "caption": "1 000 € placés à 3 % par an",
+      "bars": [
+        {
+          "label": "5 ans",
+          "value": 1159.2741,
+          "display": "1 159 €"
+        },
+        {
+          "label": "10 ans",
+          "value": 1343.9164,
+          "display": "1 344 €"
+        },
+        {
+          "label": "20 ans",
+          "value": 1806.1112,
+          "display": "1 806 €"
+        },
+        {
+          "label": "30 ans",
+          "value": 2427.2625,
+          "display": "2 427 €"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "L’argent qui ne rapporte rien perd du pouvoir d’achat quand les prix montent. Avec 2 % d’inflation par an, 100 € n’achètent plus que l’équivalent de 82,03 € après dix ans et de 67,30 € après vingt ans. Le tableau utilise des taux constants, pas les chiffres passés de l’Insee.",
+    "faq": [
+      {
+        "question": "Pourquoi ne pas retirer simplement 2 % chaque année ?",
+        "answer": "Parce que chaque hausse s’applique à des prix déjà augmentés. Après dix ans à 2 %, la perte est d’environ 18 %, et non de 20 %."
+      },
+      {
+        "question": "Où trouver les chiffres officiels de l’inflation ?",
+        "answer": "L’Insee publie l’indice des prix à la consommation chaque mois. Son convertisseur permet aussi de comparer le pouvoir d’achat entre deux années passées."
+      },
+      {
+        "question": "Comment protéger son épargne de l’inflation ?",
+        "answer": "Le pouvoir d’achat se maintient si le rendement net égale au moins la hausse des prix. Un rendement plus élevé s’accompagne en général d’un risque plus élevé."
+      }
+    ],
+    "figure": {
+      "caption": "Pouvoir d’achat de 100 € après dix ans",
+      "bars": [
+        {
+          "label": "Inflation de 2 %",
+          "value": 82.0348,
+          "display": "82,03 €"
+        },
+        {
+          "label": "Inflation de 3 %",
+          "value": 74.4094,
+          "display": "74,41 €"
+        },
+        {
+          "label": "Inflation de 5 %",
+          "value": 61.3913,
+          "display": "61,39 €"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Un préfixe multiplie ou divise une unité par une puissance de dix. Un kilomètre vaut 1 000 mètres et un millimètre un millième de mètre. Respectez les majuscules : mW signifie milliwatt et MW mégawatt, un milliard de fois plus. Le symbole de kilo s’écrit toujours avec un petit k.",
+    "faq": [
+      {
+        "question": "Combien de microgrammes dans un milligramme ?",
+        "answer": "1 000. Les étiquettes de vitamines utilisent souvent le microgramme, noté µg."
+      },
+      {
+        "question": "Quelle est la différence entre un kilooctet et un kibioctet ?",
+        "answer": "Un kilooctet (ko) vaut 1 000 octets. Un kibioctet (Kio) en vaut 1 024. Certains logiciels affichent encore « Ko » pour 1 024 octets."
+      },
+      {
+        "question": "Qu’y a-t-il après giga ?",
+        "answer": "Téra, soit mille milliards. Un téraoctet vaut 1 000 gigaoctets."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Cherchez le premier nombre dans la colonne de gauche et le second dans la ligne du haut : leur croisement donne le produit, par exemple 7 × 8 = 56. La grille va de 1 × 1 à 12 × 12. À l’école élémentaire, on apprend surtout les tables de 2 à 9.",
+    "faq": [
+      {
+        "question": "Dans quel ordre apprendre les tables de multiplication ?",
+        "answer": "Commencez par les tables de 2, 5 et 10, puis 3 et 4. Celles de 6, 7, 8 et 9 deviennent plus faciles, car la moitié des résultats est déjà connue."
+      },
+      {
+        "question": "Existe-t-il une astuce pour la table de 9 ?",
+        "answer": "Oui. De 9 × 1 à 9 × 10, la somme des chiffres du résultat vaut toujours 9 : 9 × 7 = 63, et 6 + 3 = 9."
+      },
+      {
+        "question": "Est-ce que 7 × 8 et 8 × 7 donnent le même résultat ?",
+        "answer": "Oui, 56 dans les deux cas. L’ordre des facteurs ne change pas le produit, donc un résultat appris en donne deux."
+      }
+    ],
+    "figure": {
+      "caption": "Table de 8",
+      "bars": [
+        {
+          "label": "8 × 2",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "8 × 5",
+          "value": 40,
+          "display": "40"
+        },
+        {
+          "label": "8 × 8",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "8 × 11",
+          "value": 88,
+          "display": "88"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Pour écrire un pourcentage en fraction, placez-le sur 100 puis simplifiez : 40 % = 40/100 = 2/5. Dans l’autre sens, divisez le numérateur par le dénominateur et multipliez par 100 : 3/8 = 0,375, soit 37,5 %. Le tableau réunit les équivalences les plus utiles au collège et dans la vie courante.",
+    "faq": [
+      {
+        "question": "Quelle fraction correspond à 12,5 % ?",
+        "answer": "1/8. C’est la moitié de 25 %, qui correspond à un quart."
+      },
+      {
+        "question": "Comment écrire 1/3 en pourcentage ?",
+        "answer": "Environ 33,33 %. La division ne s’arrête jamais, donc la valeur du tableau est arrondie."
+      },
+      {
+        "question": "Que vaut 3/5 en pourcentage ?",
+        "answer": "60 %, car un cinquième vaut 20 %."
+      }
+    ],
+    "figure": {
+      "caption": "Fractions courantes en pourcentage",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "75 %"
+        },
+        {
+          "label": "2/3",
+          "value": 66.6667,
+          "display": "66,7 %"
+        },
+        {
+          "label": "3/5",
+          "value": 60,
+          "display": "60 %"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "37,5 %"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Le tableau donne les 95 nombres premiers inférieurs à 500. Il y en a 25 avant 100, de 2 à 97. Un nombre premier a exactement deux diviseurs, 1 et lui-même. Ils deviennent plus rares en moyenne quand on avance, mais des paires proches existent encore, comme 461 et 463.",
+    "faq": [
+      {
+        "question": "Pourquoi 1 n’est-il pas un nombre premier ?",
+        "answer": "Un nombre premier doit avoir exactement deux diviseurs. Le nombre 1 n’en a qu’un seul : lui-même."
+      },
+      {
+        "question": "91 est-il un nombre premier ?",
+        "answer": "Non. 91 = 7 × 13, même s’il a l’air premier au premier regard."
+      },
+      {
+        "question": "Comment trouver les nombres premiers à la main ?",
+        "answer": "Écrivez les nombres, puis barrez les multiples de 2, de 3, de 5, de 7 et ainsi de suite, sans barrer ces nombres eux-mêmes. Ceux qui restent sont premiers. C’est le crible d’Ératosthène."
+      }
+    ],
+    "figure": {
+      "caption": "Nombres premiers par centaine",
+      "bars": [
+        {
+          "label": "De 1 à 100",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "De 101 à 200",
+          "value": 21,
+          "display": "21"
+        },
+        {
+          "label": "De 201 à 300",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "De 301 à 400",
+          "value": 16,
+          "display": "16"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Ce tableau aide à lire les siècles, les horloges et les noms de rois. XXI vaut 21, Louis XIV est le quatorzième du nom et MMXXVI signifie 2026. On additionne les symboles de gauche à droite. Un symbole plus petit placé avant un plus grand se soustrait : IX vaut 9.",
+    "faq": [
+      {
+        "question": "Comment écrire le XIXe siècle en chiffres romains ?",
+        "answer": "XIX, c’est-à-dire 10 + 9. En français, les siècles s’écrivent d’habitude en chiffres romains."
+      },
+      {
+        "question": "Que signifie MDCCLXXXIX ?",
+        "answer": "1789 : 1000 + 500 + 200 + 80 + 9. C’est l’année de la prise de la Bastille."
+      },
+      {
+        "question": "Comment écrire 400 en chiffres romains ?",
+        "answer": "CD, soit 100 placé avant 500. On n’écrit pas CCCC dans la notation moderne."
+      }
+    ],
+    "figure": {
+      "caption": "Valeur des premiers symboles",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "Le carré d’un nombre est ce nombre multiplié par lui-même : 15² = 15 × 15 = 225. Le cube utilise trois facteurs : 5³ = 5 × 5 × 5 = 125. Le tableau donne les carrés, les cubes et les racines carrées de 1 à 25, pratiques pour le théorème de Pythagore.",
+    "faq": [
+      {
+        "question": "Quels carrés parfaits faut-il connaître au collège ?",
+        "answer": "Ceux de 1 à 12 sont très utiles : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 et 144."
+      },
+      {
+        "question": "Quelle est la racine carrée de 225 ?",
+        "answer": "15, car 15 × 15 = 225."
+      },
+      {
+        "question": "Quelle est la différence entre le carré et le double ?",
+        "answer": "Le double de 6 est 12, alors que son carré est 36. On ajoute dans un cas, on multiplie le nombre par lui-même dans l’autre."
+      }
+    ],
+    "figure": {
+      "caption": "Premiers cubes",
+      "bars": [
+        {
+          "label": "2 au cube",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 au cube",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 au cube",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 au cube",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "La valeur future de versements réguliers est égale au versement × ((1 + i)ⁿ − 1) ÷ i, où i est le taux par période et n le nombre de versements. Avec 100 € versés à la fin de chaque mois à 5 % par an, on obtient environ 15 528 € en 10 ans, dont 12 000 € de versements.",
+    "table": {
+      "caption": "200 € versés au début de chaque mois à 4 %",
+      "columns": [
+        "Durée",
+        "Total versé",
+        "Valeur future"
+      ],
+      "rows": [
+        [
+          "10 ans",
+          "24 000 €",
+          "29 548 €"
+        ],
+        [
+          "20 ans",
+          "48 000 €",
+          "73 599 €"
+        ],
+        [
+          "30 ans",
+          "72 000 €",
+          "139 273 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Comment calculer la valeur future dans Excel ?",
+        "answer": "Utilisez la fonction VC. Pour 200 € par mois pendant 20 ans à 4 %, saisissez =VC(0,04/12;240;-200;0;1). Remplacez le dernier 1 par 0 si vous versez en fin de mois."
+      }
+    ],
+    "figure": {
+      "caption": "Valeur future de 200 € par mois à 4 %",
+      "bars": [
+        {
+          "label": "10 ans",
+          "value": 29548.1275,
+          "display": "29 548 €"
+        },
+        {
+          "label": "20 ans",
+          "value": 73599.4416,
+          "display": "73 599 €"
+        },
+        {
+          "label": "30 ans",
+          "value": 139272.5805,
+          "display": "139 273 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Multipliez le capital de départ par (1 + taux ÷ nombre de périodes par an), à la puissance du nombre total de périodes. Par exemple, 1 000 € à 5 % par an deviennent environ 1 628,89 € en 10 ans, dont 628,89 € d’intérêts, avant impôts et frais.",
+    "table": {
+      "caption": "Évolution de 10 000 €, intérêts ajoutés une fois par an",
+      "columns": [
+        "Durée",
+        "2 % par an",
+        "3 % par an",
+        "5 % par an"
+      ],
+      "rows": [
+        [
+          "5 ans",
+          "11 041 €",
+          "11 593 €",
+          "12 763 €"
+        ],
+        [
+          "10 ans",
+          "12 190 €",
+          "13 439 €",
+          "16 289 €"
+        ],
+        [
+          "20 ans",
+          "14 859 €",
+          "18 061 €",
+          "26 533 €"
+        ],
+        [
+          "30 ans",
+          "18 114 €",
+          "24 273 €",
+          "43 219 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Quelle formule saisir dans un tableur ?",
+        "answer": "Pour 10 000 € à 3 % avec des intérêts mensuels pendant 10 ans, saisissez =10000*(1+0,03/12)^(12*10). Vous devez obtenir 13 493,54 €."
+      }
+    ],
+    "figure": {
+      "caption": "10 000 € placés à 3 % par an",
+      "bars": [
+        {
+          "label": "5 ans",
+          "value": 11592.7407,
+          "display": "11 593 €"
+        },
+        {
+          "label": "10 ans",
+          "value": 13439.1638,
+          "display": "13 439 €"
+        },
+        {
+          "label": "20 ans",
+          "value": 18061.1123,
+          "display": "18 061 €"
+        },
+        {
+          "label": "30 ans",
+          "value": 24272.6247,
+          "display": "24 273 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Divisez le taux annuel par 12, puis utilisez la formule ci-dessous avec le montant emprunté et le nombre de mois. Par exemple, 10 000 € à 6 % sur 5 ans coûtent environ 193,33 € par mois, soit 11 599,68 € au total. Les frais et l’assurance s’ajoutent.",
+    "table": {
+      "caption": "200 000 € à 3,5 % : effet de la durée, hors assurance",
+      "columns": [
+        "Durée",
+        "Mensualité",
+        "Total des intérêts"
+      ],
+      "rows": [
+        [
+          "15 ans",
+          "1 429,77 €",
+          "57 358 €"
+        ],
+        [
+          "20 ans",
+          "1 159,92 €",
+          "78 381 €"
+        ],
+        [
+          "25 ans",
+          "1 001,25 €",
+          "100 374 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Comment calculer une mensualité dans Excel ?",
+        "answer": "Utilisez la fonction VPM. Pour 200 000 € à 3,5 % sur 20 ans, =VPM(0,035/12;240;-200000) donne 1 159,92 €, hors assurance emprunteur."
+      }
+    ],
+    "figure": {
+      "caption": "Intérêts pour 200 000 € à 3,5 %",
+      "bars": [
+        {
+          "label": "15 ans",
+          "value": 57357.7149,
+          "display": "57 358 €"
+        },
+        {
+          "label": "20 ans",
+          "value": 78380.6646,
+          "display": "78 381 €"
+        },
+        {
+          "label": "25 ans",
+          "value": 100374.1422,
+          "display": "100 374 €"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Divisez la partie par le total, puis multipliez par 100 : 30 sur 120 font 25 %. Pour une variation, soustrayez l’ancienne valeur de la nouvelle, divisez par l’ancienne et multipliez par 100. De 80 à 100, la hausse est de 25 %.",
+    "table": {
+      "caption": "Quel calcul pour quelle question",
+      "columns": [
+        "Question",
+        "Calcul",
+        "Résultat"
+      ],
+      "rows": [
+        [
+          "20 % de 45 €",
+          "45 × 0,2",
+          "9 €"
+        ],
+        [
+          "15 sur 20 en pourcentage",
+          "15 ÷ 20 × 100",
+          "75 %"
+        ],
+        [
+          "Hausse de 80 € à 92 €",
+          "12 ÷ 80 × 100",
+          "15 %"
+        ],
+        [
+          "50 € HT avec 20 % de TVA",
+          "50 × 1,2",
+          "60 € TTC"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Comment calculer un pourcentage de tête ?",
+        "answer": "Trouvez d’abord 10 % en divisant par dix. Pour 35 % de 80 €, prenez trois fois 8 € et ajoutez la moitié de 8 € : 24 + 4 = 28 €."
+      }
+    ]
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "table": {
+      "caption": "Du HT au TTC avec la TVA à 20 %",
+      "columns": [
+        "Prix HT",
+        "TVA",
+        "Prix TTC"
+      ],
+      "rows": [
+        [
+          "50,00 €",
+          "10,00 €",
+          "60,00 €"
+        ],
+        [
+          "100,00 €",
+          "20,00 €",
+          "120,00 €"
+        ],
+        [
+          "250,00 €",
+          "50,00 €",
+          "300,00 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Comment calculer la TVA à 10 % ou à 5,5 % ?",
+        "answer": "Multipliez le prix HT par 1,10 ou par 1,055. 100 € HT deviennent 110 € ou 105,50 € TTC. Pour retrouver le HT, divisez le prix TTC par le même nombre."
+      }
+    ],
+    "figure": {
+      "caption": "Prix TTC avec la TVA à 20 %",
+      "bars": [
+        {
+          "label": "50 € HT",
+          "value": 60,
+          "display": "60 € TTC"
+        },
+        {
+          "label": "100 € HT",
+          "value": 120,
+          "display": "120 € TTC"
+        },
+        {
+          "label": "250 € HT",
+          "value": 300,
+          "display": "300 € TTC"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "table": {
+      "caption": "Deux offres pour 12 000 € sur 4 ans",
+      "columns": [
+        "Offre",
+        "Mensualité",
+        "Intérêts",
+        "Frais",
+        "Coût total"
+      ],
+      "rows": [
+        [
+          "5,5 % sans frais",
+          "279,08 €",
+          "1 396 €",
+          "0 €",
+          "1 396 €"
+        ],
+        [
+          "4,9 % et 200 € de frais",
+          "275,81 €",
+          "1 239 €",
+          "200 €",
+          "1 439 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Faut-il comparer le taux nominal ou le TAEG ?",
+        "answer": "Comparez le TAEG pour un même montant et une même durée. Il réunit les intérêts, les frais de dossier et l’assurance lorsqu’elle est obligatoire. Le taux nominal ne compte que les intérêts."
+      }
+    ],
+    "figure": {
+      "caption": "Coût total de deux offres de 12 000 €",
+      "bars": [
+        {
+          "label": "5,5 % sans frais",
+          "value": 1395.7297,
+          "display": "1 396 €"
+        },
+        {
+          "label": "4,9 % et 200 € de frais",
+          "value": 1438.7967,
+          "display": "1 439 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "table": {
+      "caption": "Versement mensuel pour réunir 12 000 €",
+      "columns": [
+        "Durée",
+        "Sans intérêts",
+        "À 2 % par an"
+      ],
+      "rows": [
+        [
+          "12 mois",
+          "1 000,00 €",
+          "990,87 €"
+        ],
+        [
+          "24 mois",
+          "500,00 €",
+          "490,48 €"
+        ],
+        [
+          "36 mois",
+          "333,33 €",
+          "323,71 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Combien garder pour les imprévus ?",
+        "answer": "Trois mois de dépenses essentielles sont un repère courant. Gardez cette somme sur un livret disponible à tout moment, séparée du compte qui sert aux achats."
+      }
+    ],
+    "figure": {
+      "caption": "Versement mensuel pour 12 000 €, sans intérêts",
+      "bars": [
+        {
+          "label": "12 mois",
+          "value": 1000,
+          "display": "1 000,00 €"
+        },
+        {
+          "label": "24 mois",
+          "value": 500,
+          "display": "500,00 €"
+        },
+        {
+          "label": "36 mois",
+          "value": 333.3333,
+          "display": "333,33 €"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "Que signifie « capital restant dû » ?",
+        "answer": "C’est la part de la somme empruntée que vous devez encore rembourser après une échéance, sans les intérêts futurs. La banque s’en sert pour calculer les intérêts du mois suivant et le montant d’un remboursement anticipé."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "table": {
+      "caption": "Impôt sur les revenus de 2025, barème 2026, une part, avant décote",
+      "columns": [
+        "Revenu net imposable",
+        "Impôt brut",
+        "Taux moyen",
+        "Taux marginal"
+      ],
+      "rows": [
+        [
+          "25 000 €",
+          "1 474 €",
+          "5,9 %",
+          "11 %"
+        ],
+        [
+          "40 000 €",
+          "5 104 €",
+          "12,8 %",
+          "30 %"
+        ],
+        [
+          "100 000 €",
+          "24 801 €",
+          "24,8 %",
+          "41 %"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Passer dans la tranche supérieure fait-il baisser mon salaire net ?",
+        "answer": "Non. Seule la part du revenu qui dépasse le seuil est taxée au taux plus élevé. Pour une part, si votre revenu imposable passe de 29 579 € à 30 579 €, seuls les 1 000 € de plus sont imposés à 30 %."
+      }
+    ],
+    "figure": {
+      "caption": "Impôt brut pour une part, barème 2026",
+      "bars": [
+        {
+          "label": "25 000 €",
+          "value": 1474,
+          "display": "1 474 €"
+        },
+        {
+          "label": "40 000 €",
+          "value": 5103.99,
+          "display": "5 104 €"
+        },
+        {
+          "label": "100 000 €",
+          "value": 24800.52,
+          "display": "24 801 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "table": {
+      "caption": "Trois premières échéances : 200 000 € à 3,5 % sur 20 ans",
+      "columns": [
+        "Échéance",
+        "Intérêts",
+        "Capital",
+        "Capital restant dû"
+      ],
+      "rows": [
+        [
+          "1",
+          "583,33 €",
+          "576,59 €",
+          "199 423,41 €"
+        ],
+        [
+          "2",
+          "581,65 €",
+          "578,27 €",
+          "198 845,15 €"
+        ],
+        [
+          "3",
+          "579,97 €",
+          "579,95 €",
+          "198 265,19 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Quelle est la différence entre un prêt amortissable et un prêt in fine ?",
+        "answer": "Avec un prêt amortissable, chaque mensualité rembourse une partie du capital. Avec un prêt in fine, vous payez seulement les intérêts pendant la durée du prêt, puis tout le capital à la fin."
+      }
+    ],
+    "figure": {
+      "caption": "Capital remboursé à chaque échéance",
+      "bars": [
+        {
+          "label": "Échéance 1",
+          "value": 576.5861,
+          "display": "576,59 €"
+        },
+        {
+          "label": "Échéance 2",
+          "value": 578.2678,
+          "display": "578,27 €"
+        },
+        {
+          "label": "Échéance 3",
+          "value": 579.9544,
+          "display": "579,95 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "table": {
+      "caption": "1 000 € à 3 % : intérêts simples et composés",
+      "columns": [
+        "Durée",
+        "Intérêts simples",
+        "Intérêts composés"
+      ],
+      "rows": [
+        [
+          "5 ans",
+          "1 150,00 €",
+          "1 159,27 €"
+        ],
+        [
+          "10 ans",
+          "1 300,00 €",
+          "1 343,92 €"
+        ],
+        [
+          "20 ans",
+          "1 600,00 €",
+          "1 806,11 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Le Livret A rapporte-t-il des intérêts composés ?",
+        "answer": "Oui, d’une année sur l’autre. Les intérêts sont calculés par quinzaine et ajoutés au capital le 31 décembre. Ils produisent ensuite eux-mêmes des intérêts."
+      }
+    ],
+    "figure": {
+      "caption": "1 000 € à 3 %, intérêts composés",
+      "bars": [
+        {
+          "label": "5 ans",
+          "value": 1159.2741,
+          "display": "1 159,27 €"
+        },
+        {
+          "label": "10 ans",
+          "value": 1343.9164,
+          "display": "1 343,92 €"
+        },
+        {
+          "label": "20 ans",
+          "value": 1806.1112,
+          "display": "1 806,11 €"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "table": {
+      "caption": "Ce que 100 € achèteraient plus tard, aux prix d’aujourd’hui",
+      "columns": [
+        "Durée",
+        "Inflation de 2 %",
+        "Inflation de 3 %",
+        "Inflation de 5 %"
+      ],
+      "rows": [
+        [
+          "5 ans",
+          "90,57 €",
+          "86,26 €",
+          "78,35 €"
+        ],
+        [
+          "10 ans",
+          "82,03 €",
+          "74,41 €",
+          "61,39 €"
+        ],
+        [
+          "20 ans",
+          "67,30 €",
+          "55,37 €",
+          "37,69 €"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Qui mesure et qui maîtrise l’inflation en France ?",
+        "answer": "L’Insee mesure la hausse des prix chaque mois. La Banque centrale européenne vise 2 % à moyen terme pour l’ensemble de la zone euro, surtout en modifiant ses taux directeurs."
+      }
+    ],
+    "figure": {
+      "caption": "Pouvoir d’achat de 100 € avec 3 % d’inflation",
+      "bars": [
+        {
+          "label": "5 ans",
+          "value": 86.2609,
+          "display": "86,26 €"
+        },
+        {
+          "label": "10 ans",
+          "value": 74.4094,
+          "display": "74,41 €"
+        },
+        {
+          "label": "20 ans",
+          "value": 55.3676,
+          "display": "55,37 €"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "Trente jours après le 1er mars 2026, on arrive au 31 mars. Un mois après, on arrive au 1er avril. Un délai en jours et un délai en mois ne donnent donc pas toujours la même date. Vérifiez lequel figure dans votre contrat. Pour remonter dans le temps, choisissez la soustraction.",
+    "faq": [
+      {
+        "question": "Comment calculer la fin d’un préavis d’un mois ?",
+        "answer": "Partez de la date de réception de la lettre et ajoutez un mois. Un préavis reçu le 12 mars se termine en général le 12 avril. Vérifiez la règle prévue par votre contrat ou par la loi."
+      },
+      {
+        "question": "Que donne le 31 janvier plus un mois ?",
+        "answer": "Le dernier jour de février : le 28, ou le 29 les années bissextiles. L’outil ne déborde pas sur le mois de mars."
+      },
+      {
+        "question": "Le calcul tient-il compte des week-ends et des jours fériés ?",
+        "answer": "Non, il compte tous les jours du calendrier. Si un délai légal se termine un samedi, un dimanche ou un jour férié, vérifiez s’il est prolongé."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "Un enfant né le 1er septembre 2015 a 11 ans le 1er septembre 2026, et encore 10 ans la veille. Saisissez une date de naissance et une autre date pour obtenir l’âge en années, mois et jours. C’est utile pour une inscription, un dossier ou une limite d’âge.",
+    "faq": [
+      {
+        "question": "Comment calculer l’âge exact à une date passée ?",
+        "answer": "Saisissez la date de naissance, puis la date voulue dans le second champ. Le résultat donne les années, les mois et les jours écoulés."
+      },
+      {
+        "question": "Quel âge a une personne née un 29 février ?",
+        "answer": "Les années ordinaires, cet outil fait avancer l’âge le 28 février. C’est une règle de calcul : pour une démarche officielle, vérifiez le texte applicable."
+      },
+      {
+        "question": "Pourquoi soustraire les années ne suffit-il pas ?",
+        "answer": "Parce qu’il faut savoir si l’anniversaire est déjà passé. Une personne née en décembre 2000 a encore 25 ans en novembre 2026."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Choisissez une date pour voir les jours, les heures et les minutes qui restent. Du 1er décembre à minuit jusqu’au début du jour de Noël, il y a 24 jours. Le compteur vise minuit en temps universel, pas l’heure de Paris. Si la date est passée, il affiche le temps écoulé.",
+    "faq": [
+      {
+        "question": "Combien de jours avant mes vacances ?",
+        "answer": "Indiquez votre date de départ et lisez le nombre de jours. L’heure de départ n’est pas demandée : le compteur s’arrête au début de la journée."
+      },
+      {
+        "question": "Pourquoi le compte à rebours s’arrête-t-il à 1 h ou 2 h du matin ?",
+        "answer": "Il vise minuit UTC. En France métropolitaine, cela correspond à 1 h du matin en hiver et à 2 h en été."
+      },
+      {
+        "question": "Puis-je voir le temps écoulé depuis un événement ?",
+        "answer": "Oui. Saisissez une date passée et le compteur affiche la durée écoulée depuis ce jour."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Comptez à partir du lendemain de la première date, jusqu’à la seconde comprise. Du 1er janvier au 25 décembre 2026, il y a 358 jours, soit 51 semaines et 1 jour. Pour inclure aussi le premier jour, par exemple dans une location à la journée, ajoutez un jour au résultat."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "Noël 2026 tombe un vendredi, et le 14 juillet 2027 un mercredi. Saisissez une date pour connaître son jour, son numéro de semaine et son rang dans l’année. Vous pouvez ainsi retrouver votre jour de naissance ou savoir si un jour férié donnera un week-end prolongé.",
+    "faq": [
+      {
+        "question": "Quel jour de la semaine suis-je né ?",
+        "answer": "Saisissez votre date de naissance complète. L’outil affiche aussitôt le jour, sans tenir compte de l’heure ni du fuseau horaire."
+      },
+      {
+        "question": "Le 1er janvier 2027 permet-il un week-end prolongé ?",
+        "answer": "Oui, c’est un vendredi. Si vous ne travaillez pas le week-end, cela fait trois jours de suite."
+      },
+      {
+        "question": "Une même date tombe-t-elle le même jour chaque année ?",
+        "answer": "Non. Elle avance en général d’un jour d’une année à l’autre, et de deux jours lorsqu’un 29 février se trouve entre les deux."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "En France, on utilise les semaines ISO, du lundi au dimanche. La semaine 1 est celle qui contient le 4 janvier. C’est pourquoi le 1er janvier 2027 appartient à la semaine 53 de 2026, et non à la semaine 1. Saisissez une date pour connaître son numéro.",
+    "faq": [
+      {
+        "question": "Comment savoir si une semaine est paire ou impaire ?",
+        "answer": "Regardez le dernier chiffre du numéro : la semaine 42 est paire, la semaine 43 impaire. C’est utile pour une garde alternée ou une collecte des déchets."
+      },
+      {
+        "question": "Une année peut-elle avoir 53 semaines ?",
+        "answer": "Oui, tous les cinq ou six ans. C’est le cas de 2026. Deux semaines impaires se suivent alors : la 53, puis la 1."
+      },
+      {
+        "question": "Le numéro de semaine est-il le même partout ?",
+        "answer": "Non. La France et la plupart des pays européens suivent la norme ISO 8601. Aux États-Unis, la semaine commence souvent le dimanche et le numéro peut être différent."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "L’outil compte les jours du lundi au vendredi, ce que l’on appelle en général les jours ouvrés. Les jours ouvrables incluent aussi le samedi. Mai 2027 compte 21 jours en semaine. Retirez l’Ascension et le lundi de Pentecôte s’ils sont chômés : il en reste 19. Les jours fériés ne sont pas déduits automatiquement.",
+    "figure": {
+      "caption": "Jours du lundi au vendredi, fériés compris",
+      "bars": [
+        {
+          "label": "Janvier 2027",
+          "value": 21,
+          "display": "21 jours"
+        },
+        {
+          "label": "Février 2027",
+          "value": 20,
+          "display": "20 jours"
+        },
+        {
+          "label": "Mars 2027",
+          "value": 23,
+          "display": "23 jours"
+        },
+        {
+          "label": "Mai 2027",
+          "value": 21,
+          "display": "21 jours"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Les diviseurs d’un nombre sont les entiers qui le divisent sans reste. Pour 48, ce sont 1, 2, 3, 4, 6, 8, 12, 16, 24 et 48. Ajoutez un second nombre pour obtenir le PGCD et le PPCM : pour 48 et 60, on trouve 12 et 240.",
+    "faq": [
+      {
+        "question": "Quelle est la différence entre PGCD et PPCM ?",
+        "answer": "Le PGCD est le plus grand diviseur commun, le PPCM le plus petit multiple commun. Pour 8 et 12, ce sont 4 et 24."
+      },
+      {
+        "question": "Comment décomposer un nombre en facteurs premiers ?",
+        "answer": "Divisez par le plus petit nombre premier possible, puis recommencez. 60 ÷ 2 = 30, 30 ÷ 2 = 15 et 15 ÷ 3 = 5, donc 60 = 2² × 3 × 5."
+      },
+      {
+        "question": "À quoi sert le PGCD ?",
+        "answer": "Il sert à simplifier une fraction ou à faire des lots identiques. Avec 48 stylos et 60 cahiers, vous pouvez préparer 12 lots de 4 stylos et 5 cahiers."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Divisez le numérateur et le dénominateur par leur PGCD. Pour 42/56, le PGCD est 14, et la fraction devient 3/4. Vous pouvez aussi avancer par étapes : diviser par 2, puis par 7, donne le même résultat. L’outil affiche aussi la valeur décimale, ici 0,75.",
+    "faq": [
+      {
+        "question": "Qu’est-ce qu’une fraction irréductible ?",
+        "answer": "C’est une fraction dont les deux termes n’ont plus d’autre diviseur commun que 1. 3/4 est irréductible, 6/8 ne l’est pas."
+      },
+      {
+        "question": "Comment transformer une fraction en nombre décimal ?",
+        "answer": "Divisez le numérateur par le dénominateur : 3/8 = 3 ÷ 8 = 0,375. L’outil donne aussi le pourcentage."
+      },
+      {
+        "question": "Peut-on simplifier une fraction négative ?",
+        "answer": "Oui. Si les deux nombres sont négatifs, les signes s’annulent : −6/−8 devient 3/4."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "Saisissez 1234567,5 pour obtenir 1 234 567,50, avec ou sans symbole euro. En France, on sépare les milliers par une espace insécable et les décimales par une virgule. Les États-Unis font autrement : 1,234.50 y désigne mille deux cent trente-quatre dollars et cinquante cents. Un point mal lu peut changer un montant.",
+    "faq": [
+      {
+        "question": "Faut-il mettre un point ou une espace entre les milliers ?",
+        "answer": "Une espace, de préférence insécable pour éviter une coupure en fin de ligne : 25 000. Le point sert de séparateur en Allemagne ou en Espagne, pas en France."
+      },
+      {
+        "question": "Où placer le symbole euro ?",
+        "answer": "Après le nombre, avec une espace : 12,50 €. Les centimes s’écrivent avec deux chiffres."
+      },
+      {
+        "question": "L’outil convertit-il les devises ?",
+        "answer": "Non. Il change seulement la présentation du nombre et le symbole. Aucun taux de change n’est appliqué."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Cet outil écrit les nombres en toutes lettres, mais seulement en anglais : 1 250 devient « one thousand two hundred and fifty ». Il sert pour un document ou un exercice d’anglais, avec deux décimales au maximum. Pour un chèque français, écrivez vous-même « mille deux cent cinquante euros ».",
+    "faq": [
+      {
+        "question": "Comment écrire un montant en lettres sur un chèque français ?",
+        "answer": "Écrivez les euros, puis les centimes : 245,60 € donne « deux cent quarante-cinq euros et soixante centimes ». Si les lettres et les chiffres diffèrent, c’est la somme en lettres qui compte."
+      },
+      {
+        "question": "Faut-il un « s » à cent et à vingt ?",
+        "answer": "Oui, s’ils sont multipliés et terminent le nombre : deux cents, quatre-vingts. Non, s’ils sont suivis d’un autre nombre : deux cent trois, quatre-vingt-deux. Mille reste invariable."
+      },
+      {
+        "question": "Que veut dire « billion » en anglais ?",
+        "answer": "Un milliard. Le billion français vaut mille milliards et se dit « trillion » en anglais : attention à ce faux ami dans les documents financiers."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Divisez par 100, puis multipliez : 20 % de 45 € font 45 × 20 ÷ 100 = 9 €. Pour exprimer une part en pourcentage, divisez-la par le total : 15 sur 20 donne 75 %. Pour une hausse ou une baisse, divisez l’écart par la valeur de départ.",
+    "faq": [
+      {
+        "question": "Comment calculer un pourcentage d’augmentation ?",
+        "answer": "Retirez l’ancienne valeur de la nouvelle et divisez par l’ancienne. Une facture qui passe de 80 € à 92 € augmente de 12 €, et 12 ÷ 80 = 15 %."
+      },
+      {
+        "question": "Comment retirer 20 % d’un prix ?",
+        "answer": "Multipliez par 0,8. Un article à 60 € coûte 48 € après une remise de 20 %. Pour retirer la TVA d’un prix TTC, divisez plutôt par 1,2."
+      },
+      {
+        "question": "Quelle est la différence entre un pourcentage et un point ?",
+        "answer": "Un taux qui passe de 10 % à 15 % gagne 5 points, mais il augmente de 50 %. Les deux phrases sont justes et ne disent pas la même chose."
+      }
+    ],
+    "figure": {
+      "caption": "Pourcentages de 45 €",
+      "bars": [
+        {
+          "label": "10 %",
+          "value": 4.5,
+          "display": "4,50 €"
+        },
+        {
+          "label": "20 %",
+          "value": 9,
+          "display": "9,00 €"
+        },
+        {
+          "label": "25 %",
+          "value": 11.25,
+          "display": "11,25 €"
+        },
+        {
+          "label": "50 %",
+          "value": 22.5,
+          "display": "22,50 €"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "Un entier supérieur à 1 est premier s’il n’est divisible que par 1 et par lui-même. Pour tester 101, essayez 2, 3, 5 et 7 : aucun ne tombe juste, donc 101 est premier. En revanche, 51 = 3 × 17 ne l’est pas. L’outil affiche aussi la décomposition.",
+    "faq": [
+      {
+        "question": "Comment voir vite qu’un nombre n’est pas premier ?",
+        "answer": "Au-delà de 5, un nombre pair, terminé par 5 ou dont la somme des chiffres est un multiple de 3 n’est pas premier."
+      },
+      {
+        "question": "Quels sont les dix premiers nombres premiers ?",
+        "answer": "2, 3, 5, 7, 11, 13, 17, 19, 23 et 29."
+      },
+      {
+        "question": "Jusqu’où faut-il tester les diviseurs ?",
+        "answer": "Jusqu’à la racine carrée du nombre. Pour 101, elle est d’environ 10,05 : tester les nombres premiers jusqu’à 7 suffit."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Les chiffres romains utilisent sept lettres : I, V, X, L, C, D et M. On les additionne en partant de la plus grande. Une lettre plus petite placée devant une plus grande se soustrait : IX vaut 9 et XI vaut 11. Ainsi, 2026 s’écrit MMXXVI et le XXIe siècle est le 21e.",
+    "faq": [
+      {
+        "question": "Comment lire une date en chiffres romains sur un monument ?",
+        "answer": "Découpez-la en groupes, puis additionnez. MDCCCLXXXIX = 1000 + 800 + 80 + 9, soit 1889, l’année de la tour Eiffel."
+      },
+      {
+        "question": "Quel est le plus grand nombre que l’outil peut convertir ?",
+        "answer": "3 999, soit MMMCMXCIX. Au-delà, il faudrait un trait au-dessus des lettres, que l’outil ne gère pas."
+      },
+      {
+        "question": "Peut-on écrire IC pour 99 ?",
+        "answer": "Non. I ne se place que devant V ou X. On écrit XCIX, soit 90 + 9."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Cet outil lit un nombre écrit en anglais et le transforme en chiffres : « two hundred and forty-five » donne 245. Il accepte « minus », « point » et un « and » facultatif. Les mots français, comme « deux cent quarante-cinq », ne sont pas reconnus. Il aide à vérifier un contrat ou un document en anglais.",
+    "faq": [
+      {
+        "question": "Puis-je saisir un nombre en français ?",
+        "answer": "Non, seuls les mots anglais sont lus. « Douze » ne sera pas reconnu, alors que « twelve » donnera 12."
+      },
+      {
+        "question": "Comment saisir un montant avec des centimes ?",
+        "answer": "N’écrivez pas la devise. Tapez par exemple « twelve point five » pour 12,5, ou convertissez séparément la partie entière et les centimes."
+      },
+      {
+        "question": "Comment l’outil comprend-il « one billion » ?",
+        "answer": "Comme 1 000 000 000, c’est-à-dire un milliard. C’est le sens actuel aux États-Unis et au Royaume-Uni."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Avec 2 200 € nets par mois, la règle 50/30/20 donne 1 100 € pour les besoins, 660 € pour les envies et 440 € pour l’épargne. Les besoins comprennent le logement, l’énergie, les courses, les transports et les assurances. S’ils dépassent la moitié du revenu, réduisez les deux autres parts.",
+    "faq": [
+      {
+        "question": "La règle 50/30/20 est-elle réaliste en France ?",
+        "answer": "Cela dépend surtout du logement. Dans une grande ville, le loyer peut à lui seul absorber une grosse part du budget. Servez-vous de la règle comme repère, puis ajustez les pourcentages."
+      },
+      {
+        "question": "Quel revenu faut-il saisir ?",
+        "answer": "Le montant qui arrive sur votre compte : le net après impôt, si vous êtes prélevé à la source. Ajoutez vos autres revenus réguliers."
+      },
+      {
+        "question": "Comment prévoir les dépenses annuelles ?",
+        "answer": "Divisez-les par 12 et comptez-les chaque mois. Pensez à la taxe foncière, au contrôle technique, à l’assurance auto et aux cadeaux de Noël."
+      }
+    ],
+    "figure": {
+      "caption": "Répartition 50/30/20 de 2 200 €",
+      "bars": [
+        {
+          "label": "Besoins",
+          "value": 1100,
+          "display": "1 100 €"
+        },
+        {
+          "label": "Envies",
+          "value": 660,
+          "display": "660 €"
+        },
+        {
+          "label": "Épargne",
+          "value": 440,
+          "display": "440 €"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Pour rembourser 2 000 € à 20 % avec 100 € par mois, il faut 25 mois et environ 453 € d’intérêts. Avec 150 € par mois, comptez 16 mois et 281 €. Le calcul suppose un taux fixe et aucun nouvel achat à crédit. Testez plusieurs mensualités.",
+    "faq": [
+      {
+        "question": "Quelle dette rembourser en premier ?",
+        "answer": "Payez d’abord le loyer, l’énergie et les impôts, car un impayé peut avoir des conséquences graves. Ensuite, le crédit au taux le plus élevé est en général celui qui coûte le plus."
+      },
+      {
+        "question": "Pourquoi un crédit renouvelable dure-t-il si longtemps ?",
+        "answer": "Son taux est souvent élevé et une petite mensualité couvre surtout les intérêts. En payant un peu plus chaque mois, vous réduisez plus vite le capital."
+      },
+      {
+        "question": "Que faire si je ne peux plus rembourser ?",
+        "answer": "Contactez vite votre banque et un Point conseil budget, un service gratuit. Vous pouvez aussi déposer sans frais un dossier de surendettement auprès de la Banque de France."
+      }
+    ],
+    "figure": {
+      "caption": "Intérêts pour 2 000 € à 20 %",
+      "bars": [
+        {
+          "label": "60 € par mois",
+          "value": 943.6378,
+          "display": "944 €"
+        },
+        {
+          "label": "100 € par mois",
+          "value": 453.2139,
+          "display": "453 €"
+        },
+        {
+          "label": "150 € par mois",
+          "value": 280.8283,
+          "display": "281 €"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "Réunir 15 000 € d’apport en quatre ans demande 312,50 € par mois, sans compter les intérêts. Si vous avez déjà 3 000 €, il suffit de 250 €. Modifiez l’objectif, la durée ou le taux pour trouver un versement que vous pourrez tenir chaque mois.",
+    "faq": [
+      {
+        "question": "Combien de temps faut-il pour constituer un apport ?",
+        "answer": "Divisez la somme manquante par votre épargne mensuelle. 20 000 € à raison de 400 € par mois demandent 50 mois, sans intérêts."
+      },
+      {
+        "question": "Quel taux saisir pour un Livret A ?",
+        "answer": "Le taux en vigueur, indiqué par votre banque ou sur service-public.gouv.fr. Comme il est révisé régulièrement, essayez aussi un taux un peu plus bas."
+      },
+      {
+        "question": "Que faire si je saute un mois ?",
+        "answer": "Saisissez votre épargne actuelle et le nombre de mois restants. L’outil indique le nouveau versement à prévoir."
+      }
+    ],
+    "figure": {
+      "caption": "Versement mensuel pour 15 000 €, sans intérêts",
+      "bars": [
+        {
+          "label": "En 3 ans",
+          "value": 416.6667,
+          "display": "416,67 €"
+        },
+        {
+          "label": "En 4 ans",
+          "value": 312.5,
+          "display": "312,50 €"
+        },
+        {
+          "label": "En 5 ans",
+          "value": 250,
+          "display": "250,00 €"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Lancez une pièce en ligne pour jouer à pile ou face et décider qui commence. Chaque côté a une chance sur deux de sortir. Obtenir trois fois pile de suite n’a rien d’étrange : sur des séries de trois lancers, cela arrive en moyenne une fois sur huit.",
+    "faq": [
+      {
+        "question": "Puis-je lancer plusieurs pièces à la fois ?",
+        "answer": "Oui, jusqu’à 1 000. L’outil affiche ensuite le nombre de piles et le nombre de faces."
+      },
+      {
+        "question": "Quelle est la probabilité d’avoir deux fois pile ?",
+        "answer": "Une chance sur quatre, soit 25 %. Les quatre résultats possibles sont pile-pile, pile-face, face-pile et face-face."
+      },
+      {
+        "question": "Après cinq faces, pile a-t-elle plus de chances de sortir ?",
+        "answer": "Non. La pièce n’a pas de mémoire : pile garde une chance sur deux à chaque lancer."
+      }
+    ],
+    "figure": {
+      "caption": "Nombre de piles en trois lancers",
+      "bars": [
+        {
+          "label": "Aucune pile",
+          "value": 1,
+          "display": "1 sur 8"
+        },
+        {
+          "label": "Une pile",
+          "value": 3,
+          "display": "3 sur 8"
+        },
+        {
+          "label": "Deux piles",
+          "value": 3,
+          "display": "3 sur 8"
+        },
+        {
+          "label": "Trois piles",
+          "value": 1,
+          "display": "1 sur 8"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Il manque un dé dans la boîte de jeu ? Lancez-le ici, du d4 au d100. Avec deux dés classiques, un double sort en moyenne une fois sur six et un double six une fois sur 36. Le total le plus fréquent est 7, avec une chance sur six.",
+    "faq": [
+      {
+        "question": "Puis-je m’en servir pour le Monopoly ?",
+        "answer": "Oui. Choisissez deux dés à six faces. Si les deux affichent la même valeur, vous avez fait un double."
+      },
+      {
+        "question": "Quelle est la probabilité de faire un double six ?",
+        "answer": "Une chance sur 36, soit environ 2,8 %. On multiplie 1/6 par 1/6."
+      },
+      {
+        "question": "Combien de dés puis-je lancer en même temps ?",
+        "answer": "Jusqu’à 100. L’outil additionne les résultats pour vous."
+      }
+    ],
+    "figure": {
+      "caption": "Probabilité d’obtenir un 6 avec un dé",
+      "bars": [
+        {
+          "label": "Un d6",
+          "value": 16.6667,
+          "display": "1 sur 6"
+        },
+        {
+          "label": "Un d8",
+          "value": 12.5,
+          "display": "1 sur 8"
+        },
+        {
+          "label": "Un d10",
+          "value": 10,
+          "display": "1 sur 10"
+        },
+        {
+          "label": "Un d20",
+          "value": 5,
+          "display": "1 sur 20"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "Utilisez au moins 12 caractères, avec des minuscules, des majuscules, des chiffres et des symboles. Choisissez un mot de passe différent pour chaque compte. Celui-ci est tiré au hasard dans votre navigateur et n’est pas envoyé sur Internet. Rangez-le dans un gestionnaire de mots de passe pour ne pas avoir à le retenir.",
+    "faq": [
+      {
+        "question": "Que recommande la CNIL pour un bon mot de passe ?",
+        "answer": "Elle cite en exemple au moins 12 caractères de quatre types différents. Elle conseille aussi d’utiliser un gestionnaire de mots de passe."
+      },
+      {
+        "question": "Quelqu’un peut-il voir le mot de passe généré ?",
+        "answer": "Pas par l’intermédiaire de ce site : il est créé sur votre appareil et n’est pas transmis. Si vous le copiez, il passe toutefois par le presse-papiers de l’appareil."
+      },
+      {
+        "question": "Pourquoi mieux protéger ma messagerie ?",
+        "answer": "Parce qu’elle permet de réinitialiser vos autres mots de passe. Donnez-lui un mot de passe unique et activez la double authentification."
+      }
+    ],
+    "figure": {
+      "caption": "Entropie avec les quatre types de caractères",
+      "bars": [
+        {
+          "label": "8 caractères",
+          "value": 49.0343,
+          "display": "49 bits"
+        },
+        {
+          "label": "12 caractères",
+          "value": 73.5514,
+          "display": "73 bits"
+        },
+        {
+          "label": "16 caractères",
+          "value": 98.0685,
+          "display": "98 bits"
+        },
+        {
+          "label": "20 caractères",
+          "value": 122.5857,
+          "display": "122 bits"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Choisissez un minimum, un maximum et la quantité de nombres à tirer. Pour une tombola de 250 billets, réglez de 1 à 250, demandez autant de nombres que de lots et activez « Sans répétition ». Chaque billet a alors la même chance d’être tiré.",
+    "faq": [
+      {
+        "question": "Puis-je l’utiliser pour un jeu-concours ?",
+        "answer": "Oui, chaque nombre a la même chance de sortir. Notez les réglages et le résultat, et respectez le règlement du jeu. L’outil ne délivre pas de preuve officielle du tirage."
+      },
+      {
+        "question": "Comment tirer cinq numéros sans doublon ?",
+        "answer": "Demandez 5 nombres et activez « Sans répétition ». Pour une grille de Loto, réglez l’intervalle de 1 à 49 ; cela n’augmente pas vos chances de gagner."
+      },
+      {
+        "question": "Les résultats sont-ils enregistrés ?",
+        "answer": "Non. Ils sont créés sur votre appareil et disparaissent quand vous fermez la page. Copiez-les si vous devez les garder."
+      }
+    ],
+    "figure": {
+      "caption": "Chance de gagner avec un seul billet",
+      "bars": [
+        {
+          "label": "50 billets vendus",
+          "value": 2,
+          "display": "1 sur 50"
+        },
+        {
+          "label": "100 billets vendus",
+          "value": 1,
+          "display": "1 sur 100"
+        },
+        {
+          "label": "250 billets vendus",
+          "value": 0.4,
+          "display": "1 sur 250"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Saisissez une liste de noms pour tirer un gagnant, choisir un ordre de passage ou former des équipes. C’est pratique en classe, au sport ou pour un Secret Santa entre collègues. Une classe de 30 élèves répartie en 7 groupes donne deux groupes de 5 et cinq groupes de 4.",
+    "faq": [
+      {
+        "question": "Puis-je l’utiliser en classe pour interroger un élève ?",
+        "answer": "Oui. Collez la liste des prénoms et lancez le tirage. Les noms restent dans votre navigateur et ne sont pas envoyés."
+      },
+      {
+        "question": "Comment les équipes sont-elles équilibrées ?",
+        "answer": "L’outil mélange la liste, puis place les noms un par un dans chaque équipe. Les effectifs diffèrent donc d’une personne au plus. Le niveau des joueurs n’est pas pris en compte."
+      },
+      {
+        "question": "Comment éviter de tirer deux fois la même personne ?",
+        "answer": "Effacez son nom de la liste avant le tirage suivant."
+      }
+    ]
+  },
+  "/countries/fr/salary": {
+    "answer": "Pour un salaire brut de 60 000 € par an en 2026, il reste 47 159 € net avant impôt (3 930 € par mois) et environ 40 761 € après impôt (3 397 € par mois). Cet exemple vaut pour un salarié non-cadre du privé, seul et sans enfant. L’impôt est estimé avec le barème en vigueur fin 2026.",
+    "method": "On retire d’abord du brut les cotisations du salarié de 2026 : retraite de base, Agirc-Arrco, CSG, CRDS et mutuelle obligatoire. Dans l’exemple, 60 000 € − 12 841 € = 47 159 € net avant impôt. On retire ensuite l’impôt sur le revenu : 47 159 € − 6 398 € = 40 761 € net après impôt. Le barème des revenus de 2026 est voté mais pas encore promulgué ; ses tranches sont un peu plus hautes, donc l’impôt réel devrait être légèrement plus faible.",
+    "faq": [
+      {
+        "question": "Quel pourcentage faut-il retirer pour passer du brut au net ?",
+        "answer": "Dans l’exemple à 60 000 €, les cotisations représentent environ 21,4 % du brut, mutuelle comprise. Ce taux change avec le statut, le niveau de salaire et le prix de la mutuelle. Un cadre, un agent public ou un salarié d’Alsace-Moselle n’a pas les mêmes retenues."
+      },
+      {
+        "question": "Pourquoi le net imposable est-il plus élevé que le net avant impôt ?",
+        "answer": "Parce qu’une partie de la CSG et la CRDS ne sont pas déductibles, et que la part de la mutuelle payée par l’employeur est imposable. Ces montants s’ajoutent donc au net avant impôt pour calculer l’impôt, sans être versés sur votre compte. Dans l’exemple, le net imposable est de 49 239 € ; la page affiche 44 315 €, après la déduction de 10 % pour frais professionnels."
+      },
+      {
+        "question": "Pourquoi le montant versé sur mon compte est-il différent ?",
+        "answer": "Votre employeur applique le taux de prélèvement à la source transmis par l’administration, alors que l’outil estime l’impôt de l’année entière. Les primes, les titres-restaurant, les transports ou une absence modifient aussi le montant versé."
+      }
+    ]
+  },
+  "/countries/fr/income-tax": {
+    "answer": "Avec 60 000 € de salaire brut en 2025, l’impôt sur le revenu calculé en 2026 est d’environ 6 401 € pour une personne seule, sans enfant. Le revenu imposable est de 44 325 € après la déduction de 10 %. L’exemple concerne un salarié non-cadre du privé. Il reste environ 40 769 € par an après cotisations et impôt.",
+    "method": "On retire du brut les cotisations du salarié : 60 000 € − 12 830 € = 47 170 € net avant impôt. L’impôt se calcule sur le salaire net imposable, un peu plus élevé, après la déduction de 10 % pour frais professionnels : ici 44 325 €. Le barème par tranches donne 6 401 € : il reste 47 170 € − 6 401 € = 40 769 € net après impôt. Les salaires et les cotisations sont ceux de 2025, qui comptent pour l’impôt calculé en 2026. Pour un salaire de 2026, utilisez le calculateur de salaire net.",
+    "faq": [
+      {
+        "question": "L’impôt se calcule-t-il sur le salaire brut ou sur le net ?",
+        "answer": "Sur le salaire net imposable, qui figure sur vos fiches de paie et sur la déclaration préremplie. L’administration en retire ensuite 10 % pour les frais professionnels, sauf si vous choisissez les frais réels. Dans cet outil, saisissez le brut : la conversion est faite pour vous."
+      },
+      {
+        "question": "Dans quelle tranche d’imposition suis-je avec 60 000 € brut par an ?",
+        "answer": "Dans l’exemple, le revenu imposable de 44 325 € atteint la tranche à 30 %. Seule la part au-dessus de 29 579 € est imposée à ce taux : l’impôt représente environ 14,4 % du revenu imposable."
+      },
+      {
+        "question": "Puis-je utiliser ce calcul pour un couple ou avec des enfants ?",
+        "answer": "Non, il ne compte qu’une part de quotient familial. Pour un couple marié ou pacsé, ou avec des enfants à charge, utilisez le simulateur officiel sur impots.gouv.fr."
+      }
+    ]
+  },
+  "/countries/be/income-tax": {
+    "answer": "En Belgique, avec 60 000 € brut par an en 2026, une personne seule paie environ 14 839 € d’impôt et garde 36 724 € net, soit 3 060 € par mois en moyenne. L’exemple comprend une taxe communale de 7 % et 594,12 € de cotisation spéciale. Il concerne un employé du privé sans personne à charge.",
+    "method": "On retire d’abord du brut la cotisation ONSS de 13,07 %, soit 7 842 €, puis le forfait de frais professionnels de 6 070 €. Il reste 46 088 € imposables. L’outil applique ensuite le barème par tranches, en tenant compte de la quotité exemptée de 11 550 €, et ajoute la taxe communale. Net = 60 000 − 7 842 − 594,12 − 14 839,40 = 36 724,48 €.",
+    "faq": [
+      {
+        "question": "Quelle taxe communale faut-il indiquer ?",
+        "answer": "Celle de la commune où vous habitez, car le taux change d’une commune à l’autre. L’exemple utilise 7 %. Sur 60 000 € brut, cela représente 970,80 €."
+      },
+      {
+        "question": "Pourquoi le résultat diffère-t-il de ma fiche de paie ?",
+        "answer": "Votre employeur retient un précompte professionnel, qui est une avance. L’outil estime l’impôt de l’année entière, réparti sur 12 mois. Le double pécule de vacances et les avantages ne sont pas compris."
+      },
+      {
+        "question": "Le calcul vaut-il pour un couple ou avec des enfants ?",
+        "answer": "Non. Il concerne une personne seule, sans personne à charge. Les enfants à charge et l’imposition d’un couple changent le résultat."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Divisez les litres par 3,785 pour obtenir des gallons américains : un réservoir de 50 litres en contient environ 13,2. De tête, divisez par 4 et ajoutez 5 %. C’est le gallon affiché aux pompes des États-Unis. Le gallon britannique est environ 20 % plus grand."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Divisez les litres par 4,546 : 50 litres font environ 11 gallons britanniques. Ce calcul sert surtout à comprendre une consommation en mpg dans un essai automobile britannique. À la pompe, le carburant y est vendu au litre. Pour une source américaine, prenez le gallon américain."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Multipliez les kilogrammes par 2,2046 : 70 kg font environ 154 livres (lb). De tête, doublez et ajoutez 10 %. Attention, sur nos marchés une « livre » désigne souvent 500 g, alors que la livre anglo-saxonne pèse 454 g. Un bagage de 23 kg fait environ 51 lb."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Multipliez les livres (lb) par 0,4536 : 150 lb font environ 68 kg. De tête, prenez la moitié et retirez 10 %. C’est utile pour les haltères et les poids annoncés dans les médias américains ou canadiens. La « livre » de nos marchés vaut plutôt 500 g."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Divisez les centimètres par 2,54 : 140 cm font environ 55 pouces. Pour un téléviseur, mesurez la diagonale de l’image, sans le cadre. Pour un jean, 81 cm de tour de taille correspondent à presque 32 pouces. Arrondissez seulement à la fin."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Multipliez par 1,8 puis ajoutez 32 : 20 °C font 68 °F. Un four à 180 °C correspond à 356 °F, que les recettes américaines arrondissent à 350 °F. Pour la météo, doublez et ajoutez 30 : 25 °C donnent 80, contre 77 °F exactement."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Retirez 32 puis divisez par 1,8. Une recette à 350 °F demande environ 177 °C, donc réglez le four sur 180 °C. Pour la météo, retirez 30 et prenez la moitié : 80 °F donnent 25, contre 26,7 °C exactement. Pour une fièvre, gardez le calcul exact."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Multipliez les kilomètres par 0,6214 : 10 km font 6,2 miles et un marathon 26,2 miles. Sur la route, prenez 60 % : 100 km font un peu plus de 60 miles. Pour convertir une limite, 110 km/h font environ 68 mph. Le mille marin, lui, mesure 1,852 km."
+  }
+}

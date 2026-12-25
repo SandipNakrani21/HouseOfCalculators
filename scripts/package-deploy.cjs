@@ -10,10 +10,9 @@ if (!fs.existsSync(path.join(standalone, 'server.js'))) throw new Error('Run npm
 const platform = process.platform + '-' + process.arch;
 const destination = path.join(root, 'dist', `deploy-${buildId}-${platform}`);
 const allowedSourceDirectories = new Set([
-  'src', 'src/config', 'src/config/calculators',
-  'src/lib', 'src/lib/i18n', 'src/lib/i18n/dictionaries', 'src/lib/i18n/dictionaries/regional',
+  'src', 'src/config', 'src/config/answer-copy', 'src/config/calculators', 'src/config/page-answers',
+  'src/lib', 'src/lib/search-titles', 'src/lib/i18n', 'src/lib/i18n/dictionaries', 'src/lib/i18n/dictionaries/regional',
 ]);
-// Resume validation of an incomplete package from this build; keep valid releases.
 if (fs.existsSync(destination)) {
   if (fs.existsSync(path.join(destination, 'release-manifest.json'))) throw new Error('Release folder already exists: ' + destination);
   const distRoot = path.resolve(root, 'dist') + path.sep;
@@ -21,8 +20,6 @@ if (fs.existsSync(destination)) {
 }
 if (!fs.existsSync(destination)) {
   fs.mkdirSync(destination, { recursive: true });
-  // Running standalone locally can create an image/runtime cache. Do not
-  // copy that into a release: the validation below deliberately rejects it.
   fs.cpSync(standalone, destination, {
     recursive: true,
     dereference: true,
@@ -31,7 +28,6 @@ if (!fs.existsSync(destination)) {
   fs.cpSync(path.join(root, '.next/static'), path.join(destination, '.next/static'), { recursive: true });
   fs.cpSync(path.join(root, 'public'), path.join(destination, 'public'), { recursive: true });
 }
-// The release needs no install/build step, dev dependencies, tests or source.
 fs.writeFileSync(path.join(destination, 'package.json'), JSON.stringify({
   name: 'calculator-hub-release', private: true,
   scripts: { start: 'node server.js' }, engines: { node: '>=20.9.0' },
@@ -58,7 +54,7 @@ function inspect(dir) {
       inspect(file);
     } else {
       if (relative.startsWith('src/')) {
-        const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata|source-labels)\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
+        const runtimeData = /^src\/(?:config\/calculators\/(?:metadata|tax-metadata|review-metadata|source-labels|source-translations)\.json|config\/(?:answer-copy|page-answers)\/[a-z]{2}-[a-z]{2}\.json|config\/page-answers\/sources\.json|lib\/search-titles\/[a-z]{2}-[a-z]{2}\.json|lib\/i18n\/dictionaries\/(?:[a-z-]+|regional\/[a-z-]+)\.json)$/i.test(relative);
         if (!runtimeData) throw new Error('Unexpected source file in runtime package: ' + relative);
       }
       const stat = fs.statSync(file, { bigint: true });

@@ -1,6 +1,5 @@
 import { ICON_NAMES, type IconName, type Tone, type Visual } from "@/lib/visuals";
 
-/** Reuse one cacheable path set instead of serializing every icon on every page. */
 export function Icon({ name, className = "h-5 w-5", strokeWidth = 2 }: {
   name: IconName; className?: string; strokeWidth?: number;
 }) {
@@ -18,10 +17,6 @@ const TILE_SIZES = {
   xl: { box: "h-16 w-16", icon: "h-8 w-8" },
 } as const;
 
-/**
- * The pastel circle every card leads with. Its colours come from the tone
- * classes in src/styles/components.css, which read the tokens.
- */
 export function IconTile({
   visual,
   size = "md",

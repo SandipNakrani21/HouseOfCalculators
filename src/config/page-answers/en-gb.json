@@ -1,0 +1,2569 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Divide your fixed costs by what you make on each sale. A stall paying £300 for its pitch, selling at £8 with £3 of ingredients, makes £5 a time and needs 60 sales to cover the day. Anything after the sixtieth is profit."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Take the old figure from the new one and divide by the old one. Turnover rising from £120,000 to £150,000 is growth of 25%. Over three years that is about 7.7% a year compounded, which is lower than simply dividing 25 by 3.",
+    "figure": {
+      "caption": "£120,000 growing about 7.7% a year",
+      "bars": [
+        {
+          "label": "Start",
+          "value": 120000,
+          "display": "£120,000"
+        },
+        {
+          "label": "Year 1",
+          "value": 129266.0814,
+          "display": "£129,266"
+        },
+        {
+          "label": "Year 2",
+          "value": 139247.665,
+          "display": "£139,248"
+        },
+        {
+          "label": "Year 3",
+          "value": 150000,
+          "display": "£150,000"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "To add a 30% markup to something that costs £20, multiply by 1.3 and charge £26. To make a 30% margin on it you would divide by 0.7 and charge about £28.57. The two are easy to mix up when pricing stock."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Take the cost from the selling price, then divide by the selling price. Something that costs £15 and sells for £25 makes £10, a margin of 40%. Leave VAT out of both figures if your business is VAT-registered, or the margin will look too high."
+  },
+  "/calculators/business/roas": {
+    "answer": "Return on ad spend is sales from advertising divided by its cost. £300 of ads that bring in £1,500 give a ROAS of 5. To find your break-even point, divide 1 by your profit margin: with a 40% margin you need at least 2.5 to cover the ads."
+  },
+  "/calculators/business/roi": {
+    "answer": "Return on investment is your profit as a share of the cost. Spend £5,000 and end up with £6,500 and you have made 30%. If it took two years, that works out at about 14% a year, which is a fairer figure to compare with other options."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Multiply length by width by depth in metres. A patio 5 m × 3 m and 100 mm deep needs 1.5 m³, or 1.65 m³ with 10% extra. For anything over about a cubic metre, compare a ready-mix delivery with mixing bags by hand."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Measure round the room and multiply by the height. A 4 m × 3.5 m bedroom with 2.4 m ceilings has 36 m² of wall. At 12 m² a litre, two coats take 6 litres, or a little less once you take off the door and window. Check the coverage on the tin.",
+    "figure": {
+      "caption": "Paint for 36 m² at 12 m² per litre",
+      "bars": [
+        {
+          "label": "1 coat",
+          "value": 3,
+          "display": "3 litres"
+        },
+        {
+          "label": "2 coats",
+          "value": 6,
+          "display": "6 litres"
+        },
+        {
+          "label": "3 coats",
+          "value": 9,
+          "display": "9 litres"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Start with the footprint, including the eaves, and adjust for the slope. At a 35° pitch, divide by the cosine of 35°, which is about 0.819. A 60 m² footprint then has about 73.2 m² of roof. Hips, valleys and dormers need measuring separately.",
+    "figure": {
+      "caption": "Roof area over a 60 m² footprint",
+      "bars": [
+        {
+          "label": "20° pitch",
+          "value": 63.8507,
+          "display": "63.9 m²"
+        },
+        {
+          "label": "30° pitch",
+          "value": 69.282,
+          "display": "69.3 m²"
+        },
+        {
+          "label": "35° pitch",
+          "value": 73.2465,
+          "display": "73.2 m²"
+        },
+        {
+          "label": "45° pitch",
+          "value": 84.8528,
+          "display": "84.9 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Work out the area to cover and divide by the size of one tile. A bathroom wall of 6 m² in 30 cm × 60 cm tiles needs 34 tiles, or 37 with 10% for cuts. Buy them all at once so the shade matches from box to box.",
+    "figure": {
+      "caption": "30 × 60 cm tiles by area, with 10% extra",
+      "bars": [
+        {
+          "label": "4 m²",
+          "value": 25,
+          "display": "25 tiles"
+        },
+        {
+          "label": "6 m²",
+          "value": 37,
+          "display": "37 tiles"
+        },
+        {
+          "label": "10 m²",
+          "value": 62,
+          "display": "62 tiles"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Take what you have already earned from your target, then divide by what is left. With 62% averaged over 60% of a module, you have 37.2 marks banked. To finish on 65% you need 27.8 more from the remaining 40%, which means scoring 69.5%.",
+    "figure": {
+      "caption": "Mark needed in the last 40% from a 62% average",
+      "bars": [
+        {
+          "label": "To finish on 60%",
+          "value": 57,
+          "display": "57%"
+        },
+        {
+          "label": "To finish on 62%",
+          "value": 62,
+          "display": "62%"
+        },
+        {
+          "label": "To finish on 65%",
+          "value": 69.5,
+          "display": "69.5%"
+        },
+        {
+          "label": "To finish on 70%",
+          "value": 82,
+          "display": "82%"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "GPA is an American average out of 4.0. An A in a course worth 3 credits and a C in one worth 3 give (12 + 6) ÷ 6 = 3.0. British universities use degree classes instead, and there is no official way to turn a 2:1 or a first into a GPA.",
+    "figure": {
+      "caption": "Two 3-credit courses: how the GPA changes",
+      "bars": [
+        {
+          "label": "A and A",
+          "value": 4,
+          "display": "4.0"
+        },
+        {
+          "label": "A and B",
+          "value": 3.5,
+          "display": "3.5"
+        },
+        {
+          "label": "A and C",
+          "value": 3,
+          "display": "3.0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Multiply each mark by its weighting and add them up. An essay at 65% worth 40% and an exam at 55% worth 60% give 26 + 33 = 59%. In many UK degrees that is a 2:2, one mark short of a 2:1, so small gains in the exam matter.",
+    "figure": {
+      "caption": "Marks towards a 59% result",
+      "bars": [
+        {
+          "label": "Exam (60%)",
+          "value": 33,
+          "display": "33 marks"
+        },
+        {
+          "label": "Essay (40%)",
+          "value": 26,
+          "display": "26 marks"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Multiply mass in kilograms by acceleration in m/s² to get newtons. A 1,200 kg car speeding up at 3 m/s² needs a net force of 3,600 N. Friction and air resistance mean the engine has to provide more than that.",
+    "figure": {
+      "caption": "Net force on a 1,200 kg car",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1200,
+          "display": "1,200 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2400,
+          "display": "2,400 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3600,
+          "display": "3,600 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "Current is voltage divided by resistance. A 230 V supply across a 46 Ω heating element draws 5 A and gives 230 × 5 = 1,150 W. This applies to simple resistive loads. Leave fixed wiring to a registered electrician.",
+    "figure": {
+      "caption": "Current from a 230 V supply",
+      "bars": [
+        {
+          "label": "46 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "92 Ω",
+          "value": 2.5,
+          "display": "2.5 A"
+        },
+        {
+          "label": "230 Ω",
+          "value": 1,
+          "display": "1 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Multiply the force by the length of the lever. Pulling with 200 N at the end of a 0.5 m wheel brace gives 100 Nm. That holds when you pull at right angles. At 60° to the handle it falls to about 86.6 Nm.",
+    "figure": {
+      "caption": "Torque from a 200 N pull",
+      "bars": [
+        {
+          "label": "0.25 m lever",
+          "value": 50,
+          "display": "50 Nm"
+        },
+        {
+          "label": "0.5 m lever",
+          "value": 100,
+          "display": "100 Nm"
+        },
+        {
+          "label": "0.75 m lever",
+          "value": 150,
+          "display": "150 Nm"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "Take the percentage off the full price. Trainers at £90 with 25% off cost £67.50, a saving of £22.50. With an extra 10% student discount on the sale price, you would pay £60.75. That is 32.5% off in total, not 35%."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Watts times hours, divided by 1,000, gives kilowatt-hours. A 3,000 W kettle boiling for 10 minutes a day uses 0.5 kWh. At 27p per unit that is about 13.5p a day, or £4.05 over 30 days, before the standing charge."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Divide miles by mpg to get gallons, then multiply by 4.546 for litres. A 200-mile trip at 45 mpg uses about 20.2 litres. At £1.45 a litre that is about £29.30. Sharing the car between four brings it down to around £7.30 each."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Work out the scale by dividing the number of people you are feeding by the number the recipe serves. For 6 people from a recipe for 4, multiply by 1.5, so 200 g of flour becomes 300 g. Keep an eye on the oven, as timings do not change in step.",
+    "figure": {
+      "caption": "200 g for 4 people, scaled",
+      "bars": [
+        {
+          "label": "2 people",
+          "value": 100,
+          "display": "100 g"
+        },
+        {
+          "label": "4 people",
+          "value": 200,
+          "display": "200 g"
+        },
+        {
+          "label": "6 people",
+          "value": 300,
+          "display": "300 g"
+        },
+        {
+          "label": "8 people",
+          "value": 400,
+          "display": "400 g"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/tip": {
+    "answer": "A 10% tip on a £48 bill is £4.80, bringing it to £52.80, or £13.20 each for four people. Check for a service charge first. If one has already been added you do not need to tip again, and you can ask for it to be taken off.",
+    "faq": [
+      {
+        "question": "Is tipping expected in the UK?",
+        "answer": "It is optional. About 10% is common in restaurants with table service if no service charge has been added. People rarely tip at the bar in a pub."
+      },
+      {
+        "question": "Do staff get the service charge?",
+        "answer": "Employers in England, Scotland and Wales must pass tips and service charges on to workers fairly. If you want to be sure, ask how tips are shared before you pay."
+      },
+      {
+        "question": "How do I split the bill fairly?",
+        "answer": "Add any tip to the total and divide by the number of people. If some ate much more than others, work out each person's share of the food first and add the same percentage to each."
+      }
+    ]
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "Finance £15,000 at 8% over four years and you pay about £366 a month, with £2,577 interest in total. This suits hire purchase or a personal loan, where every payment is the same. PCP deals have lower monthly payments and a large optional final one.",
+    "faq": [
+      {
+        "question": "Is hire purchase the same as PCP?",
+        "answer": "No. With hire purchase you pay off the whole car in equal instalments and own it at the end. With PCP you pay less each month, then choose whether to hand the car back, part-exchange it or pay a large final sum to keep it."
+      },
+      {
+        "question": "How much does a bigger deposit save?",
+        "answer": "It cuts the amount you borrow. A £3,000 deposit on a £15,000 car leaves £12,000 to finance. At 8% over four years that is about £293 a month instead of £366."
+      },
+      {
+        "question": "Can I settle car finance early?",
+        "answer": "You normally can. Ask the lender for a settlement figure, which will include any charge for ending the agreement early. This calculator assumes you keep paying for the full term."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "If prices rise by 2% a year, the Bank of England's target, a £100 shop would cost about £122 in ten years. At 4% it would cost about £148. Use the calculator to see how a different rate changes what your savings will buy.",
+    "faq": [
+      {
+        "question": "Is this the official UK inflation rate?",
+        "answer": "No, you choose the rate. The Office for National Statistics publishes the actual CPI figure every month. Enter that figure if you want to see what would happen if it stayed the same."
+      },
+      {
+        "question": "What is the difference between CPI and RPI?",
+        "answer": "Both track the price of a basket of goods and services, but they are worked out differently and RPI is usually higher. CPI is the measure used for the 2% target."
+      },
+      {
+        "question": "How much will £1,000 be worth in 20 years?",
+        "answer": "It depends on the rate. At 2% a year, £1,000 would buy what about £673 buys now. At 4% it would buy what about £456 does."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "Borrow £10,000 at 7% for five years and you repay about £198 a month, or £11,881 in all. Over three years it is about £309 a month and £11,116 in total. The shorter loan costs £765 less, as long as the higher repayment fits your budget."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "A £200,000 repayment mortgage at 5% over 25 years costs about £1,169 a month. You would pay back about £350,750 in all, of which £150,750 is interest. Add buildings insurance and any lender fees when you work out what you can afford, and test a higher rate for when a fixed deal ends.",
+    "faq": [
+      {
+        "question": "How much would my payments rise if rates went up?",
+        "answer": "On £200,000 over 25 years, going from 5% to 6% raises the monthly payment from about £1,169 to £1,289, or roughly £120 more. Trying a rate one or two points higher shows how much room you have in your budget."
+      },
+      {
+        "question": "Is it worth taking a longer mortgage term?",
+        "answer": "It lowers the monthly cost but adds interest. £200,000 at 5% costs about £1,169 a month over 25 years and £1,074 over 30. The longer term adds about £35,750 in interest."
+      },
+      {
+        "question": "Does this include Stamp Duty?",
+        "answer": "No. Stamp Duty Land Tax applies in England and Northern Ireland, with separate taxes in Scotland and Wales. It is normally paid soon after completion and is not part of your monthly payment."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "On a £35,000 salary, 5% from you and 3% from your employer puts £2,800 a year into your pension. Over 30 years at a steady 5% that builds to about £195,000. If your scheme uses qualifying earnings instead of full salary, the amount paid in will be lower.",
+    "faq": [
+      {
+        "question": "What is the minimum workplace pension contribution?",
+        "answer": "Under automatic enrolment the usual minimum is 8% of qualifying earnings, with at least 3% of that from your employer. Your scheme may pay in more, so check your payslip or ask your employer."
+      },
+      {
+        "question": "Does tax relief make a difference?",
+        "answer": "Yes. Basic-rate tax relief means a £100 contribution normally costs you £80. This calculator does not work out tax relief, so enter the full amount going into the pension, including the relief."
+      },
+      {
+        "question": "Is this for final salary pensions?",
+        "answer": "No. A final salary or career average pension pays an income set by the scheme's rules. This page estimates a defined contribution pot, which depends on what is paid in and how investments perform."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "This works out a yearly charge as a percentage of a property's taxable value, for example 1% of £250,000, which is £2,500. Council Tax is not worked out this way. It depends on your home's band and your local council, so check your bill or your council's website instead.",
+    "faq": [
+      {
+        "question": "Can I use this for Council Tax?",
+        "answer": "No. Council Tax is a set amount for each band, not a percentage of what your home is worth today. Your council's website lists the charge for every band."
+      },
+      {
+        "question": "When would I need this in the UK?",
+        "answer": "It is mainly useful for property abroad, where a yearly tax is often a percentage of an assessed value. Enter the value and rate from the local tax office."
+      },
+      {
+        "question": "Is this the same as Stamp Duty?",
+        "answer": "No. Stamp Duty is paid once when you buy. This calculator is for a charge that comes round every year."
+      }
+    ],
+    "figure": {
+      "caption": "Yearly charge on £250,000 at different rates",
+      "bars": [
+        {
+          "label": "0.5%",
+          "value": 1250,
+          "display": "£1,250"
+        },
+        {
+          "label": "1%",
+          "value": 2500,
+          "display": "£2,500"
+        },
+        {
+          "label": "1.5%",
+          "value": 3750,
+          "display": "£3,750"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "Put away £300 a month for 30 years at a steady 5% and you could have around £250,700, from £108,000 of your own money. With inflation at 2.5%, that is worth about £119,500 in today's money. Your State Pension would be on top.",
+    "faq": [
+      {
+        "question": "How much do I need to retire on?",
+        "answer": "Work backwards from the income you want. Take off your State Pension forecast, then see what size of pot might cover the rest. Try a lower return as well, so your plan does not depend on everything going well."
+      },
+      {
+        "question": "Is the State Pension included?",
+        "answer": "No. You can check your own forecast on GOV.UK and add it to any income from your savings. The amount depends on your National Insurance record."
+      },
+      {
+        "question": "What does today's money mean?",
+        "answer": "It is what your future pot would buy at current prices. £250,700 in 30 years would buy about what £119,500 does now if prices rose by 2.5% a year."
+      }
+    ]
+  },
+  "/calculators/finance/sip": {
+    "answer": "Pay £200 into investments at the start of every month for 20 years and, at a steady 6%, you would have about £92,900 from £48,000 of contributions. SIP stands for systematic investment plan, an Indian term. In the UK you would simply call it regular investing."
+  },
+  "/calculators/finance/student-loan": {
+    "answer": "UK government student loans take 9% of what you earn over your plan's threshold, so the size of the debt does not set your repayment. On £35,000 a year under Plan 5, that is £900 a year, or £75 a month. The calculator below is for loans with fixed repayments.",
+    "faq": [
+      {
+        "question": "When do I start repaying a UK student loan?",
+        "answer": "Usually from the April after you finish your course, and only once you earn more than your plan's threshold. If your income drops below it, repayments stop."
+      },
+      {
+        "question": "Should I pay off my student loan early?",
+        "answer": "Not always. Any balance is written off after your plan's time limit, so many people never repay in full. Early payments only save money if you would otherwise clear the whole debt."
+      },
+      {
+        "question": "Which plan am I on?",
+        "answer": "It depends on where and when you started studying. You can check in your online student loan account or on GOV.UK. The plan sets both the threshold and the date the loan is written off."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "To add VAT at 20%, multiply by 1.2, so £80 becomes £96. To remove it, divide by 1.2, so £96 goes back to £80 and the VAT is £16. For the 5% reduced rate, use 1.05 instead. Do not take 20% off the VAT-inclusive price."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Divide your weight in kilograms by your height in metres, twice. At 1.75 m and 75 kg, that gives a BMI of about 24.5, inside the healthy range of 18.5 to 24.9. The NHS uses lower limits for some ethnic backgrounds, because health risks can start sooner.",
+    "figure": {
+      "caption": "BMI at 1.75 m for different weights",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 19.5918,
+          "display": "19.6"
+        },
+        {
+          "label": "70 kg",
+          "value": 22.8571,
+          "display": "22.9"
+        },
+        {
+          "label": "80 kg",
+          "value": 26.1224,
+          "display": "26.1"
+        },
+        {
+          "label": "90 kg",
+          "value": 29.3878,
+          "display": "29.4"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "A 40-year-old man who weighs 80 kg and is 1.78 m tall has an estimated basal metabolic rate of about 1,718 kcal a day. This is the energy used at complete rest. You need more than this to cover walking, work and exercise, so do not treat it as a diet goal.",
+    "figure": {
+      "caption": "Estimated BMR of a 40-year-old man, 1.78 m",
+      "bars": [
+        {
+          "label": "70 kg",
+          "value": 1617.5,
+          "display": "1,618 kcal"
+        },
+        {
+          "label": "80 kg",
+          "value": 1717.5,
+          "display": "1,718 kcal"
+        },
+        {
+          "label": "90 kg",
+          "value": 1817.5,
+          "display": "1,818 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "You can estimate body fat at home with a tape measure, using your height, neck and waist, and your hips if you are a woman. The formula was developed for the US Navy. It is only approximate, so what matters most is how the figure changes when you measure the same way again."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Divide your time by the distance to get your pace. Run 10K in 55 minutes and you are averaging 5:30 per kilometre, or about 8:51 per mile. At the same speed a parkrun of 5K would take 27 minutes 30 seconds.",
+    "figure": {
+      "caption": "Finish time at 5:30 per kilometre",
+      "bars": [
+        {
+          "label": "5K",
+          "value": 27.5,
+          "display": "27:30"
+        },
+        {
+          "label": "10K",
+          "value": 55,
+          "display": "55:00"
+        },
+        {
+          "label": "Half marathon",
+          "value": 116.036,
+          "display": "1 h 56 min"
+        },
+        {
+          "label": "Marathon",
+          "value": 232.0725,
+          "display": "3 h 52 min"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "Your daily calorie needs are roughly your resting rate times an activity level. With a resting rate of 1,600 kcal and light activity (1.375), that comes to about 2,200 kcal a day. Food labels use 2,000 kcal as an average adult reference, but your own figure may differ."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "The NHS suggests 6 to 8 cups or glasses of fluid a day for most people, and tea, coffee and lower-fat milk all count. This calculator uses body weight instead: at 35 ml per kilogram, someone who weighs 70 kg gets about 2.45 litres, plus extra for exercise.",
+    "figure": {
+      "caption": "Daily fluid at 35 ml per kilogram",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2.1 litres"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2.45 litres"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2.8 litres"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3.15 litres"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "Multiply length by width for a rectangle: a 4 m by 3.5 m bedroom is 14 m². A triangle is half the base times the height. A circle is π times the radius squared, so a round table 1.2 m across covers about 1.13 m².",
+    "figure": {
+      "caption": "Area of shapes 2 m wide and tall",
+      "bars": [
+        {
+          "label": "Square",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Circle",
+          "value": 3.1416,
+          "display": "3.14 m²"
+        },
+        {
+          "label": "Triangle",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Raising a number to a power means multiplying it by itself: 5 cubed is 5 × 5 × 5 = 125. The cube root of 125 takes you back to 5. The logarithm of 125 to base 5 is 3, which is the power you started with.",
+    "figure": {
+      "caption": "Powers of 5",
+      "bars": [
+        {
+          "label": "5 to the power 1",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "5 to the power 2",
+          "value": 25,
+          "display": "25"
+        },
+        {
+          "label": "5 to the power 3",
+          "value": 125,
+          "display": "125"
+        },
+        {
+          "label": "5 to the power 4",
+          "value": 625,
+          "display": "625"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Put a, b and c into the quadratic formula. With 2x² + 3x − 2 = 0, the discriminant is 25, which gives x = 0.5 and x = −2. A positive discriminant means two real roots, zero means one repeated root and a negative one means none."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Divide both parts by their highest common factor to simplify, so 20:35 becomes 4:7. To share £88 in the ratio 4:7, add the parts to get 11, divide to find that one part is £8, then multiply: £32 and £56."
+  },
+  "/calculators/math/statistics": {
+    "answer": "Take the test marks 52, 60, 60, 68 and 75. The mean is 63, the median is 60 and the mode is 60. The range is 23. If one pupil had scored 20 instead of 52, the mean would drop to 56.6 while the median stayed at 60.",
+    "figure": {
+      "caption": "Averages of 52, 60, 60, 68 and 75",
+      "bars": [
+        {
+          "label": "Mean",
+          "value": 63,
+          "display": "63"
+        },
+        {
+          "label": "Median",
+          "value": 60,
+          "display": "60"
+        },
+        {
+          "label": "Range",
+          "value": 23,
+          "display": "23"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "Use Pythagoras for a right-angled triangle: square the two shorter sides, add them and take the square root. Sides of 5 cm and 12 cm give a hypotenuse of 13 cm. The area is ½ × 5 × 12 = 30 cm² and the perimeter is 30 cm.",
+    "figure": {
+      "caption": "Sides of a 5-12-13 right-angled triangle",
+      "bars": [
+        {
+          "label": "Side a",
+          "value": 5,
+          "display": "5 cm"
+        },
+        {
+          "label": "Side b",
+          "value": 12,
+          "display": "12 cm"
+        },
+        {
+          "label": "Hypotenuse",
+          "value": 13,
+          "display": "13 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "Multiply length, width and height for a box. A tank measuring 60 cm × 30 cm × 35 cm holds 63,000 cm³, which is 63 litres. For a cylinder use π × radius² × height, so a pipe 5 cm in radius and 100 cm long holds about 7.85 litres.",
+    "figure": {
+      "caption": "Volume of solids 20 cm wide and tall",
+      "bars": [
+        {
+          "label": "Cube",
+          "value": 8,
+          "display": "8 litres"
+        },
+        {
+          "label": "Cylinder",
+          "value": 6.2832,
+          "display": "6.28 litres"
+        },
+        {
+          "label": "Sphere",
+          "value": 4.1888,
+          "display": "4.19 litres"
+        },
+        {
+          "label": "Cone",
+          "value": 2.0944,
+          "display": "2.09 litres"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "An acre is about 4,047 m², a little over half a football pitch, and a hectare is 10,000 m², or about 2.47 acres. For homes, 1 m² is about 10.76 sq ft, so a 75 m² flat is roughly 807 sq ft.",
+    "faq": [
+      {
+        "question": "How big is an acre compared with a hectare?",
+        "answer": "An acre is about 0.405 hectares, so it takes roughly 2.5 acres to make a hectare."
+      },
+      {
+        "question": "How do estate agents measure floor area?",
+        "answer": "Usually in both square metres and square feet. Multiply square metres by 10.76 to compare the two."
+      },
+      {
+        "question": "Why is 1 m² not 3.28 sq ft?",
+        "answer": "Because both sides are converted. 3.28 × 3.28 is about 10.76."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "A metre is about 3 feet 3 inches, and an inch is exactly 2.54 cm. That makes a 2-metre doorway about 6 ft 7 in. The table sets common metric lengths beside feet, inches and yards for quick checks when measuring up.",
+    "faq": [
+      {
+        "question": "How tall is 180 cm in feet?",
+        "answer": "About 5 ft 11 in. Divide 180 by 2.54 to get 70.9 inches, then split it into feet and inches."
+      },
+      {
+        "question": "How many centimetres are in a foot?",
+        "answer": "Exactly 30.48. A school ruler of 30 cm is just short of a foot."
+      },
+      {
+        "question": "Are these conversions exact?",
+        "answer": "The inch, foot and yard have been defined in metres since 1959, so the factors are exact. The table rounds them to keep it readable."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "To go from psi to bar, divide by 14.5. A car tyre at 32 psi is about 2.2 bar. Combi boilers usually sit at around 1 to 1.5 bar when cold, or about 15 to 22 psi. Check the handbook for your own figure.",
+    "faq": [
+      {
+        "question": "What is 36 psi in bar?",
+        "answer": "About 2.5 bar."
+      },
+      {
+        "question": "Do gauges show pressure above the air around us?",
+        "answer": "Yes. A tyre gauge reads zero when the tyre is flat, even though the air around it is at about 1 bar."
+      },
+      {
+        "question": "When should I check tyre pressure?",
+        "answer": "When the tyres are cold. Driving warms them and raises the reading."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "The UK motorway limit of 70 mph is about 113 km/h, and the 30 mph limit in towns is about 48 km/h. Driving in France, 130 km/h is about 81 mph. Use the table to check signs before you travel.",
+    "faq": [
+      {
+        "question": "What is 50 km/h in mph?",
+        "answer": "About 31 mph. It is a common town limit in Europe."
+      },
+      {
+        "question": "What is 20 mph in km/h?",
+        "answer": "About 32 km/h."
+      },
+      {
+        "question": "How fast is a 20-knot wind?",
+        "answer": "About 23 mph, or 37 km/h."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Take 32 off a Fahrenheit temperature and divide by 1.8 for Celsius. A US recipe at 350°F is about 177°C, normally set as 180°C, or 160°C in a fan oven. A summer day of 86°F is 30°C.",
+    "faq": [
+      {
+        "question": "What is gas mark 4 in Celsius?",
+        "answer": "About 180°C, or 160°C for a fan oven. It is close to 350°F."
+      },
+      {
+        "question": "Is 38°C a high temperature?",
+        "answer": "The NHS generally treats 38°C or more as a high temperature. That is 100.4°F."
+      },
+      {
+        "question": "What is absolute zero?",
+        "answer": "The lowest possible temperature: 0 K, or −273.15°C."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "A UK pint is 568 ml and a UK gallon is about 4.546 litres. American versions are smaller: 473 ml and 3.785 litres. That matters with recipes and car handbooks, so use the right column when you read the table.",
+    "faq": [
+      {
+        "question": "How many millilitres are in a cup?",
+        "answer": "A US cup is about 237 ml. Many British recipes use 250 ml, and most weigh dry ingredients instead."
+      },
+      {
+        "question": "How many pints are in a litre?",
+        "answer": "About 1.76 UK pints."
+      },
+      {
+        "question": "How many litres are in a gallon of petrol?",
+        "answer": "4.546 litres. Pumps charge by the litre, so multiply the price by 4.546 to get the cost per gallon."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "There are 14 pounds in a stone, and a stone is about 6.35 kg. Someone who weighs 70 kg is roughly 11 stone. The table puts kilograms, pounds, ounces and stone together, which helps when scales and forms use different units.",
+    "faq": [
+      {
+        "question": "How many kilograms are in a stone?",
+        "answer": "About 6.35. Multiply stones by 6.35, so 10 stone is 63.5 kg."
+      },
+      {
+        "question": "What is 11 stone 7 in kilograms?",
+        "answer": "About 73 kg. That is 161 pounds, and 161 × 0.4536 = 73.0."
+      },
+      {
+        "question": "Is a tonne the same as a ton?",
+        "answer": "No. A metric tonne is 1,000 kg. A UK, or long, ton is 2,240 lb, which is about 1,016 kg."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "American recipes use cups and spoons where British ones use grams. A US cup is about 237 ml, a tablespoon 15 ml and a teaspoon 5 ml. For flour, a cup is often taken as about 120 to 125 g, but weights vary with the ingredient.",
+    "faq": [
+      {
+        "question": "What is a stick of butter in grams?",
+        "answer": "About 113 g. American butter is sold in sticks of 8 tablespoons."
+      },
+      {
+        "question": "Is a UK tablespoon the same as a US one?",
+        "answer": "Nearly. A UK measuring spoon is 15 ml and a US one is about 14.8 ml."
+      },
+      {
+        "question": "Can I use a mug instead of a cup?",
+        "answer": "Not reliably. Mugs vary a lot, so measure 240 ml in a jug instead."
+      }
+    ],
+    "figure": {
+      "caption": "American measures in millilitres",
+      "bars": [
+        {
+          "label": "1 teaspoon",
+          "value": 4.93,
+          "display": "5 ml"
+        },
+        {
+          "label": "1 tablespoon",
+          "value": 14.79,
+          "display": "15 ml"
+        },
+        {
+          "label": "1/4 cup",
+          "value": 59.15,
+          "display": "59 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "A4 is 210 × 297 mm. Fold it in half for A5 (148 × 210 mm) or put two side by side for A3 (297 × 420 mm). Every A size keeps the same shape, so you can enlarge or shrink a page without cropping it.",
+    "faq": [
+      {
+        "question": "What size is A3 compared with A4?",
+        "answer": "Twice as big. A3 is 297 × 420 mm, the same as two A4 sheets next to each other."
+      },
+      {
+        "question": "Why is A4 210 × 297 mm?",
+        "answer": "A0 has an area of one square metre, and each smaller size is half the one before. Four halvings give A4."
+      },
+      {
+        "question": "Which envelope fits A4?",
+        "answer": "C4 holds it flat, C5 folded once and DL folded in three."
+      }
+    ],
+    "figure": {
+      "caption": "Area of A sizes",
+      "bars": [
+        {
+          "label": "A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "A3",
+          "value": 1247.4,
+          "display": "1,247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "Resolution is the number of pixels across and down. HD Ready is 1280 × 720, Full HD is 1920 × 1080 and 4K is 3840 × 2160. On a small screen across the living room, the step from Full HD to 4K can be hard to see.",
+    "faq": [
+      {
+        "question": "What resolution does Freeview use?",
+        "answer": "It broadcasts a mix of standard and high definition channels. A 4K television scales these up to fill the screen."
+      },
+      {
+        "question": "What does the p in 1080p mean?",
+        "answer": "Progressive, meaning every line is drawn in each frame. The number is the count of lines from top to bottom."
+      },
+      {
+        "question": "How many megapixels is 4K?",
+        "answer": "About 8.3. Multiply 3840 by 2160 to get 8,294,400 pixels."
+      }
+    ],
+    "figure": {
+      "caption": "Lines from top to bottom",
+      "bars": [
+        {
+          "label": "HD Ready",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1,080"
+        },
+        {
+          "label": "4K",
+          "value": 2160,
+          "display": "2,160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Follow the balance down year by year to see how a repayment loan works. In the early years more of your money goes on interest. Later, most of it pays off the debt, so the last few years clear far more than the first few.",
+    "faq": [
+      {
+        "question": "Is this a real mortgage offer?",
+        "answer": "No. It is an example with a fixed rate for the whole term. Your own mortgage will probably change rate when a deal ends."
+      },
+      {
+        "question": "What happens to the table if I overpay?",
+        "answer": "The balance falls faster and there are fewer rows. Use the loan calculator for your own figures and ask your lender about charges."
+      },
+      {
+        "question": "Does it include fees?",
+        "answer": "No. It covers capital and interest only."
+      }
+    ],
+    "figure": {
+      "caption": "Balance left on £200,000 at 5% over 25 years",
+      "bars": [
+        {
+          "label": "Start",
+          "value": 200000,
+          "display": "£200,000"
+        },
+        {
+          "label": "After 5 years",
+          "value": 177160.3781,
+          "display": "£177,160"
+        },
+        {
+          "label": "After 15 years",
+          "value": 110231.877,
+          "display": "£110,232"
+        },
+        {
+          "label": "After 20 years",
+          "value": 61955.6784,
+          "display": "£61,956"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Each cell shows how much £1 becomes at a steady yearly rate. At 5% for 20 years it is about £2.65, so £2,000 would grow to around £5,307. Charges, tax and changing rates would all reduce or alter that figure.",
+    "faq": [
+      {
+        "question": "How long does it take money to double at 4%?",
+        "answer": "About 18 years. Divide 72 by the rate for a quick estimate."
+      },
+      {
+        "question": "Is this the same as AER?",
+        "answer": "The table assumes interest is added once a year, so an account's AER is the right rate to look up."
+      },
+      {
+        "question": "Does the table allow for inflation?",
+        "answer": "No. If prices rise at 2% while you earn 5%, your spending power grows by only about 2.9% a year."
+      }
+    ],
+    "figure": {
+      "caption": "What £1,000 becomes at 5% a year",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 1276.2816,
+          "display": "£1,276"
+        },
+        {
+          "label": "10 years",
+          "value": 1628.8946,
+          "display": "£1,629"
+        },
+        {
+          "label": "20 years",
+          "value": 2653.2977,
+          "display": "£2,653"
+        },
+        {
+          "label": "30 years",
+          "value": 4321.9424,
+          "display": "£4,322"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "Money kept as cash buys less each year that prices rise. At a steady 3%, £100 buys what £86.26 does now after five years and £74.41 after ten. The table is an illustration with one fixed rate and does not use past CPI figures.",
+    "faq": [
+      {
+        "question": "Why not just subtract 3% each year?",
+        "answer": "Because the drop compounds. After ten years at 3% you lose about 25.6%, not 30%."
+      },
+      {
+        "question": "Does the State Pension keep up with prices?",
+        "answer": "It is reviewed every April under government rules. Check GOV.UK for the current increase."
+      },
+      {
+        "question": "Where are the official UK figures?",
+        "answer": "The Office for National Statistics publishes CPI and RPI every month."
+      }
+    ],
+    "figure": {
+      "caption": "What £100 buys after ten years",
+      "bars": [
+        {
+          "label": "2% inflation",
+          "value": 82.0348,
+          "display": "£82.03"
+        },
+        {
+          "label": "3% inflation",
+          "value": 74.4094,
+          "display": "£74.41"
+        },
+        {
+          "label": "5% inflation",
+          "value": 61.3913,
+          "display": "£61.39"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Prefixes make units bigger or smaller by powers of ten. A kilometre is 1,000 metres and a millimetre is a thousandth of one. Capital letters matter: mW is a milliwatt, while MW is a megawatt, a billion times more.",
+    "faq": [
+      {
+        "question": "How many micrograms are in a milligram?",
+        "answer": "1,000. Vitamin labels often use micrograms, written µg or mcg."
+      },
+      {
+        "question": "Why is kilo written with a small k?",
+        "answer": "A capital K is the symbol for kelvin, so kilograms are always kg."
+      },
+      {
+        "question": "What comes after giga?",
+        "answer": "Tera, a million million. A terabyte is 1,000 gigabytes."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Read across from one number and down from the other to find the product, such as 6 × 9 = 54. Children in England take a check on tables up to 12 × 12 in Year 4, so this grid covers the same range.",
+    "faq": [
+      {
+        "question": "When do children learn their times tables?",
+        "answer": "In England, pupils are expected to know them up to 12 × 12 by the end of Year 4, when they are 8 or 9."
+      },
+      {
+        "question": "What is the best order to learn them?",
+        "answer": "Start with 2, 5 and 10, then 3, 4 and 8. The 6, 7, 9 and 12 tables are easier once those are secure."
+      },
+      {
+        "question": "Is 7 × 8 the same as 8 × 7?",
+        "answer": "Yes. Both are 56, so learning one gives you the other."
+      }
+    ],
+    "figure": {
+      "caption": "The 8 times table",
+      "bars": [
+        {
+          "label": "8 × 2",
+          "value": 16,
+          "display": "16"
+        },
+        {
+          "label": "8 × 5",
+          "value": 40,
+          "display": "40"
+        },
+        {
+          "label": "8 × 8",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "8 × 11",
+          "value": 88,
+          "display": "88"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "To turn a percentage into a fraction, put it over 100 and simplify. 40% is 40/100, which is 2/5. For fractions to percentages, divide and multiply by 100: 7/20 is 35%. The table lists the ones that come up most in schoolwork.",
+    "faq": [
+      {
+        "question": "What is 12.5% as a fraction?",
+        "answer": "1/8. It is half of 25%, which is a quarter."
+      },
+      {
+        "question": "How do I turn a recurring decimal into a fraction?",
+        "answer": "0.333... is 1/3 and 0.666... is 2/3. The table shows them rounded."
+      },
+      {
+        "question": "What is 3/5 as a percentage?",
+        "answer": "60%, because each fifth is 20%."
+      }
+    ],
+    "figure": {
+      "caption": "Common fractions as percentages",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "75%"
+        },
+        {
+          "label": "2/3",
+          "value": 66.67,
+          "display": "66.7%"
+        },
+        {
+          "label": "3/5",
+          "value": 60,
+          "display": "60%"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "37.5%"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Prime numbers up to 500 are listed here, 95 of them in all. There are 25 below 100, the ones most often needed at school. The gaps between primes tend to widen as the numbers get bigger, though pairs like 461 and 463 still turn up.",
+    "faq": [
+      {
+        "question": "Is 91 a prime number?",
+        "answer": "No. It is 7 × 13, although it is often mistaken for one."
+      },
+      {
+        "question": "How can I find primes by hand?",
+        "answer": "Write out the numbers and cross off multiples of 2, then 3, 5, 7 and so on. What is left is prime. This is called the sieve of Eratosthenes."
+      },
+      {
+        "question": "Why is 1 not on the list?",
+        "answer": "A prime has exactly two different factors. The number 1 has only one."
+      }
+    ],
+    "figure": {
+      "caption": "Primes in each hundred",
+      "bars": [
+        {
+          "label": "1 to 100",
+          "value": 25,
+          "display": "25 primes"
+        },
+        {
+          "label": "100 to 200",
+          "value": 21,
+          "display": "21 primes"
+        },
+        {
+          "label": "200 to 300",
+          "value": 16,
+          "display": "16 primes"
+        },
+        {
+          "label": "300 to 400",
+          "value": 16,
+          "display": "16 primes"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Use this chart to read clock faces, chapter numbers and the names of kings and queens. Henry VIII is 8, Louis XIV is 14 and MMXXVI is 2026. A smaller letter in front of a bigger one is taken away; otherwise you add.",
+    "faq": [
+      {
+        "question": "What does MCMLXVI mean?",
+        "answer": "1966. It is 1000 + 900 + 60 + 6."
+      },
+      {
+        "question": "How do I write 400?",
+        "answer": "CD, which is 100 before 500."
+      },
+      {
+        "question": "Do the letters have to be capitals?",
+        "answer": "No. Lower-case numerals such as iv and ix are often used for page numbers in the front of a book."
+      }
+    ],
+    "figure": {
+      "caption": "Value of the smaller symbols",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "Square numbers come from multiplying a number by itself, such as 15 × 15 = 225. Cube numbers use it three times, so 5³ = 125. The list from 1 to 25 covers the squares and cubes usually needed for GCSE maths.",
+    "faq": [
+      {
+        "question": "Which cube numbers do I need for GCSE?",
+        "answer": "Students are usually expected to know the cubes of 1 to 5 and 10: 1, 8, 27, 64, 125 and 1,000."
+      },
+      {
+        "question": "What is the square root of 225?",
+        "answer": "15, because 15 × 15 = 225."
+      },
+      {
+        "question": "What is the difference between squared and doubled?",
+        "answer": "Doubling 6 gives 12. Squaring it gives 36."
+      }
+    ],
+    "figure": {
+      "caption": "Cube numbers",
+      "bars": [
+        {
+          "label": "2 cubed",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 cubed",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 cubed",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 cubed",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "For regular payments, future value is the payment × ((1 + i)ⁿ − 1) ÷ i. Here i is the rate for each period and n is how many payments you make. Saving £100 at the end of every month at 5% a year gives about £15,528 after 10 years, including £12,000 of your own money.",
+    "table": {
+      "caption": "Saving £250 at the start of each month at 5%",
+      "columns": [
+        "Years",
+        "You pay in",
+        "Future value"
+      ],
+      "rows": [
+        [
+          "10",
+          "£30,000",
+          "£38,982"
+        ],
+        [
+          "20",
+          "£60,000",
+          "£103,187"
+        ],
+        [
+          "30",
+          "£90,000",
+          "£208,932"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Can I use a spreadsheet for this?",
+        "answer": "Yes. For £250 a month over 20 years at 5%, enter =FV(0.05/12, 240, -250, 0, 1). Change the last 1 to 0 if you pay in at the end of the month."
+      }
+    ],
+    "figure": {
+      "caption": "Future value: Saving £250 at the start of each month at 5%",
+      "bars": [
+        {
+          "label": "10 years",
+          "value": 38982,
+          "display": "£38,982"
+        },
+        {
+          "label": "20 years",
+          "value": 103187,
+          "display": "£103,187"
+        },
+        {
+          "label": "30 years",
+          "value": 208932,
+          "display": "£208,932"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Take the starting sum and multiply it by (1 + rate ÷ periods a year) to the power of the number of periods. £1,000 at 5%, compounded yearly, becomes about £1,628.89 after 10 years: £628.89 of that is interest. Tax, charges and withdrawals are left out.",
+    "table": {
+      "caption": "How £10,000 grows with interest added yearly",
+      "columns": [
+        "Years",
+        "2% a year",
+        "4% a year",
+        "6% a year"
+      ],
+      "rows": [
+        [
+          "5",
+          "£11,041",
+          "£12,167",
+          "£13,382"
+        ],
+        [
+          "10",
+          "£12,190",
+          "£14,802",
+          "£17,908"
+        ],
+        [
+          "20",
+          "£14,859",
+          "£21,911",
+          "£32,071"
+        ],
+        [
+          "30",
+          "£18,114",
+          "£32,434",
+          "£57,435"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "What would I type into a spreadsheet?",
+        "answer": "For £10,000 at 6% with monthly interest over 10 years, enter =10000*(1+0.06/12)^(12*10). You should get £18,193.97."
+      }
+    ],
+    "figure": {
+      "caption": "4% a year: How £10,000 grows with interest added yearly",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 12167,
+          "display": "£12,167"
+        },
+        {
+          "label": "10 years",
+          "value": 14802,
+          "display": "£14,802"
+        },
+        {
+          "label": "20 years",
+          "value": 21911,
+          "display": "£21,911"
+        },
+        {
+          "label": "30 years",
+          "value": 32434,
+          "display": "£32,434"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Turn the yearly rate into a monthly one by dividing by 12, then use the formula below with the amount borrowed and the number of months. Borrow £10,000 at 6% over 5 years and you repay about £193.33 a month, £11,599.68 in all. Fees and insurance come on top.",
+    "table": {
+      "caption": "£200,000 at 6%: how the term changes the cost",
+      "columns": [
+        "Term",
+        "Monthly payment",
+        "Total interest"
+      ],
+      "rows": [
+        [
+          "15 years",
+          "£1,687.71",
+          "£103,788"
+        ],
+        [
+          "20 years",
+          "£1,432.86",
+          "£143,887"
+        ],
+        [
+          "25 years",
+          "£1,288.60",
+          "£186,581"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Can a spreadsheet do this for me?",
+        "answer": "Yes. In Excel or Google Sheets, =PMT(0.06/12, 300, -200000) gives £1,288.60 for £200,000 at 6% over 25 years."
+      }
+    ],
+    "figure": {
+      "caption": "Total interest: £200,000 at 6%: how the term changes the cost",
+      "bars": [
+        {
+          "label": "15 years",
+          "value": 103788,
+          "display": "£103,788"
+        },
+        {
+          "label": "20 years",
+          "value": 143887,
+          "display": "£143,887"
+        },
+        {
+          "label": "25 years",
+          "value": 186581,
+          "display": "£186,581"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Divide the part by the whole, then multiply by 100, so 30 out of 120 is 25%. To find a percentage change, take the old figure from the new one, divide by the old figure and multiply by 100. A rise from 80 to 100 is 25%.",
+    "table": {
+      "caption": "Which sum to use for each question",
+      "columns": [
+        "Question",
+        "Working",
+        "Answer"
+      ],
+      "rows": [
+        [
+          "20% of £45",
+          "45 × 0.2",
+          "£9"
+        ],
+        [
+          "18 out of 24 as a percentage",
+          "18 ÷ 24 × 100",
+          "75%"
+        ],
+        [
+          "Rise from £80 to £92",
+          "12 ÷ 80 × 100",
+          "15%"
+        ],
+        [
+          "£50 plus 20% VAT",
+          "50 × 1.2",
+          "£60"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Is there an easy way to do it in my head?",
+        "answer": "Find 10% first by dividing by ten. For 35% of £80, take three lots of £8 and add half of one: £24 plus £4 is £28."
+      }
+    ]
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "table": {
+      "caption": "Prices at the 20% standard rate",
+      "columns": [
+        "Without VAT",
+        "VAT",
+        "With VAT"
+      ],
+      "rows": [
+        [
+          "£50.00",
+          "£10.00",
+          "£60.00"
+        ],
+        [
+          "£100.00",
+          "£20.00",
+          "£120.00"
+        ],
+        [
+          "£250.00",
+          "£50.00",
+          "£300.00"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How do I work out VAT at 5%?",
+        "answer": "Multiply the net price by 1.05 to add it. To remove it, divide the total by 1.05. £100 becomes £105, and £105 goes back to £100."
+      }
+    ],
+    "figure": {
+      "caption": "With VAT: Prices at the 20% standard rate",
+      "bars": [
+        {
+          "label": "£50.00",
+          "value": 60,
+          "display": "£60.00"
+        },
+        {
+          "label": "£100.00",
+          "value": 120,
+          "display": "£120.00"
+        },
+        {
+          "label": "£250.00",
+          "value": 300,
+          "display": "£300.00"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "table": {
+      "caption": "Two offers for £10,000 over 4 years",
+      "columns": [
+        "Offer",
+        "Monthly repayment",
+        "Interest",
+        "Fee",
+        "Total cost"
+      ],
+      "rows": [
+        [
+          "6.5% with no fee",
+          "£237.15",
+          "£1,383",
+          "£0",
+          "£1,383"
+        ],
+        [
+          "5.5% with a £250 fee",
+          "£232.56",
+          "£1,163",
+          "£250",
+          "£1,413"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Will checking loan rates affect my credit score?",
+        "answer": "An eligibility check with a soft search will not. A full application leaves a mark on your credit file, so compare first and apply only for the one you want."
+      }
+    ],
+    "figure": {
+      "caption": "Total cost: Two offers for £10,000 over 4 years",
+      "bars": [
+        {
+          "label": "6.5% with no fee",
+          "value": 1383,
+          "display": "£1,383"
+        },
+        {
+          "label": "5.5% with a £250 fee",
+          "value": 1413,
+          "display": "£1,413"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "table": {
+      "caption": "Monthly amount needed to save £12,000",
+      "columns": [
+        "Months to save",
+        "No interest",
+        "At 4% a year"
+      ],
+      "rows": [
+        [
+          "12",
+          "£1,000.00",
+          "£981.80"
+        ],
+        [
+          "24",
+          "£500.00",
+          "£481.10"
+        ],
+        [
+          "36",
+          "£333.33",
+          "£314.29"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How much should I keep for emergencies?",
+        "answer": "Three months of essential bills is a common starting point. Keep it in an easy-access account so you can reach it without a penalty."
+      }
+    ],
+    "figure": {
+      "caption": "No interest: Monthly amount needed to save £12,000",
+      "bars": [
+        {
+          "label": "12 months",
+          "value": 1000,
+          "display": "£1,000.00"
+        },
+        {
+          "label": "24 months",
+          "value": 500,
+          "display": "£500.00"
+        },
+        {
+          "label": "36 months",
+          "value": 333.33,
+          "display": "£333.33"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "How do I get a schedule for my own mortgage?",
+        "answer": "Ask your lender, or check your yearly statement for the balance and interest paid. The loan calculator can build one from your balance, rate and years left."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "table": {
+      "caption": "Income Tax in England, Wales and Northern Ireland, 2026/27",
+      "columns": [
+        "Salary",
+        "Income Tax",
+        "Average rate",
+        "Marginal rate"
+      ],
+      "rows": [
+        [
+          "£30,000",
+          "£3,486",
+          "11.6%",
+          "20%"
+        ],
+        [
+          "£50,000",
+          "£7,486",
+          "15.0%",
+          "20%"
+        ],
+        [
+          "£60,000",
+          "£11,432",
+          "19.1%",
+          "40%"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Does National Insurance change my marginal rate?",
+        "answer": "Yes. It is charged on top of Income Tax, so the share taken from your next pound of pay is higher than the tax band alone suggests."
+      }
+    ],
+    "figure": {
+      "caption": "Income Tax: Income Tax in England, Wales and Northern Ireland, 2026/27",
+      "bars": [
+        {
+          "label": "£30,000",
+          "value": 3486,
+          "display": "£3,486"
+        },
+        {
+          "label": "£50,000",
+          "value": 7486,
+          "display": "£7,486"
+        },
+        {
+          "label": "£60,000",
+          "value": 11432,
+          "display": "£11,432"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "table": {
+      "caption": "First three payments on £200,000 at 5% over 25 years",
+      "columns": [
+        "Payment",
+        "Interest",
+        "Capital",
+        "Balance left"
+      ],
+      "rows": [
+        [
+          "Payment 1",
+          "£833.33",
+          "£335.85",
+          "£199,664.15"
+        ],
+        [
+          "Payment 2",
+          "£831.93",
+          "£337.25",
+          "£199,326.91"
+        ],
+        [
+          "Payment 3",
+          "£830.53",
+          "£338.65",
+          "£198,988.26"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Is a repayment mortgage an amortised loan?",
+        "answer": "Yes. You pay the interest and some capital each month, so nothing is left to pay at the end of the term."
+      }
+    ],
+    "figure": {
+      "caption": "Capital: First three payments on £200,000 at 5% over 25 years",
+      "bars": [
+        {
+          "label": "Payment 1",
+          "value": 335.85,
+          "display": "£335.85"
+        },
+        {
+          "label": "Payment 2",
+          "value": 337.25,
+          "display": "£337.25"
+        },
+        {
+          "label": "Payment 3",
+          "value": 338.65,
+          "display": "£338.65"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "table": {
+      "caption": "£1,000 at 5%: simple and compound interest",
+      "columns": [
+        "Years",
+        "Simple interest",
+        "Compound interest"
+      ],
+      "rows": [
+        [
+          "5",
+          "£1,250.00",
+          "£1,276.28"
+        ],
+        [
+          "10",
+          "£1,500.00",
+          "£1,628.89"
+        ],
+        [
+          "20",
+          "£2,000.00",
+          "£2,653.30"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "How often is savings interest added?",
+        "answer": "It varies. Some accounts pay monthly and others yearly. AER lets you compare them fairly, because it shows the yearly return with compounding included."
+      }
+    ],
+    "figure": {
+      "caption": "Compound interest: £1,000 at 5%: simple and compound interest",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 1276.28,
+          "display": "£1,276.28"
+        },
+        {
+          "label": "10 years",
+          "value": 1628.89,
+          "display": "£1,628.89"
+        },
+        {
+          "label": "20 years",
+          "value": 2653.3,
+          "display": "£2,653.30"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "table": {
+      "caption": "What £100 in cash would buy later, at today's prices",
+      "columns": [
+        "Years",
+        "2% inflation",
+        "4% inflation",
+        "6% inflation"
+      ],
+      "rows": [
+        [
+          "5",
+          "£90.57",
+          "£82.19",
+          "£74.73"
+        ],
+        [
+          "10",
+          "£82.03",
+          "£67.56",
+          "£55.84"
+        ],
+        [
+          "20",
+          "£67.30",
+          "£45.64",
+          "£31.18"
+        ]
+      ]
+    },
+    "faq": [
+      {
+        "question": "Who controls inflation in the UK?",
+        "answer": "The government sets the 2% target and the Bank of England works towards it, mainly by changing Bank Rate. Higher rates make borrowing dearer, which tends to slow spending."
+      }
+    ],
+    "figure": {
+      "caption": "4% inflation: What £100 in cash would buy later, at today's prices",
+      "bars": [
+        {
+          "label": "5 years",
+          "value": 82.19,
+          "display": "£82.19"
+        },
+        {
+          "label": "10 years",
+          "value": 67.56,
+          "display": "£67.56"
+        },
+        {
+          "label": "20 years",
+          "value": 45.64,
+          "display": "£45.64"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "Thirty days after 1 March 2026 is 31 March, while one month after it is 1 April. Days and months are not the same, so check which one a contract or notice period uses. Type a minus number to count back from a date.",
+    "faq": [
+      {
+        "question": "How do I work out a 28-day notice period?",
+        "answer": "Enter the date notice is given and add 28 days. Check your contract for whether the day of notice counts, because that can move the end date by a day."
+      },
+      {
+        "question": "What happens if I add a month to 31 January?",
+        "answer": "You get the last day of February: the 28th, or the 29th in a leap year. The calculator never rolls over into March."
+      },
+      {
+        "question": "Can I count backwards?",
+        "answer": "Yes. Enter a minus number. For example, minus 14 days shows the date two weeks earlier."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "A child born on 1 September 2015 is 11 on 1 September 2026, and still 10 the day before. Enter a date of birth and any other date to see the age in years, months and days. This is handy for school entry and age-limit questions.",
+    "faq": [
+      {
+        "question": "How old was I on a certain date?",
+        "answer": "Enter your date of birth, then the date you are interested in. The answer is in full years, months and days up to that date."
+      },
+      {
+        "question": "When does someone born on 29 February have a birthday?",
+        "answer": "This calculator uses 28 February in ordinary years. Legal documents may treat it differently, so check the rules if an exact age matters."
+      },
+      {
+        "question": "Why does my age show months and days?",
+        "answer": "Forms and medical records sometimes ask for an exact age, especially for babies and children. If you only need years, use the first figure."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Choose a date to see the days, hours and minutes until it arrives. From midday on 1 December to the start of Christmas Day is 23 days and 12 hours. Put in a date that has gone by and it counts how long it has been instead.",
+    "faq": [
+      {
+        "question": "How many days until my holiday?",
+        "answer": "Enter the day you leave and read off the days. Add the departure time as well if you want the hours."
+      },
+      {
+        "question": "Will it change when the clocks go back?",
+        "answer": "The hours may differ by one if British Summer Time starts or ends before your date. The days are not affected."
+      },
+      {
+        "question": "Can I see how long ago something happened?",
+        "answer": "Yes. Enter a date in the past and the counter shows the time since then."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Count from the day after the first date up to and including the second. From 1 January to 25 December 2026 is 358 days, or 51 weeks and 1 day. If you need to include the first day as well, for a hotel stay by days or a hire period, add one."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "Christmas Day 2026 falls on a Friday. Type in any date to find its day, its week number and its place in the year. You can look up the day you were born, or check whether a future birthday lands at the weekend.",
+    "faq": [
+      {
+        "question": "What day does a date fall on next year?",
+        "answer": "Usually one weekday later than this year. After a 29 February it moves by two. Enter the full date to be sure."
+      },
+      {
+        "question": "Will New Year's Day 2027 be a bank holiday weekend?",
+        "answer": "1 January 2027 is a Friday, so the usual bank holiday makes a long weekend."
+      },
+      {
+        "question": "What does the day number mean?",
+        "answer": "It is how far through the year you are. 1 February is always day 32, and 31 December is day 365, or 366 in a leap year."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "The UK normally uses ISO week numbers, which run from Monday to Sunday. Week 1 is the one with 4 January in it. As a result, 1 January 2027 falls in week 53 of 2026. Tax weeks are different and start on 6 April.",
+    "faq": [
+      {
+        "question": "Is a tax week the same as a week number?",
+        "answer": "No. HMRC tax weeks are counted from 6 April, the start of the tax year. This tool shows calendar weeks counted from the start of January."
+      },
+      {
+        "question": "Which day does the week start on?",
+        "answer": "Monday. Sunday is the last day of the week in the ISO system used across the UK and Europe."
+      },
+      {
+        "question": "Can a year have 53 weeks?",
+        "answer": "Yes. It happens every five or six years. 2026 is one of them, and its last week runs into the first days of January 2027."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "From Monday 5 to Friday 9 October 2026 there are five working days, counting both dates. Take off any bank holidays that fall on a weekday. England and Wales, Scotland and Northern Ireland each have their own list on GOV.UK, so use the one for where you work.",
+    "figure": {
+      "caption": "Weekdays in each month, before bank holidays",
+      "bars": [
+        {
+          "label": "May 2027",
+          "value": 21,
+          "display": "21 days"
+        },
+        {
+          "label": "June 2027",
+          "value": 22,
+          "display": "22 days"
+        },
+        {
+          "label": "July 2027",
+          "value": 22,
+          "display": "22 days"
+        },
+        {
+          "label": "August 2027",
+          "value": 22,
+          "display": "22 days"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Factors are the whole numbers that divide exactly. For 48 they are 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48. Put in a second number for the highest common factor and lowest common multiple. For 48 and 60 those are 12 and 240.",
+    "faq": [
+      {
+        "question": "What are HCF and LCM?",
+        "answer": "HCF is the highest common factor and LCM is the lowest common multiple. For 8 and 12 they are 4 and 24."
+      },
+      {
+        "question": "How do I write a number as a product of primes?",
+        "answer": "Keep dividing by the smallest prime that fits. 60 ÷ 2 = 30, 30 ÷ 2 = 15 and 15 ÷ 3 = 5, so 60 = 2² × 3 × 5."
+      },
+      {
+        "question": "How many factors does a square number have?",
+        "answer": "Always an odd number, because one factor pairs with itself. 36 has nine."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Find the highest common factor of the top and bottom and divide both by it. In 42/56 it is 14, so the answer is 3/4. You can also do it in stages, halving first and then dividing by 7, and you will end up in the same place.",
+    "faq": [
+      {
+        "question": "What is the highest common factor?",
+        "answer": "The biggest whole number that divides exactly into both. For 12 and 18 it is 6."
+      },
+      {
+        "question": "How do I turn a fraction into a decimal?",
+        "answer": "Divide the top by the bottom. 3/8 is 3 ÷ 8 = 0.375. The tool shows this next to the simplified fraction."
+      },
+      {
+        "question": "Can I simplify a negative fraction?",
+        "answer": "Yes. If both numbers are negative, the signs cancel, so −6/−8 becomes 3/4."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "Paste in 1234567.5 and get 1,234,567.50 or £1,234,567.50. The UK uses commas for thousands and a full stop for decimals. Much of Europe swaps them, so 1.234,5 on a German invoice means one thousand two hundred and thirty-four and a half.",
+    "faq": [
+      {
+        "question": "How do I write a million in figures?",
+        "answer": "1,000,000, with a comma after every three digits from the right. In finance it is often shortened to £1m."
+      },
+      {
+        "question": "Should pence always have two digits?",
+        "answer": "Yes. Write £4.50 and not £4.5, so it cannot be misread."
+      },
+      {
+        "question": "Can I use it for other currencies?",
+        "answer": "Yes. Change the country and the symbol and separators follow. No exchange rate is applied."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Written out, 1,250 is one thousand two hundred and fifty. Use this for cheques, contracts or schoolwork. It handles decimals up to two places, so 12.05 becomes twelve point zero five. For money, write the pounds and pence separately.",
+    "faq": [
+      {
+        "question": "How do I write an amount on a cheque?",
+        "answer": "Write the pounds in words, then the pence. £245.60 is two hundred and forty-five pounds and sixty pence. Add \"only\" after a whole number of pounds."
+      },
+      {
+        "question": "Do I need a hyphen in twenty-one?",
+        "answer": "Yes. Numbers from twenty-one to ninety-nine take a hyphen, unless they end in zero."
+      },
+      {
+        "question": "Is a British billion different?",
+        "answer": "Not any more. A billion now means a thousand million in the UK. The older meaning, a million million, is no longer in normal use."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Divide by 100 and multiply. So 20% of £45 is 45 ÷ 100 × 20 = £9. To turn a mark into a percentage, divide it by the total: 18 out of 24 is 0.75, or 75%. For a rise or fall, divide the change by the original amount.",
+    "faq": [
+      {
+        "question": "How do I add a percentage to a price?",
+        "answer": "Multiply by one plus the percentage as a decimal. To add 20% VAT to £50, work out 50 × 1.2 = £60."
+      },
+      {
+        "question": "How do I work out a percentage increase?",
+        "answer": "Take the old figure from the new one and divide by the old one. A bill going from £80 to £92 is up £12, and 12 ÷ 80 is 15%."
+      },
+      {
+        "question": "What is the quickest way to find 5%?",
+        "answer": "Find 10% by dividing by ten, then halve it. For £64, 10% is £6.40 and 5% is £3.20."
+      }
+    ],
+    "figure": {
+      "caption": "Percentages of £45",
+      "bars": [
+        {
+          "label": "10%",
+          "value": 4.5,
+          "display": "£4.50"
+        },
+        {
+          "label": "20%",
+          "value": 9,
+          "display": "£9.00"
+        },
+        {
+          "label": "25%",
+          "value": 11.25,
+          "display": "£11.25"
+        },
+        {
+          "label": "50%",
+          "value": 22.5,
+          "display": "£22.50"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "A whole number is prime if only 1 and the number itself divide into it. To test 101, try the primes up to 10: 2, 3, 5 and 7 all leave a remainder, so it is prime. 51 is not, as it is 3 × 17.",
+    "faq": [
+      {
+        "question": "How can I tell quickly that a number is not prime?",
+        "answer": "If it ends in an even digit or 5, or its digits add up to a multiple of 3, it is not prime, apart from 2, 3 and 5 themselves."
+      },
+      {
+        "question": "What are the first ten prime numbers?",
+        "answer": "2, 3, 5, 7, 11, 13, 17, 19, 23 and 29."
+      },
+      {
+        "question": "What are prime numbers used for?",
+        "answer": "They are the building blocks of whole numbers, and very large ones help keep online payments and messages secure."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Roman numerals use seven letters: I, V, X, L, C, D and M. Bigger letters come first and are added, but a smaller one in front is taken away, so IX is 9 and XI is 11. BBC programmes traditionally showed the year this way: 2026 is MMXXVI.",
+    "faq": [
+      {
+        "question": "How do I read a date on a building?",
+        "answer": "Split it into groups and add them. MDCCCLXXXVII is 1000 + 800 + 80 + 7, which is 1887."
+      },
+      {
+        "question": "What is the largest number I can convert?",
+        "answer": "3,999, or MMMCMXCIX. Bigger numbers need a line drawn above the letters, which ordinary text does not show."
+      },
+      {
+        "question": "Is IC a valid way to write 99?",
+        "answer": "No. I can only go before V or X, so 99 is XCIX: 90 followed by 9."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Enter an amount in words, such as \"two hundred and forty-five\", to see it as 245. This helps when checking a cheque or a contract. You can include \"minus\" and \"point\", and the \"and\" is optional. Only English words are recognised.",
+    "faq": [
+      {
+        "question": "Can I type pounds and pence?",
+        "answer": "Leave out the currency words. Convert the pounds first and then the pence, or write it with \"point\", such as \"twelve point five\"."
+      },
+      {
+        "question": "Do hyphens matter?",
+        "answer": "No. \"Forty-five\" and \"forty five\" are read the same way."
+      },
+      {
+        "question": "What does it do with a billion?",
+        "answer": "It treats a billion as 1,000,000,000, the meaning now used in the UK and the US."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Take home £2,400 a month and the 50/30/20 rule gives £1,200 for needs, £720 for wants and £480 for savings. Needs include rent or mortgage, Council Tax, energy and food. If those come to more, trim the other two to match.",
+    "faq": [
+      {
+        "question": "Is 50/30/20 realistic in the UK?",
+        "answer": "For some households, yes. Where rent is high, needs can go well above half. Use it to spot where money goes, not as a test to pass."
+      },
+      {
+        "question": "Do pension contributions count as savings?",
+        "answer": "If they come out of your pay before you receive it, leave them out, because take-home pay already excludes them."
+      },
+      {
+        "question": "How do I budget for yearly bills?",
+        "answer": "Divide each one by 12 and include it under needs. An MOT, car insurance and a TV licence are easy to forget."
+      }
+    ],
+    "figure": {
+      "caption": "50/30/20 split of £2,400",
+      "bars": [
+        {
+          "label": "Needs",
+          "value": 1200,
+          "display": "£1,200"
+        },
+        {
+          "label": "Wants",
+          "value": 720,
+          "display": "£720"
+        },
+        {
+          "label": "Savings",
+          "value": 480,
+          "display": "£480"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Owe £2,000 on a card at 24% and pay £100 a month, and it takes about 26 months to clear, with around £580 in interest. Pay £150 and it takes about 16 months and £350. Try different payments to see what fits.",
+    "faq": [
+      {
+        "question": "Which debt should I pay first?",
+        "answer": "Deal with priority debts such as rent, mortgage, Council Tax and energy before cards and loans. After that, the one with the highest rate usually costs you most."
+      },
+      {
+        "question": "Would a balance transfer help?",
+        "answer": "A 0% card can stop interest for a while, usually for a fee. Work out what you need to pay each month to clear it before the offer ends."
+      },
+      {
+        "question": "Where can I get free debt advice?",
+        "answer": "StepChange, National Debtline and Citizens Advice all help for free and in confidence."
+      }
+    ],
+    "figure": {
+      "caption": "Interest on £2,000 at 24% by monthly payment",
+      "bars": [
+        {
+          "label": "£75 a month",
+          "value": 886.6967,
+          "display": "£887"
+        },
+        {
+          "label": "£100 a month",
+          "value": 579.7457,
+          "display": "£580"
+        },
+        {
+          "label": "£150 a month",
+          "value": 349.6786,
+          "display": "£350"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "Saving £10,000 for a house deposit over three years takes about £278 a month before interest. Starting with £1,000 already put by brings that down to £250. Change the target or the date to find an amount you can keep up.",
+    "faq": [
+      {
+        "question": "How long will it take to save a deposit?",
+        "answer": "Divide the amount you need by what you can save each month. £15,000 at £400 a month takes 38 months without interest."
+      },
+      {
+        "question": "Would a Lifetime ISA help?",
+        "answer": "It can add a 25% government bonus towards a first home or later life, with limits on age, amounts and withdrawals. Check the current rules on GOV.UK first."
+      },
+      {
+        "question": "What if I miss a month?",
+        "answer": "Enter your current balance and work it out again. You will see how much to add each month to stay on track."
+      }
+    ],
+    "figure": {
+      "caption": "Monthly saving for £10,000 with no interest",
+      "bars": [
+        {
+          "label": "In 2 years",
+          "value": 416.6667,
+          "display": "£417"
+        },
+        {
+          "label": "In 3 years",
+          "value": 277.7778,
+          "display": "£278"
+        },
+        {
+          "label": "In 5 years",
+          "value": 166.6667,
+          "display": "£167"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Toss a coin online to settle who goes first. Heads and tails each have a one in two chance. Three heads in a row is not unusual, as it happens once in every eight sets of three tosses on average.",
+    "faq": [
+      {
+        "question": "Can I toss more than one coin?",
+        "answer": "Yes, up to a thousand at once. You will see how many came up heads and how many tails."
+      },
+      {
+        "question": "What are the chances of two heads?",
+        "answer": "One in four. The four equal outcomes are HH, HT, TH and TT."
+      },
+      {
+        "question": "Does the last toss affect the next?",
+        "answer": "No. The coin has no memory, so every toss starts afresh."
+      }
+    ],
+    "figure": {
+      "caption": "Heads in three tosses",
+      "bars": [
+        {
+          "label": "No heads",
+          "value": 1,
+          "display": "1 in 8"
+        },
+        {
+          "label": "One head",
+          "value": 3,
+          "display": "3 in 8"
+        },
+        {
+          "label": "Two heads",
+          "value": 3,
+          "display": "3 in 8"
+        },
+        {
+          "label": "Three heads",
+          "value": 1,
+          "display": "1 in 8"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Lost the dice from a board game? Roll here instead, with anything from a d4 to a d100. On two ordinary dice a double comes up one time in six on average, and a double six only one time in 36.",
+    "faq": [
+      {
+        "question": "Can I use this for Monopoly?",
+        "answer": "Yes. Choose two d6 and roll. A double means both dice show the same number."
+      },
+      {
+        "question": "What is the chance of throwing two sixes?",
+        "answer": "One in 36, or just under 3%. That is one sixth multiplied by one sixth."
+      },
+      {
+        "question": "How many dice can I roll at once?",
+        "answer": "Up to 100. The total is added up for you."
+      }
+    ],
+    "figure": {
+      "caption": "Chance of rolling a 6 on one die",
+      "bars": [
+        {
+          "label": "One d6",
+          "value": 16.6667,
+          "display": "1 in 6"
+        },
+        {
+          "label": "One d8",
+          "value": 12.5,
+          "display": "1 in 8"
+        },
+        {
+          "label": "One d10",
+          "value": 10,
+          "display": "1 in 10"
+        },
+        {
+          "label": "One d20",
+          "value": 5,
+          "display": "1 in 20"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "Use at least 12 characters, or more if the site allows it, and never reuse a password. This tool creates one at random in your browser and does not send it anywhere. Store it in a password manager so you do not have to remember it.",
+    "faq": [
+      {
+        "question": "What about three random words?",
+        "answer": "The National Cyber Security Centre suggests three random words for passwords you must remember. For everything else, a password manager and a random password like this is stronger."
+      },
+      {
+        "question": "Can anyone see the password I make?",
+        "answer": "Not through this site. It is made on your own device and is not saved or sent."
+      },
+      {
+        "question": "What else should I do to protect my email?",
+        "answer": "Give it a password you use nowhere else and turn on two-step verification, because your email can be used to reset your other accounts."
+      }
+    ],
+    "figure": {
+      "caption": "Bits of randomness with 70 characters",
+      "bars": [
+        {
+          "label": "8 characters",
+          "value": 49.0343,
+          "display": "49 bits"
+        },
+        {
+          "label": "12 characters",
+          "value": 73.5514,
+          "display": "73 bits"
+        },
+        {
+          "label": "16 characters",
+          "value": 98.0685,
+          "display": "98 bits"
+        },
+        {
+          "label": "20 characters",
+          "value": 122.5857,
+          "display": "122 bits"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Choose your range and how many numbers you want. For a raffle with 250 tickets, set 1 to 250, ask for as many as you have prizes and switch off repeats. Every ticket then has the same chance.",
+    "faq": [
+      {
+        "question": "Is it fair for a prize draw?",
+        "answer": "Every number has an equal chance. For a public draw, note the range and settings and do it with a witness."
+      },
+      {
+        "question": "Can the same number come up twice?",
+        "answer": "Only if repeats are allowed. Switch them off to get a set of different numbers."
+      },
+      {
+        "question": "Does the website keep my results?",
+        "answer": "No. The numbers are made on your own device and disappear when you close the page."
+      }
+    ],
+    "figure": {
+      "caption": "Chance of winning with one raffle ticket",
+      "bars": [
+        {
+          "label": "50 tickets sold",
+          "value": 2,
+          "display": "1 in 50"
+        },
+        {
+          "label": "100 tickets sold",
+          "value": 1,
+          "display": "1 in 100"
+        },
+        {
+          "label": "250 tickets sold",
+          "value": 0.4,
+          "display": "1 in 250"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Type in your names to draw a winner, set a running order or make teams. It suits classrooms, five-a-side and the office Secret Santa. A class of 30 split into 7 groups gives two groups of 5 and five groups of 4.",
+    "faq": [
+      {
+        "question": "Can I use this in class?",
+        "answer": "Yes. Paste the register to choose a pupil or make groups. Nothing you type is uploaded."
+      },
+      {
+        "question": "How does it make even teams?",
+        "answer": "It shuffles the list, then deals names out one at a time, so team sizes differ by one at most."
+      },
+      {
+        "question": "Can I leave someone out?",
+        "answer": "Delete their name from the list before you draw."
+      }
+    ]
+  },
+  "/countries/gb/income-tax": {
+    "answer": "On a £45,000 salary you pay £6,486 in Income Tax for 2026/27, plus £2,594.40 in National Insurance. Together that is £9,080.40, or about 20% of your pay. This is for England, Wales and Northern Ireland. Scotland has its own Income Tax bands, so do not use this page if you live there.",
+    "method": "Everyone starts with a £12,570 Personal Allowance, so £32,430 of a £45,000 salary is taxable. All of it falls in the basic rate band: £32,430 × 20% = £6,486. Earnings from £50,271 to £125,140 are taxed at 40%, and anything above that at 45%. Over £100,000, you lose £1 of allowance for every £2 you earn.",
+    "faq": [
+      {
+        "question": "If I go over £50,270, does all my pay get taxed at 40%?",
+        "answer": "No, only the part above £50,270. On £60,000, £9,730 is taxed at 40% and the rest of your taxable pay stays at 20%. Your Income Tax is £11,432."
+      },
+      {
+        "question": "Why is there a 60% tax trap at £100,000?",
+        "answer": "Because you lose your Personal Allowance as you earn more. Going from £100,000 to £110,000 adds £6,000 of Income Tax and £200 of National Insurance, so you keep £3,800 of the extra £10,000. Pension contributions can bring your income back down; this tool does not model them."
+      },
+      {
+        "question": "I'm self-employed. Do I pay the same?",
+        "answer": "The Income Tax is the same: £6,486 on £45,000 of profit. National Insurance is lower, at £1,945.80, because the main Class 4 rate is 6% instead of 8%. Choose Self-employed and enter your profit after expenses, not your sales."
+      }
+    ]
+  },
+  "/countries/gb/salary": {
+    "answer": "A £45,000 salary leaves about £35,920 a year in 2026/27, or £2,993 a month, after Income Tax and National Insurance. That is before any pension contribution or student loan repayment, which also come out of your pay. The figures are for England, Wales and Northern Ireland, not Scotland.",
+    "method": "Your employer takes two amounts through PAYE. Income Tax on £45,000 is £6,486 and National Insurance is £2,594.40. £45,000 − £6,486 − £2,594.40 = £35,919.60, and dividing by 12 gives £2,993.30 a month. Bonuses and uneven months change individual payslips, but not this yearly estimate.",
+    "faq": [
+      {
+        "question": "What is £30,000, £60,000 or £100,000 after tax?",
+        "answer": "In 2026/27, £30,000 leaves £25,120, £60,000 leaves £45,357 and £100,000 leaves £68,557. Each month that is about £2,093, £3,780 and £5,713."
+      },
+      {
+        "question": "How much of a £1,000 pay rise will I see?",
+        "answer": "From £45,000 to £46,000 you keep £720: 20% goes on Income Tax and 8% on National Insurance. Above £50,270 you keep £580, because the rates become 40% and 2%."
+      },
+      {
+        "question": "Why is my take-home pay lower than this?",
+        "answer": "The usual reasons are a workplace pension, a student loan or a tax code other than 1257L. Your payslip lists each one. This calculator uses the standard Personal Allowance and no other deductions."
+      }
+    ]
+  },
+  "/countries/gb/national-insurance": {
+    "answer": "Employees pay 8% National Insurance on earnings between £12,570 and £50,270 in 2026/27, and 2% on anything above. On £45,000 that comes to £2,594.40 a year, or £216.20 a month. Earn £12,570 or less over the year and you pay nothing.",
+    "method": "Take away the £12,570 you can earn before National Insurance starts: £45,000 − £12,570 = £32,430. Then £32,430 × 8% = £2,594.40. For pay above £50,270, the 8% part stops at £3,016 and the rest is charged at 2%. On payslips it is worked out each pay period, so a month with a bonus can cost more.",
+    "faq": [
+      {
+        "question": "How much National Insurance do I pay on £60,000?",
+        "answer": "£3,210.60 a year, about £268 a month. That is £3,016 on earnings up to £50,270 and £194.60 on the £9,730 above it."
+      },
+      {
+        "question": "Is National Insurance the same in Scotland?",
+        "answer": "Yes. Scotland sets its own Income Tax bands for wages, but National Insurance is the same across the UK. You can use this page wherever in the UK you work."
+      },
+      {
+        "question": "Do I still pay it after State Pension age?",
+        "answer": "Employees stop paying National Insurance when they reach State Pension age, even if they carry on working. This calculator assumes you are still below it, so ignore the result if you are not."
+      }
+    ]
+  },
+  "/countries/gb/stamp-duty": {
+    "answer": "Moving to a £300,000 home in England or Northern Ireland costs £5,000 in Stamp Duty. A first-time buyer pays nothing at that price, while someone buying an additional property pays £20,000. Scotland and Wales charge their own taxes instead, so this page does not cover them.",
+    "method": "You pay each rate only on the slice of the price in that band: nothing up to £125,000, 2% from there to £250,000 and 5% from there to £925,000. For £300,000 that is £2,500 + £2,500 = £5,000. An additional property adds 5% of the whole price, and buyers who live outside the UK usually pay another 2%.",
+    "faq": [
+      {
+        "question": "What do first-time buyers pay?",
+        "answer": "Nothing up to £300,000, then 5% on the part from £300,001 to £500,000. A £400,000 home costs £5,000 and a £500,000 home £10,000. Everyone buying with you must also be a first-time buyer."
+      },
+      {
+        "question": "What happens if my first home costs more than £500,000?",
+        "answer": "You lose the relief completely and pay the normal rates. At £500,000 a first-time buyer pays £10,000; £1 more and the bill is about £15,000. Keep that in mind if you are negotiating close to that price."
+      },
+      {
+        "question": "When do I have to pay Stamp Duty?",
+        "answer": "Within 14 days of completion. Your solicitor or conveyancer usually sends the return and the money for you, so have it ready with your deposit and fees."
+      }
+    ]
+  },
+  "/countries/gb/capital-gains": {
+    "answer": "Sell shares for £6,000 more than they cost and the first £3,000 is tax-free in 2026/27. The other £3,000 is taxed at 18% or 24%, depending on your income. In our example, someone with £45,000 of taxable income pays £720. How long you held the shares makes no difference.",
+    "method": "The gain is £16,000 − £10,000 = £6,000, and the £3,000 allowance leaves £3,000. Your taxable income uses up the £37,700 basic rate band first. At £45,000 the band is already full, so all £3,000 is taxed at 24%: £720. Enter taxable income after your Personal Allowance, not your salary.",
+    "faq": [
+      {
+        "question": "When do I pay 18% instead of 24%?",
+        "answer": "When your taxable income and your gain together stay within £37,700. With £20,000 of taxable income, the same gain costs £540. If the gain crosses the line, only the part above it is charged at 24%."
+      },
+      {
+        "question": "I earn £45,000. What do I enter?",
+        "answer": "£32,430, which is your salary minus the £12,570 Personal Allowance. £5,270 of the basic rate band is still free, so the £3,000 taxable gain would be charged at 18%: £540."
+      },
+      {
+        "question": "Do I pay this on shares in an ISA?",
+        "answer": "No. Gains inside an ISA are free of Capital Gains Tax and do not use up your £3,000 allowance. Leave them out of this calculator."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Divide litres by 3.785 for US gallons, so 50 litres is about 13.2. You will meet this in American car reviews and recipes. For a rough answer, take a quarter and add 5%. Do not use it for British mpg figures, which are based on the larger imperial gallon."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Divide litres by 4.546. Filling up with 50 litres is about 11 gallons. We buy petrol by the litre but still talk about miles per gallon, so this is how you check your own mpg: miles driven divided by gallons bought. For a rough answer, multiply litres by 0.22."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Multiply kilograms by 2.2046: 70 kg is about 154 lb, which is almost exactly 11 stone. For a quick answer, double it and add a tenth. If you want your weight in stone and pounds, divide the pounds by 14 and keep the remainder."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Multiply pounds by 0.4536, so 150 lb is about 68 kg. Halve it and take off a tenth for a quick estimate. If your weight is in stone, turn it into pounds first: 10 stone 7 is 147 lb, or about 66.7 kg."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Divide centimetres by 2.54. Someone 175 cm tall is 68.9 inches, or about 5 ft 9. A 30 cm ruler is 11.8 inches long, just short of a foot. When you are measuring for blinds or a TV, convert at the end so you round only once."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Multiply by 1.8 and add 32: 20°C is 68°F. An American recipe that says 350°F means about 180°C, or 160°C in a fan oven. For the weather, double it and add 30, which turns 15°C into 60, close to the exact 59°F."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Take away 32 and divide by 1.8. A 350°F oven is about 177°C, so set 180°C. For American weather reports, take away 30 and halve it: 90°F gives 30, and the exact figure is 32.2°C. Use the exact sum for a temperature on a thermometer."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Multiply kilometres by 0.6214. A 5K is 3.1 miles, a 10K is 6.2 and a marathon is 26.2. Driving in France, the 130 km/h motorway limit is about 81 mph and 50 km/h in town is about 31 mph."
+  }
+}

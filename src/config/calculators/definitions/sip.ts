@@ -2,11 +2,6 @@ import { MONEY_SCALE } from "@/config/calculators/scale";
 import { num, type CalculatorDef } from "@/config/calculators/types";
 import { sipFutureValue, stepUpSipFutureValue, stepUpSipInvested } from "@/lib/finance";
 
-/**
- * Monthly contribution into a fund. The maths is the same everywhere; what
- * changes per country is the money scale and what the product is called -
- * an SIP in India, a regular investment plan elsewhere.
- */
 export const sipCalculator: CalculatorDef = {
   slug: "sip",
   icon: "📈",
@@ -63,8 +58,6 @@ export const sipCalculator: CalculatorDef = {
     const years = num(values, "years");
     const stepUp = num(values, "stepUp");
 
-    // A step-up SIP raises the instalment every year, so both the amount paid
-    // in and the maturity have to be walked month by month.
     const invested =
       stepUp > 0
         ? stepUpSipInvested(monthly, years, stepUp)

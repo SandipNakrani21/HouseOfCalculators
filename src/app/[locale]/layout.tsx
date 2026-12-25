@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { WebMCP } from "@/components/search/WebMCP";
+import { Analytics } from "@/components/consent/Analytics";
+import { AnalyticsConsent, FirstVisitConsent } from "@/components/consent/ConsentBanner";
+import { ConsentBootstrap, ConsentScript } from "@/components/consent/ConsentScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Interactions } from "@/components/motion/Interactions";
@@ -21,10 +24,6 @@ import { SITE_NAME, buildMetadata, readyLocales } from "@/lib/seo";
 
 import "../globals.css";
 
-/**
- * One theme: light, on white. Tells the browser not to darken form controls,
- * scrollbars or the page when the device is in dark mode.
- */
 export const viewport: Viewport = {
   colorScheme: "light",
   themeColor: "#ffffff",
@@ -32,7 +31,6 @@ export const viewport: Viewport = {
 
 type LocaleParams = { locale: string };
 
-/** Pre-render every locale that ships. */
 export function generateStaticParams(): LocaleParams[] {
   return readyLocales().map((code) => ({ locale: LOCALES[code].path }));
 }
@@ -60,8 +58,8 @@ export async function generateMetadata({
       template: `%s | ${SITE_NAME}`,
     },
     applicationName: SITE_NAME,
+    verification: { google: "shw6M3svbbELx2Vw6AVZkZftqV17U5BrlbgfEu8wMQw" },
     other: {
-      // Ahrefs Webmaster Tools ownership (free site audit and backlink data).
       "ahrefs-site-verification": "91753911f878be9114f279f406c0715f49b40029228f683a2cf8bb7818985e3b",
     },
   };
@@ -81,10 +79,6 @@ export default async function LocaleLayout({
   const t = createTranslator(locale.language, locale.code);
   const ready = readyLocales();
 
-  // A short, stable list for the footer: the calculators most visitors arrive
-  // looking for, resolved for this locale's default country.
-  // Titles take the country's parameters, so the consumption-tax calculator
-  // reads "Sales Tax Calculator" rather than a raw "{tax} Calculator".
   const country = locale.defaultCountry;
   const calcContext = {
     countryCode: country,
@@ -97,8 +91,6 @@ export default async function LocaleLayout({
       title: t(calc.titleKey, calc.params?.(calcContext)),
       href: calculatorPath(locale.code, calc, locale.defaultCountry),
     }))
-    // Country aliases (for example Brazil salary → income tax) resolve to
-    // one destination. Keep a single link and React key for that page.
     .filter((item, index, items) => items.findIndex(other => other.href === item.href) === index)
     .slice(0, 6);
 
@@ -109,23 +101,15 @@ export default async function LocaleLayout({
       lang={locale.code}
       dir={locale.dir}
       className="h-full"
-      // globals.css sets smooth scrolling for in-page links. This tells
-      // Next 16 to switch it off during route changes, so a new page opens
-      // at the top instantly instead of gliding up from where you were.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        {/* Register independently of the Next bootstrap, including renderers
-            that cannot execute the app's bundled JavaScript. */}
+        <ConsentBootstrap />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script id="public-agent-tools" src="/agent-tools.js?v=20261212" />
-        {/* Keep the original Latin preloads; other subsets load as needed. */}
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin.636a5ac981f94f8b.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin-ext.9e7b0a821b9dfcb4.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        {/* The Content-Security-Policy from next.config.ts, also kept in the
-            page itself: Hostinger's CDN replaces the response header with its
-            own one-line policy. */}
         <meta httpEquiv="Content-Security-Policy" content={process.env.CSP_META} />
       </head>
       <body className="flex min-h-full flex-col">
@@ -141,21 +125,20 @@ export default async function LocaleLayout({
             <RouteProgress />
             <WebMCP />
             <SiteHeader ready={ready} menu={navMenu} />
-            {/* overflow-x-clip: decorative glows run past the screen edge. Clipping
-                on <body> alone does not stop phone browsers zooming out to fit
-                them; it has to be on an ordinary element. Clip (not hidden)
-                keeps sticky elements inside working. */}
             <main id="main" className="relative isolate flex-1 overflow-x-clip">
               <div aria-hidden className="page-wash" />
               {children}
             </main>
             <SiteFooter ready={ready} popular={popular} />
+            <FirstVisitConsent />
             <RevealObserver />
             <Interactions />
           </ToastProvider>
         </LocaleDictionaryProvider>
 
-        {/* Organization and WebSite structured data live on the homepage. */}
+        <ConsentScript />
+        <AnalyticsConsent />
+        <Analytics />
       </body>
     </html>
   );

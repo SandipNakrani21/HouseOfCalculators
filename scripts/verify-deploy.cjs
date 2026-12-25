@@ -60,8 +60,6 @@ async function main() {
   const styles = [...html.matchAll(/<link[^>]+href="([^"]+)"/g)].map(match => match[1]).filter(url => url.startsWith('/_next/') && url.endsWith('.css'));
   assert.ok(styles.length > 0, 'Page has stylesheet assets');
   for (const style of styles) assert.equal((await fetch(base + style)).status, 200, style);
-  // These Turkish routes appeared in the historical 5xx examples. Exercise
-  // real flight/prefetch responses, not only HTML with an _rsc query string.
   let rscRequests = 0;
   for (const route of ['/tr-tr/terms', '/tr-tr/calculators/finance/loan']) {
     for (const prefetch of [false, true]) {
@@ -75,8 +73,6 @@ async function main() {
       rscRequests++;
     }
   }
-  // Older cached HTML can retain optimizer URLs from the previous release.
-  // Check the original 750px logos as well as the current responsive widths.
   let images = 0;
   for (const logo of ['logo.webp', 'logo-on-dark.webp']) {
     for (const width of [640, 750, 828]) {
@@ -94,8 +90,6 @@ main().catch(error => { console.error(error, log); process.exitCode = 1; }).fina
   if (server.pid && server.exitCode === null) {
     await new Promise(resolve => { server.once('exit', resolve); server.kill(); });
   }
-  // Image regression checks must not leave their generated cache in the
-  // release that CI archives. Preserve caches that existed before this check.
   if (!hadRuntimeCache) {
     const distRoot = path.resolve(root, 'dist') + path.sep;
     if (!path.resolve(cwd).startsWith(distRoot) || !runtimeCache.startsWith(path.resolve(cwd) + path.sep)) {

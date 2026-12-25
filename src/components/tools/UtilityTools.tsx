@@ -162,7 +162,6 @@ export function PasswordGeneratorTool() {
     }
   };
 
-  // Entropy of a uniform draw: length × log2(alphabet size).
   const bits = Math.round(length * Math.log2(alphabet.length || 1));
 
   const toggle = (
@@ -382,7 +381,6 @@ export function DebtPayoffTool() {
   );
 }
 
-/** "18 months" and "1.5 years", each in its plural form. */
 function monthsParams(t: TranslateFn, fmt: Formatter, months: number): Record<string, string> {
   const years = Math.round((months / 12) * 10) / 10;
   return {

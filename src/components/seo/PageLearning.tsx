@@ -1,7 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { pageLearning } from "@/config/page-learning";
 
-/** Visible, server-rendered explanations; the calculator remains the main task. */
 export function PageLearning({ path, className = "" }: { path?: string; className?: string }) {
   const content = pageLearning(path);
   if (!content) return null;

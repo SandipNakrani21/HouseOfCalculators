@@ -1,0 +1,2501 @@
+{
+  "/calculators/business/break-even": {
+    "answer": "Divida os custos fixos pela margem de contribuição, que é o preço menos o custo variável de cada unidade. Com R$ 3.000 de custos fixos por mês, preço de R$ 25 e custo de R$ 10, sobram R$ 15 por venda. É preciso vender 200 unidades por mês para empatar. O lucro começa na venda seguinte."
+  },
+  "/calculators/business/growth-rate": {
+    "answer": "Subtraia o valor inicial do final e divida pelo inicial. Se o faturamento passa de R$ 200.000 para R$ 260.000, o crescimento é de 30%. Em três anos, isso equivale a 9,1% ao ano na taxa composta (CAGR). A média simples dá 10%, mais alta, porque ignora que cada ano cresce sobre o anterior.",
+    "figure": {
+      "caption": "R$ 200.000 crescendo 9,1% ao ano",
+      "bars": [
+        {
+          "label": "Início",
+          "value": 200000,
+          "display": "R$ 200.000"
+        },
+        {
+          "label": "Ano 1",
+          "value": 218278.5766,
+          "display": "R$ 218.279"
+        },
+        {
+          "label": "Ano 2",
+          "value": 238227.685,
+          "display": "R$ 238.228"
+        },
+        {
+          "label": "Ano 3",
+          "value": 260000,
+          "display": "R$ 260.000"
+        }
+      ]
+    }
+  },
+  "/calculators/business/markup": {
+    "answer": "Para aplicar um markup de 40% sobre um custo de R$ 50, multiplique por 1,4: o preço de venda é R$ 70. Se você quer uma margem de 40% sobre o preço, divida por 0,6 e chegue a R$ 83,33. São contas diferentes. Aqui o markup só cobre o custo digitado, então inclua impostos e despesas antes."
+  },
+  "/calculators/business/profit-margin": {
+    "answer": "Subtraia o custo do preço de venda e divida o resultado pelo preço. Um produto que custa R$ 60 e é vendido por R$ 100 deixa R$ 40, ou seja, margem de 40%. O markup do mesmo produto é maior, 66,67%, porque a base é o custo. Para ver a margem líquida, inclua impostos, taxas e frete no custo."
+  },
+  "/calculators/business/roas": {
+    "answer": "O ROAS é a receita atribuída aos anúncios dividida pelo valor gasto neles. Se você investe R$ 1.000 e vende R$ 4.000, o ROAS é 4. Para achar o mínimo necessário, divida 1 pela margem bruta: com margem de 25%, o ROAS de equilíbrio também é 4. Abaixo disso, a campanha dá prejuízo."
+  },
+  "/calculators/business/roi": {
+    "answer": "O ROI é o lucro dividido pelo valor investido. Se você investe R$ 10.000 e recebe R$ 12.500, o lucro é de R$ 2.500 e o ROI, de 25%. Em três anos, isso equivale a 7,7% ao ano. Inclua taxas, impostos e outros gastos, senão o resultado parece melhor do que foi."
+  },
+  "/calculators/construction/concrete": {
+    "answer": "Multiplique comprimento por largura e por espessura, tudo em metros. Um contrapiso de 5 m × 4 m com 10 cm de espessura precisa de 2 m³ de concreto, ou 2,2 m³ com 10% de perda. Para saber quantos sacos comprar, use o rendimento impresso na embalagem. O traço de uma estrutura deve vir do projeto."
+  },
+  "/calculators/construction/paint": {
+    "answer": "Some a largura das paredes, multiplique pela altura e desconte portas e janelas. Um quarto de 4 m × 3 m com pé-direito de 2,6 m tem 36,4 m² de parede. Sem 4 m² de aberturas, restam 32,4 m². Com rendimento de 10 m² por litro e duas demãos, são 6,5 litros de tinta.",
+    "figure": {
+      "caption": "Tinta para 32,4 m² a 10 m² por litro",
+      "bars": [
+        {
+          "label": "1 demão",
+          "value": 3.24,
+          "display": "3,2 litros"
+        },
+        {
+          "label": "2 demãos",
+          "value": 6.48,
+          "display": "6,5 litros"
+        },
+        {
+          "label": "3 demãos",
+          "value": 9.72,
+          "display": "9,7 litros"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/roof-area": {
+    "answer": "Calcule a área da planta, já com os beirais, e corrija pela inclinação. Com inclinação de 30%, 80 m² de planta viram cerca de 83,5 m² de telhado. A calculadora pede a subida a cada 12 unidades na horizontal: para 30%, digite 3,6. A inclinação mínima depende da telha, então confira com o fabricante.",
+    "figure": {
+      "caption": "Telhado sobre 80 m² de planta",
+      "bars": [
+        {
+          "label": "Inclinação de 10%",
+          "value": 80.399,
+          "display": "80,4 m²"
+        },
+        {
+          "label": "Inclinação de 30%",
+          "value": 83.5225,
+          "display": "83,5 m²"
+        },
+        {
+          "label": "Inclinação de 50%",
+          "value": 89.4427,
+          "display": "89,4 m²"
+        },
+        {
+          "label": "Inclinação de 100%",
+          "value": 113.1371,
+          "display": "113,1 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/construction/tile": {
+    "answer": "Divida a área do piso pela área de uma peça. Um ambiente de 12 m² com porcelanato de 60 × 60 cm leva 34 peças, ou 37 com 10% a mais para cortes e quebras. Arredonde para caixas fechadas e compre tudo do mesmo lote, porque a tonalidade pode mudar de um lote para outro.",
+    "figure": {
+      "caption": "Peças de 60 × 60 cm com 10% de sobra",
+      "bars": [
+        {
+          "label": "8 m²",
+          "value": 25,
+          "display": "25 peças"
+        },
+        {
+          "label": "12 m²",
+          "value": 37,
+          "display": "37 peças"
+        },
+        {
+          "label": "20 m²",
+          "value": 62,
+          "display": "62 peças"
+        }
+      ]
+    }
+  },
+  "/calculators/education/final-grade": {
+    "answer": "Veja quantos pontos você já garantiu e divida o que falta pelo peso restante. Com média 6,5 em 60% do curso, você tem 3,9 pontos. Para fechar com 7, precisa tirar 7,75 nos 40% finais. A calculadora usa escala de 0 a 100, então digite 65 e 70 no lugar de 6,5 e 7.",
+    "figure": {
+      "caption": "Nota necessária nos 40% finais com média 6,5",
+      "bars": [
+        {
+          "label": "Para fechar com 5",
+          "value": 2.75,
+          "display": "2,75"
+        },
+        {
+          "label": "Para fechar com 6",
+          "value": 5.25,
+          "display": "5,25"
+        },
+        {
+          "label": "Para fechar com 7",
+          "value": 7.75,
+          "display": "7,75"
+        }
+      ]
+    }
+  },
+  "/calculators/education/gpa": {
+    "answer": "O GPA é a média usada nos Estados Unidos, de 0 a 4, com peso pelos créditos. Um A e um C em duas disciplinas de 3 créditos dão (12 + 6) ÷ 6 = 3,0. O CR das universidades brasileiras usa outra escala e não tem conversão única. Pergunte à instituição de destino qual tabela ela aceita.",
+    "figure": {
+      "caption": "GPA com duas disciplinas de 3 créditos",
+      "bars": [
+        {
+          "label": "A e A",
+          "value": 4,
+          "display": "4,0"
+        },
+        {
+          "label": "A e B",
+          "value": 3.5,
+          "display": "3,5"
+        },
+        {
+          "label": "A e C",
+          "value": 3,
+          "display": "3,0"
+        }
+      ]
+    }
+  },
+  "/calculators/education/weighted-grade": {
+    "answer": "Multiplique cada nota pelo peso, some tudo e divida pela soma dos pesos. Com nota 8 na prova, que vale 60%, e 6 no trabalho, que vale 40%, a média é 4,8 + 2,4 = 7,2. Você pode digitar notas de 0 a 10; nesse caso, ignore o sinal de % que aparece no resultado.",
+    "figure": {
+      "caption": "De onde vem a média 7,2",
+      "bars": [
+        {
+          "label": "Prova (60%)",
+          "value": 4.8,
+          "display": "4,8 pontos"
+        },
+        {
+          "label": "Trabalho (40%)",
+          "value": 2.4,
+          "display": "2,4 pontos"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/force": {
+    "answer": "Multiplique a massa, em quilogramas, pela aceleração, em m/s², para achar a força em newtons. Um carro de 1.200 kg que acelera a 2 m/s² precisa de uma força resultante de 2.400 N. O motor tem de entregar mais do que isso, porque também vence o atrito e a resistência do ar.",
+    "figure": {
+      "caption": "Força resultante num carro de 1.200 kg",
+      "bars": [
+        {
+          "label": "1 m/s²",
+          "value": 1200,
+          "display": "1.200 N"
+        },
+        {
+          "label": "2 m/s²",
+          "value": 2400,
+          "display": "2.400 N"
+        },
+        {
+          "label": "3 m/s²",
+          "value": 3600,
+          "display": "3.600 N"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/ohms-law": {
+    "answer": "A corrente é a tensão dividida pela resistência. Uma resistência de 22 Ω ligada em 220 V puxa 10 A e tem potência de 220 × 10 = 2.200 W. A mesma peça em 127 V puxa cerca de 5,8 A. A conta vale para cargas resistivas simples. Para mexer na instalação, chame um eletricista qualificado.",
+    "figure": {
+      "caption": "Corrente numa resistência ligada em 220 V",
+      "bars": [
+        {
+          "label": "22 Ω",
+          "value": 10,
+          "display": "10 A"
+        },
+        {
+          "label": "44 Ω",
+          "value": 5,
+          "display": "5 A"
+        },
+        {
+          "label": "110 Ω",
+          "value": 2,
+          "display": "2 A"
+        }
+      ]
+    }
+  },
+  "/calculators/engineering/torque": {
+    "answer": "Multiplique a força pela distância até o eixo de giro. Com 250 N na ponta de uma chave de 0,4 m, o torque é de 100 N·m, cerca de 10,2 kgf·m. Isso vale para a força aplicada em ângulo reto. Se ela formar 60° com a chave, o torque cai para 86,6 N·m.",
+    "figure": {
+      "caption": "Torque com uma força de 250 N",
+      "bars": [
+        {
+          "label": "Chave de 0,2 m",
+          "value": 50,
+          "display": "50 N·m"
+        },
+        {
+          "label": "Chave de 0,4 m",
+          "value": 100,
+          "display": "100 N·m"
+        },
+        {
+          "label": "Chave de 0,6 m",
+          "value": 150,
+          "display": "150 N·m"
+        }
+      ]
+    }
+  },
+  "/calculators/everyday/discount": {
+    "answer": "Multiplique o preço pelo percentual e subtraia. Um tênis de R$ 300 com 20% de desconto sai por R$ 240, uma economia de R$ 60. Se o Pix der mais 10% sobre esse valor, você paga R$ 216. O desconto total é de 28%, não de 30%, porque o segundo incide sobre um preço menor."
+  },
+  "/calculators/everyday/electricity-cost": {
+    "answer": "Multiplique a potência em watts pelas horas de uso e divida por 1.000 para achar os kWh. Um chuveiro de 5.500 W ligado meia hora por dia gasta 2,75 kWh. Com o kWh a R$ 0,90, são R$ 74,25 em 30 dias. Use a tarifa da sua conta, já com impostos, e some a bandeira tarifária."
+  },
+  "/calculators/everyday/fuel-cost": {
+    "answer": "Escolha “km por litro” e divida a distância pelo consumo do carro. Uma viagem de 400 km num carro que faz 10 km/L gasta 40 litros. Com o litro a R$ 6, são R$ 240, ou R$ 60 para cada uma de quatro pessoas. Pedágio e estacionamento ficam de fora, então some depois."
+  },
+  "/calculators/everyday/recipe-scaler": {
+    "answer": "Divida as porções que você quer pelas porções da receita e multiplique cada ingrediente por esse número. Para passar um risoto de 4 para 6 pessoas, multiplique por 1,5: 320 g de arroz viram 480 g. O tempo de forno ou de panela não aumenta na mesma proporção, por isso acompanhe o ponto.",
+    "figure": {
+      "caption": "320 g de arroz para 4 pessoas, ajustados",
+      "bars": [
+        {
+          "label": "2 pessoas",
+          "value": 160,
+          "display": "160 g"
+        },
+        {
+          "label": "4 pessoas",
+          "value": 320,
+          "display": "320 g"
+        },
+        {
+          "label": "6 pessoas",
+          "value": 480,
+          "display": "480 g"
+        },
+        {
+          "label": "8 pessoas",
+          "value": 640,
+          "display": "640 g"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/auto-loan": {
+    "answer": "Um carro de R$ 40.000 com 15% de entrada e taxa nominal de 13% ao ano fica em R$ 773,60 por mês durante cinco anos. Você financia R$ 34.000 e paga R$ 12.416 de juros. A conta usa parcelas fixas e não inclui IOF, tarifas nem seguro, que entram no CET da proposta.",
+    "faq": [
+      {
+        "question": "O banco me deu a taxa ao mês. O que digito aqui?",
+        "answer": "Multiplique a taxa mensal por 12, porque a calculadora divide a taxa anual por 12. Para 1,5% ao mês, digite 18%."
+      },
+      {
+        "question": "Vale a pena financiar em 48 vezes em vez de 60?",
+        "answer": "Neste exemplo, a parcela sobe de R$ 774 para R$ 912, mas os juros caem de R$ 12.416 para R$ 9.782. Escolha o menor prazo que caiba com folga no orçamento."
+      },
+      {
+        "question": "Se eu quitar antes, pago menos juros?",
+        "answer": "Sim. O Código de Defesa do Consumidor garante a redução proporcional dos juros na quitação antecipada, total ou parcial. Peça ao banco o saldo para a data em que vai pagar."
+      }
+    ]
+  },
+  "/calculators/finance/inflation": {
+    "answer": "Com inflação de 3% ao ano, o centro da meta do Banco Central, uma compra de R$ 100 custaria cerca de R$ 134 daqui a dez anos. Com 6%, custaria cerca de R$ 179. Mude a taxa e o prazo para ver quanto poder de compra o seu dinheiro pode perder.",
+    "faq": [
+      {
+        "question": "A calculadora usa o IPCA de verdade?",
+        "answer": "Não. Ela aplica a taxa fixa que você digitar. Para corrigir um valor entre duas datas reais, use a Calculadora do Cidadão, do Banco Central."
+      },
+      {
+        "question": "Posso usar para reajustar o aluguel?",
+        "answer": "Só se você já souber o percentual acumulado. O índice que vale é o do contrato, como o IPCA ou o IGP-M, e ele precisa ser consultado na fonte oficial."
+      },
+      {
+        "question": "Quanto R$ 10.000 vão valer daqui a 20 anos?",
+        "answer": "Com inflação constante de 3% ao ano, comprarão o mesmo que R$ 5.537 de hoje. Com 5%, o mesmo que R$ 3.769."
+      }
+    ]
+  },
+  "/calculators/finance/loan": {
+    "answer": "Um empréstimo de R$ 100.000 a 14% ao ano (taxa nominal), em 60 parcelas fixas, custa R$ 2.326,83 por mês e R$ 39.609,51 de juros no total. Se a proposta traz a taxa mensal, multiplique por 12: 2% ao mês são 24%. IOF e tarifas não entram na conta. Para comparar propostas, olhe o CET."
+  },
+  "/calculators/finance/mortgage": {
+    "answer": "Um imóvel de R$ 500.000 com 20% de entrada, a 11% ao ano (taxa nominal) em 25 anos, tem parcela de R$ 3.920 por mês e cerca de R$ 776.136 de juros. Se o banco informar a taxa efetiva, converta antes: 11% efetivos são 10,48% nominais. O cálculo usa a tabela Price e não inclui seguros, TR, tarifas, ITBI nem cartório.",
+    "faq": [
+      {
+        "question": "A calculadora serve para financiamento pelo SAC?",
+        "answer": "Não. No SAC a parcela começa mais alta e cai com o tempo. No exemplo da página, a primeira seria de R$ 5.000, mas os juros totais cairiam para cerca de R$ 551.833, sem contar TR e seguros."
+      },
+      {
+        "question": "Quanto preciso ter além da entrada?",
+        "answer": "Reserve dinheiro para o ITBI, que é cobrado pela prefeitura, para a escritura ou o contrato e para o registro do imóvel. Os valores mudam conforme a cidade e o estado."
+      },
+      {
+        "question": "É melhor amortizar para reduzir o prazo ou a parcela?",
+        "answer": "Com a mesma taxa, reduzir o prazo costuma economizar mais juros. Reduzir a parcela alivia o orçamento de cada mês. Peça ao banco uma simulação das duas opções."
+      }
+    ]
+  },
+  "/calculators/finance/pension": {
+    "answer": "Com salário de R$ 60.000 por ano, você aplicando 5% e a empresa 3%, entram R$ 400 por mês no plano. Partindo de R$ 100.000 e com retorno constante de 5% ao ano, o saldo chegaria a R$ 587.325 em 25 anos. É uma simulação de previdência privada, não da aposentadoria do INSS.",
+    "faq": [
+      {
+        "question": "PGBL ou VGBL: a calculadora mostra a diferença?",
+        "answer": "Não, ela só projeta o saldo. No PGBL, o imposto no resgate incide sobre o valor total; no VGBL, apenas sobre os rendimentos."
+      },
+      {
+        "question": "Quanto posso deduzir do Imposto de Renda com o PGBL?",
+        "answer": "Até 12% da renda bruta tributável do ano, para quem faz a declaração completa e contribui para o INSS ou regime próprio. A calculadora não aplica essa dedução."
+      },
+      {
+        "question": "Onde simulo a aposentadoria do INSS?",
+        "answer": "No Meu INSS, pelo site ou aplicativo, que usa os seus vínculos e contribuições registrados. Some esse valor à projeção desta página."
+      }
+    ]
+  },
+  "/calculators/finance/property-tax": {
+    "answer": "Para estimar o IPTU, multiplique o valor venal do imóvel pela alíquota da sua cidade. Com valor venal de R$ 300.000 e alíquota de 1%, o imposto é de R$ 3.000 por ano. Digite os dois números do seu carnê: a calculadora não consulta a prefeitura nem aplica isenções, descontos ou faixas progressivas.",
+    "faq": [
+      {
+        "question": "Onde encontro o valor venal do imóvel?",
+        "answer": "No carnê do IPTU ou no site da prefeitura. Ele é a estimativa usada pelo município para cobrar o imposto e pode ser diferente do preço de mercado."
+      },
+      {
+        "question": "Qual é a alíquota do IPTU na minha cidade?",
+        "answer": "Cada município define a sua por lei, e ela pode variar com o uso e o valor do imóvel. Confira no carnê ou na secretaria de Fazenda ou Finanças."
+      },
+      {
+        "question": "Dá para calcular o ITBI ou a taxa de lixo?",
+        "answer": "O ITBI é cobrado uma vez, na compra, e tem base e alíquota próprias. A taxa de lixo costuma ser um valor separado. Esta página calcula só um imposto anual sobre o valor venal."
+      }
+    ],
+    "figure": {
+      "caption": "IPTU anual sobre valor venal de R$ 300.000",
+      "bars": [
+        {
+          "label": "Alíquota de 0,5%",
+          "value": 1500,
+          "display": "R$ 1.500"
+        },
+        {
+          "label": "Alíquota de 1%",
+          "value": 3000,
+          "display": "R$ 3.000"
+        },
+        {
+          "label": "Alíquota de 1,5%",
+          "value": 4500,
+          "display": "R$ 4.500"
+        }
+      ]
+    }
+  },
+  "/calculators/finance/retirement": {
+    "answer": "Quem guarda R$ 500 por mês durante 30 anos, com retorno constante de 8% ao ano, junta cerca de R$ 750.148. Desse total, R$ 180.000 são aportes. Com inflação de 5% ao ano, o valor equivale a cerca de R$ 173.567 de hoje. O benefício do INSS não está incluído.",
+    "faq": [
+      {
+        "question": "Com quanto dinheiro dá para se aposentar?",
+        "answer": "Depende dos seus gastos, do benefício do INSS e de ter ou não casa própria. Calcule quanto faltaria por mês e teste valores de aporte até chegar perto."
+      },
+      {
+        "question": "Por que o valor de hoje é tão menor?",
+        "answer": "Porque a inflação reduz o que o dinheiro compra. A 5% ao ano durante 30 anos, R$ 100 passam a comprar o que hoje custa R$ 23."
+      },
+      {
+        "question": "A calculadora desconta o Imposto de Renda dos investimentos?",
+        "answer": "Não. Impostos e taxas ficam de fora, e o retorno real varia. Use uma taxa mais baixa se quiser uma projeção cautelosa."
+      }
+    ]
+  },
+  "/calculators/finance/vat": {
+    "answer": "Esta calculadora soma o imposto por fora: R$ 1.000 com 18% viram R$ 1.180. O ICMS real é cobrado por dentro, porque faz parte da própria base, e os mesmos R$ 1.000 viram R$ 1.219,51. Para simular isso aqui, digite 21,95% em vez de 18%. A alíquota muda conforme o estado e o produto."
+  },
+  "/calculators/health/bmi": {
+    "answer": "Divida o peso em quilos pela altura em metros ao quadrado. Com 70 kg e 1,70 m, o IMC é 24,2, dentro da faixa de peso adequado para adultos, que vai de 18,5 a menos de 25. A partir dos 60 anos, a referência do Ministério da Saúde é outra: entre 22 e 27. O IMC é uma triagem, não um diagnóstico.",
+    "figure": {
+      "caption": "IMC para 1,70 m de altura",
+      "bars": [
+        {
+          "label": "55 kg",
+          "value": 19.0311,
+          "display": "19,0"
+        },
+        {
+          "label": "65 kg",
+          "value": 22.4913,
+          "display": "22,5"
+        },
+        {
+          "label": "75 kg",
+          "value": 25.9516,
+          "display": "26,0"
+        },
+        {
+          "label": "85 kg",
+          "value": 29.4118,
+          "display": "29,4"
+        }
+      ]
+    }
+  },
+  "/calculators/health/bmr": {
+    "answer": "Uma mulher de 35 anos, com 62 kg e 1,65 m, tem taxa metabólica basal estimada em 1.315 kcal por dia. É a energia que o corpo gasta em repouso, só para funcionar. Caminhar, trabalhar e treinar aumentam o gasto. Por isso, não use esse número sozinho como meta de dieta.",
+    "figure": {
+      "caption": "TMB: mulher de 35 anos e 1,65 m",
+      "bars": [
+        {
+          "label": "55 kg",
+          "value": 1245.25,
+          "display": "1.245 kcal"
+        },
+        {
+          "label": "62 kg",
+          "value": 1315.25,
+          "display": "1.315 kcal"
+        },
+        {
+          "label": "70 kg",
+          "value": 1395.25,
+          "display": "1.395 kcal"
+        }
+      ]
+    }
+  },
+  "/calculators/health/body-fat": {
+    "answer": "Você pode estimar o percentual de gordura corporal com uma fita métrica. Meça a altura, o pescoço e a cintura; mulheres medem também o quadril. O método vem da Marinha dos Estados Unidos e é aproximado. Meça sempre nos mesmos pontos e acompanhe a tendência, em vez de se prender a um único resultado."
+  },
+  "/calculators/health/running-pace": {
+    "answer": "Divida o tempo pela distância. Quem corre 10 km em 50 minutos tem pace de 5:00 min/km, ou 12 km/h. Mantendo esse ritmo, a meia maratona sai em 1 h 45 min e a maratona, em 3 h 30 min. Em provas longas, o normal é correr um pouco mais devagar do que nos 10 km.",
+    "figure": {
+      "caption": "Tempo final no pace de 5:00 min/km",
+      "bars": [
+        {
+          "label": "5 km",
+          "value": 25,
+          "display": "25 min"
+        },
+        {
+          "label": "10 km",
+          "value": 50,
+          "display": "50 min"
+        },
+        {
+          "label": "Meia maratona",
+          "value": 105.4875,
+          "display": "1 h 45 min"
+        },
+        {
+          "label": "Maratona",
+          "value": 210.975,
+          "display": "3 h 30 min"
+        }
+      ]
+    }
+  },
+  "/calculators/health/tdee": {
+    "answer": "O gasto calórico diário é a taxa metabólica basal multiplicada por um fator de atividade. Com TMB de 1.400 kcal e exercício leve (fator 1,375), o total é de 1.925 kcal por dia. É uma estimativa, e o seu gasto real pode ser outro. Se você está grávida ou tem uma doença, fale com um profissional de saúde."
+  },
+  "/calculators/health/water-intake": {
+    "answer": "A conta usa uma regra prática: 35 ml por quilo de peso, mais um extra para exercício. Quem pesa 70 kg e não treina chega a 2,45 litros por dia. Não é uma cota obrigatória. O Guia Alimentar do Ministério da Saúde não fixa quantidade, porque calor, atividade física e alimentação mudam a necessidade.",
+    "figure": {
+      "caption": "Água por dia a 35 ml por quilo",
+      "bars": [
+        {
+          "label": "60 kg",
+          "value": 2.1,
+          "display": "2,10 litros"
+        },
+        {
+          "label": "70 kg",
+          "value": 2.45,
+          "display": "2,45 litros"
+        },
+        {
+          "label": "80 kg",
+          "value": 2.8,
+          "display": "2,80 litros"
+        },
+        {
+          "label": "90 kg",
+          "value": 3.15,
+          "display": "3,15 litros"
+        }
+      ]
+    }
+  },
+  "/calculators/math/area": {
+    "answer": "A área do retângulo é base vezes altura: uma sala de 5 m × 4 m tem 20 m². A do triângulo é metade da base vezes a altura. A do círculo é π vezes o raio ao quadrado, então uma mesa redonda de 1 m de diâmetro ocupa cerca de 0,79 m². Não misture unidades.",
+    "figure": {
+      "caption": "Área de figuras com 2 m de base e altura",
+      "bars": [
+        {
+          "label": "Quadrado",
+          "value": 4,
+          "display": "4 m²"
+        },
+        {
+          "label": "Círculo",
+          "value": 3.1416,
+          "display": "3,14 m²"
+        },
+        {
+          "label": "Triângulo",
+          "value": 2,
+          "display": "2 m²"
+        }
+      ]
+    }
+  },
+  "/calculators/math/exponent": {
+    "answer": "Elevar um número a uma potência é multiplicá-lo por ele mesmo: 3 elevado a 4 é 3 × 3 × 3 × 3 = 81. A raiz faz o caminho inverso, e a raiz quarta de 81 é 3. Já o logaritmo de 81 na base 3 é 4, ou seja, o expoente que você usou no começo.",
+    "figure": {
+      "caption": "Potências de 3",
+      "bars": [
+        {
+          "label": "3 elevado a 1",
+          "value": 3,
+          "display": "3"
+        },
+        {
+          "label": "3 elevado a 2",
+          "value": 9,
+          "display": "9"
+        },
+        {
+          "label": "3 elevado a 3",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "3 elevado a 4",
+          "value": 81,
+          "display": "81"
+        }
+      ]
+    }
+  },
+  "/calculators/math/quadratic-equation": {
+    "answer": "Escreva a equação na forma ax² + bx + c = 0 e use a fórmula de Bhaskara. Em x² − 5x + 6 = 0, o delta é 25 − 24 = 1, e as raízes são x = 2 e x = 3. Com delta zero, há uma raiz dupla; com delta negativo, nenhuma raiz real."
+  },
+  "/calculators/math/ratio": {
+    "answer": "Para simplificar uma razão, divida os dois termos pelo máximo divisor comum: 18:24 vira 3:4. Para dividir R$ 210 na proporção 3:4, some 3 + 4 = 7 partes. Cada parte vale R$ 30, então uma pessoa fica com R$ 90 e a outra, com R$ 120. A soma precisa bater com o total inicial."
+  },
+  "/calculators/math/statistics": {
+    "answer": "Para as notas 4, 6, 6, 7 e 9, a média é 6,4, a mediana é 6 e a moda também é 6. A amplitude é 5. Se o 4 fosse 1, a média cairia para 5,8, mas a mediana continuaria em 6. Por isso a mediana resiste melhor a valores muito altos ou muito baixos.",
+    "figure": {
+      "caption": "Resumo das notas 4, 6, 6, 7 e 9",
+      "bars": [
+        {
+          "label": "Média",
+          "value": 6.4,
+          "display": "6,4"
+        },
+        {
+          "label": "Mediana",
+          "value": 6,
+          "display": "6"
+        },
+        {
+          "label": "Amplitude",
+          "value": 5,
+          "display": "5"
+        }
+      ]
+    }
+  },
+  "/calculators/math/triangle": {
+    "answer": "Num triângulo retângulo, eleve os dois catetos ao quadrado, some e tire a raiz quadrada. Com catetos de 6 cm e 8 cm, a hipotenusa mede 10 cm. A área é 6 × 8 ÷ 2 = 24 cm² e o perímetro é 24 cm. Se o triângulo não tiver um ângulo de 90°, essa fórmula não vale.",
+    "figure": {
+      "caption": "Lados do triângulo retângulo 6-8-10",
+      "bars": [
+        {
+          "label": "Cateto a",
+          "value": 6,
+          "display": "6 cm"
+        },
+        {
+          "label": "Cateto b",
+          "value": 8,
+          "display": "8 cm"
+        },
+        {
+          "label": "Hipotenusa",
+          "value": 10,
+          "display": "10 cm"
+        }
+      ]
+    }
+  },
+  "/calculators/math/volume": {
+    "answer": "O volume de uma caixa é comprimento vezes largura vezes altura. Um aquário de 1 m × 0,5 m × 0,4 m tem 0,2 m³, ou 200 litros. No cilindro, multiplique π pelo raio ao quadrado e pela altura. Digite as medidas em metros para que a linha de litros do resultado fique correta.",
+    "figure": {
+      "caption": "Volume de sólidos com 20 cm de base e altura",
+      "bars": [
+        {
+          "label": "Cubo",
+          "value": 8,
+          "display": "8 litros"
+        },
+        {
+          "label": "Cilindro",
+          "value": 6.2832,
+          "display": "6,28 litros"
+        },
+        {
+          "label": "Esfera",
+          "value": 4.1888,
+          "display": "4,19 litros"
+        },
+        {
+          "label": "Cone",
+          "value": 2.0944,
+          "display": "2,09 litros"
+        }
+      ]
+    }
+  },
+  "/charts/conversion/area-conversion-table": {
+    "answer": "Um hectare tem 10.000 m², um quadrado de 100 metros de lado, e equivale a cerca de 2,47 acres. Um metro quadrado tem cerca de 10,76 pés quadrados, então um apartamento de 70 m² tem uns 753 pés quadrados. A tabela ajuda a ler anúncios e plantas de outros países.",
+    "faq": [
+      {
+        "question": "Quantos metros quadrados tem um alqueire?",
+        "answer": "Depende da região. O alqueire paulista tem 24.200 m² (2,42 hectares) e o mineiro, 48.400 m² (4,84 hectares). Essas medidas não aparecem na tabela."
+      },
+      {
+        "question": "Quantos metros quadrados tem um hectare?",
+        "answer": "São 10.000 m². Um quilômetro quadrado tem 100 hectares."
+      },
+      {
+        "question": "Por que 1 m² não é igual a 3,28 pés quadrados?",
+        "answer": "Porque a conversão também precisa ser elevada ao quadrado. Um metro tem cerca de 3,28 pés, e 3,28 × 3,28 dá cerca de 10,76 pés quadrados."
+      }
+    ]
+  },
+  "/charts/conversion/length-conversion-table": {
+    "answer": "Uma polegada mede exatamente 2,54 cm e um pé, 30,48 cm. Um metro tem cerca de 3,28 pés. Por isso, uma pessoa de 1,75 m tem uns 5 pés e 9 polegadas, e uma TV de 55 polegadas tem 139,7 cm de diagonal. A tabela reúne as medidas mais consultadas.",
+    "faq": [
+      {
+        "question": "Quantos centímetros tem uma TV de 65 polegadas?",
+        "answer": "A diagonal da tela tem 165,1 cm. As polegadas medem a diagonal, não a largura."
+      },
+      {
+        "question": "Quanto é 1,80 m em pés e polegadas?",
+        "answer": "Cerca de 5 pés e 11 polegadas. Em decimal, são 5,91 pés, que não é o mesmo que 5 pés e 9 polegadas."
+      },
+      {
+        "question": "Quantos centímetros tem um cano de 1/2 polegada?",
+        "answer": "Meia polegada equivale a 1,27 cm. Em tubos, porém, a medida é nominal e pode não coincidir com o diâmetro real, então confira a ficha do produto."
+      }
+    ]
+  },
+  "/charts/conversion/pressure-conversion-table": {
+    "answer": "Um bar equivale a cerca de 14,5 psi. Um pneu com 32 psi, as “32 libras” do posto, está com cerca de 2,2 bar, ou 221 kPa. Use a tabela para ler um manômetro que mostra outra unidade e siga sempre a pressão indicada pelo fabricante do veículo.",
+    "faq": [
+      {
+        "question": "O que significa “32 libras” no calibrador?",
+        "answer": "São 32 libras por polegada quadrada, ou 32 psi. É uma pressão, não um peso."
+      },
+      {
+        "question": "Bar e kgf/cm² são a mesma coisa?",
+        "answer": "Não, mas os valores são próximos: 1 kgf/cm² equivale a cerca de 0,98 bar."
+      },
+      {
+        "question": "Devo calibrar o pneu frio ou quente?",
+        "answer": "Frio, antes de rodar ou depois de um trajeto bem curto. Com o uso, o pneu esquenta e a pressão sobe."
+      }
+    ]
+  },
+  "/charts/conversion/speed-conversion-table": {
+    "answer": "O limite de 110 km/h, comum para carros em rodovias duplicadas, equivale a cerca de 68 mph. Na cidade, 60 km/h são cerca de 37 mph e 40 km/h, uns 25 mph. Quem dirige nos Estados Unidos encontra placas em milhas: 65 mph são cerca de 105 km/h.",
+    "faq": [
+      {
+        "question": "Quanto é 60 mph em km/h?",
+        "answer": "Cerca de 97 km/h. Para uma conta rápida, multiplique as milhas por 1,6."
+      },
+      {
+        "question": "Quantos km/h tem um nó?",
+        "answer": "Um nó é 1,852 km/h, uma milha náutica por hora. Um vento de 20 nós sopra a cerca de 37 km/h."
+      },
+      {
+        "question": "Como passo de km/h para m/s?",
+        "answer": "Divida por 3,6. Por exemplo, 36 km/h são 10 m/s."
+      }
+    ]
+  },
+  "/charts/conversion/temperature-conversion-table": {
+    "answer": "Para passar de Fahrenheit para Celsius, subtraia 32 e divida por 1,8. Um forno a 350 °F está a cerca de 177 °C, que as receitas costumam arredondar para 180 °C. Um dia de 95 °F tem 35 °C. A tabela mostra também os valores em Kelvin.",
+    "faq": [
+      {
+        "question": "Quanto é 100 °F em Celsius?",
+        "answer": "Cerca de 37,8 °C. Essa temperatura costuma ser usada como referência de febre, conforme o local da medição."
+      },
+      {
+        "question": "Em que temperatura Celsius e Fahrenheit são iguais?",
+        "answer": "Em 40 graus negativos: −40 °C e −40 °F são a mesma temperatura."
+      },
+      {
+        "question": "Qual é a temperatura do zero absoluto?",
+        "answer": "É 0 K, que corresponde a −273,15 °C. Não existe temperatura mais baixa."
+      }
+    ]
+  },
+  "/charts/conversion/volume-conversion-table": {
+    "answer": "Um litro tem 1.000 ml e um metro cúbico, 1.000 litros. O galão americano tem cerca de 3,79 litros e o britânico, cerca de 4,55. A xícara americana tem uns 237 ml. Antes de converter uma receita ou o consumo de um carro, veja de que país é o número.",
+    "faq": [
+      {
+        "question": "O galão de água de 20 litros é um galão americano?",
+        "answer": "Não. Esse “galão” é só o nome do garrafão. Vinte litros equivalem a cerca de 5,3 galões americanos."
+      },
+      {
+        "question": "Quantos litros tem 1 m³ de água?",
+        "answer": "São 1.000 litros. A conta de água costuma mostrar o consumo em metros cúbicos."
+      },
+      {
+        "question": "Quantos ml tem uma onça líquida?",
+        "answer": "A onça líquida americana tem cerca de 29,57 ml. Uma lata de 12 onças tem cerca de 355 ml."
+      }
+    ]
+  },
+  "/charts/conversion/weight-conversion-table": {
+    "answer": "Um quilo tem cerca de 2,20 libras, e uma libra, cerca de 454 g. Uma pessoa de 70 kg pesa uns 154 libras, e uma mala de 23 kg, cerca de 51. Uma onça tem uns 28 g. A tabela traz também o stone, usado no Reino Unido para o peso das pessoas.",
+    "faq": [
+      {
+        "question": "Quantos quilos tem uma arroba?",
+        "answer": "Uma arroba tem 15 kg, que é a medida usada na cotação do boi. Ela não aparece nesta tabela."
+      },
+      {
+        "question": "Quanto é 100 libras em quilos?",
+        "answer": "Cerca de 45,4 kg. Para uma conta rápida, divida as libras por 2,2."
+      },
+      {
+        "question": "Quantos gramas tem uma onça de ouro?",
+        "answer": "O ouro é negociado em onça troy, de cerca de 31,1 g. A onça comum, que está nesta tabela, tem cerca de 28,35 g."
+      }
+    ]
+  },
+  "/charts/everyday/cooking-measurements": {
+    "answer": "A xícara (cup) de uma receita americana tem cerca de 237 ml, a colher de sopa (tbsp), 15 ml, e a de chá (tsp), 5 ml. São medidas de volume, não de peso: uma xícara de farinha pesa bem menos que uma de açúcar. Se você tem balança, prefira receitas em gramas.",
+    "faq": [
+      {
+        "question": "A xícara brasileira é igual à americana?",
+        "answer": "Quase. As receitas brasileiras costumam usar xícara de 240 ml e colher de sopa de 15 ml. A diferença para os 237 ml americanos raramente muda o resultado."
+      },
+      {
+        "question": "Quantos gramas tem uma xícara de farinha de trigo?",
+        "answer": "Cerca de 120 g. O peso muda se a farinha estiver peneirada ou apertada no medidor. Já o açúcar fica entre 180 e 200 g por xícara."
+      },
+      {
+        "question": "Quanto é um “stick” de manteiga?",
+        "answer": "É meia xícara americana, cerca de 113 g. Nos Estados Unidos, a manteiga é vendida em barras desse tamanho."
+      }
+    ],
+    "figure": {
+      "caption": "Medidas americanas em mililitros",
+      "bars": [
+        {
+          "label": "1 colher de chá (tsp)",
+          "value": 4.93,
+          "display": "5 ml"
+        },
+        {
+          "label": "1 colher de sopa (tbsp)",
+          "value": 14.79,
+          "display": "15 ml"
+        },
+        {
+          "label": "1/4 de xícara",
+          "value": 59.15,
+          "display": "59 ml"
+        },
+        {
+          "label": "1/2 xícara",
+          "value": 118.29,
+          "display": "118 ml"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/paper-sizes": {
+    "answer": "A folha A4 mede 210 × 297 mm, ou 21 × 29,7 cm. Dobrada ao meio, vira uma A5 (148 × 210 mm); duas A4 lado a lado formam uma A3 (297 × 420 mm). Os tamanhos da série A têm a mesma proporção, por isso dá para ampliar ou reduzir sem cortar.",
+    "faq": [
+      {
+        "question": "Papel ofício é igual a A4?",
+        "answer": "Não. O ofício é mais comprido, e o nome é usado para mais de uma medida, como 216 × 330 mm. Confira a embalagem e escolha o mesmo tamanho na impressora."
+      },
+      {
+        "question": "Qual é a diferença entre A4 e Carta?",
+        "answer": "O papel Carta (Letter) mede cerca de 216 × 279 mm: é um pouco mais largo e mais curto que o A4. Se o tamanho errado estiver selecionado, a margem pode ser cortada."
+      },
+      {
+        "question": "Quantas folhas A4 cabem numa A3?",
+        "answer": "Duas. A A3 mede 29,7 × 42 cm e tem o dobro da área de uma A4."
+      }
+    ],
+    "figure": {
+      "caption": "Área das folhas da série A",
+      "bars": [
+        {
+          "label": "A5",
+          "value": 310.8,
+          "display": "311 cm²"
+        },
+        {
+          "label": "A4",
+          "value": 623.7,
+          "display": "624 cm²"
+        },
+        {
+          "label": "A3",
+          "value": 1247.4,
+          "display": "1.247 cm²"
+        }
+      ]
+    }
+  },
+  "/charts/everyday/screen-resolutions": {
+    "answer": "A resolução mostra quantos pixels a tela tem na largura e na altura. HD é 1280 × 720, Full HD é 1920 × 1080 e 4K UHD é 3840 × 2160. O 4K tem quatro vezes mais pixels que o Full HD, mas numa TV pequena e distante a diferença é difícil de notar.",
+    "faq": [
+      {
+        "question": "Quantos megapixels tem uma imagem em 4K?",
+        "answer": "Cerca de 8,3 megapixels. Uma imagem Full HD tem cerca de 2,1."
+      },
+      {
+        "question": "2K e Quad HD são a mesma coisa?",
+        "answer": "Em monitores, 2K costuma indicar o QHD, de 2560 × 1440. No cinema, 2K é 2048 × 1080. Na dúvida, compare os pixels."
+      },
+      {
+        "question": "O que significa o “p” de 1080p?",
+        "answer": "Significa varredura progressiva: cada quadro mostra todas as linhas. Em 1080i, as linhas pares e ímpares se alternam."
+      }
+    ],
+    "figure": {
+      "caption": "Pixels na altura da tela",
+      "bars": [
+        {
+          "label": "HD",
+          "value": 720,
+          "display": "720"
+        },
+        {
+          "label": "Full HD",
+          "value": 1080,
+          "display": "1.080"
+        },
+        {
+          "label": "QHD",
+          "value": 1440,
+          "display": "1.440"
+        },
+        {
+          "label": "4K UHD",
+          "value": 2160,
+          "display": "2.160"
+        }
+      ]
+    }
+  },
+  "/charts/finance/amortisation-example": {
+    "answer": "Esta tabela mostra um empréstimo de R$ 100.000 a 5% ao ano por 20 anos, com parcela fixa de R$ 659,96 por mês. No começo, os juros pesam mais; no fim, quase tudo é amortização. Depois de cinco anos, ainda restam cerca de R$ 83.455 de dívida. É o sistema conhecido como tabela Price.",
+    "faq": [
+      {
+        "question": "Qual é a diferença entre tabela Price e SAC?",
+        "answer": "Na Price, a parcela é fixa se a taxa não muda. No SAC, a amortização é fixa e a parcela cai com o tempo, o que reduz os juros totais. Este exemplo usa a Price."
+      },
+      {
+        "question": "A tabela serve para o meu financiamento?",
+        "answer": "Serve para entender as colunas, mas não reproduz o seu contrato. Peça ao banco a planilha de evolução da dívida, com seguros, tarifas e correção do saldo."
+      },
+      {
+        "question": "Por que pagar antes reduz os juros?",
+        "answer": "Porque os juros são cobrados sobre o saldo devedor. Se você amortiza uma parte hoje, os juros dos meses seguintes incidem sobre um valor menor."
+      }
+    ],
+    "figure": {
+      "caption": "Saldo devedor de R$ 100.000 a 5% ao ano",
+      "bars": [
+        {
+          "label": "Início",
+          "value": 100000,
+          "display": "R$ 100.000"
+        },
+        {
+          "label": "Após 5 anos",
+          "value": 83454.8632,
+          "display": "R$ 83.455"
+        },
+        {
+          "label": "Após 10 anos",
+          "value": 62221.5183,
+          "display": "R$ 62.222"
+        },
+        {
+          "label": "Após 15 anos",
+          "value": 34971.5208,
+          "display": "R$ 34.972"
+        }
+      ]
+    }
+  },
+  "/charts/finance/compound-growth-table": {
+    "answer": "Cada número da tabela mostra em quanto se transforma R$ 1 com uma taxa anual constante. A 10% ao ano por 20 anos, o fator é 6,73, então R$ 3.000 virariam cerca de R$ 20.182. Não há desconto de Imposto de Renda nem de taxas, e o rendimento real muda de um ano para outro.",
+    "faq": [
+      {
+        "question": "Em quanto tempo o dinheiro dobra a 10% ao ano?",
+        "answer": "Em cerca de 7,3 anos. A regra do 72 dá uma estimativa rápida: 72 ÷ 10 = 7,2."
+      },
+      {
+        "question": "A tabela serve para CDB ou Tesouro Direto?",
+        "answer": "Só como simulação bruta. Esses investimentos têm Imposto de Renda sobre o rendimento, e muitos seguem o CDI ou o IPCA, que variam."
+      },
+      {
+        "question": "Posso usar uma taxa ao mês nesta tabela?",
+        "answer": "Não diretamente, porque a tabela capitaliza uma vez por ano. Converta antes: 1% ao mês equivale a cerca de 12,68% ao ano com juros compostos."
+      }
+    ],
+    "figure": {
+      "caption": "Quanto viram R$ 1.000 a 10% ao ano",
+      "bars": [
+        {
+          "label": "5 anos",
+          "value": 1610.51,
+          "display": "R$ 1.611"
+        },
+        {
+          "label": "10 anos",
+          "value": 2593.7425,
+          "display": "R$ 2.594"
+        },
+        {
+          "label": "20 anos",
+          "value": 6727.4999,
+          "display": "R$ 6.727"
+        },
+        {
+          "label": "30 anos",
+          "value": 17449.4023,
+          "display": "R$ 17.449"
+        }
+      ]
+    }
+  },
+  "/charts/finance/inflation-reference": {
+    "answer": "Dinheiro parado compra menos a cada ano. Com inflação constante de 5% ao ano, R$ 100 vão comprar em cinco anos o que hoje custa R$ 78,35, e em dez anos, o que hoje custa R$ 61,39. A tabela usa taxas fixas de exemplo, não os índices do IPCA.",
+    "faq": [
+      {
+        "question": "Onde encontro o IPCA oficial?",
+        "answer": "O IPCA é calculado e divulgado todo mês pelo IBGE. Para corrigir um valor entre duas datas, use a Calculadora do Cidadão, do Banco Central."
+      },
+      {
+        "question": "Por que não basta somar 5% por ano?",
+        "answer": "Porque cada alta incide sobre preços que já subiram. Em dez anos a 5%, os preços sobem 62,9%, e não 50%."
+      },
+      {
+        "question": "Qual é a diferença entre IPCA e INPC?",
+        "answer": "Os dois são do IBGE. O IPCA cobre famílias com renda de 1 a 40 salários mínimos; o INPC, de 1 a 5."
+      }
+    ],
+    "figure": {
+      "caption": "O que R$ 100 vão comprar em dez anos",
+      "bars": [
+        {
+          "label": "Inflação de 3%",
+          "value": 74.4094,
+          "display": "R$ 74,41"
+        },
+        {
+          "label": "Inflação de 5%",
+          "value": 61.3913,
+          "display": "R$ 61,39"
+        },
+        {
+          "label": "Inflação de 8%",
+          "value": 46.3193,
+          "display": "R$ 46,32"
+        }
+      ]
+    }
+  },
+  "/charts/math/metric-prefixes": {
+    "answer": "Os prefixos multiplicam ou dividem uma unidade por potências de dez. Quilo é mil, mega é um milhão e giga, um bilhão; mili é um milésimo e micro, um milionésimo. Cuidado com as maiúsculas: mW é miliwatt e MW é megawatt, um bilhão de vezes maior. A tabela vai de tera a pico.",
+    "faq": [
+      {
+        "question": "Quantos microgramas tem um miligrama?",
+        "answer": "São 1.000 microgramas (µg ou mcg). Leia bem o rótulo, porque trocar µg por mg muda a quantidade em mil vezes."
+      },
+      {
+        "question": "Por que o símbolo de quilo é k minúsculo?",
+        "answer": "Porque é assim que o Sistema Internacional define. O K maiúsculo é o símbolo do kelvin. Por isso se escreve km e kg."
+      },
+      {
+        "question": "O que vem depois de tera?",
+        "answer": "Peta, que vale mil teras, e depois exa. Esta tabela para em tera."
+      }
+    ]
+  },
+  "/charts/math/multiplication-table": {
+    "answer": "Procure um número na primeira coluna e o outro na linha de cima: o resultado está no cruzamento. Por exemplo, 7 × 8 = 56. A tabela vai até 12 × 12. Como 7 × 8 e 8 × 7 dão o mesmo resultado, você só precisa decorar pouco mais da metade das contas.",
+    "faq": [
+      {
+        "question": "Em que ano se aprende a tabuada?",
+        "answer": "A BNCC prevê multiplicações por 2, 3, 4 e 5 no 2º ano do Ensino Fundamental e acrescenta a do 10 no 3º ano. O ritmo varia de uma escola para outra."
+      },
+      {
+        "question": "Por qual tabuada é melhor começar?",
+        "answer": "Pelas do 2, do 5 e do 10, que têm padrões simples. A do 4 é o dobro da do 2, e a do 8 é o dobro da do 4."
+      },
+      {
+        "question": "Existe um truque para a tabuada do 9?",
+        "answer": "Sim. Até 9 × 10, os algarismos do resultado somam 9: 9 × 7 = 63, e 6 + 3 = 9."
+      }
+    ],
+    "figure": {
+      "caption": "Tabuada do 7",
+      "bars": [
+        {
+          "label": "7 × 2",
+          "value": 14,
+          "display": "14"
+        },
+        {
+          "label": "7 × 5",
+          "value": 35,
+          "display": "35"
+        },
+        {
+          "label": "7 × 8",
+          "value": 56,
+          "display": "56"
+        },
+        {
+          "label": "7 × 11",
+          "value": 77,
+          "display": "77"
+        }
+      ]
+    }
+  },
+  "/charts/math/percentage-fraction-table": {
+    "answer": "Para passar uma porcentagem para fração, coloque o número sobre 100 e simplifique: 75% é 75/100, ou seja, 3/4. No sentido contrário, divida e multiplique por 100: 3/8 é 0,375, ou 37,5%. A tabela traz as equivalências mais usadas na escola e no dia a dia.",
+    "faq": [
+      {
+        "question": "Quanto é um terço em porcentagem?",
+        "answer": "Cerca de 33,33%. As casas decimais se repetem sem fim, então qualquer valor escrito é arredondado."
+      },
+      {
+        "question": "Que fração corresponde a 12,5%?",
+        "answer": "É 1/8. Para calcular 12,5% de um valor, basta dividir por 8."
+      },
+      {
+        "question": "Como passo um número decimal para porcentagem?",
+        "answer": "Multiplique por 100. Assim, 0,06 é 6% e 1,2 é 120%."
+      }
+    ],
+    "figure": {
+      "caption": "Frações comuns em porcentagem",
+      "bars": [
+        {
+          "label": "3/4",
+          "value": 75,
+          "display": "75%"
+        },
+        {
+          "label": "2/3",
+          "value": 66.67,
+          "display": "66,67%"
+        },
+        {
+          "label": "1/2",
+          "value": 50,
+          "display": "50%"
+        },
+        {
+          "label": "3/8",
+          "value": 37.5,
+          "display": "37,5%"
+        }
+      ]
+    }
+  },
+  "/charts/math/prime-numbers": {
+    "answer": "Um número primo tem só dois divisores positivos: 1 e ele mesmo. A tabela traz os 95 primos menores que 500. Destes, 25 são menores que 100, e a lista começa com 2, 3, 5, 7 e 11. O 2 é o único primo par, porque todos os outros pares são divisíveis por 2.",
+    "faq": [
+      {
+        "question": "O número 1 é primo?",
+        "answer": "Não. Um primo precisa ter exatamente dois divisores positivos, e o 1 só tem um."
+      },
+      {
+        "question": "O 91 é primo?",
+        "answer": "Não, porque 91 = 7 × 13. Ele engana porque não é divisível por 2, 3 nem 5."
+      },
+      {
+        "question": "Como funciona o crivo de Eratóstenes?",
+        "answer": "Escreva os números a partir do 2 e risque os múltiplos de cada primo que encontrar. Os que sobram sem risco são primos."
+      }
+    ],
+    "figure": {
+      "caption": "Quantos primos há em cada centena",
+      "bars": [
+        {
+          "label": "De 1 a 100",
+          "value": 25,
+          "display": "25 primos"
+        },
+        {
+          "label": "De 101 a 200",
+          "value": 21,
+          "display": "21 primos"
+        },
+        {
+          "label": "De 201 a 300",
+          "value": 16,
+          "display": "16 primos"
+        },
+        {
+          "label": "De 301 a 400",
+          "value": 16,
+          "display": "16 primos"
+        }
+      ]
+    }
+  },
+  "/charts/math/roman-numeral-chart": {
+    "answer": "Use a tabela para ler séculos, capítulos e nomes de reis e papas. Dom Pedro II é “segundo”, o século XXI é o 21 e MMXXVI é 2026. Uma letra menor antes de uma maior é subtraída, como em IX (9). Depois da maior, ela é somada, como em XI (11).",
+    "faq": [
+      {
+        "question": "Como se escreve 1988 em números romanos?",
+        "answer": "MCMLXXXVIII: M (1000) + CM (900) + LXXX (80) + VIII (8)."
+      },
+      {
+        "question": "Quando se lê “segundo” e quando se lê “doze”?",
+        "answer": "Em nomes de reis, papas e séculos, use o ordinal até dez e o cardinal a partir de onze. Pedro II é “segundo” e Bento XVI é “dezesseis”."
+      },
+      {
+        "question": "Por que alguns relógios mostram IIII em vez de IV?",
+        "answer": "É uma tradição da relojoaria. A forma padrão do 4 é IV, a que aparece nesta tabela."
+      }
+    ],
+    "figure": {
+      "caption": "Valor dos símbolos menores",
+      "bars": [
+        {
+          "label": "I",
+          "value": 1,
+          "display": "1"
+        },
+        {
+          "label": "V",
+          "value": 5,
+          "display": "5"
+        },
+        {
+          "label": "X",
+          "value": 10,
+          "display": "10"
+        },
+        {
+          "label": "L",
+          "value": 50,
+          "display": "50"
+        }
+      ]
+    }
+  },
+  "/charts/math/squares-and-cubes": {
+    "answer": "O quadrado de um número é ele multiplicado por ele mesmo: 12² = 144. No cubo, ele entra três vezes na multiplicação: 4³ = 4 × 4 × 4 = 64. A tabela traz quadrados, cubos e raízes quadradas de 1 a 25 e serve para conferir exercícios de potência e raiz.",
+    "faq": [
+      {
+        "question": "Qual é a raiz quadrada de 169?",
+        "answer": "É 13, porque 13 × 13 = 169. Na tabela, procure 169 na coluna dos quadrados."
+      },
+      {
+        "question": "O que é um quadrado perfeito?",
+        "answer": "É um número inteiro cuja raiz quadrada também é inteira, como 81 e 225. O 50 não é, porque a raiz dá cerca de 7,07."
+      },
+      {
+        "question": "5² é o mesmo que 5 × 2?",
+        "answer": "Não. 5² é 5 × 5 = 25, enquanto 5 × 2 é 10."
+      }
+    ],
+    "figure": {
+      "caption": "Números ao cubo",
+      "bars": [
+        {
+          "label": "2 ao cubo",
+          "value": 8,
+          "display": "8"
+        },
+        {
+          "label": "3 ao cubo",
+          "value": 27,
+          "display": "27"
+        },
+        {
+          "label": "4 ao cubo",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "5 ao cubo",
+          "value": 125,
+          "display": "125"
+        }
+      ]
+    }
+  },
+  "/guides/formulas/future-value-formula": {
+    "answer": "O valor futuro de depósitos regulares é depósito × ((1 + i)ⁿ − 1) ÷ i, em que i é a taxa por período e n é o número de depósitos. Com R$ 100 no fim de cada mês, a 5% ao ano divididos por 12, você chega a cerca de R$ 15.528 em 10 anos, dos quais R$ 12.000 são depósitos seus.",
+    "faq": [
+      {
+        "question": "Qual função do Excel calcula o valor futuro?",
+        "answer": "No Excel em português, é VF. Para R$ 300 por mês a 8% ao ano durante 20 anos, com depósitos no início do mês, digite =VF(8%/12;240;-300;0;1)."
+      }
+    ],
+    "table": {
+      "caption": "R$ 300 aplicados no início de cada mês a 8% ao ano",
+      "columns": [
+        "Anos",
+        "Total aplicado",
+        "Valor futuro"
+      ],
+      "rows": [
+        [
+          "10",
+          "R$ 36.000",
+          "R$ 55.250"
+        ],
+        [
+          "20",
+          "R$ 72.000",
+          "R$ 177.884"
+        ],
+        [
+          "30",
+          "R$ 108.000",
+          "R$ 450.089"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Valor futuro de R$ 300 por mês a 8% ao ano",
+      "bars": [
+        {
+          "label": "10 anos",
+          "value": 55249.7026,
+          "display": "R$ 55.250"
+        },
+        {
+          "label": "20 anos",
+          "value": 177884.1655,
+          "display": "R$ 177.884"
+        },
+        {
+          "label": "30 anos",
+          "value": 450088.5535,
+          "display": "R$ 450.089"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-compound-interest": {
+    "answer": "Multiplique o valor inicial por (1 + taxa ÷ períodos por ano) elevado ao total de períodos. Por exemplo, R$ 1.000 a 5% ao ano, com capitalização anual, viram cerca de R$ 1.628,89 em 10 anos. Desse valor, R$ 628,89 são juros, antes de impostos e taxas.",
+    "faq": [
+      {
+        "question": "Como calcular juros compostos no Excel?",
+        "answer": "Multiplique o capital por (1 + taxa) elevado ao número de períodos. Para R$ 10.000 a 8% ao ano durante 10 anos, digite =10000*(1+8%)^10."
+      }
+    ],
+    "table": {
+      "caption": "Quanto rendem R$ 10.000 com juros anuais, sem impostos",
+      "columns": [
+        "Anos",
+        "A 5%",
+        "A 8%",
+        "A 10%"
+      ],
+      "rows": [
+        [
+          "5",
+          "R$ 12.763",
+          "R$ 14.693",
+          "R$ 16.105"
+        ],
+        [
+          "10",
+          "R$ 16.289",
+          "R$ 21.589",
+          "R$ 25.937"
+        ],
+        [
+          "20",
+          "R$ 26.533",
+          "R$ 46.610",
+          "R$ 67.275"
+        ],
+        [
+          "30",
+          "R$ 43.219",
+          "R$ 100.627",
+          "R$ 174.494"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "R$ 10.000 a 8% ao ano",
+      "bars": [
+        {
+          "label": "5 anos",
+          "value": 14693.2808,
+          "display": "R$ 14.693"
+        },
+        {
+          "label": "10 anos",
+          "value": 21589.25,
+          "display": "R$ 21.589"
+        },
+        {
+          "label": "20 anos",
+          "value": 46609.5714,
+          "display": "R$ 46.610"
+        },
+        {
+          "label": "30 anos",
+          "value": 100626.5689,
+          "display": "R$ 100.627"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-loan-payment": {
+    "answer": "Transforme a taxa anual em mensal, dividindo por 12, e use a fórmula abaixo com o valor do empréstimo e o número de meses. Por exemplo, R$ 10.000 a 6% ao ano por 5 anos custam cerca de R$ 193,33 por mês, R$ 11.599,68 no total. Tarifas, seguros e IOF são cobrados à parte.",
+    "faq": [
+      {
+        "question": "Qual função do Excel calcula a parcela?",
+        "answer": "No Excel em português, é PGTO. Para R$ 100.000 a 12% ao ano (taxa nominal) em 15 anos, digite =PGTO(12%/12;180;-100000)."
+      }
+    ],
+    "table": {
+      "caption": "R$ 100.000 a 12% ao ano: o custo de cada prazo",
+      "columns": [
+        "Prazo",
+        "Parcela mensal",
+        "Total de juros"
+      ],
+      "rows": [
+        [
+          "10 anos",
+          "R$ 1.434,71",
+          "R$ 72.165"
+        ],
+        [
+          "15 anos",
+          "R$ 1.200,17",
+          "R$ 116.030"
+        ],
+        [
+          "20 anos",
+          "R$ 1.101,09",
+          "R$ 164.261"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Total de juros de R$ 100.000 a 12% ao ano",
+      "bars": [
+        {
+          "label": "10 anos",
+          "value": 72165.1381,
+          "display": "R$ 72.165"
+        },
+        {
+          "label": "15 anos",
+          "value": 116030.2512,
+          "display": "R$ 116.030"
+        },
+        {
+          "label": "20 anos",
+          "value": 164260.6721,
+          "display": "R$ 164.261"
+        }
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-percentage": {
+    "answer": "Divida a parte pelo total e multiplique por 100: 30 de 120 são 25%. Para uma variação, subtraia o valor antigo do novo, divida pelo antigo e multiplique por 100. De 80 para 100, o aumento é de 25%.",
+    "faq": [
+      {
+        "question": "Como calcular porcentagem de cabeça?",
+        "answer": "Comece por 10%, que é andar uma casa com a vírgula: 10% de 80 é 8. Metade disso é 5%, ou 4. Somando os dois, 15% dá 12."
+      }
+    ],
+    "table": {
+      "caption": "Que conta fazer em cada caso",
+      "columns": [
+        "Pergunta",
+        "Conta",
+        "Resultado"
+      ],
+      "rows": [
+        [
+          "15% de R$ 80",
+          "80 × 0,15",
+          "R$ 12"
+        ],
+        [
+          "18 acertos em 24, em porcentagem",
+          "18 ÷ 24 × 100",
+          "75%"
+        ],
+        [
+          "Aumento de R$ 50 para R$ 60",
+          "10 ÷ 50 × 100",
+          "20%"
+        ],
+        [
+          "R$ 200 com 10% de desconto",
+          "200 × 0,90",
+          "R$ 180"
+        ]
+      ]
+    }
+  },
+  "/guides/how-to-calculate/how-to-calculate-vat": {
+    "faq": [
+      {
+        "question": "O ICMS brasileiro é calculado como o IVA deste guia?",
+        "answer": "Não. O IVA é somado por fora, sobre o preço sem imposto. O ICMS é cobrado por dentro: divida o preço sem imposto por 1 menos a alíquota. Com 18%, R$ 100 ÷ 0,82 dá R$ 121,95."
+      }
+    ],
+    "table": {
+      "caption": "Uma alíquota de 18% por fora e por dentro (exemplo)",
+      "columns": [
+        "Preço sem imposto",
+        "Por fora, como o IVA",
+        "Por dentro, como o ICMS"
+      ],
+      "rows": [
+        [
+          "R$ 100,00",
+          "R$ 118,00",
+          "R$ 121,95"
+        ],
+        [
+          "R$ 500,00",
+          "R$ 590,00",
+          "R$ 609,76"
+        ],
+        [
+          "R$ 1.000,00",
+          "R$ 1.180,00",
+          "R$ 1.219,51"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "R$ 100 com alíquota de 18%",
+      "bars": [
+        {
+          "label": "Sem imposto",
+          "value": 100,
+          "display": "R$ 100,00"
+        },
+        {
+          "label": "Por fora",
+          "value": 118,
+          "display": "R$ 118,00"
+        },
+        {
+          "label": "Por dentro",
+          "value": 121.9512,
+          "display": "R$ 121,95"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-compare-loan-offers": {
+    "faq": [
+      {
+        "question": "Comparo a taxa de juros ou o CET?",
+        "answer": "Compare o CET. Ele reúne juros, IOF, tarifas e seguros numa taxa só, e o banco deve informá-lo antes da contratação. Use propostas com o mesmo valor e o mesmo prazo."
+      }
+    ],
+    "table": {
+      "caption": "Duas propostas para R$ 10.000 em 24 meses, com taxas nominais",
+      "columns": [
+        "Proposta",
+        "Parcela",
+        "Juros",
+        "Tarifa",
+        "Custo total"
+      ],
+      "rows": [
+        [
+          "24% ao ano, sem tarifa",
+          "R$ 528,71",
+          "R$ 2.689",
+          "R$ 0",
+          "R$ 2.689"
+        ],
+        [
+          "21% ao ano, tarifa de R$ 450",
+          "R$ 513,86",
+          "R$ 2.333",
+          "R$ 450",
+          "R$ 2.783"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Custo total de duas propostas de R$ 10.000",
+      "bars": [
+        {
+          "label": "24% sem tarifa",
+          "value": 2689.0633,
+          "display": "R$ 2.689"
+        },
+        {
+          "label": "21% e tarifa de R$ 450",
+          "value": 2782.5562,
+          "display": "R$ 2.783"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-plan-monthly-savings": {
+    "faq": [
+      {
+        "question": "Quanto devo ter na reserva de emergência?",
+        "answer": "Uma referência comum é guardar de três a seis meses de gastos. Se a sua renda varia muito, como a de autônomos, pode fazer sentido juntar mais."
+      }
+    ],
+    "table": {
+      "caption": "Quanto guardar por mês para juntar R$ 12.000",
+      "columns": [
+        "Meses",
+        "Sem juros",
+        "A 8% ao ano"
+      ],
+      "rows": [
+        [
+          "12",
+          "R$ 1.000,00",
+          "R$ 963,86"
+        ],
+        [
+          "24",
+          "R$ 500,00",
+          "R$ 462,73"
+        ],
+        [
+          "36",
+          "R$ 333,33",
+          "R$ 296,04"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Depósito mensal para R$ 12.000, sem juros",
+      "bars": [
+        {
+          "label": "Em 12 meses",
+          "value": 1000,
+          "display": "R$ 1.000,00"
+        },
+        {
+          "label": "Em 24 meses",
+          "value": 500,
+          "display": "R$ 500,00"
+        },
+        {
+          "label": "Em 36 meses",
+          "value": 333.3333,
+          "display": "R$ 333,33"
+        }
+      ]
+    }
+  },
+  "/guides/practical/how-to-read-an-amortisation-schedule": {
+    "faq": [
+      {
+        "question": "Posso montar a tabela do meu financiamento?",
+        "answer": "Sim, se as parcelas forem fixas. Digite o saldo devedor, a taxa e os anos que faltam na calculadora de empréstimo. No SAC ou com correção pela TR, use a planilha do banco, que é a que vale."
+      }
+    ]
+  },
+  "/guides/what-is/what-is-a-marginal-tax-rate": {
+    "faq": [
+      {
+        "question": "A redução do Imposto de Renda muda a alíquota da faixa?",
+        "answer": "Não muda a tabela, mas reduz o imposto final. Em 2026, a Lei nº 15.270/2025 zera o imposto de quem tem até R$ 60.000 tributáveis no ano e dá uma redução parcial até R$ 88.200."
+      }
+    ],
+    "table": {
+      "caption": "Imposto de Renda de 2026 pela tabela anual, antes da redução da Lei nº 15.270/2025",
+      "columns": [
+        "Base de cálculo",
+        "Imposto",
+        "Alíquota média",
+        "Alíquota marginal"
+      ],
+      "rows": [
+        [
+          "R$ 30.000",
+          "R$ 64,08",
+          "0,2%",
+          "7,5%"
+        ],
+        [
+          "R$ 50.000",
+          "R$ 3.144,15",
+          "6,3%",
+          "22,5%"
+        ],
+        [
+          "R$ 80.000",
+          "R$ 11.095,34",
+          "13,9%",
+          "27,5%"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Imposto pela tabela anual, antes da redução",
+      "bars": [
+        {
+          "label": "Base de R$ 30.000",
+          "value": 64.08,
+          "display": "R$ 64"
+        },
+        {
+          "label": "Base de R$ 50.000",
+          "value": 3144.15,
+          "display": "R$ 3.144"
+        },
+        {
+          "label": "Base de R$ 80.000",
+          "value": 11095.34,
+          "display": "R$ 11.095"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-amortisation": {
+    "faq": [
+      {
+        "question": "O que é amortizar um financiamento?",
+        "answer": "É pagar parte do principal, o valor que você pegou emprestado. Cada parcela já amortiza um pouco. Um pagamento extra, inclusive com FGTS quando as regras permitem, reduz a dívida mais depressa."
+      }
+    ],
+    "table": {
+      "caption": "Três primeiras parcelas de R$ 100.000 a 12% ao ano em 15 anos",
+      "columns": [
+        "Parcela",
+        "Juros",
+        "Amortização",
+        "Saldo devedor"
+      ],
+      "rows": [
+        [
+          "Parcela 1",
+          "R$ 1.000,00",
+          "R$ 200,17",
+          "R$ 99.799,83"
+        ],
+        [
+          "Parcela 2",
+          "R$ 998,00",
+          "R$ 202,17",
+          "R$ 99.597,66"
+        ],
+        [
+          "Parcela 3",
+          "R$ 995,98",
+          "R$ 204,19",
+          "R$ 99.393,47"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Amortização nas três primeiras parcelas",
+      "bars": [
+        {
+          "label": "Parcela 1",
+          "value": 200.1681,
+          "display": "R$ 200,17"
+        },
+        {
+          "label": "Parcela 2",
+          "value": 202.1697,
+          "display": "R$ 202,17"
+        },
+        {
+          "label": "Parcela 3",
+          "value": 204.1914,
+          "display": "R$ 204,19"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-compound-interest": {
+    "faq": [
+      {
+        "question": "1% ao mês é o mesmo que 12% ao ano?",
+        "answer": "Com juros compostos, não. A taxa de 1% ao mês rende 12,68% em um ano, porque os juros de cada mês também rendem. Ao comparar ofertas, use sempre o mesmo período."
+      }
+    ],
+    "table": {
+      "caption": "R$ 1.000 a 10% ao ano: juros simples e compostos",
+      "columns": [
+        "Anos",
+        "Juros simples",
+        "Juros compostos"
+      ],
+      "rows": [
+        [
+          "5",
+          "R$ 1.500,00",
+          "R$ 1.610,51"
+        ],
+        [
+          "10",
+          "R$ 2.000,00",
+          "R$ 2.593,74"
+        ],
+        [
+          "20",
+          "R$ 3.000,00",
+          "R$ 6.727,50"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "R$ 1.000 com juros compostos de 10% ao ano",
+      "bars": [
+        {
+          "label": "5 anos",
+          "value": 1610.51,
+          "display": "R$ 1.610,51"
+        },
+        {
+          "label": "10 anos",
+          "value": 2593.7425,
+          "display": "R$ 2.593,74"
+        },
+        {
+          "label": "20 anos",
+          "value": 6727.4999,
+          "display": "R$ 6.727,50"
+        }
+      ]
+    }
+  },
+  "/guides/what-is/what-is-inflation": {
+    "faq": [
+      {
+        "question": "Quem mede e quem controla a inflação no Brasil?",
+        "answer": "O IBGE mede a inflação oficial, o IPCA. O Banco Central usa a taxa Selic para buscar a meta de 3% ao ano, com tolerância de 1,5 ponto percentual para mais ou para menos."
+      }
+    ],
+    "table": {
+      "caption": "O que R$ 100 parados comprariam, a preços de hoje",
+      "columns": [
+        "Anos",
+        "Inflação de 3%",
+        "Inflação de 5%",
+        "Inflação de 8%"
+      ],
+      "rows": [
+        [
+          "5",
+          "R$ 86,26",
+          "R$ 78,35",
+          "R$ 68,06"
+        ],
+        [
+          "10",
+          "R$ 74,41",
+          "R$ 61,39",
+          "R$ 46,32"
+        ],
+        [
+          "20",
+          "R$ 55,37",
+          "R$ 37,69",
+          "R$ 21,45"
+        ]
+      ]
+    },
+    "figure": {
+      "caption": "Poder de compra de R$ 100 com 5% de inflação",
+      "bars": [
+        {
+          "label": "Em 5 anos",
+          "value": 78.3526,
+          "display": "R$ 78,35"
+        },
+        {
+          "label": "Em 10 anos",
+          "value": 61.3913,
+          "display": "R$ 61,39"
+        },
+        {
+          "label": "Em 20 anos",
+          "value": 37.6889,
+          "display": "R$ 37,69"
+        }
+      ]
+    }
+  },
+  "/tools/date-time/add-days": {
+    "answer": "Trinta dias depois de 1º de março de 2026 é 31 de março, mas um mês depois é 1º de abril. Dias e meses não são a mesma coisa, então veja qual deles o contrato usa. A ferramenta conta dias corridos, com fins de semana e feriados, e também subtrai dias, semanas ou meses.",
+    "faq": [
+      {
+        "question": "Como calculo o fim de um aviso prévio?",
+        "answer": "Some os dias do aviso à data de início. O mínimo é de 30 dias, com 3 dias a mais por ano completo na mesma empresa, até 90. Confirme com o RH a data em que a contagem começa."
+      },
+      {
+        "question": "O que acontece se eu somar um mês a 31 de janeiro?",
+        "answer": "A ferramenta mostra o último dia de fevereiro: 28, ou 29 em ano bissexto."
+      },
+      {
+        "question": "Dá para somar só dias úteis?",
+        "answer": "Não aqui, porque todos os dias entram na conta. Use a calculadora de dias úteis para saber quantos existem entre duas datas."
+      }
+    ]
+  },
+  "/tools/date-time/age": {
+    "answer": "Quem nasceu em 15 de junho de 2008 completa 18 anos em 15 de junho de 2026; na véspera, ainda tem 17. Digite a data de nascimento e qualquer outra data para ver a idade em anos, meses e dias. A ferramenta também mostra quantos dias faltam para o próximo aniversário.",
+    "faq": [
+      {
+        "question": "Como sei quantos anos eu tinha numa certa data?",
+        "answer": "Troque o campo “Idade na data” pelo dia que interessa. A idade é calculada até essa data, não até hoje."
+      },
+      {
+        "question": "Quando faz aniversário quem nasceu em 29 de fevereiro?",
+        "answer": "Em anos comuns, esta ferramenta considera 28 de fevereiro. Para fins legais, confirme a regra com o órgão responsável."
+      },
+      {
+        "question": "Como calculo a idade de um bebê em meses?",
+        "answer": "Multiplique os anos por 12 e some os meses do resultado. Por exemplo, 2 anos e 3 meses são 27 meses."
+      }
+    ]
+  },
+  "/tools/date-time/countdown": {
+    "answer": "Escolha uma data e veja quantos dias, horas e minutos faltam. Do início de 1º de dezembro ao início do dia 25 são 24 dias. A contagem vai até a meia-noite no horário UTC, que corresponde às 21h do dia anterior em Brasília. Se a data já passou, aparece o tempo decorrido.",
+    "faq": [
+      {
+        "question": "Quantos dias faltam para o Natal?",
+        "answer": "Escolha 25 de dezembro em “Data final”. O contador atualiza a cada segundo."
+      },
+      {
+        "question": "Por que a contagem zera às 21h em Brasília?",
+        "answer": "Porque a ferramenta usa a meia-noite UTC, e Brasília está três horas atrás. Para um evento à meia-noite no seu fuso, considere essa diferença."
+      },
+      {
+        "question": "Posso contar há quanto tempo algo aconteceu?",
+        "answer": "Sim. Escolha uma data passada, e o contador mostra o tempo desde então."
+      }
+    ]
+  },
+  "/tools/date-time/date-difference": {
+    "answer": "Entre 1º de janeiro e 25 de dezembro de 2026 há 358 dias, ou 51 semanas e 1 dia. A conta mede a distância entre as datas, sem incluir a primeira. Se você precisa contar os dois dias, como em algumas diárias ou prazos, some um. O resultado traz também os dias de segunda a sexta."
+  },
+  "/tools/date-time/day-of-week": {
+    "answer": "O Natal de 2026 cai numa sexta-feira. Digite qualquer data para saber o dia da semana, o número da semana e a posição do dia no ano. Serve para descobrir em que dia você nasceu, planejar uma festa ou ver se um feriado fica perto do fim de semana.",
+    "faq": [
+      {
+        "question": "Em que dia da semana cai Tiradentes em 2027?",
+        "answer": "O dia 21 de abril de 2027 é uma quarta-feira. Troque o ano na data para consultar outros feriados."
+      },
+      {
+        "question": "A ferramenta mostra feriados e pontos facultativos?",
+        "answer": "Não. Ela mostra o dia da semana. Feriados estaduais e municipais mudam conforme o lugar, então consulte o calendário oficial."
+      },
+      {
+        "question": "O que é o dia do ano?",
+        "answer": "É a posição da data contada desde 1º de janeiro. O dia 1º de fevereiro, por exemplo, é o 32º do ano."
+      }
+    ]
+  },
+  "/tools/date-time/week-number": {
+    "answer": "A ferramenta usa o padrão ISO: a semana vai de segunda a domingo, e a semana 1 é a que contém o dia 4 de janeiro. Por isso, os primeiros dias do ano podem pertencer ao ano anterior. O dia 1º de janeiro de 2027, por exemplo, está na semana 53 de 2026.",
+    "faq": [
+      {
+        "question": "Por que meu calendário mostra outro número?",
+        "answer": "Muitos calendários no Brasil começam a semana no domingo e contam a semana 1 a partir de 1º de janeiro. Mude a configuração para semana ISO, com início na segunda-feira."
+      },
+      {
+        "question": "Quantas semanas tem um ano?",
+        "answer": "Em geral 52, mas alguns anos ISO têm 53, como 2026."
+      },
+      {
+        "question": "Quando começa a semana 1 de 2027?",
+        "answer": "Na segunda-feira, 4 de janeiro de 2027. Os três primeiros dias de janeiro ainda fazem parte da semana 53 de 2026."
+      }
+    ]
+  },
+  "/tools/date-time/working-days": {
+    "answer": "De 5 a 16 de outubro de 2026 há 10 dias de segunda a sexta, contando as duas datas. Como 12 de outubro é feriado nacional e cai na segunda, sobram 9 dias úteis. Informe você quantos feriados descontar, porque eles mudam conforme o estado e a cidade. O sábado não é contado.",
+    "figure": {
+      "caption": "Dias de segunda a sexta, sem descontar feriados",
+      "bars": [
+        {
+          "label": "Janeiro de 2027",
+          "value": 21,
+          "display": "21 dias"
+        },
+        {
+          "label": "Fevereiro de 2027",
+          "value": 20,
+          "display": "20 dias"
+        },
+        {
+          "label": "Março de 2027",
+          "value": 23,
+          "display": "23 dias"
+        },
+        {
+          "label": "Abril de 2027",
+          "value": 22,
+          "display": "22 dias"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/factor-finder": {
+    "answer": "Divisores são os números que dividem outro sem deixar resto. Os de 36 são 1, 2, 3, 4, 6, 9, 12, 18 e 36. Se você informar um segundo número, a ferramenta mostra também o MDC e o MMC: para 36 e 48, o MDC é 12 e o MMC é 144.",
+    "faq": [
+      {
+        "question": "Como se calcula o MDC?",
+        "answer": "Decomponha os dois números em fatores primos e multiplique os fatores comuns com o menor expoente. Para 36 = 2² × 3² e 48 = 2⁴ × 3, o MDC é 2² × 3 = 12."
+      },
+      {
+        "question": "Como se calcula o MMC?",
+        "answer": "Multiplique todos os fatores primos, comuns ou não, com o maior expoente. Para 36 e 48, é 2⁴ × 3² = 144."
+      },
+      {
+        "question": "Quando uso MDC e quando uso MMC?",
+        "answer": "Use o MDC para dividir coisas em grupos iguais do maior tamanho possível. Use o MMC para saber quando dois eventos que se repetem voltam a coincidir."
+      }
+    ]
+  },
+  "/tools/number-math/fraction-simplifier": {
+    "answer": "Divida o numerador e o denominador pelo máximo divisor comum. Em 36/48, ele é 12, então a fração vira 3/4. Você também pode ir aos poucos, dividindo por 2 e depois por 3, até não haver mais divisor comum. A ferramenta mostra ainda o valor em decimal e em porcentagem.",
+    "faq": [
+      {
+        "question": "O que é uma fração irredutível?",
+        "answer": "É a que não pode mais ser simplificada, porque o numerador e o denominador só têm o 1 como divisor comum. Um exemplo é 5/8."
+      },
+      {
+        "question": "Como passo uma fração para decimal?",
+        "answer": "Divida o numerador pelo denominador: 3/4 é 3 ÷ 4 = 0,75."
+      },
+      {
+        "question": "Dá para simplificar uma fração negativa?",
+        "answer": "Sim, do mesmo jeito. O sinal fica no numerador: 6/−8 vira −3/4."
+      }
+    ]
+  },
+  "/tools/number-math/number-formatter": {
+    "answer": "Digite 1234567,5 e veja 1.234.567,50 e a versão em reais, R$ 1.234.567,50. No Brasil, a vírgula separa os decimais e o ponto separa os milhares. Em inglês é o contrário: 1,234,567.50. A ferramenta mostra também a forma abreviada e a notação científica.",
+    "faq": [
+      {
+        "question": "Posso usar espaço em vez de ponto nos milhares?",
+        "answer": "Sim. O Sistema Internacional recomenda o espaço, como em 12 345, e ele aparece em textos técnicos. No comércio e nos bancos, o ponto é o mais comum."
+      },
+      {
+        "question": "O R$ vem antes ou depois do número?",
+        "answer": "Antes, com um espaço: R$ 25,00. Em português, os centavos vêm depois da vírgula."
+      },
+      {
+        "question": "Como se escreve um milhão e meio em números?",
+        "answer": "Escreve-se 1.500.000. Você também pode combinar número e palavra: 1,5 milhão, no singular."
+      }
+    ]
+  },
+  "/tools/number-math/number-to-words": {
+    "answer": "Esta ferramenta escreve números por extenso em inglês, não em português. Por exemplo, 1250 vira “one thousand two hundred and fifty”. Em português, seria “mil duzentos e cinquenta”. Ela ajuda em contratos, cheques e exercícios de inglês. Aceita até duas casas decimais: 12,05 vira “twelve point zero five”.",
+    "faq": [
+      {
+        "question": "Dá para escrever o valor por extenso em português?",
+        "answer": "Não com esta ferramenta, que só escreve em inglês. Não copie o resultado para um cheque ou documento em português."
+      },
+      {
+        "question": "“Billion” é o mesmo que bilhão?",
+        "answer": "No Brasil, sim: os dois valem mil milhões, ou 1.000.000.000. Em Portugal é diferente, porque lá “bilião” é um milhão de milhões."
+      },
+      {
+        "question": "O certo é “cinquenta” ou “cincoenta”?",
+        "answer": "O certo é “cinquenta”. A forma “cincoenta” aparece em cheques antigos, mas não é aceita pela ortografia atual."
+      }
+    ]
+  },
+  "/tools/number-math/percentage": {
+    "answer": "Divida a porcentagem por 100 e multiplique pelo valor. Assim, 15% de R$ 80 é 0,15 × 80 = R$ 12. Para saber quanto 18 representa de 24, divida 18 por 24: dá 0,75, ou 75%. Num aumento ou numa queda, divida a diferença pelo valor inicial, não pelo final.",
+    "faq": [
+      {
+        "question": "Como somo uma porcentagem a um preço?",
+        "answer": "Multiplique por 1 mais a porcentagem em decimal. Para somar 10% a R$ 200, faça 200 × 1,10 = R$ 220."
+      },
+      {
+        "question": "Como calculo o percentual de aumento do meu salário?",
+        "answer": "Subtraia o salário antigo do novo e divida pelo antigo. De R$ 2.500 para R$ 2.650, a diferença é R$ 150, e 150 ÷ 2.500 dá 6%."
+      },
+      {
+        "question": "Como faço porcentagem com regra de três?",
+        "answer": "Multiplique o valor pela porcentagem e divida por 100. Para 30% de 90: 90 × 30 ÷ 100 = 27."
+      }
+    ],
+    "figure": {
+      "caption": "Porcentagens de R$ 80",
+      "bars": [
+        {
+          "label": "10%",
+          "value": 8,
+          "display": "R$ 8"
+        },
+        {
+          "label": "15%",
+          "value": 12,
+          "display": "R$ 12"
+        },
+        {
+          "label": "25%",
+          "value": 20,
+          "display": "R$ 20"
+        },
+        {
+          "label": "50%",
+          "value": 40,
+          "display": "R$ 40"
+        }
+      ]
+    }
+  },
+  "/tools/number-math/prime-checker": {
+    "answer": "Um número é primo se só pode ser dividido exatamente por 1 e por ele mesmo. Para testar o 97, use os primos até a raiz quadrada dele: 2, 3, 5 e 7. Nenhum divide 97, então ele é primo. Já o 87 não é, porque 87 = 3 × 29.",
+    "faq": [
+      {
+        "question": "Quais são os dez primeiros números primos?",
+        "answer": "São 2, 3, 5, 7, 11, 13, 17, 19, 23 e 29."
+      },
+      {
+        "question": "Como descubro rápido que um número não é primo?",
+        "answer": "Veja se ele é par, termina em 0 ou 5 ou tem algarismos que somam um múltiplo de 3. Se um desses casos ocorre e o número é maior que 5, ele não é primo."
+      },
+      {
+        "question": "Como se chama o número que não é primo?",
+        "answer": "Chama-se composto, como 12 ou 35. O 1 não é primo nem composto."
+      }
+    ]
+  },
+  "/tools/number-math/roman-numerals": {
+    "answer": "Os números romanos usam sete letras: I, V, X, L, C, D e M. Elas são somadas da maior para a menor, mas uma letra menor antes de uma maior é subtraída. Assim, XL é 40 e LX é 60. O ano de 2026 se escreve MMXXVI. A ferramenta converte nos dois sentidos.",
+    "faq": [
+      {
+        "question": "Como se escreve 1500 em números romanos?",
+        "answer": "MD: M vale 1000 e D vale 500. O ano de 1822 é MDCCCXXII."
+      },
+      {
+        "question": "Até que número posso converter?",
+        "answer": "Até 3999, que é MMMCMXCIX. Para números maiores, usa-se um traço sobre as letras, que esta ferramenta não aceita."
+      },
+      {
+        "question": "Posso escrever 99 como IC?",
+        "answer": "Não. O I só é subtraído de V e X, então 99 é XCIX: 90 mais 9."
+      }
+    ]
+  },
+  "/tools/number-math/words-to-number": {
+    "answer": "Esta ferramenta lê números escritos em inglês e os transforma em algarismos. Por exemplo, “two hundred and forty-five” vira 245. Ela não reconhece palavras em português, como “duzentos”. Use “minus” para negativos e “point” para decimais. Serve para conferir um contrato, um cheque ou um exercício de inglês.",
+    "faq": [
+      {
+        "question": "Posso digitar o número em português?",
+        "answer": "Não. Se você escrever “quarenta e dois”, aparece um aviso. Digite “forty-two”."
+      },
+      {
+        "question": "Quanto é “one trillion” em algarismos?",
+        "answer": "São 1.000.000.000.000. No Brasil, também é um trilhão."
+      },
+      {
+        "question": "Preciso usar hífen?",
+        "answer": "Não. “Forty-five” e “forty five” dão o mesmo resultado, e a palavra “and” é opcional."
+      }
+    ]
+  },
+  "/tools/planning/budget-planner": {
+    "answer": "Com renda líquida de R$ 3.000 por mês, a regra 50/30/20 separa R$ 1.500 para necessidades, R$ 900 para desejos e R$ 600 para poupar. Nas necessidades entram aluguel ou prestação, contas da casa, mercado e transporte. Se a divisão não couber na sua vida, mude as porcentagens até somarem 100.",
+    "faq": [
+      {
+        "question": "Como incluo o 13º salário no orçamento?",
+        "answer": "Some o que você recebe líquido no ano, com 13º e férias, e divida por 12. Outra opção é deixar o 13º de fora e usá-lo para a reserva ou para as contas de janeiro."
+      },
+      {
+        "question": "E se o aluguel passar de 50% da renda?",
+        "answer": "Aumente a fatia das necessidades e corte primeiro os desejos. Mesmo que sobre pouco, vale separar uma quantia fixa para a reserva."
+      },
+      {
+        "question": "Como planejo gastos anuais, como IPVA e IPTU?",
+        "answer": "Some as contas do ano e divida por 12. Se IPVA e IPTU somam R$ 2.400, separe R$ 200 por mês."
+      }
+    ],
+    "figure": {
+      "caption": "Divisão 50/30/20 de R$ 3.000",
+      "bars": [
+        {
+          "label": "Necessidades",
+          "value": 1500,
+          "display": "R$ 1.500"
+        },
+        {
+          "label": "Desejos",
+          "value": 900,
+          "display": "R$ 900"
+        },
+        {
+          "label": "Poupança",
+          "value": 600,
+          "display": "R$ 600"
+        }
+      ]
+    }
+  },
+  "/tools/planning/debt-payoff": {
+    "answer": "Uma dívida de R$ 3.000 a 5% ao mês, com pagamento de R$ 300, leva 15 meses para acabar e custa cerca de R$ 1.263 em juros. Pagando R$ 450, são 9 meses e R$ 742. Digite 60% ao ano, porque a ferramenta divide a taxa anual por 12. Teste valores que caibam no orçamento.",
+    "faq": [
+      {
+        "question": "Os juros do rotativo do cartão têm limite?",
+        "answer": "Sim. Desde janeiro de 2024, juros e encargos do rotativo e do parcelamento da fatura não podem passar do valor original da dívida. A ferramenta não aplica esse limite."
+      },
+      {
+        "question": "Qual dívida devo pagar primeiro?",
+        "answer": "Quitar antes a de juros mais altos costuma economizar mais. Mantenha em dia as contas essenciais, como moradia e luz, e o mínimo das outras dívidas."
+      },
+      {
+        "question": "Vale a pena trocar uma dívida cara por outra?",
+        "answer": "Pode valer, se o CET da nova for menor e o prazo não ficar longo demais. Compare o total que vai pagar até o fim, não só a parcela."
+      }
+    ],
+    "figure": {
+      "caption": "Juros de R$ 3.000 a 5% ao mês",
+      "bars": [
+        {
+          "label": "R$ 200 por mês",
+          "value": 2683.8644,
+          "display": "R$ 2.684"
+        },
+        {
+          "label": "R$ 300 por mês",
+          "value": 1263.2155,
+          "display": "R$ 1.263"
+        },
+        {
+          "label": "R$ 450 por mês",
+          "value": 742.0307,
+          "display": "R$ 742"
+        }
+      ]
+    }
+  },
+  "/tools/planning/savings-goal": {
+    "answer": "Para juntar R$ 60.000 de entrada de um imóvel em cinco anos, você precisa guardar R$ 1.000 por mês, sem contar juros. Se já tem R$ 12.000, bastam R$ 800. Mude o valor ou o prazo até achar um depósito que caiba no orçamento. Dá para incluir também o rendimento da aplicação.",
+    "faq": [
+      {
+        "question": "Quanto preciso guardar para dar entrada num imóvel?",
+        "answer": "Depende do banco e do tipo de financiamento, que limitam a parte financiada. Além da entrada, separe dinheiro para ITBI, cartório e mudança."
+      },
+      {
+        "question": "E se eu não conseguir guardar em algum mês?",
+        "answer": "Digite o valor que já juntou e os meses que faltam. A ferramenta mostra o novo depósito mensal."
+      },
+      {
+        "question": "O rendimento mostrado já desconta o Imposto de Renda?",
+        "answer": "Não. A poupança é isenta para pessoa física, mas CDB e Tesouro Direto pagam imposto sobre o rendimento. Nesses casos, use uma taxa um pouco menor."
+      }
+    ],
+    "figure": {
+      "caption": "Depósito mensal para R$ 60.000, sem juros",
+      "bars": [
+        {
+          "label": "Em 3 anos",
+          "value": 1666.6667,
+          "display": "R$ 1.667"
+        },
+        {
+          "label": "Em 5 anos",
+          "value": 1000,
+          "display": "R$ 1.000"
+        },
+        {
+          "label": "Em 8 anos",
+          "value": 625,
+          "display": "R$ 625"
+        }
+      ]
+    }
+  },
+  "/tools/utility/coin-flip": {
+    "answer": "Jogue uma moeda virtual para decidir quem começa. Cara e coroa têm a mesma chance, 50%. Tirar três caras seguidas não é raro: acontece, em média, uma vez a cada oito sequências de três lançamentos. Você pode fazer até 1.000 lançamentos de uma vez e ver o total de cada lado.",
+    "faq": [
+      {
+        "question": "Qual é a chance de sair cara duas vezes seguidas?",
+        "answer": "Uma em quatro, ou 25%: ½ × ½ = ¼."
+      },
+      {
+        "question": "Se saiu coroa cinco vezes, a próxima tende a ser cara?",
+        "answer": "Não. A moeda não guarda memória, então a chance continua sendo de 50%."
+      },
+      {
+        "question": "Qual lado é cara e qual é coroa?",
+        "answer": "Cara é o lado com o rosto, e coroa é o lado com o valor. Aqui basta combinar antes quem fica com cada um."
+      }
+    ],
+    "figure": {
+      "caption": "Caras em três lançamentos",
+      "bars": [
+        {
+          "label": "Nenhuma cara",
+          "value": 1,
+          "display": "1 em 8"
+        },
+        {
+          "label": "Uma cara",
+          "value": 3,
+          "display": "3 em 8"
+        },
+        {
+          "label": "Duas caras",
+          "value": 3,
+          "display": "3 em 8"
+        },
+        {
+          "label": "Três caras",
+          "value": 1,
+          "display": "1 em 8"
+        }
+      ]
+    }
+  },
+  "/tools/utility/dice-roller": {
+    "answer": "Perdeu os dados do jogo de tabuleiro? Role aqui de 1 a 100 dados, com 4, 6, 8, 10, 12, 20 ou 100 faces. Com dois dados comuns, a chance de tirar números iguais é de uma em seis, e a de tirar dois seis é de uma em 36. O total aparece junto com cada resultado.",
+    "faq": [
+      {
+        "question": "Serve para RPG?",
+        "answer": "Sim. Há d4, d6, d8, d10, d12, d20 e d100. Se a sua rolagem tem modificador, some o valor ao resultado."
+      },
+      {
+        "question": "Qual soma sai mais com dois dados?",
+        "answer": "O 7, porque há seis combinações que chegam a ele entre as 36 possíveis. Ele sai, em média, uma vez a cada seis jogadas."
+      },
+      {
+        "question": "Qual é a chance de tirar um 6 em três tentativas?",
+        "answer": "Cerca de 42,1% para pelo menos um 6 com um dado comum. Em uma só jogada, a chance é de cerca de 16,7%."
+      }
+    ],
+    "figure": {
+      "caption": "Chance de tirar 6 com um dado",
+      "bars": [
+        {
+          "label": "Um d6",
+          "value": 16.6667,
+          "display": "1 em 6"
+        },
+        {
+          "label": "Um d8",
+          "value": 12.5,
+          "display": "1 em 8"
+        },
+        {
+          "label": "Um d10",
+          "value": 10,
+          "display": "1 em 10"
+        },
+        {
+          "label": "Um d20",
+          "value": 5,
+          "display": "1 em 20"
+        }
+      ]
+    }
+  },
+  "/tools/utility/password-generator": {
+    "answer": "Use pelo menos 12 caracteres, de preferência 16, e nunca repita a senha em outro site. Esta ferramenta cria uma senha aleatória no seu navegador e não a envia para lugar nenhum. Guarde a senha num gerenciador e ative a verificação em duas etapas no e-mail, no banco e nas redes sociais.",
+    "faq": [
+      {
+        "question": "É seguro usar um gerador de senhas online?",
+        "answer": "Aqui, a senha é criada no navegador, sem envio nem armazenamento. Ao copiar, ela passa pela área de transferência do seu aparelho."
+      },
+      {
+        "question": "De quanto em quanto tempo devo trocar a senha?",
+        "answer": "Troque logo se houver suspeita de vazamento ou se a senha foi usada em outro site. Uma senha longa e exclusiva não precisa ser trocada por rotina."
+      },
+      {
+        "question": "Por que não aparecem l, 1, O e 0?",
+        "answer": "Porque são fáceis de confundir ao ler ou copiar. A perda de segurança é pequena e pode ser compensada com um caractere a mais."
+      }
+    ],
+    "figure": {
+      "caption": "Bits de entropia com todos os caracteres",
+      "bars": [
+        {
+          "label": "8 caracteres",
+          "value": 49.0343,
+          "display": "49 bits"
+        },
+        {
+          "label": "12 caracteres",
+          "value": 73.5514,
+          "display": "74 bits"
+        },
+        {
+          "label": "16 caracteres",
+          "value": 98.0685,
+          "display": "98 bits"
+        },
+        {
+          "label": "20 caracteres",
+          "value": 122.5857,
+          "display": "123 bits"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-number": {
+    "answer": "Digite o mínimo, o máximo e quantos números quer sortear. Para uma rifa com 200 números, use de 1 a 200, peça um número por prêmio e ative “Sem repetição”. Assim, todos os números têm a mesma chance e nenhum sai duas vezes no mesmo sorteio.",
+    "faq": [
+      {
+        "question": "Posso usar para um sorteio no Instagram?",
+        "answer": "Você pode numerar os participantes e sortear um número. Grave a tela para mostrar o resultado. Promoções com prêmios podem exigir autorização, então verifique as regras antes."
+      },
+      {
+        "question": "Gerar números aumenta a chance na Mega-Sena?",
+        "answer": "Não. A ferramenta pode escolher 6 números de 1 a 60, mas cada jogo simples de seis números tem a mesma chance: uma em 50.063.860."
+      },
+      {
+        "question": "Por que o mesmo número saiu duas vezes?",
+        "answer": "Porque cada sorteio é independente. Ative “Sem repetição” para receber só números diferentes."
+      }
+    ],
+    "figure": {
+      "caption": "Chance de ganhar com um número da rifa",
+      "bars": [
+        {
+          "label": "Rifa de 50 números",
+          "value": 2,
+          "display": "1 em 50"
+        },
+        {
+          "label": "Rifa de 100 números",
+          "value": 1,
+          "display": "1 em 100"
+        },
+        {
+          "label": "Rifa de 200 números",
+          "value": 0.5,
+          "display": "1 em 200"
+        }
+      ]
+    }
+  },
+  "/tools/utility/random-picker": {
+    "answer": "Escreva uma lista de nomes para sortear uma pessoa, embaralhar a ordem ou montar times. Funciona para a sala de aula, a pelada do fim de semana ou a divisão de tarefas em casa. Com 26 alunos em 6 times, ficam dois times de 5 pessoas e quatro de 4.",
+    "faq": [
+      {
+        "question": "Serve para sortear amigo secreto?",
+        "answer": "Não para formar os pares, porque todos veriam o resultado. Use para definir a ordem da troca de presentes ou quem organiza a festa."
+      },
+      {
+        "question": "Como monto times equilibrados?",
+        "answer": "A ferramenta iguala o número de pessoas, não o nível de cada uma. Sorteie primeiro os melhores jogadores entre os times e depois os demais."
+      },
+      {
+        "question": "Como evito que a mesma pessoa saia de novo?",
+        "answer": "Apague o nome dela da lista antes do próximo sorteio. A ferramenta usa só os nomes que estão no campo."
+      }
+    ]
+  },
+  "/countries/br/income-tax": {
+    "answer": "Quem recebe R$ 60.000 por ano, ou R$ 5.000 por mês, não paga Imposto de Renda em 2026. Descontado o INSS de R$ 6.018,12, restam R$ 53.981,88 no ano, cerca de R$ 4.498 por mês. O cálculo vale para empregado solteiro, sem dependentes e sem outras rendas. O 13º fica de fora.",
+    "method": "O INSS é calculado por faixas, mês a mês. Depois se desconta do salário anual o maior valor entre o INSS e 20% da renda, limitado a R$ 17.640. Com R$ 60.000, a base é 60.000 − 12.000 = R$ 48.000. A tabela anual dá R$ 2.694,15, e a redução da Lei nº 15.270/2025 zera esse imposto. O líquido é 60.000 − 6.018,12 = R$ 53.981,88.",
+    "faq": [
+      {
+        "question": "Quanto paga de Imposto de Renda quem ganha R$ 6.000 por mês?",
+        "answer": "São R$ 72.000 por ano. Nas condições desta página, o imposto anual é de R$ 3.387,01, já com a redução parcial que vale entre R$ 60.000,01 e R$ 88.200. Depois de INSS e imposto, restam cerca de R$ 5.076 por mês."
+      },
+      {
+        "question": "Por que o valor é diferente do IRRF do meu holerite?",
+        "answer": "O desconto no holerite é uma antecipação mensal feita com a tabela do mês. Aqui você vê o imposto do ano inteiro, como no ajuste anual, sem dependentes nem despesas médicas ou com educação."
+      },
+      {
+        "question": "A calculadora inclui 13º, férias ou dependentes?",
+        "answer": "Não. Ela considera doze salários iguais de um único emprego. O 13º tem tributação separada, e deduções por dependentes, saúde ou educação podem reduzir o seu imposto."
+      }
+    ]
+  },
+  "/countries/br/social-security": {
+    "answer": "Quem ganha R$ 5.000 por mês paga R$ 501,51 de INSS em 2026, ou 10,03% do salário. A alíquota da última faixa é de 14%, mas vale só para a parte acima de R$ 4.354,27. O cálculo serve para empregado, empregado doméstico e trabalhador avulso, sem 13º.",
+    "method": "O salário é dividido em faixas, e cada parte paga a sua alíquota. Com R$ 5.000, são 7,5% sobre R$ 1.621,00, 9% sobre R$ 1.281,84, 12% sobre R$ 1.451,43 e 14% sobre R$ 645,73. A soma, arredondada só no fim, é R$ 501,51.",
+    "faq": [
+      {
+        "question": "Qual é o desconto máximo do INSS em 2026?",
+        "answer": "É de R$ 988,09 por mês. Quem ganha mais do que o teto de R$ 8.475,55 paga esse mesmo valor, porque a parte acima do teto não entra no cálculo."
+      },
+      {
+        "question": "Quanto desconta de INSS quem ganha R$ 3.000?",
+        "answer": "São R$ 248,60 por mês. A conta é 7,5% sobre R$ 1.621,00, 9% sobre R$ 1.281,84 e 12% sobre os R$ 97,16 restantes."
+      },
+      {
+        "question": "Como fica o INSS de quem tem dois empregos?",
+        "answer": "Os salários são somados para achar a alíquota, respeitando o teto. Esta calculadora considera um só emprego, então avise as duas empresas para que o desconto seja feito corretamente."
+      }
+    ]
+  },
+  "/countries/pt/income-tax": {
+    "answer": "Em Portugal, quem ganha € 60.000 brutos por ano fica com cerca de € 38.196,91 em 2026. São descontados € 15.203,09 de IRS, o imposto de renda português, e € 6.600 de Segurança Social. O cálculo vale para empregado que mora no continente, com declaração individual e sem dependentes.",
+    "method": "Primeiro saem 11% de Segurança Social: € 6.600 sobre € 60.000. Como esse valor é maior que a dedução mínima de € 4.587,09, é ele que reduz a base, que fica em € 53.400. O IRS soma 26,103% sobre os primeiros € 46.566 e 44,6% sobre os € 6.834 restantes: € 15.203,09. A taxa de solidariedade só começa acima de € 80.000 de renda tributável.",
+    "faq": [
+      {
+        "question": "Quanto paga de IRS quem ganha € 40.000 por ano em Portugal?",
+        "answer": "Nas condições desta página, são € 8.000,88 de IRS e € 4.400 de Segurança Social. Restam € 27.599,12 no ano, em média € 2.299,93 por mês."
+      },
+      {
+        "question": "Os subsídios de férias e de Natal entram na renda anual?",
+        "answer": "Sim. Informe o total bruto do ano, já com os dois subsídios. O valor mensal do resultado é esse total, depois dos descontos, dividido por 12, e não o recibo de um mês."
+      },
+      {
+        "question": "A calculadora aplica o IRS Jovem ou o IFICI?",
+        "answer": "Não. Ela usa só as taxas gerais do IRS de 2026. Quem tem direito a um desses regimes pode pagar menos do que aparece aqui."
+      }
+    ]
+  },
+  "/converters/volume/liters-to-us-gallons": {
+    "answer": "Divida os litros por 3,785 para achar galões americanos: um tanque de 50 litros tem cerca de 13,2 galões. De cabeça, divida por 4 e some 5%. É o galão dos postos dos Estados Unidos. O galão de água de 20 litros vendido no Brasil é só um nome: são uns 5,3 galões americanos."
+  },
+  "/converters/volume/liters-to-imperial-gallons": {
+    "answer": "Divida os litros por 4,546: 50 litros são cerca de 11 galões britânicos. Serve para entender o consumo em mpg de um teste de carro inglês. Nos postos de lá, o combustível é vendido por litro. Se a fonte for americana, use o galão dos Estados Unidos, que é menor."
+  },
+  "/converters/weight/kilograms-to-pounds": {
+    "answer": "Multiplique os quilos por 2,2046: 70 kg são cerca de 154 libras. De cabeça, dobre e some 10%. Ajuda na academia, em lutas e na bagagem: uma mala de 23 kg pesa cerca de 51 libras, e uma de 32 kg, cerca de 71."
+  },
+  "/converters/weight/pounds-to-kilograms": {
+    "answer": "Multiplique as libras por 0,4536: 150 libras são cerca de 68 kg. De cabeça, pegue a metade e tire 10%. É útil para halteres importados e para as categorias do UFC: o peso-leve, de 155 libras, vai até 70,3 kg."
+  },
+  "/converters/length/centimeters-to-inches": {
+    "answer": "Divida os centímetros por 2,54: 140 cm são cerca de 55 polegadas. Na TV, mede-se a diagonal da imagem, sem a moldura. Em canos e parafusos, a polegada também é comum: meia polegada são 1,27 cm. Arredonde só no fim."
+  },
+  "/converters/temperature/celsius-to-fahrenheit": {
+    "answer": "Multiplique por 1,8 e some 32: 30 °C são 86 °F. Um forno a 180 °C equivale a 356 °F, que as receitas americanas arredondam para 350 °F. Para o clima, dobre e some 30: 25 °C dão 80, e o valor exato é 77 °F."
+  },
+  "/converters/temperature/fahrenheit-to-celsius": {
+    "answer": "Tire 32 e divida por 1,8. Se a receita pede 350 °F, são cerca de 177 °C, então ajuste o forno para 180 °C. Para o clima, tire 30 e divida por 2: 80 °F dão 25, e o valor exato é 26,7 °C. Para febre, use sempre a conta exata."
+  },
+  "/converters/length/kilometers-to-miles": {
+    "answer": "Multiplique os quilômetros por 0,6214: 10 km são 6,2 milhas, e uma maratona, 26,2. Na estrada, use 60%: 100 km são pouco mais de 60 milhas. O limite de 110 km/h equivale a cerca de 68 mph. As milhas de programas de fidelidade são pontos, não distância."
+  }
+}

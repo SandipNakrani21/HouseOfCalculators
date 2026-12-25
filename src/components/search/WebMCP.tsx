@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import { useLocale } from "@/lib/locale-context";
 import { registerCatalogueTool } from "@/lib/webmcp";
 
-/** Register on hydration; the full search catalogue loads only when invoked. */
 export function WebMCP() {
   const { localeCode, countryCode, country, t, fmt } = useLocale();
   useEffect(() => registerCatalogueTool(document, navigator, async (query, limit, signal) => {
