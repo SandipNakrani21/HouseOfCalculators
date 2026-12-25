@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country} : résultats pour différents montants",
+    "change": "Quand « {label} » passe de {from} à {to}, « {result} » passe de {low} à {high}.",
+    "share": "En moyenne, {share} du revenu supplémentaire va donc à cet impôt.",
+    "note": "Seul « {label} » change. Les autres données restent celles de l’exemple de calcul. Estimations."
+  },
   "calculator": {
     "covers": "Ce calcul concerne {country} ({period}).",
     "example": "Exemple avec {given} : {found}.",

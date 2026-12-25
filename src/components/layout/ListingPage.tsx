@@ -7,6 +7,7 @@ import { CardGrid, ContentCard } from "@/components/ui/ContentCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { LocaleCode } from "@/config/locales";
+import { hubNote } from "@/config/hub-notes";
 import { collectionPageSchema } from "@/lib/seo";
 import type { Visual } from "@/lib/visuals";
 
@@ -55,6 +56,7 @@ export function ListingPage({
   children?: ReactNode;
 }) {
   const shownGroups = groups?.filter((group) => group.items.length) ?? [];
+  const note = hubNote(locale, trail[trail.length - 1]?.path);
   const all = groups ? shownGroups.flatMap((group) => group.items) : (items ?? []);
 
   return (
@@ -88,6 +90,12 @@ export function ListingPage({
         ) : null}
 
         {children}
+        {note ? (
+          <section data-hub-note className="card mt-10 p-5 sm:p-7">
+            <h2 className="text-lg font-bold text-heading">{note.title}</h2>
+            <p className="mt-2 max-w-3xl leading-relaxed text-foreground">{note.text}</p>
+          </section>
+        ) : null}
         <PageLearning path={trail[trail.length - 1]?.path} className="mt-10" />
 
         <JsonLd

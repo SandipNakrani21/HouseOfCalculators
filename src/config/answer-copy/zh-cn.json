@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}：不同金额的计算结果",
+    "change": "当“{label}”从{from}变为{to}时，“{result}”从{low}变为{high}。",
+    "share": "也就是说，增加的收入中平均有{share}用于缴纳这项税。",
+    "note": "只改变“{label}”，其他输入与计算示例相同。结果为估算值。"
+  },
   "calculator": {
     "covers": "这个{tool}采用{country}的规则，适用期间为{period}。",
     "example": "例如，{given}时，{found}。",

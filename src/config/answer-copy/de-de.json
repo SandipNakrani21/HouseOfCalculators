@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: Ergebnisse bei verschiedenen Beträgen",
+    "change": "Steigt „{label}“ von {from} auf {to}, ändert sich „{result}“ von {low} auf {high}.",
+    "share": "Im Durchschnitt gehen also {share} des zusätzlichen Einkommens an diese Steuer.",
+    "note": "Nur „{label}“ ändert sich. Alle anderen Eingaben bleiben wie im Rechenbeispiel. Schätzwerte."
+  },
   "calculator": {
     "covers": "Dieser Rechner gilt für {country}. Stand der Regeln: {period}.",
     "example": "Ein Beispiel mit {given}: Als Ergebnis zeigt der Rechner {found}.",

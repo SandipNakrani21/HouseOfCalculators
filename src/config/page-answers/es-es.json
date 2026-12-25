@@ -415,7 +415,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "Para añadir el 21 % de IVA, multiplica la base imponible por 1,21: 100 € pasan a 121 €. Para quitar el IVA, divide el total entre 1,21. Así, 60,50 € son 50 € de base y 10,50 € de cuota de IVA. Usa 1,10 o 1,04 si el tipo es del 10 % o del 4 %."
+    "answer": "Para añadir el 21 % de IVA, multiplica la base imponible por 1,21: 100 € pasan a 121 €. Para quitar el IVA, divide el total entre 1,21. Así, 60,50 € son 50 € de base y 10,50 € de cuota de IVA. Usa 1,10 o 1,04 si el tipo es del 10 % o del 4 %.",
+    "faq": [
+      {
+        "question": "¿Cómo averiguo el tipo de IVA a partir de dos precios?",
+        "answer": "Divide el precio con IVA entre el precio sin IVA, resta 1 y multiplica por 100. Si 50 € pasan a 54 €, 54 ÷ 50 = 1,08, así que el tipo es del 8 %."
+      },
+      {
+        "question": "¿Qué hago si una factura tiene varios tipos de IVA?",
+        "answer": "Agrupa los productos por tipo, calcula el IVA de cada grupo y suma los resultados. Con tipos de ejemplo del 10 % y el 20 %, 100 € y 50 € dan 10 € + 10 € = 20 € de IVA. Un tipo medio del 15 % daría 22,50 €, y sería incorrecto."
+      },
+      {
+        "question": "¿El descuento se resta antes o después del IVA?",
+        "answer": "Si el descuento es un porcentaje, el total es el mismo. Si es una cantidad fija, el orden importa. Con un tipo de ejemplo del 20 %, 10 € de descuento sobre 100 € sin IVA dan 108 € si se restan antes del IVA y 110 € si se restan después."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Divide tu peso en kilos entre tu altura en metros al cuadrado. Con 70 kg y 1,70 m, el IMC es de 24,2, dentro del peso normal para adultos, que va de 18,5 a menos de 25 según las categorías de la OMS. Es un dato orientativo: no distingue músculo de grasa ni sirve como diagnóstico.",

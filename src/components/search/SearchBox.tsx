@@ -220,16 +220,16 @@ export function SearchBox({
             </div>
           ) : (
             grouped.map(([section, sectionResults]) => (
-              <section key={section} className="mb-1 last:mb-0">
-                <h3 className="px-3 pb-1 pt-2 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted">
+              <section key={section} role="group" aria-labelledby={`${listId}-${section}`} className="mb-1 last:mb-0">
+                <h3 id={`${listId}-${section}`} role="presentation" className="px-3 pb-1 pt-2 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted">
                   {t(sectionKey(section))}
                 </h3>
-                <ul>
+                <ul role="presentation">
                   {sectionResults.map((result) => {
                     const index = flat.indexOf(result);
                     const highlighted = index === active;
                     return (
-                      <li key={result.id}>
+                      <li key={result.id} role="presentation">
                         <Link
                           id={`${listId}-${index}`}
                           role="option"

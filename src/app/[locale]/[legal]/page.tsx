@@ -58,10 +58,12 @@ function Section({
   section,
   t,
   params,
+  localePath,
 }: {
   section: (typeof LEGAL_PAGES)[number]["sections"][number];
   t: TranslateFn;
   params: Record<string, string>;
+  localePath: string;
 }) {
   const text = (key: string) => {
     if (!OPERATOR.email && t(key).includes("{email}")) return t("legal.contact.unavailable");
@@ -105,14 +107,20 @@ function Section({
         <ul className="mt-3 space-y-1">
           {section.links.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="text-sm text-primary underline underline-offset-2"
-              >
-                {t(link.labelKey)}
-              </a>
+              {link.href.startsWith("/") ? (
+                <Link href={`/${localePath}${link.href}`} className="text-sm text-primary underline underline-offset-2">
+                  {t(link.labelKey)}
+                </Link>
+              ) : (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="text-sm text-primary underline underline-offset-2"
+                >
+                  {t(link.labelKey)}
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -183,6 +191,7 @@ export default async function LegalPage({
             section={section}
             t={t}
             params={substitutions}
+            localePath={LOCALES[code].path}
           />
         ))}
 
@@ -213,6 +222,7 @@ export default async function LegalPage({
             description: t(contactUnavailable ? "legal.contact.unavailable" : page.descKey, { app: t("app.name") }),
             path: legalPath(LOCALES[code].path, page.slug),
             locale: code,
+            dateModified: page.updated,
           })}
         />
       </div>

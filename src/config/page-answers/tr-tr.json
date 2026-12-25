@@ -415,7 +415,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "KDV hariç tutara %20 KDV eklemek için 1,20 ile çarpın: 1.000 TL, 1.200 TL olur. KDV dahil fiyattan vergiyi ayırmak için 1,20’ye bölün; %20 çıkarmak yanlış sonuç verir. Genel oran %20’dir. Kanundaki listelerde yer alan mal ve hizmetlerde %10 veya %1 uygulanır. İndirimli oranlarda 1,10 ve 1,01 kullanın."
+    "answer": "KDV hariç tutara %20 KDV eklemek için 1,20 ile çarpın: 1.000 TL, 1.200 TL olur. KDV dahil fiyattan vergiyi ayırmak için 1,20’ye bölün; %20 çıkarmak yanlış sonuç verir. Genel oran %20’dir. Kanundaki listelerde yer alan mal ve hizmetlerde %10 veya %1 uygulanır. İndirimli oranlarda 1,10 ve 1,01 kullanın.",
+    "faq": [
+      {
+        "question": "İki fiyattan KDV oranını nasıl bulurum?",
+        "answer": "KDV dahil fiyatı KDV hariç fiyata bölün, 1 çıkarın ve 100 ile çarpın. 500 TL, 540 TL olduysa 540 ÷ 500 = 1,08 eder; yani oran %8’dir."
+      },
+      {
+        "question": "Bir faturada farklı KDV oranları varsa ne yapmalıyım?",
+        "answer": "Ürünleri orana göre gruplayın, her grubun KDV’sini hesaplayın ve sonuçları toplayın. Örnek olarak %10 ve %20 oranlarıyla 1.000 TL ve 500 TL için KDV 100 TL + 100 TL = 200 TL olur. Ortalama %15 kullanırsanız 225 TL çıkar ve bu yanlıştır."
+      },
+      {
+        "question": "İndirim KDV’den önce mi sonra mı düşülür?",
+        "answer": "İndirim yüzde olarak verilmişse toplam değişmez. Sabit bir tutarsa sıra önemlidir. Örnek olarak %20 oranla, KDV hariç 1.000 TL’den 100 TL indirim KDV’den önce düşülürse 1.080 TL, sonra düşülürse 1.100 TL ödersiniz."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Kilonuzu, metre cinsinden boyunuzun karesine bölün. 75 kg ve 1,75 m için sonuç yaklaşık 24,5 olur. Dünya Sağlık Örgütü’ne göre yetişkinlerde 18,5 ile 25 arası normal kabul edilir. Hesaplayıcı 20 yaş ve üzeri içindir. Vücut kitle indeksi kas ile yağı ayırt etmez, tek başına tanı koydurmaz.",

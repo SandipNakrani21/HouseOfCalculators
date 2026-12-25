@@ -415,7 +415,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "Esta calculadora soma o imposto por fora: R$ 1.000 com 18% viram R$ 1.180. O ICMS real é cobrado por dentro, porque faz parte da própria base, e os mesmos R$ 1.000 viram R$ 1.219,51. Para simular isso aqui, digite 21,95% em vez de 18%. A alíquota muda conforme o estado e o produto."
+    "answer": "Esta calculadora soma o imposto por fora: R$ 1.000 com 18% viram R$ 1.180. O ICMS real é cobrado por dentro, porque faz parte da própria base, e os mesmos R$ 1.000 viram R$ 1.219,51. Para simular isso aqui, digite 21,95% em vez de 18%. A alíquota muda conforme o estado e o produto.",
+    "faq": [
+      {
+        "question": "Como descubro a alíquota a partir de dois preços?",
+        "answer": "Divida o preço com imposto pelo preço sem imposto, subtraia 1 e multiplique por 100. Se R$ 50 viram R$ 54, 54 ÷ 50 = 1,08, ou seja, 8%. Esse é o percentual por fora. Quando o imposto é cobrado por dentro, a alíquota nominal é menor."
+      },
+      {
+        "question": "E se os itens de uma nota tiverem alíquotas diferentes?",
+        "answer": "Agrupe os itens por alíquota, calcule o imposto de cada grupo e some. Com alíquotas de exemplo de 10% e 20%, por fora, R$ 100 e R$ 50 dão R$ 10 + R$ 10 = R$ 20 de imposto. Uma média de 15% daria R$ 22,50, o que está errado."
+      },
+      {
+        "question": "O desconto entra antes ou depois do imposto?",
+        "answer": "Se o desconto é em porcentagem, o total é o mesmo. Se é um valor fixo, a ordem importa. Com 20% por fora como exemplo, R$ 10 de desconto sobre R$ 100 dão R$ 108 se saírem antes do imposto e R$ 110 se saírem depois."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Divida o peso em quilos pela altura em metros ao quadrado. Com 70 kg e 1,70 m, o IMC é 24,2, dentro da faixa de peso adequado para adultos, que vai de 18,5 a menos de 25. A partir dos 60 anos, a referência do Ministério da Saúde é outra: entre 22 e 27. O IMC é uma triagem, não um diagnóstico.",

@@ -41,7 +41,7 @@
     },
     "notes": {
       "length": {
-        "exact": "The factor is exact, because inches, feet, yards and miles are all defined in meters. The result shown is rounded to four decimals.",
+        "exact": "The units are exact, because inches, feet, yards and miles are all defined in meters. A factor written as a decimal, such as 3.28084, can still be rounded, and so are the results on screen.",
         "use": "Use the table for quick lookups, and keep extra decimals when you are cutting materials or adding several measurements together."
       },
       "weight": {
@@ -53,7 +53,7 @@
         "use": "Weather forecasts and ovens rarely need more than whole degrees, but lab work may."
       },
       "area": {
-        "exact": "The factors are exact, because area units come from exact length units. Displayed values are rounded to four decimals.",
+        "exact": "The units are exact, because area units come from exact length units. The factor and the results on screen can be rounded.",
         "use": "Real estate listings usually round to whole square feet, so small differences between sources are normal."
       },
       "volume": {
@@ -94,12 +94,18 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: results at different amounts",
+    "change": "When “{label}” goes from {from} to {to}, “{result}” goes from {low} to {high}.",
+    "share": "So on average {share} of the extra income goes to this tax.",
+    "note": "Only “{label}” changes. Every other input stays as in the worked example. Estimates."
+  },
   "calculator": {
     "covers": "This page covers the {tool} for {country}, using rules for {period}.",
-    "example": "With {given}, the results are {found}.",
+    "example": "For example, with {given}, the calculator shows {found}.",
     "exampleDefaults": "With the starting inputs, the results are {found}.",
     "given": "{label} of {value}",
-    "found": "{label}: {value}",
+    "found": "{label} of {value}",
     "caution": "Enter your own figures below. The scope note lists what is left out, so treat the result as an estimate and not as tax advice.",
     "caption": "Results for the example already entered in the calculator",
     "lowerLabels": true,

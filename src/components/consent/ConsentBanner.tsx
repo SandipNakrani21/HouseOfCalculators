@@ -40,7 +40,7 @@ export function FirstVisitConsent() {
   const { t, locale } = useLocale();
   const consent = useConsentState();
   if (!ANALYTICS_ON || consent.ready) return null;
-  return <aside aria-label={t("legal.cookies.analytics.title")} data-first-visit-consent data-print-exclude className="card fixed bottom-4 left-4 right-4 z-40 max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:right-auto sm:w-96">
+  return <aside aria-label={t("legal.cookies.analytics.title")} data-first-visit-consent data-print-exclude className="card fixed bottom-4 left-4 right-4 z-41 max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:right-auto sm:w-96">
     <h2 className="text-h3 font-semibold text-heading">{t("legal.cookies.analytics.title")}</h2>
     <p className="my-3 text-sm text-muted">{t("legal.cookies.analytics.1")}</p>
     <AnalyticsChoices />

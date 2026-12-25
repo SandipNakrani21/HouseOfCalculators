@@ -94,6 +94,12 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: farklı tutarlarda sonuçlar",
+    "change": "“{label}” {from} yerine {to} olduğunda “{result}” {low} yerine {high} olur.",
+    "share": "Yani ek gelirin ortalama {share} kadarı bu vergiye gider.",
+    "note": "Yalnızca “{label}” değişir. Diğer girdiler hesaplama örneğindeki gibidir. Tahmini değerlerdir."
+  },
   "calculator": {
     "covers": "Bu sayfadaki hesap {country} içindir. Kuralların dönemi: {period}.",
     "example": "Örnek hesapta {given} alınmıştır. Sonuçlar şöyledir: {found}.",

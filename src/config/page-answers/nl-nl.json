@@ -420,7 +420,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "Met 21% btw reken je van exclusief naar inclusief door te vermenigvuldigen met 1,21: € 100 wordt € 121. Terug naar het bedrag zonder btw deel je door 1,21. Voor het lage tarief van 9%, onder meer voor boodschappen en boeken, gebruik je 1,09. Trek nooit 21% van de prijs inclusief btw af, want dan kom je te laag uit."
+    "answer": "Met 21% btw reken je van exclusief naar inclusief door te vermenigvuldigen met 1,21: € 100 wordt € 121. Terug naar het bedrag zonder btw deel je door 1,21. Voor het lage tarief van 9%, onder meer voor boodschappen en boeken, gebruik je 1,09. Trek nooit 21% van de prijs inclusief btw af, want dan kom je te laag uit.",
+    "faq": [
+      {
+        "question": "Hoe vind ik het btw-tarief uit twee prijzen?",
+        "answer": "Deel de prijs inclusief btw door de prijs exclusief btw, trek er 1 af en vermenigvuldig met 100. Wordt € 50 € 54, dan is 54 ÷ 50 = 1,08 en is het tarief 8%."
+      },
+      {
+        "question": "Wat als er meerdere btw-tarieven op één factuur staan?",
+        "answer": "Groepeer de producten per tarief, bereken de btw per groep en tel de uitkomsten op. Met voorbeeldtarieven van 10% en 20% geven € 100 en € 50 samen € 10 + € 10 = € 20 btw. Met een gemiddelde van 15% kom je op € 22,50, en dat klopt niet."
+      },
+      {
+        "question": "Trek ik korting af vóór of na de btw?",
+        "answer": "Bij een korting in procenten is het totaal gelijk. Bij een vast bedrag maakt de volgorde uit. Met een voorbeeldtarief van 20% wordt € 100 exclusief btw met € 10 korting € 108 als je de korting vóór de btw aftrekt, en € 110 als je dat erna doet."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Deel je gewicht in kilo’s door je lengte in meters in het kwadraat. Weeg je 75 kg bij 1,75 meter, dan is je BMI ongeveer 24,5. Bij volwassenen hoort 18,5 tot 25 bij een gezond gewicht. Voor 70-plussers houdt het Voedingscentrum 22 tot 28 aan. De BMI ziet geen verschil tussen vet en spieren.",

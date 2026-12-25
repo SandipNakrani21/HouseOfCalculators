@@ -24,6 +24,7 @@ import { itemVisual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
 import { healthReferences, reviewScopeKey, ruleReview } from "@/config/calculators/provenance";
 import { WorkedExample } from "@/components/calculator/WorkedExample";
+import { AmountComparisonTable } from "@/components/calculator/AmountComparisonTable";
 import { canonicalCountryToolSlug, isCalculatorPublished } from "@/config/calculators/publication";
 import { LoanComparison } from "@/components/calculator/LoanComparison";
 import { RetirementComparison } from "@/components/calculator/RetirementComparison";
@@ -176,6 +177,7 @@ export function CalculatorPageBody({
                   <Interpretation slug={calculator.slug} ctx={ctx} />
                   <BodyFatMethod slug={calculator.slug} t={t} />
                   <WorkedExample calculator={calculator} ctx={ctx} omitNoteKey={replacement?.scopeKey ?? (review ? reviewScopeKey(calculator.slug, country) : undefined)} />
+                  {lockCountry && hasAnswers(locale) ? <AmountComparisonTable calculator={calculator} ctx={ctx} locale={locale} /> : null}
                   <LoanComparison calculator={calculator} ctx={ctx} />
                   <RetirementComparison calculator={calculator} ctx={ctx} />
                   {relevance === "rules" && !review ? <p className="rounded-md border border-border p-4 text-sm text-muted">{t("quality.unreviewed")}</p> : null}

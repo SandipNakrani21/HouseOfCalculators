@@ -66,7 +66,14 @@
           "display": "9 litres"
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "question": "How much paint do I need for the ceiling?",
+        "answer": "Multiply the length of the room by the width. A 4 m × 3.5 m ceiling is 14 m². At 12 m² a litre, two coats take about 2.3 litres."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/construction/roof-area": {
     "answer": "Start with the footprint, including the eaves, and adjust for the slope. At a 35° pitch, divide by the cosine of 35°, which is about 0.819. A 60 m² footprint then has about 73.2 m² of roof. Hips, valleys and dormers need measuring separately.",
@@ -145,7 +152,14 @@
           "display": "82%"
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "question": "What do I need in the last assessment for a 2:1?",
+        "answer": "A 2:1 usually starts at 60%. With 62% averaged over 60% of a module you have 37.2 marks, so you need 22.8 more from the remaining 40%. That means scoring 57%. Check how your university weights each year."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/education/gpa": {
     "answer": "GPA is an American average out of 4.0. An A in a course worth 3 credits and a C in one worth 3 give (12 + 6) ÷ 6 = 3.0. British universities use degree classes instead, and there is no official way to turn a 2:1 or a first into a GPA.",
@@ -292,7 +306,18 @@
           "display": "400 g"
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "question": "How do I halve a recipe that uses one egg?",
+        "answer": "Beat the egg, then use half of it by weight or by volume. Keep the rest in the fridge and use it soon."
+      },
+      {
+        "question": "How do I adjust a cake for a different round tin?",
+        "answer": "Compare the areas, which depend on the diameter squared. Going from a 20 cm tin to a 23 cm tin, multiply by about 1.3 to keep the same depth."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/everyday/tip": {
     "answer": "A 10% tip on a £48 bill is £4.80, bringing it to £52.80, or £13.20 each for four people. Check for a service charge first. If one has already been added you do not need to tip again, and you can ask for it to be taken off.",
@@ -457,7 +482,22 @@
     ]
   },
   "/calculators/finance/vat": {
-    "answer": "To add VAT at 20%, multiply by 1.2, so £80 becomes £96. To remove it, divide by 1.2, so £96 goes back to £80 and the VAT is £16. For the 5% reduced rate, use 1.05 instead. Do not take 20% off the VAT-inclusive price."
+    "answer": "To add VAT at 20%, multiply by 1.2, so £80 becomes £96. To remove it, divide by 1.2, so £96 goes back to £80 and the VAT is £16. For the 5% reduced rate, use 1.05 instead. Do not take 20% off the VAT-inclusive price.",
+    "faq": [
+      {
+        "question": "How do I find the VAT rate from two prices?",
+        "answer": "Divide the price with VAT by the price without it, subtract 1 and multiply by 100. If £50 becomes £54, then 54 ÷ 50 = 1.08, so the rate is 8%."
+      },
+      {
+        "question": "What if items on one invoice have different VAT rates?",
+        "answer": "Group the items by rate, work out the VAT for each group and add the results. With example rates of 10% and 20%, items of £100 and £50 give £10 + £10 = £20 in VAT. One average rate of 15% would give £22.50, which is wrong."
+      },
+      {
+        "question": "Should I take off a discount before or after VAT?",
+        "answer": "For a percentage discount, the total is the same either way. For a fixed amount, the order matters. With an example rate of 20%, £10 off a £100 price gives £108 if it comes off before VAT and £110 if it comes off after."
+      }
+    ],
+    "updated": "2026-12-25"
   },
   "/calculators/health/bmi": {
     "answer": "Divide your weight in kilograms by your height in metres, twice. At 1.75 m and 75 kg, that gives a BMI of about 24.5, inside the healthy range of 18.5 to 24.9. The NHS uses lower limits for some ethnic backgrounds, because health risks can start sooner.",
@@ -2565,5 +2605,915 @@
   },
   "/converters/length/kilometers-to-miles": {
     "answer": "Multiply kilometres by 0.6214. A 5K is 3.1 miles, a 10K is 6.2 and a marathon is 26.2. Driving in France, the 130 km/h motorway limit is about 81 mph and 50 km/h in town is about 31 mph."
+  },
+  "/countries/in/income-tax": {
+    "method": "You choose between two regimes, and each has its own slabs. The new regime takes ₹75,000 off salary as a standard deduction; the old one takes ₹50,000 and also subtracts the deductions you type in. Slab tax is worked out on what remains. A rebate then removes up to ₹60,000 of tax when taxable income is no more than ₹12,00,000 in the new regime, or up to ₹12,500 at ₹5,00,000 in the old one. Surcharge on very high incomes and the 4% health and education cess are added last. The figures are for a resident under 60 with salary income only.",
+    "faq": [
+      {
+        "question": "Why does tax appear suddenly just above the rebate limit?",
+        "answer": "In the new regime, a salary of ₹12,75,000 gives taxable income of exactly ₹12,00,000, so the rebate clears the tax. At ₹13,00,000 the tool shows ₹26,000, because marginal relief holds the tax before cess to the amount by which taxable income passes the limit."
+      },
+      {
+        "question": "Can I enter my deductions in the new regime?",
+        "answer": "No. The deductions box only affects the old regime. The tool does not judge whether you qualify for a deduction, so enter only amounts you have already confirmed."
+      }
+    ]
+  },
+  "/countries/ae/income-tax": {
+    "method": "There are no bands to work through here. The tool takes the wage you enter, applies the UAE personal income tax rate on employment income, which is zero, and returns the same amount. On AED 300,000 a year, the tax line reads AED 0 and so do the effective and marginal rates. Wages also do not count as business turnover for corporate tax on individuals. What the result leaves out matters more than the arithmetic: pension contributions, insurance and other payroll deductions are not subtracted, and neither is any tax another country may charge.",
+    "faq": [
+      {
+        "question": "Does a higher salary ever start to be taxed?",
+        "answer": "Not in this calculation. The tool returns zero tax on AED 150,000, AED 300,000 and AED 600,000 alike, because no personal income tax applies to UAE employment wages at any level."
+      },
+      {
+        "question": "Can I use this for my business or freelance income?",
+        "answer": "No. It covers wages from a job only and does not work out corporate tax on business activity. Foreign tax on the same pay is also outside the result."
+      }
+    ]
+  },
+  "/countries/ca/income-tax": {
+    "method": "Federal tax comes first. After any RRSP or other deductions you enter, income is taxed at 14% up to $58,523, 20.5% up to $117,045, and then 26%, 29% and 33%. The basic personal credit is subtracted next: $2,303.28 for most incomes, less for the highest ones. The tool then adds what an employee pays into the Canada Pension Plan and Employment Insurance. On $70,000, federal tax after the credit is $8,242.72, CPP is $3,956.75 and EI is $1,123.07. Provincial and territorial tax is not part of the total.",
+    "faq": [
+      {
+        "question": "Is provincial tax included?",
+        "answer": "No, and that is the largest gap. The $13,322.54 shown for a $70,000 income is federal tax, CPP and EI only. Your province or territory adds its own tax, and Quebec workers are outside the scope of the CPP and EI figures."
+      },
+      {
+        "question": "What does an RRSP contribution change?",
+        "answer": "It lowers the income that federal tax is based on, but not CPP or EI. Entering $5,000 on a $70,000 income brings the total from $13,322.54 to $12,297.54. The tool does not check your contribution room."
+      }
+    ]
+  },
+  "/countries/au/income-tax": {
+    "method": "Resident rates start after the first $18,200, which is untaxed. Income up to $45,000 is taxed at 15%, up to $135,000 at 30%, up to $190,000 at 37% and at 45% beyond. The low income tax offset is then subtracted for smaller incomes, and the 2% Medicare levy is added as its own line. On $95,000, that means $19,020 of income tax plus $1,900 of levy. The model is a single adult without dependants who is resident for the full 2026–27 year. HELP repayments, super and the Medicare levy surcharge are left out.",
+    "faq": [
+      {
+        "question": "Do I always pay the full 2% Medicare levy?",
+        "answer": "No. In this model a single person pays none on taxable income up to $28,011. The levy phases in from there and reaches the full 2% above $35,013. Family thresholds and exemptions are not covered."
+      },
+      {
+        "question": "Who gets the low income tax offset?",
+        "answer": "The tool applies it automatically. On $47,500 it takes $287.50 off the tax, and by $95,000 it has disappeared. You do not need to enter it as a deduction."
+      }
+    ]
+  },
+  "/countries/de/income-tax": {
+    "method": "Germany's tax depends partly on what you pay into social insurance, so the tool works those contributions out first. Pension, unemployment, health and care insurance come to €13,050 on €60,000 with a 2.9% supplementary health rate. Pension, care and 96% of health contributions reduce taxable pay, along with lump sums of €1,230 for work costs and €36 for special expenses. That leaves €46,674, and the 2026 formula gives €9,399 of income tax. Solidarity surcharge is added only when income tax passes €20,350. Church tax is not included.",
+    "faq": [
+      {
+        "question": "Will I pay the solidarity surcharge?",
+        "answer": "Only if your income tax is above €20,350. On €60,000 gross the tool shows none; on €120,000 it shows €1,339.58. The charge is phased in and never exceeds 5.5% of the tax."
+      },
+      {
+        "question": "Does my health fund change the result?",
+        "answer": "Yes. Enter your own fund's supplementary rate. With 1.9% instead of the average 2.9%, the amount left from €60,000 rises from €37,551 to €37,753. The model is a childless employee aged 23 or over outside Saxony."
+      }
+    ]
+  },
+  "/countries/at/income-tax": {
+    "method": "Social insurance is removed before Austrian tax is calculated. For regular pay outside Vienna the employee shares are 10.25% for pension, 3.87% for health, 2.95% for unemployment, 0.5% for the Chamber of Labour and 0.5% for housing, on at most €6,930 a month. A €132 lump sum for work costs comes off too. The rest runs through bands from 0% to 55%, and a €496 transport credit is subtracted. With €60,000 of pay, contributions are €10,842, taxable income is €49,026 and tax is €10,561.60.",
+    "faq": [
+      {
+        "question": "Are the 13th and 14th salaries included?",
+        "answer": "No. The tool assumes 12 equal regular payments and does not model holiday or Christmas pay. If your contract includes them, this result does not describe your full year."
+      },
+      {
+        "question": "Can I use it if I work in Vienna?",
+        "answer": "Not exactly. The housing contribution is 0.75% in Vienna, and the calculator uses the 0.5% rate that applies elsewhere. It is also limited to employees below 60 earning at least €40,000 a year."
+      }
+    ]
+  },
+  "/countries/ch/income-tax": {
+    "method": "This page covers one layer only: direct federal tax. You enter final taxable income, not gross salary, because Swiss deductions have to be settled in your return first. The figure is rounded down to a full CHF 100, looked up in the 2026 table for single people, and the tax is rounded down to the nearest 5 centimes. Anything below CHF 25 is not collected. A taxable income of CHF 60,000 gives CHF 671.40; doubling it to CHF 120,000 gives CHF 4,248.55, since federal rates climb steeply.",
+    "faq": [
+      {
+        "question": "Why is the tax so low?",
+        "answer": "Because cantonal, municipal and church taxes are not included. The CHF 671.40 shown for CHF 60,000 of taxable income is the federal share alone, so it should not be read as your whole Swiss tax bill."
+      },
+      {
+        "question": "Can a married couple use this calculator?",
+        "answer": "No. It applies the single-person table only. The married and parent tariff, tax at source and part-year residence need a different calculation."
+      }
+    ]
+  },
+  "/countries/fr/income-tax": {
+    "method": "The page looks at 2025 wages assessed in 2026. Employee contributions are worked out first: basic pension, Agirc-Arrco, CSG and CRDS, plus the health-plan premium you enter. Part of CSG cannot be deducted, so it is added back, as is the employer's health premium. Next comes the standard deduction for work costs, between €509 and €14,555. The remaining income goes through the bands for one tax share, which begin above €11,600. For €60,000 gross, taxable income is €44,325 and income tax is €6,401.",
+    "faq": [
+      {
+        "question": "What is the décote?",
+        "answer": "It is a reduction for smaller tax bills. For a single person the tool starts from €897 and subtracts 45.25% of the tax. On €30,000 gross it is worth €373.37, leaving €784 to pay. On €60,000 it is zero."
+      },
+      {
+        "question": "Does it work for families?",
+        "answer": "No. The model is a single person with one tax share and no dependants. Children, joint filing, tax credits and other income would all change the answer, and the Alsace-Moselle rules are not covered."
+      }
+    ]
+  },
+  "/countries/be/income-tax": {
+    "method": "Belgian tax is calculated after ordinary social security (ONSS) of 13.07% and a standard deduction for professional costs of 30%, capped at €6,070. On €60,000 that takes away €7,842 and €6,070, leaving €46,088. Tax bands with limits at €16,720, €29,510 and €51,070 apply, and the tax-free slice of €11,550 is worth a €2,887.50 reduction. Your municipality's surcharge is then added, using the percentage you type in. The special social contribution is another amount you enter, because it depends on the household.",
+    "faq": [
+      {
+        "question": "How much does my municipality matter?",
+        "answer": "With a 7% surcharge, municipal tax on €60,000 is €970.80. At 0% that part disappears, and total income tax falls from €14,839.40 to €13,868.60. Use the 2026 rate of the place where you live."
+      },
+      {
+        "question": "Why is there a minimum salary?",
+        "answer": "The model starts at €48,000 gross so that it can leave out the work bonus for lower wages. It also excludes holiday double pay, dependants and regional tax credits."
+      }
+    ]
+  },
+  "/countries/nl/income-tax": {
+    "method": "Box 1 combines income tax and national insurance in one rate: 35.75% up to €38,883, 37.56% up to €78,426 and 49.5% above. No allowance is deducted first. Instead, two credits reduce the tax afterwards. The general credit starts at €3,115 and shrinks once income passes €29,736; the employment credit grows with pay to a maximum of €5,685 and later falls. On €45,000, tax of €16,198.22 drops by €7,811.93 in credits to €8,386.29. Pension contributions and the health insurance premium are not deducted.",
+    "faq": [
+      {
+        "question": "Why does a pay rise cost more than the band rate?",
+        "answer": "Because credits shrink as pay rises. At €90,000 the band rate is 49.5%, but the calculator shows a marginal rate of 56.01%. The difference is the employment credit you lose."
+      },
+      {
+        "question": "Does it cover savings, or the expat scheme?",
+        "answer": "No. It is for wages in Box 1 only, for someone below state pension age who lives in the Netherlands all year. Boxes 2 and 3, special credits and expat treatment are left out."
+      }
+    ]
+  },
+  "/countries/jp/income-tax": {
+    "method": "Two deductions turn salary into taxable income. The employment income deduction comes from the official 2026 salary table and is at least ¥740,000. The basic deduction depends on income: ¥1,040,000 up to ¥4,890,000, then smaller. Social insurance you actually paid is subtracted as well, if you enter it. Taxable income is rounded down to a full ¥1,000, national rates are applied, and the 2.1% reconstruction tax is added. With ¥6,000,000 of pay and no premiums entered, taxable income is ¥3,320,000 and the tax is ¥241,466.",
+    "faq": [
+      {
+        "question": "Does this include resident tax?",
+        "answer": "No. Local resident tax is a separate assessment and is not estimated here. The ¥241,466 shown for ¥6,000,000 is national income tax with the reconstruction tax included."
+      },
+      {
+        "question": "What happens when I enter my social insurance?",
+        "answer": "Your tax falls, because those premiums are deductible. Entering ¥900,000 on ¥6,000,000 of pay lowers the tax from ¥241,466 to ¥147,534. Use the yearly total from your own records; the tool does not estimate it."
+      }
+    ]
+  },
+  "/countries/es/income-tax": {
+    "method": "Income tax in Spain has a state half and a regional half, so the first choice is your region. Employee contributions of 6.5% come off gross pay, up to a monthly base of €5,101.20, followed by €2,000 for expenses. Lower earners also receive a work-income reduction. Both scales are applied to the result, each after a separate calculation for the personal minimum. For €60,000 in Madrid, taxable income is €54,100, state tax is €7,332 and regional tax is €6,584.44.",
+    "faq": [
+      {
+        "question": "How much difference does the region make?",
+        "answer": "On €60,000, total income tax is €13,916.44 in Madrid, €14,976.25 in Catalonia and €14,580.66 in the Valencian Community. State tax is the same in all three. Regional credits are not included."
+      },
+      {
+        "question": "Which parts of Spain are missing?",
+        "answer": "The Basque Country, Navarre, Ceuta and Melilla are not covered. The other 15 regions are, for a single employee under 65 without dependants who earns at least the 2026 minimum wage of €17,094."
+      }
+    ]
+  },
+  "/countries/mx/income-tax": {
+    "method": "ISR is read from the annual SAT tariff for 2026. The tool finds the row for your yearly wage, takes its fixed fee and adds a percentage of whatever lies above that row's lower limit. No personal deductions are applied. On MX$300,000 the result is MX$41,419.91. If you enter your IMSS contributions, they are subtracted from cash pay but do not lower the ISR. The calculation assumes fully taxable wages in twelve equal payments and starts at MX$180,000 a year, where the employment subsidy no longer applies.",
+    "faq": [
+      {
+        "question": "Does my IMSS contribution reduce the tax?",
+        "answer": "No. Entering MX$8,000 of IMSS on MX$300,000 leaves ISR at MX$41,419.91 and lowers the remaining cash to MX$250,580.09. The tool does not estimate IMSS for you."
+      },
+      {
+        "question": "Is the aguinaldo included?",
+        "answer": "No. Christmas bonus and vacation exemptions, other exempt benefits and personal deductions are outside the calculation. So is the annual adjustment made by an employer."
+      }
+    ]
+  },
+  "/countries/it/income-tax": {
+    "method": "Employee pension contributions of 9.19% are deducted first, with an extra 1% on pay above €56,224. What is left is taxed under IRPEF at 23%, 33% and 43%. The employment credit is then subtracted; it is larger for lower wages and has gone by €60,000. Regional and municipal surtaxes vary by address, so you enter the assessed amount instead of getting a guess. On €60,000 with €1,000 of local surtax, taxable income is €54,448.24 and total income tax, local part included, is €16,612.74.",
+    "faq": [
+      {
+        "question": "Why do I have to enter regional and municipal tax?",
+        "answer": "Because it depends on where you live and the national rate says nothing about it. The example uses €1,000. Replace it with the amount from your own assessment; the tool simply adds it to IRPEF."
+      },
+      {
+        "question": "What does the question about 1995 change?",
+        "answer": "It decides whether the pension base is capped at €122,295. The cap applies only to people first insured after 1995, so on €60,000 the answer makes no difference, while on much higher pay it does."
+      }
+    ]
+  },
+  "/countries/pt/income-tax": {
+    "method": "The tool compares two amounts and deducts the larger from your yearly pay: €4,587.09, or the 11% social security contribution. At €60,000 the contribution wins, at €6,600, so €53,400 is taxed. At €30,000 the fixed amount is higher and taxable income is €25,412.91. IRS uses the mainland rates as amended in November 2026, which apply to all 2026 income. A solidarity charge of 2.5% begins above €80,000 of taxable income and rises to 5% above €250,000. Credits count only if you enter them.",
+    "faq": [
+      {
+        "question": "Is IRS Jovem included?",
+        "answer": "No. The young-worker scheme, NHR and IFICI are all left out, as are the rates for Madeira and the Azores. The result is ordinary mainland tax for a single employee without dependants."
+      },
+      {
+        "question": "Why might my final tax be lower?",
+        "answer": "The starting value for credits and the municipal refund is zero. If you already know a total of €500, entering it reduces the tax by that amount. The calculator does not decide which credits you can claim."
+      }
+    ]
+  },
+  "/countries/br/income-tax": {
+    "method": "INSS is calculated month by month at 7.5%, 9%, 12% and 14%, each on its own slice of pay and with a ceiling. For the yearly tax, the tool deducts whichever is larger: that INSS total or the 20% simplified deduction, limited to R$17,640. The annual tariff gives the tax, and the 2026 reduction follows. It wipes out the tax on taxable wages up to R$60,000 a year and shrinks to nothing above R$88,200. At R$120,000 there is no reduction, and the tax is R$17,244.34.",
+    "faq": [
+      {
+        "question": "If I earn R$5,000 a month, do I pay income tax?",
+        "answer": "Not in this calculation. Twelve payments of R$5,000 make R$60,000, where the 2026 reduction brings the tax to zero. INSS still applies: R$6,018.12 for the year. The 13th salary is not included."
+      },
+      {
+        "question": "How quickly does tax start above that level?",
+        "answer": "Gradually, because the reduction shrinks as pay rises. On R$72,000 a year, the tool shows R$3,387.01 of income tax. Dependants, itemised deductions and other income are not considered."
+      }
+    ]
+  },
+  "/countries/pl/income-tax": {
+    "method": "Four contributions are taken from Polish pay. Pension (9.76%), disability (1.5%) and sickness (2.45%) are deductible, so they come off before tax together with PLN 3,000 of employment costs. Health insurance is 9% of pay after those three, but it does not reduce the tax base. The base is rounded to a whole zloty and taxed at 12% up to PLN 120,000 and 32% above, less PLN 3,600. For PLN 90,000 gross, ZUS is PLN 12,339, health is PLN 6,989.52 and income tax is PLN 5,359.",
+    "faq": [
+      {
+        "question": "When does the 32% rate begin?",
+        "answer": "When the tax base passes PLN 120,000, not when gross pay does. A salary of PLN 180,000 has a base of PLN 152,322, so only the part above PLN 120,000 is taxed at 32%."
+      },
+      {
+        "question": "Is PIT-0 for young people covered?",
+        "answer": "No. The calculator leaves out PIT-0, joint filing, child credits and PPK savings. It is meant for one full-time local job held all year, with pay of at least PLN 57,672."
+      }
+    ]
+  },
+  "/countries/tr/income-tax": {
+    "method": "Turkish wage tax builds up during the year, so the tool runs twelve equal months in sequence. Each month it deducts 14% for SGK and 1% for unemployment insurance, adds the remainder to a running total and applies the 15% to 40% tariff to that total. Tax on the minimum wage is exempt and is subtracted. Stamp tax of 0.759% is charged only on pay above the minimum. For ₺600,000 a year, contributions are ₺90,000, income tax is ₺42,318.77 and stamp tax is ₺1,545.60.",
+    "faq": [
+      {
+        "question": "Why might my take-home pay fall later in the year?",
+        "answer": "The tariff applies to cumulative income, so later months can reach a higher band even though gross pay is the same. The calculator shows yearly totals and a monthly average, not each payslip."
+      },
+      {
+        "question": "Is there a minimum salary for the tool?",
+        "answer": "Yes. It is built for wages above ₺33,030 a month from a single private employer. Bonuses, partial months, pensioners, other income and automatic pension enrolment (BES) are not modelled."
+      }
+    ]
+  },
+  "/countries/ru/income-tax": {
+    "method": "Personal income tax (NDFL) on wages has five steps. The first ₽2,400,000 a year is taxed at 13%, income up to ₽5,000,000 at 15%, up to ₽20,000,000 at 18%, up to ₽50,000,000 at 20%, and the rest at 22%. Only the part inside each step is taxed at its rate. Any deductions you enter come off first, and the yearly tax is rounded to a whole ruble. A wage of ₽1,200,000 stays in the first step and gives ₽156,000. The tool covers residents only.",
+    "faq": [
+      {
+        "question": "Does passing 2.4 million rubles raise the tax on all my pay?",
+        "answer": "No. On ₽3,000,000, the first ₽2,400,000 is still taxed at 13% and only the next ₽600,000 at 15%. The total is ₽402,000."
+      },
+      {
+        "question": "Do non-residents or investors get the right figure here?",
+        "answer": "No. The bands used are for the ordinary wages of a tax resident. Non-resident income, passive income and special categories are excluded, and employer contributions are not shown."
+      }
+    ]
+  },
+  "/countries/cn/income-tax": {
+    "method": "Everyone in this model gets a yearly CN¥60,000 expense deduction. Your own social insurance and housing fund payments come off as well, but only the amounts you enter, since there is no single national percentage. The same goes for other deductions you have verified. The balance is taxed on the annual comprehensive-income scale, from 3% to 45%. For CN¥240,000 with nothing else entered, taxable income is CN¥180,000 and the tax is CN¥19,080. Results are for a full-year resident with wages only.",
+    "faq": [
+      {
+        "question": "How much does social insurance reduce my tax?",
+        "answer": "It depends on the band you are in. Entering CN¥30,000 of actual contributions on CN¥240,000 of pay lowers the tax from CN¥19,080 to CN¥13,080. Take the figure from your payslips."
+      },
+      {
+        "question": "Is my annual bonus included?",
+        "answer": "Only pay taxed as ordinary comprehensive income is covered. A bonus taxed separately, foreign tax credits and any refund at settlement are outside this tool."
+      }
+    ]
+  },
+  "/countries/in/salary": {
+    "method": "Enter a yearly or monthly salary and pick a regime. A monthly figure is treated as twelve equal months. The tool subtracts the standard deduction, ₹75,000 in the new regime and ₹50,000 in the old, applies that regime's slabs and rebate, and adds the 4% cess when tax is due. It then takes the tax off your gross salary and divides by 12. A salary of ₹12,00,000 keeps its full ₹1,00,000 a month in the new regime because the rebate clears the tax. Provident fund deductions are not taken off.",
+    "faq": [
+      {
+        "question": "Why is my real in-hand salary lower than this?",
+        "answer": "EPF and other payroll deductions are not part of the calculation. It removes income tax and cess only, so a payslip with provident fund or insurance deductions will show less."
+      },
+      {
+        "question": "What is left from ₹24 lakh a year?",
+        "answer": "In the new regime, ₹24,00,000 leaves ₹21,07,500, an average of ₹1,75,625 a month. In the old regime, with no deductions beyond the standard one, it leaves ₹18,61,800 a year."
+      }
+    ]
+  },
+  "/countries/ae/salary": {
+    "method": "With no personal income tax on employment wages in the UAE, this calculation is mainly a conversion between yearly and monthly pay. A salary of AED 300,000 a year becomes AED 25,000 a month, with nothing taken off in between. Type a monthly amount instead and the tool multiplies it by 12. Pension contributions, insurance and other items an employer may deduct are not included, so compare the figure with your contract before you rely on it as cash in the bank.",
+    "faq": [
+      {
+        "question": "Is my net salary always the same as my gross?",
+        "answer": "Only as far as income tax goes. Pension, insurance or other payroll deductions can still lower what you receive, and the calculator does not include them."
+      },
+      {
+        "question": "What if another country taxes my UAE salary?",
+        "answer": "That tax is not shown. The result covers UAE income tax on wages only, so any foreign tax would be on top."
+      }
+    ]
+  },
+  "/countries/ca/salary": {
+    "method": "Three federal-level amounts come off a Canadian salary in this tool: income tax after the basic personal credit, Canada Pension Plan contributions and Employment Insurance premiums. For $70,000 they are $8,242.72, $3,956.75 and $1,123.07. That leaves $56,677.46, an average of $4,723.12 a month. CPP is charged at 5.95% between $3,500 and $74,600, with a further 4% up to $85,000, and EI at 1.63% up to $68,900. Provincial or territorial tax is still to come off the result.",
+    "faq": [
+      {
+        "question": "Why is my actual take-home pay lower?",
+        "answer": "Mainly because the province or territory also taxes your salary, and that is not modelled. Benefits and other payroll deductions are missing too. Quebec has different contribution rules, which this tool does not cover."
+      },
+      {
+        "question": "Do CPP and EI keep growing with salary?",
+        "answer": "No, both have ceilings. At $140,000 the tool shows $4,646.45 of CPP, the most an employee pays, and the same $1,123.07 of EI as at $70,000."
+      }
+    ]
+  },
+  "/countries/au/salary": {
+    "method": "Take-home pay here is salary minus resident income tax, with the 2% Medicare levy already inside the tax figure. The low income tax offset is applied when pay is low enough. A $95,000 salary carries $20,920 of tax and levy, leaving $74,080 a year or $6,173.33 a month. Enter salary without super, since employer super is not cash you receive and the tool does not split a package. The result describes one adult without dependants, resident for the whole 2026–27 year.",
+    "faq": [
+      {
+        "question": "Is the HELP repayment taken off?",
+        "answer": "No. Compulsory HELP repayments are not included, so pay will be lower if you have a study debt. This site has a separate HECS-HELP calculator for that amount."
+      },
+      {
+        "question": "What does half that salary leave?",
+        "answer": "On $47,500, you keep $42,067.50 of the year's pay, about $3,505.63 a month. Tax and levy take 11.44%, compared with 22.02% on $95,000."
+      }
+    ]
+  },
+  "/countries/de/salary": {
+    "method": "On a middle-range German salary, social insurance can take more than income tax, and this tool shows both. On €60,000 gross, contributions are €13,050 and income tax is €9,399, leaving €37,551 a year or €3,129.25 a month. Pension and unemployment contributions stop growing at €8,450 of monthly pay, health and care at €5,812.50. You can set your own fund's supplementary rate. The calculation is for a childless single employee aged 23 or over outside Saxony, with 12 equal payments. Church tax is not deducted.",
+    "faq": [
+      {
+        "question": "Can I choose my tax class?",
+        "answer": "No. The tool estimates the year's income tax for a single person instead of the wage tax held back under a tax class. Monthly payslips can therefore differ from the average shown."
+      },
+      {
+        "question": "What about a Christmas or vacation bonus?",
+        "answer": "Bonuses are not modelled. The year is split into 12 equal payments, and one-off payments would need a separate calculation. Mini-jobs, midi-jobs and private health insurance are excluded too."
+      }
+    ]
+  },
+  "/countries/at/salary": {
+    "method": "The Austrian result is built from 12 regular payments. Employee social insurance adds up to 18.07% outside Vienna, on no more than €6,930 of monthly pay. Income tax follows on what is left after a €132 work-cost lump sum, less the €496 transport credit. A gross €60,000 pays €10,842 in contributions and €10,561.60 in tax. You keep €38,596.40, an average of €3,216.37 a month. The usual question in Austria is about 14 salaries, and this tool does not model the extra two.",
+    "faq": [
+      {
+        "question": "How should I enter a contract with 14 salaries?",
+        "answer": "The tool cannot represent it properly. The 13th and 14th payments are outside its rules, and adding them to regular pay would tax them as ordinary wages. Use it for the 12 regular payments only."
+      },
+      {
+        "question": "Why do contributions slow down at higher pay?",
+        "answer": "Because of the monthly cap of €6,930. Doubling pay from €60,000 to €120,000 raises contributions only from €10,842 to €15,027.12."
+      }
+    ]
+  },
+  "/countries/ch/salary": {
+    "method": "You supply three numbers: gross pay, final taxable income for federal tax, and other employee deductions such as pension fund and accident insurance. The tool adds AHV/IV/EO at 5.3% and unemployment insurance at 1.1%, the latter on at most CHF 148,200. With CHF 80,000 gross, CHF 60,000 taxable and CHF 5,000 of other deductions, social contributions are CHF 5,120 and federal tax is CHF 671.40. That leaves CHF 69,208.60 before cantonal, municipal and church taxes and before health insurance premiums, which are all left for you to subtract.",
+    "faq": [
+      {
+        "question": "Why must I enter taxable income separately?",
+        "answer": "Gross pay and taxable income are different figures, and the tool does not decide which deductions you may claim. Take the federal taxable amount from your tax return or assessment."
+      },
+      {
+        "question": "Is the monthly amount what I can spend?",
+        "answer": "No. The CHF 5,767.38 a month in the example is before cantonal, municipal and church tax, and before health insurance premiums. Those vary by place and person."
+      }
+    ]
+  },
+  "/countries/fr/salary": {
+    "method": "French net pay is reached in two stages. Employee contributions come off first: basic pension, Agirc-Arrco, CSG and CRDS, and the health-plan premium you enter. Income tax for a single person comes second. On €60,000 gross with a €360 premium, the tool deducts €12,841.08 in contributions and €6,398 in tax. What remains is €40,760.92, or €3,396.74 a month on average. Contributions follow the 2026 ceiling of €48,060, while tax uses the scale in force on December 25, 2026.",
+    "faq": [
+      {
+        "question": "Is this net before tax or net after tax?",
+        "answer": "After tax. The final figure has both contributions and estimated income tax removed. To see contributions alone, use the French social contributions calculator, which leaves income tax out."
+      },
+      {
+        "question": "Does it work for executives (cadres)?",
+        "answer": "No. It models a private-sector employee who is not an executive, paid evenly over 12 months, outside Alsace-Moselle. Families and tax credits are not covered either."
+      }
+    ]
+  },
+  "/countries/be/salary": {
+    "method": "Four things reduce a Belgian salary in this tool: ONSS at 13.07%, the household's special social contribution, federal income tax and your municipality's surcharge. The special contribution and the municipal rate are yours to enter. With €60,000 gross, €594.12 of special contribution and a 7% surcharge, the deductions reach €23,275.52. The year's net is €36,724.48, or €3,060.37 a month if you divide by 12. Holiday double pay is not in the model, and wages below €48,000 are outside its range.",
+    "faq": [
+      {
+        "question": "Where do I find my special social contribution?",
+        "answer": "It is settled in the final household assessment, so the tool cannot work it out from one salary. Use the amount on your own documents; €594.12 is only the example value."
+      },
+      {
+        "question": "What would double the salary leave?",
+        "answer": "From €120,000 gross, €61,244.48 remains with the same entries. That is less than twice the net of €60,000, because the additional pay is mostly taxed in the top band."
+      }
+    ]
+  },
+  "/countries/nl/salary": {
+    "method": "A single line of tax stands between gross and net in this tool, because Dutch Box 1 rates already contain national insurance. The general and employment credits have been taken off that line. From €45,000 gross, tax after credits is €8,386.29, so €36,613.71 is left, or €3,051.14 a month over 12 months. If you type a monthly wage, it is multiplied by 12. Employee pension contributions, your own health insurance premium and the 30% ruling are not taken into account.",
+    "faq": [
+      {
+        "question": "How is holiday allowance handled?",
+        "answer": "There is no separate field for it. The tool taxes the yearly amount you type, so include the allowance in that amount if you want the whole year. The monthly figure is then an average."
+      },
+      {
+        "question": "Why is tax so low on small salaries?",
+        "answer": "The credits cancel most of it. On €22,500, tax after credits is only €665.95, or 2.96% of pay. At €90,000 the share is 35.21%."
+      }
+    ]
+  },
+  "/countries/jp/salary": {
+    "method": "Japanese take-home pay depends on two amounts the tool asks you for: social insurance you actually paid and the resident tax you were assessed. Only national income tax, with its 2.1% reconstruction tax, is calculated. For ¥6,000,000 of salary with ¥900,000 of social insurance and ¥300,000 of resident tax, national tax is ¥147,534. The year leaves ¥4,652,466, an average of ¥387,706 a month. The model is a single employee without dependants who lives in Japan for all of 2026.",
+    "faq": [
+      {
+        "question": "Why doesn't the tool estimate resident tax?",
+        "answer": "It is assessed locally and cannot be read from national taxable income. Enter the yearly amount from your notice. It lowers take-home pay but does not change national income tax."
+      },
+      {
+        "question": "Do social insurance payments lower the tax?",
+        "answer": "Yes. They are deducted before national tax is worked out. In the example, ¥900,000 of premiums leaves ¥2,420,000 of taxable income from a ¥6,000,000 salary."
+      }
+    ]
+  },
+  "/countries/es/salary": {
+    "method": "Spanish net salary starts with four employee contributions: common contingencies at 4.7%, unemployment at 1.55%, training at 0.1% and the MEI at 0.15%. They apply to at most €5,101.20 a month, and a small solidarity contribution is charged on pay above that. IRPF is then calculated for the region you select. A €60,000 salary in Madrid pays €3,900 in contributions and €13,916.44 in tax, leaving €42,183.56. The monthly figure of €3,515.30 spreads any extra payments over 12 months.",
+    "faq": [
+      {
+        "question": "I am paid in 14 instalments. Which figure applies to me?",
+        "answer": "The yearly one. The tool spreads extra pay evenly over 12 months, so its monthly average is higher than an ordinary payslip in a 14-payment contract and lower than a month with extra pay."
+      },
+      {
+        "question": "What is left from €30,000 in Madrid?",
+        "answer": "The calculator shows €23,451.98 a year, an average of €1,954.33 a month. In Catalonia the same salary leaves €23,091.25. A single employee without dependants is assumed."
+      }
+    ]
+  },
+  "/countries/it/salary": {
+    "method": "The path from gross (RAL) to net runs through pension contributions, IRPEF and local surtax. The 9.19% employee contribution comes off first, then the national tax bands and employment credits are applied to the rest. Regional and municipal surtax is the amount you type in. A salary of €30,000 with €1,000 of surtax pays €2,757 in pension contributions and €4,221.63 in tax, surtax included. The net is €23,021.37, averaging €1,918.45 a month. Any other compulsory contribution has to be entered too.",
+    "faq": [
+      {
+        "question": "Why does €60,000 not leave twice as much as €30,000?",
+        "answer": "Because the tax reductions fade. At €30,000 they are worth €3,044.26; at €60,000 they are zero, and part of the income is taxed at 43%. The net is €37,835.50."
+      },
+      {
+        "question": "Does the monthly amount fit a 13-month contract?",
+        "answer": "No. It is the yearly net divided by 12. With 13 or more payments, each regular payslip will be smaller than this average. Tax-favoured bonuses are not modelled."
+      }
+    ]
+  },
+  "/countries/pt/salary": {
+    "method": "Enter the whole year's pay, including holiday and Christmas allowances, because the 11% social security contribution is charged on all of it. IRS is then calculated with 2026 mainland rates for a single employee. From €30,000, contributions take €3,300 and tax takes €4,700.20, leaving €21,999.80. The monthly result, €1,833.32, is that total divided by 12 and not by 14. Tax credits and any municipal refund start at zero, so the net shown is before those reductions.",
+    "faq": [
+      {
+        "question": "How do I get the figure per payment with 14 salaries?",
+        "answer": "Divide the yearly net by 14 for a rough average. From €21,999.80 that is about €1,571. Actual payslips differ because this tool does not apply monthly withholding tables."
+      },
+      {
+        "question": "Why can't I use it for a low salary?",
+        "answer": "It starts at €30,000 a year so that it can leave out the minimum-existence rules for lower incomes. Those rules would change the tax, and the tool does not calculate them."
+      }
+    ]
+  },
+  "/countries/pl/salary": {
+    "method": "From brutto to netto, the tool takes three steps. ZUS contributions (13.71% in total) are deducted first. Health insurance is 9% of what is left. Income tax is worked out last, on pay minus ZUS and PLN 3,000 of costs, with the PLN 3,600 tax reduction applied. On PLN 90,000 a year these amounts are PLN 12,339, PLN 6,989.52 and PLN 5,359. You are left with PLN 65,312.48, or PLN 5,442.71 a month. Voluntary PPK savings and the exemption for young workers are not included.",
+    "faq": [
+      {
+        "question": "Is this for a contract of employment or B2B?",
+        "answer": "A contract of employment. The rules assume one full-time local job lasting all year with nearly equal payments. Self-employment and civil contracts are not covered."
+      },
+      {
+        "question": "Why might my net pay change during the year?",
+        "answer": "The tool shows an average. On PLN 180,000 a year, part of the income is taxed at 32%, and pension contributions stop once pay passes PLN 282,600. Actual payslips are not modelled."
+      }
+    ]
+  },
+  "/countries/ru/salary": {
+    "method": "One deduction is made from a Russian salary in this tool: personal income tax (NDFL). Up to ₽2,400,000 a year, the rate is 13%, so ₽1,200,000 leaves ₽1,044,000, or ₽87,000 a month. Higher pay moves through the 15%, 18%, 20% and 22% steps, each on its own slice. If you enter a monthly salary, the tool multiplies it by 12 before finding the step. Contributions made by the employer do not come out of the wage and are not shown.",
+    "faq": [
+      {
+        "question": "What is left from 300,000 rubles a month?",
+        "answer": "That is ₽3,600,000 a year, which reaches the 15% step. The tool shows tax of ₽492,000 and an average of ₽259,000 a month after tax."
+      },
+      {
+        "question": "Will every month's pay be the same?",
+        "answer": "Not necessarily for higher salaries. The calculator averages the yearly tax and does not model withholding in each pay period. Other deductions from wages are not included."
+      }
+    ]
+  },
+  "/countries/ca/capital-gains": {
+    "method": "Half of a Canadian capital gain is added to income, however long you owned the asset. The tool subtracts adjusted cost from net proceeds, halves the result, and works out how much extra federal tax that half causes on top of your other income. A $6,000 gain adds $3,000. For someone with $60,000 of other taxable income the federal cost is $615, which is 20.5% of that half. Provincial tax, the alternative minimum tax and losses are not part of the figure, and neither is relief for a principal residence.",
+    "faq": [
+      {
+        "question": "Does the federal rate apply to the whole gain?",
+        "answer": "No, only to the included half. That is why $615 on a $6,000 gain works out to 10.25% of the full gain, although the band rate is 20.5%. Provincial tax would be extra."
+      },
+      {
+        "question": "Is there an income limit for this tool?",
+        "answer": "Yes. Other income plus the full gain can be no more than $181,440. Above that, the basic credit shrinks and other rules may matter, so the tool does not give a result it cannot support."
+      }
+    ]
+  },
+  "/countries/au/capital-gains": {
+    "method": "The holding period decides how much of the gain counts. For shares held at least 12 months, the tool applies the 50% discount; for shorter periods the full gain is used. It then calculates your income tax and Medicare levy twice, with and without the gain, and shows the difference. With $80,000 of other taxable income, a $6,000 long-term gain adds $3,000 and costs $960. The model covers ordinary private shares sold in 2026–27 by a single resident under 65. Property, trusts and small business concessions are excluded.",
+    "faq": [
+      {
+        "question": "What if I sell before 12 months?",
+        "answer": "The discount is lost. On the same $6,000 gain and $80,000 of other income, the tax rises from $960 to $1,920, because the whole gain is taxed."
+      },
+      {
+        "question": "Can I use a loss from another sale?",
+        "answer": "No. Other gains and losses are not included, and a negative result simply shows no current charge. It does not tell you whether a loss can be used later."
+      }
+    ]
+  },
+  "/countries/de/capital-gains": {
+    "method": "Private investors pay a flat rate on securities in Germany, so salary plays no part here. The tool takes proceeds minus cost, subtracts whatever is left of your saver allowance (up to €1,000 for a single person), and charges 25% income tax plus a 5.5% solidarity surcharge on that tax. Without any allowance left, a €6,000 gain costs €1,500 and €82.50, together €1,582.50. Holding period is irrelevant. Church tax, funds with partial exemption, property, crypto and loss offsets are outside the calculation.",
+    "faq": [
+      {
+        "question": "How much does the saver allowance save?",
+        "answer": "If the full €1,000 is still unused, tax on a €6,000 gain falls from €1,582.50 to €1,318.75. Enter only the part not already used by dividends, interest or other gains."
+      },
+      {
+        "question": "Does it work for old shares?",
+        "answer": "It is built for ordinary securities bought after 2008. Older holdings, substantial shareholdings and business assets follow different rules that the tool does not apply."
+      }
+    ]
+  },
+  "/countries/fr/capital-gains": {
+    "method": "The French flat tax (PFU) has two parts, and the tool shows each: 12.8% income tax and 18.6% social levies. Both apply to the full net gain, with no reduction for time held. On a €6,000 gain, that is €768 plus €1,116, or €1,884 in total. The rates are for 2025 gains assessed in 2026. The income box is there only to confirm that you stay within the €250,000 limit, above which extra charges on high incomes may apply. The option for the progressive scale is not calculated.",
+    "faq": [
+      {
+        "question": "Would the progressive scale be cheaper for me?",
+        "answer": "This tool cannot tell you. It applies the default flat tax only and does not calculate the progressive election, so the comparison has to be made elsewhere."
+      },
+      {
+        "question": "Does it cover a PEA or crypto?",
+        "answer": "No. It is limited to ordinary private securities outside tax wrappers. PEA accounts, employee share schemes, crypto, property and losses carried forward are all excluded."
+      }
+    ]
+  },
+  "/countries/es/capital-gains": {
+    "method": "Gains in Spain go into the savings base, which has its own scale. The tool places your gain above any other savings income you enter and taxes each slice: 19% up to €6,000, 21% up to €50,000, 23% up to €200,000, 27% up to €300,000 and 30% beyond. A €6,000 gain with no other savings income stays in the first slice and costs €1,140. Salary does not affect the rate. The calculation covers regions under the common system, not the Basque Country, Navarre, Ceuta or Melilla.",
+    "faq": [
+      {
+        "question": "Why does interest or dividend income matter?",
+        "answer": "It fills the lower slices first. With €6,000 of other savings income, the same €6,000 gain is taxed at 21%, so the tax goes from €1,140 to €1,260."
+      },
+      {
+        "question": "Do I pay less if I held the shares for years?",
+        "answer": "No. The holding period does not change the rate in this calculation. Losses, special exemptions and foreign tax credits are not included, so they could still change your final bill."
+      }
+    ]
+  },
+  "/countries/it/capital-gains": {
+    "method": "One rate does all the work: 26% substitute tax on the net gain from ordinary securities. The tool subtracts adjusted cost from net proceeds and applies that rate, whatever your salary and however long you held the investment. A gain of €6,000 costs €1,560 and leaves €4,440. If the sale made a loss, the tax is zero, but the tool draws no conclusion about using the loss later. Government bonds, funds, crypto, property and business holdings follow other rules and are not covered.",
+    "faq": [
+      {
+        "question": "Does my income change the rate?",
+        "answer": "No. The 26% substitute tax is separate from the income tax scale, so entering a higher annual income gives the same result on the same gain."
+      },
+      {
+        "question": "Can I use it for Italian government bonds?",
+        "answer": "No. They have a preferential rate that this tool does not apply. Its 26% is for ordinary taxable securities only."
+      }
+    ]
+  },
+  "/countries/in/capital-gains": {
+    "method": "Two rates apply to listed shares and equity funds, and the holding period picks one. Held for more than 12 months, the gain above ₹1,25,000 is taxed at 12.5%. Held for less, the whole gain is taxed at 20% with no threshold. A 4% cess is added in both cases. A long-term gain of ₹4,00,000 is taxed on ₹2,75,000: ₹34,375 plus ₹1,375 of cess, or ₹35,750. The tool is limited to people with other taxable income of at least ₹13,00,000 and a total of no more than ₹50,00,000.",
+    "faq": [
+      {
+        "question": "How much more is short-term tax?",
+        "answer": "On the same ₹4,00,000 gain, tax rises from ₹35,750 to ₹83,200. The rate is higher and the ₹1,25,000 threshold does not apply."
+      },
+      {
+        "question": "Does it cover property, gold or unlisted shares?",
+        "answer": "No. It is for listed equity and equity-oriented funds that meet the securities transaction tax conditions. Property, debt, foreign and unlisted assets need other rules, and losses are not offset."
+      }
+    ]
+  },
+  "/countries/de/social-security": {
+    "method": "Four insurance schemes share this deduction. An employee pays 9.3% for pension and 1.3% for unemployment, on up to €8,450 a month, then 7.3% for health plus half of the fund's supplementary rate and 2.4% for care, on up to €5,812.50. The 2.4% is the share for a childless person aged 23 or over outside Saxony. On €60,000 a year with a 2.9% supplementary rate, the total is €13,050, or €1,087.50 a month. Income tax is not included, and neither is the employer's share.",
+    "faq": [
+      {
+        "question": "Why doesn't the amount double when salary doubles?",
+        "answer": "Pay above the monthly limits is free of contributions. At €120,000 the year's total is €18,525.48, compared with €13,050 at €60,000."
+      },
+      {
+        "question": "Does it apply to people with children?",
+        "answer": "No. It uses the care insurance share for childless employees, so a parent's figure can differ. Private health insurance, mini-jobs and bonuses are also outside its scope."
+      }
+    ]
+  },
+  "/countries/at/social-security": {
+    "method": "Five items make up the employee share in this tool: pension 10.25%, health 3.87%, unemployment 2.95%, Chamber of Labour 0.5% and housing 0.5%. Each is calculated on monthly pay up to €6,930, rounded to the cent, and added over 12 equal months. For €60,000 a year the total is €10,842, or €903.50 a month. The housing share is the rate outside Vienna. Reduced contributions for lower pay are not modelled, so annual pay has to be at least €40,000.",
+    "faq": [
+      {
+        "question": "Do holiday and Christmas pay count?",
+        "answer": "Not here. The calculator covers 12 equal regular payments and leaves out the 13th and 14th. Contributions on those extra payments are not in the total."
+      },
+      {
+        "question": "What is the most I can pay?",
+        "answer": "Once regular pay passes €6,930 a month, the total stops rising. At €120,000 a year it is €15,027.12, an average of €1,252.26 a month."
+      }
+    ]
+  },
+  "/countries/ch/social-security": {
+    "method": "Two deductions are calculated. AHV, IV and EO together take 5.3% of all contributory pay, with no upper limit. Unemployment insurance takes 1.1%, but only on the first CHF 148,200 a year. For CHF 90,000, that gives CHF 4,770 and CHF 990, so CHF 5,760 in total, or CHF 480 a month. Include bonuses if they are subject to contributions. Your pension fund (BVG), accident insurance and health insurance are separate and do not appear in the result, so a payslip can show further deductions.",
+    "faq": [
+      {
+        "question": "Does the percentage fall for high earners?",
+        "answer": "Slightly. At CHF 90,000 the two deductions are 6.4% of pay. At CHF 180,000 they are 6.21%, because unemployment insurance stops at CHF 148,200 while AHV, IV and EO continue."
+      },
+      {
+        "question": "Is the pension fund included?",
+        "answer": "No. BVG contributions depend on your plan and are not calculated. The result also assumes one full-year job below the reference age."
+      }
+    ]
+  },
+  "/countries/fr/social-security": {
+    "method": "Employee contributions in France are a stack of separate lines. This tool groups them into basic pension, the Agirc-Arrco supplementary schemes with CEG and CET, CSG with CRDS, and the health-plan premium you enter. Some rates change at the social security ceiling, €48,060 for 2026. On €60,000, the lines are €3,556.20, €3,171.84, €5,753.04 and €360, a total of €12,841.08 for the year. Income tax and everything the employer pays are left out.",
+    "faq": [
+      {
+        "question": "Which contribution is the largest?",
+        "answer": "CSG and CRDS at this level: €5,753.04 of the €12,841.08 on €60,000. At €120,000 they are still the largest single line, at €11,471.28."
+      },
+      {
+        "question": "Are cadres or Alsace-Moselle covered?",
+        "answer": "No. The rates are for an ordinary employee who is not an executive, paid monthly for the whole year in metropolitan France outside Alsace-Moselle."
+      }
+    ]
+  },
+  "/countries/be/social-security": {
+    "method": "Ordinary ONSS is 13.07% of gross pay, and no ceiling is applied, so it grows in step with salary. The second line is the special social contribution. That one depends on the household, not on a single wage, so the tool asks for the assessed yearly amount, anywhere from zero to €731.28. On €60,000 with €594.12 entered, the total is €7,842 plus €594.12, or €8,436.12. Averaged over 12 months this is €703.01. Income tax and employer contributions are not shown.",
+    "faq": [
+      {
+        "question": "Is there a maximum ONSS contribution for employees?",
+        "answer": "None is applied here. At €120,000 the ordinary contribution is €15,684, exactly twice the €7,842 due on €60,000."
+      },
+      {
+        "question": "Why does the tool start at €48,000?",
+        "answer": "Lower wages can qualify for a work bonus that reduces contributions. The calculator leaves that reduction out and therefore covers white-collar pay from €48,000 a year."
+      }
+    ]
+  },
+  "/countries/es/social-security": {
+    "method": "A Spanish employee's deduction has three regular parts: common contingencies (4.7%), unemployment and training (1.55% plus 0.1%) and the pension equity mechanism, or MEI (0.15%). All use a monthly base of no more than €5,101.20. Pay above that is charged only a small solidarity contribution of 0.19% to 0.24%. On €60,000 the total is €3,900, or €325 a month. Extra payments are assumed to be spread over 12 months. The contract is a permanent, full-time one without overtime.",
+    "faq": [
+      {
+        "question": "What does the solidarity contribution add?",
+        "answer": "Very little for an employee. At €120,000 a year it is €130.80, out of a total of €4,109.76. At €60,000 it is zero, because monthly pay is below the cap."
+      },
+      {
+        "question": "Does this apply to the self-employed?",
+        "answer": "No. It is for permanent employees in the General Regime earning at least the 2026 minimum wage of €17,094. Employer contributions and income tax are not included."
+      }
+    ]
+  },
+  "/countries/it/social-security": {
+    "method": "The main item is the employee pension contribution (IVS) of 9.19%. An extra 1% is charged on the part of pay above €56,224. If you were first insured after 1995, pay above €122,295 is not counted. Other compulsory contributions vary by sector, so there is a box for the yearly amount from your own records. On €60,000 the tool shows €5,514 plus €37.76, a total of €5,551.76. IRPEF and local surtaxes are not deducted here.",
+    "faq": [
+      {
+        "question": "Who pays the additional 1%?",
+        "answer": "Anyone in this scheme earning more than €56,224 a year, but only on the excess. At €120,000 it is €637.76, compared with €37.76 at €60,000."
+      },
+      {
+        "question": "Why does the year I was first insured matter?",
+        "answer": "The €122,295 cap is only for people first insured after 1995. Those insured earlier have no cap in this calculation, which matters only for pay above that level."
+      }
+    ]
+  },
+  "/countries/pt/social-security": {
+    "method": "This is the simplest contribution on the site to check by hand: 11% of all contributory pay, with no cap or bands applied. Enter the year's total, including holiday and Christmas allowances and any bonuses that are subject to contributions. On €22,000 the employee pays €2,420. The tool also shows €201.67 a month, which is the yearly amount divided by 12. The employer's contribution, IRS and the rules for self-employed people, directors and domestic workers are not included.",
+    "faq": [
+      {
+        "question": "What is deducted from each payment if I have 14?",
+        "answer": "Each payment has 11% taken from it, so divide by 14 instead of using the 12-month average. For €2,420 a year that is about €172.86 per equal payment."
+      },
+      {
+        "question": "Does the rate rise with salary?",
+        "answer": "No. It stays at 11% for an ordinary employee: €44,000 a year gives €4,840, exactly double the amount for €22,000."
+      }
+    ]
+  },
+  "/countries/pl/social-security": {
+    "method": "Polish contributions are taken in sequence. Pension (9.76%), disability (1.5%) and sickness (2.45%) come off gross pay first. Health insurance is then 9% of the reduced amount, not of the full salary. On PLN 90,000 a year the first group is PLN 12,339 and health is PLN 6,989.52, together PLN 19,328.52 or 21.48% of pay. Pension and disability stop at PLN 282,600 a year; the other two continue. Income tax, employer contributions and PPK are not part of this tool.",
+    "faq": [
+      {
+        "question": "Why is the total not 22.71%?",
+        "answer": "Adding all four rates would be wrong because health insurance uses a smaller base. On PLN 90,000, 9% is charged on what remains after PLN 12,339 has been deducted."
+      },
+      {
+        "question": "When do contributions stop?",
+        "answer": "Only pension and disability do, once pay reaches PLN 282,600 in the year. The tool averages the yearly result, so it does not show the month in which that happens."
+      }
+    ]
+  },
+  "/countries/jp/social-security": {
+    "method": "This is a one-month calculation for Tokyo, not a yearly estimate. It uses two assessed bases that you select, one for health and one for pension, plus your actual wages for unemployment insurance. The employee pays half of the 9.85% health rate, half of the 0.23% child support rate and half of the 18.3% pension rate, then 0.5% of wages. With all amounts at ¥300,000, the items are ¥14,775, ¥345, ¥27,450 and ¥1,500, which add up to ¥44,070. Bonuses are excluded.",
+    "faq": [
+      {
+        "question": "What changes when I turn 40?",
+        "answer": "Long-term care insurance is added between ages 40 and 64. Half of the 1.62% rate raises the example from ¥44,070 to ¥46,500 a month."
+      },
+      {
+        "question": "Can I multiply the result by 12?",
+        "answer": "No. The rates are for April to December 2026, and earlier months used different ones. The tool also covers only the Tokyo branch of Kyokai Kenpo, not other prefectures or insurers."
+      }
+    ]
+  },
+  "/countries/tr/social-security": {
+    "method": "Employees in Türkiye pay 14% for SGK and 1% for unemployment insurance. The tool applies both to twelve equal monthly wages, each counted up to a cap of ₺297,270. For ₺600,000 a year the result is ₺84,000 plus ₺6,000, so ₺90,000. Because this is a contribution-only calculation, income tax and stamp tax do not appear. It is meant for one private-sector job with full months above ₺33,030 of pay. Bonuses, pensioners and automatic pension enrolment (BES) are left out.",
+    "faq": [
+      {
+        "question": "When does the cap start to matter?",
+        "answer": "Only when monthly pay goes above ₺297,270. On ₺1,200,000 a year, or ₺100,000 a month, the contribution is still a full 15%: ₺180,000."
+      },
+      {
+        "question": "Is the employer's share included?",
+        "answer": "No. The result shows the employee's 15% only. Income tax and stamp tax also reduce Turkish pay and are handled in the income tax calculator."
+      }
+    ]
+  },
+  "/countries/mx/social-security": {
+    "method": "IMSS works from your registered integrated daily salary (SBC), not your monthly pay. Enter that daily figure, the UMA period and the days covered. Four quotas are charged on the SBC: 0.25%, 0.375%, 0.625% and 1.125%. A fifth, 0.4%, applies only to the part above three UMA. The SBC is capped at 25 UMA. With MX$1,000 a day for 30 days from February, the quotas add up to MX$790.27. Employer quotas and INFONAVIT loans are not included.",
+    "faq": [
+      {
+        "question": "Why does the tool ask for January or February?",
+        "answer": "The UMA changed in 2026, from MX$113.14 a day in January to MX$117.31 from February. It affects the part above three UMA and the 25 UMA cap."
+      },
+      {
+        "question": "Can I use it if I earn the minimum wage?",
+        "answer": "No. For the lowest wages the employer pays the employee's share. The calculator therefore requires an SBC of at least MX$500 a day."
+      }
+    ]
+  },
+  "/countries/br/social-security": {
+    "method": "INSS is progressive, so each rate touches only its own slice of monthly pay: 7.5% up to R$1,621, 9% up to R$2,902.84, 12% up to R$4,354.27 and 14% up to R$8,475.55. Nothing is charged above the last figure. For R$5,000 a month, the slices add up to R$501.51. The tool covers one full month with a single employer and applies to ordinary, domestic and casual (avulso) workers. The 13th salary, self-employed contributions and income tax are separate.",
+    "faq": [
+      {
+        "question": "Do I pay 14% on my whole salary?",
+        "answer": "No. On R$5,000 the contribution is R$501.51, about 10% of pay. The 14% rate applies only to the part above R$4,354.27."
+      },
+      {
+        "question": "What is the maximum INSS deduction?",
+        "answer": "It is R$988.09 a month for an employee in 2026. Pay above R$8,475.55 does not increase it, so a R$10,000 salary has the same deduction."
+      }
+    ]
+  },
+  "/countries/cn/social-security": {
+    "method": "Contribution rates in China are set locally, and this tool uses Beijing's for July to December 2026. It starts from your average monthly wage in the previous year, not your current pay, and keeps it between CN¥7,270 and CN¥36,348. Pension takes 8%, health 2% plus CN¥3, and unemployment 0.5%. An assessed wage of CN¥20,000 gives CN¥1,600, CN¥403 and CN¥100, a total of CN¥2,103 a month. The housing fund is a separate scheme and is not included, and neither is the employer's share.",
+    "faq": [
+      {
+        "question": "Does it work for Shanghai or Shenzhen?",
+        "answer": "No. The base limits and rates are for Beijing enterprise employees. Another city can have different limits, so the result would not be reliable there."
+      },
+      {
+        "question": "What if I earn more than the upper limit?",
+        "answer": "Contributions stop rising. An assessed wage of CN¥40,000 is counted as CN¥36,348, which gives CN¥3,819.54 a month."
+      }
+    ]
+  },
+  "/countries/au/superannuation": {
+    "method": "Employer super is 12% of your qualifying earnings, on up to $270,830 a year. Salary sacrifice is added, and the two together must stay within the $32,500 concessional cap. The fund then loses 15% to contributions tax. On $95,000, the employer pays $11,400, tax takes $1,710 and $9,690 stays invested. The tool adds this to your current balance each month at the return you choose. From $60,000 today, 30 years at 5% gives $942,913.71. Pay, caps and rules are held at today's level.",
+    "faq": [
+      {
+        "question": "How much would salary sacrifice add?",
+        "answer": "Putting in $5,000 a year from a $95,000 salary lifts the projected balance from $942,913.71 to $1,238,900.14 after 30 years at 5%. That is an illustration, not a forecast."
+      },
+      {
+        "question": "Is the projection in today's dollars?",
+        "answer": "No adjustment for inflation is made. The return you enter should already be after earnings tax and fees. Death and disability insurance, withdrawals and future rule changes are excluded."
+      }
+    ]
+  },
+  "/countries/au/hecs": {
+    "method": "Repayments depend on income, not on the size of the debt. For 2026–27 nothing is due up to $69,528 of repayment income. Above it, 15% applies to the excess up to $129,717, then 17%, and from $186,051 the charge is 10% of the whole income. At $85,000 the year's repayment is $2,320.80. The tool then repeats the calculation each year, adding indexation to the debt and growth to your income. A $30,000 debt clears in 10 years with 3.2% indexation and 3% growth.",
+    "faq": [
+      {
+        "question": "Why do I repay more than I borrowed?",
+        "answer": "Indexation is added while the debt is outstanding. In the example, a $30,000 debt costs $35,826.19 in total. Actual indexation is set each year, so your own total will differ."
+      },
+      {
+        "question": "Does a bigger debt mean bigger repayments?",
+        "answer": "No. With a $60,000 debt and the same $85,000 income, the yearly repayment is still $2,320.80. It simply takes longer: 15 years instead of 10."
+      }
+    ]
+  },
+  "/countries/ca/cpp": {
+    "method": "CPP is charged only on part of your earnings. The first $3,500 a year is exempt, and an employee pays 5.95% from there to $74,600. A second layer, CPP2, takes 4% of earnings between $74,600 and $85,000. A $70,000 salary stays in the first layer and pays $3,956.75, or $329.73 a month. The tool is for someone employed all year outside Quebec. Self-employed people, part-year work and the Quebec Pension Plan need other calculations.",
+    "faq": [
+      {
+        "question": "What is the most an employee can pay?",
+        "answer": "$4,646.45 for 2026, including CPP2. Every salary from $85,000 upward has that same contribution, so $140,000 pays no more."
+      },
+      {
+        "question": "Does this tell me what pension I will get?",
+        "answer": "No. It shows contributions going out, not the retirement pension coming back. The employer's contribution is not displayed either."
+      }
+    ]
+  },
+  "/countries/ca/ei": {
+    "method": "Employment Insurance is a single percentage with a ceiling. An employee outside Quebec pays 1.63% of insurable earnings from the first dollar, up to $68,900 in 2026. A $70,000 salary is already past that point, so the premium is the maximum, $1,123.07, which averages $93.59 a month. On $35,000 it is $570.50. The tool looks at a full year in one job. It leaves out the employer's premium, and it does not check whether you could claim benefits.",
+    "faq": [
+      {
+        "question": "Why does my EI deduction stop during the year?",
+        "answer": "Premiums end once your insurable earnings reach $68,900. The calculator shows a 12-month average, so it does not reflect higher deductions early in the year and none later."
+      },
+      {
+        "question": "Is the rate the same in Quebec?",
+        "answer": "This tool does not cover Quebec or its parental insurance plan (QPIP). Use it only for employment in the rest of Canada."
+      }
+    ]
+  },
+  "/countries/de/church-tax": {
+    "method": "Church tax is a percentage of income tax, not of income. The tool therefore asks for the adjusted income tax figure used for church tax (section 51a) and multiplies it by 8% in Bavaria and Baden-Württemberg or 9% in the other states. A base of €10,000 at 9% gives €900 a year, or €75 a month. The result is the ordinary surcharge before any cap. Mixed-faith couples, special church payments and tax on investment income follow rules that are not included.",
+    "faq": [
+      {
+        "question": "Can I enter my salary?",
+        "answer": "No. That would give a figure many times too high. Enter the adjusted income tax amount from your assessment, since the surcharge is based on that."
+      },
+      {
+        "question": "How much cheaper is it in Bavaria?",
+        "answer": "One percentage point. On a base of €10,000, the 8% rate gives €800 instead of €900."
+      }
+    ]
+  },
+  "/countries/at/church-tax": {
+    "method": "The rules here are those of the Archdiocese of Vienna for Roman Catholic employees and pensioners. The contribution for 2026 is based on your 2025 taxable income: 1.1% of it, minus €61, with a minimum of €35. Special pay taxed at favoured rates is entered separately and charged 0.5%. A taxable income of €40,000 gives €379, or €31.58 a month. Reductions for families or hardship are decided case by case and are not calculated. Other dioceses and self-employed members are not covered.",
+    "faq": [
+      {
+        "question": "Why does it ask for last year's income?",
+        "answer": "Because the contribution for 2026 uses the taxable income assessed for 2025. Take the amount from your tax assessment and not from a current payslip."
+      },
+      {
+        "question": "Is there a family reduction?",
+        "answer": "Not in this tool. It covers a single member without family or discretionary relief. Any relief for supporting a partner or children is left out of the figure shown."
+      }
+    ]
+  },
+  "/countries/ch/church-tax": {
+    "method": "Swiss church tax varies by canton, municipality and denomination, so this tool covers one clear case: a member of the Reformed church living in the City of Zurich all year. It takes 10% of the simple cantonal income tax. That base is not your income, nor your full cantonal and municipal bill; it is a separate figure on the assessment. A simple tax of CHF 5,000 gives CHF 500 a year, or CHF 41.67 a month. Church tax connected with wealth is not included.",
+    "faq": [
+      {
+        "question": "Can I use it for the Catholic church or another city?",
+        "answer": "No. The 10% rate is for the Reformed church in the City of Zurich. Other denominations and municipalities are outside this calculation."
+      },
+      {
+        "question": "What if my partner has a different faith?",
+        "answer": "The tool does not divide the tax between churches. It assumes that the whole base belongs to one full-year Reformed member."
+      }
+    ]
+  },
+  "/countries/nl/30-percent-ruling": {
+    "method": "The tool compares two versions of the same pay package. In one, the whole amount is taxed. In the other, up to 30% is paid as a tax-free allowance, with a maximum of €78,600. The allowance is reduced if taxable salary would not stay above €48,013, or €36,497 for qualifying master's graduates under 30. For a €75,000 package, €22,500 is tax-free and €52,500 is taxed. Yearly net rises from €51,523.33 to €62,878.63, a gain of €11,355.30. An approved ruling for the full year is assumed.",
+    "faq": [
+      {
+        "question": "Is it already 27% in 2026?",
+        "answer": "No. The calculation for 2026 uses 30%. It assumes that you already have an approved ruling and an agreement with your employer, and does not decide whether you qualify."
+      },
+      {
+        "question": "Why might I get less than 30%?",
+        "answer": "Because taxable salary has to stay above the minimum. On a €60,000 package, the tax-free part is €11,986.99 and not the full €18,000. Pension contributions and part-year rulings are not modelled."
+      }
+    ]
+  },
+  "/countries/nl/payroll": {
+    "method": "Dutch employer cost begins with salary plus holiday allowance, 8% in the example. Contributions are then charged on that total, but only up to €79,409. Unemployment (AWf) is 2.74% or 7.74% depending on the contract, disability (Aof) 6.27% or 7.63% depending on the employer, childcare 0.5% and health 6.1%. You enter your own Whk rate and pension costs. A €60,000 salary with €4,800 of holiday pay adds €10,115.28 of contributions, so the cost is €74,915.28 with those two inputs at zero.",
+    "faq": [
+      {
+        "question": "What does the high AWf rate cost?",
+        "answer": "For the same €60,000 salary, switching from the low to the high rate raises the total from €74,915.28 to €78,155.28. The category follows the actual type of contract."
+      },
+      {
+        "question": "Why does the example show no pension cost?",
+        "answer": "Because it depends on the scheme, and the tool does not guess. Enter your actual yearly employer cost. Net pay and the employee's income tax are not calculated either."
+      }
+    ]
+  },
+  "/countries/de/payroll": {
+    "method": "Employer cost is gross salary plus the employer's share of social insurance and several levies. The shares are 9.3% pension, 1.3% unemployment, 7.3% health plus half the fund's supplementary rate, and 1.8% care. The first two stop at €101,400 a year and the last two at €69,750. U1 and U2 rates come from your health fund, and 0.15% covers insolvency. With €60,000 of salary, a 0.44% U2 rate and €600 of other costs, the total is €73,644, or €6,137 a month.",
+    "faq": [
+      {
+        "question": "What does an employee cost above the salary?",
+        "answer": "In the example, €13,644 a year: €12,690 of social insurance, €354 of levies and €600 of accident insurance and other costs. The €600 is only a placeholder for your own figure."
+      },
+      {
+        "question": "Do all employers pay U1?",
+        "answer": "No. Large employers can be exempt, so zero may be correct. Use the rate on the notice from the health fund. Mini-jobs, bonuses and workplaces in Saxony are not covered."
+      }
+    ]
+  },
+  "/countries/be/payroll": {
+    "method": "The tool applies the standard 25% employer ONSS to subject pay and adds the costs you know from your own records. Pay outside the ordinary base, such as double holiday pay, has its own box, and so do insurance and benefits. For €60,000 of subject pay and €4,600 of other pay, employer ONSS is €15,000 and the yearly cost is €79,600. It is meant for white-collar staff at private companies earning from €48,000 to €250,000, without reduced contribution rates.",
+    "faq": [
+      {
+        "question": "Are first-hire reductions included?",
+        "answer": "No. First-hire, target-group and other reduced rates are not applied, so an eligible employer could pay less than the €15,000 of ONSS shown in the example."
+      },
+      {
+        "question": "Can I use it for blue-collar workers?",
+        "answer": "No. Their contributions are calculated on a base of 108% of pay, which this tool does not apply. Public and non-profit employers are outside its scope as well."
+      }
+    ]
+  },
+  "/countries/fr/payroll": {
+    "method": "French employer charges are calculated line by line: basic pension, unemployment and training, Agirc-Arrco with CEG and CET, and a group that includes health at 13% and family at 5.25%. You enter your work-accident rate, the health-plan share and any sector charges. For €90,000 gross with a 1% accident rate and a €360 health premium, contributions are €37,785.72 and the total cost is €128,145.72. The tool covers employers with 1 to 10 staff and salaries from €80,000, where general low-pay relief is not in play.",
+    "faq": [
+      {
+        "question": "Why can't I enter a salary below €80,000?",
+        "answer": "Lower salaries can receive reductions in health, family and general contributions. The tool does not calculate them, so it starts at €80,000 and stops at €250,000."
+      },
+      {
+        "question": "Which costs do I still have to add?",
+        "answer": "Sector charges, occupational health, insurance and benefits, if they apply to you. Employers with more than 10 staff, first-hire aid and overtime are outside the calculation."
+      }
+    ]
+  },
+  "/countries/tr/severance-pay": {
+    "method": "Severance is one month's gross pay, including regular benefits, for each year of service, with decimals allowed for part years. The monthly amount counts only up to the cap for the half-year in which the job ends. Stamp tax of 0.759% is then deducted. For ₺50,000 a month and 5 years, the gross award is ₺250,000, stamp tax is ₺1,897.50 and ₺248,102.50 is left. Notice pay is shown separately as a gross illustration. Whether you are entitled to either is not decided here.",
+    "faq": [
+      {
+        "question": "What if my salary is above the cap?",
+        "answer": "Only the capped amount counts. With ₺100,000 a month and 5 years in the second half of 2026, each year is worth ₺73,729.87, for a gross award of ₺368,649.35."
+      },
+      {
+        "question": "Do I need a full year of service?",
+        "answer": "Yes. The tool covers eligible cases with at least one year. Special contracts, disputed service dates and tax on notice pay are not handled."
+      }
+    ]
   }
 }

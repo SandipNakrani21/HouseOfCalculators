@@ -26,7 +26,7 @@ import {
   localeHome,
   sectionPath,
 } from "@/lib/routes";
-import { buildMetadata, faqSchema, jsonLd, publisherRef, readyLocales, SITE_NAME } from "@/lib/seo";
+import { authorRef, buildMetadata, faqSchema, jsonLd, publisherRef, readyLocales, SITE_NAME } from "@/lib/seo";
 import { itemVisual, sectionVisual } from "@/lib/visuals";
 import { calculatorsCta } from "@/lib/cta";
 import { allContent } from "@/lib/content";
@@ -114,12 +114,12 @@ export default async function GuidePage({
     headline: title,
     description: t(guide.descKey),
     inLanguage: code,
-    datePublished: dates.published,
-    dateModified: reviewed,
+    datePublished: `${dates.published}T00:00:00+00:00`,
+    dateModified: `${reviewed}T00:00:00+00:00`,
     image: absoluteUrl(`${url}/opengraph-image`),
     mainEntityOfPage: absoluteUrl(url),
-    author: publisherRef(),
-    publishingPrinciples: absoluteUrl(`${localeHome(code)}/about#how-we-check`),
+    author: authorRef(),
+    publishingPrinciples: absoluteUrl(`${localeHome(code)}/editorial-policy`),
     publisher: { ...publisherRef(), logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 } },
     ...(sources.length ? { citation: sources.map(({ name, href }) => ({ "@type": "WebPage", name, url: href })) } : {}),
   };

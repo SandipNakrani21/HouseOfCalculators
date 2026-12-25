@@ -2,6 +2,19 @@ html[data-consent-known] [data-first-visit-consent] {
   display: none;
 }
 
+/* While the cookie notice shows, a field reached with the keyboard scrolls clear of it. */
+@media (min-height: 700px) {
+  html:not([data-consent-known]):has([data-first-visit-consent]) {
+    scroll-padding-bottom: 17rem;
+  }
+}
+
+@media (min-height: 700px) and (max-width: 639px) {
+  html:not([data-consent-known]):has([data-first-visit-consent]) {
+    scroll-padding-bottom: 23rem;
+  }
+}
+
 @layer base {
   * {
     border-color: var(--border);

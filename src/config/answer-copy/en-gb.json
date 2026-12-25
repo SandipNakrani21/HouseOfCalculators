@@ -94,12 +94,18 @@
       }
     }
   },
+  "comparison": {
+    "title": "{country}: results at different amounts",
+    "change": "When “{label}” goes from {from} to {to}, “{result}” goes from {low} to {high}.",
+    "share": "So on average {share} of the extra income goes to this tax.",
+    "note": "Only “{label}” changes. Every other input stays as in the worked example. Estimates."
+  },
   "calculator": {
     "covers": "For {country}, this {tool} uses the rules for {period}.",
-    "example": "As an example, take {given}. The page then shows {found}.",
+    "example": "For example, with {given}, the calculator shows {found}.",
     "exampleDefaults": "As an example, take the starting figures. The page then shows {found}.",
     "given": "{label} of {value}",
-    "found": "{label}: {value}",
+    "found": "{label} of {value}",
     "caution": "Change the figures to match your own situation. The scope note explains who the result does and does not cover, so use it as a guide.",
     "caption": "The example already filled in above works out to",
     "lowerLabels": true,
