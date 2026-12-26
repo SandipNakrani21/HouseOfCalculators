@@ -1,6 +1,6 @@
 # US and UK texts for expert review
 
-Full written texts of 11 pages, copied from the site files on 25 December 2026. The pages are not published yet. No qualified expert has checked them.
+Full written texts of 11 pages, copied from the site files on 25 December 2026. The pages were published that day. No qualified expert has checked them.
 
 Send only the part for your expert's country.
 

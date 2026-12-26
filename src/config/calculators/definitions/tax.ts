@@ -183,7 +183,8 @@ export const incomeTaxCalculator: CalculatorDef = {
   faqKeys: ["calc.income-tax.faq.1", "calc.income-tax.faq.2"],
 };
 
-const STANDARD_RATE_COUNTRIES = new Set<CountryCode>(["de", "fr", "es", "gb", "it", "nl", "ru", "tr", "jp", "cn"]);
+/** Countries whose rate field starts at a real figure. For the US it is only an example, and its hint says so. */
+const STARTING_RATE_COUNTRIES = new Set<CountryCode>(["de", "fr", "es", "gb", "it", "nl", "ru", "tr", "jp", "cn", "us"]);
 
 export const consumptionTaxCalculator: CalculatorDef = {
   slug: "vat",
@@ -219,13 +220,13 @@ export const consumptionTaxCalculator: CalculatorDef = {
     {
       id: "rate",
       labelKey: "field.taxRate",
-      hintKey: "calc.vat.rateHint",
+      hintKey: countryCode === "us" ? "calc.vat.rateHint.us" : "calc.vat.rateHint",
       kind: "percent",
       min: 0,
       max: 100,
       step: 0.01,
       slider: false,
-      default: STANDARD_RATE_COUNTRIES.has(countryCode) ? country.consumptionTax.standardRate : 0,
+      default: STARTING_RATE_COUNTRIES.has(countryCode) ? country.consumptionTax.standardRate : 0,
     },
   ],
   compute: (values, { country, t }) => {

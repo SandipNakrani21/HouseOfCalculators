@@ -1,135 +1,100 @@
-# Pending checklist: SEO, AEO and GEO
+# Pending task list
 
-Site: thecalculatorshouse.com. Updated 25 December 2026.
+Site: thecalculatorshouse.com. Updated 26 December 2026.
 
-All finished work is only on this PC, in `D:\Thecalculatorshouse`. Nothing has been committed, pushed or deployed.
+This is the only pending list. The older version is in the Git history. Mark a finished task with `[x]`.
 
-Scores now (local build): 81/100 for US and UK English, 80 for the other ten languages. Counting only what the site controls: 98. Full scores: [LIVE-SEO-AUDIT-2026-12-23.md](LIVE-SEO-AUDIT-2026-12-23.md).
+**Now:** the new version has been live since 25 December (`7056c71`). Overall score 87: SEO 76, AEO 98, GEO 65. Details: [LIVE-FINAL-SCORES-2026-12-25.md](LIVE-FINAL-SCORES-2026-12-25.md).
+
+**Ready on this PC, not published:** the text changes of 26 December (section 6).
 
 ## Do these first
 
-- [ ] Copy the backup `D:\Thecalculatorshouse-backup-2026-12-25.zip` to a USB drive or cloud storage. It is on the same disk as the project.
-- [ ] Have local experts check the tax, loan and health texts (section 2). Ready to send: [EXPERT-REVIEW-PACK.md](EXPERT-REVIEW-PACK.md).
-- [ ] Decide about the About page. It says advertising pays for the site, but no advertising code was found.
-- [ ] Publish the site. The lowest scores cannot move before that.
+- [ ] **You:** sign in to Search Console, GA4 and Bing in the app's browser, or say "use Chrome"
+- [ ] **You:** have a tax expert check the tax text. It is live and unchecked. Ready to send: [EXPERT-REVIEW-PACK.md](EXPERT-REVIEW-PACK.md), updated 26 December with one file per country
+- [ ] **You:** create the four brand profiles
 
-## 1. Done on this PC
+## 1. After you sign in
 
-Finished on 25 December 2026. Numbers come from the final production build.
+| Done | Task | Who |
+|---|---|---|
+| [ ] | Read impressions, clicks, users and AI citations: yesterday, 7, 30 and 90 days. GA4 has data only from 25 December | Claude |
+| [ ] | Check the sitemaps in Search Console and submit any that are missing | Claude, after your OK |
+| [ ] | See how many pages Google has indexed now. It was about 1,020 on 14 December | Claude |
+| [ ] | Test one page live, to confirm that Google can open the site | Claude |
+| [ ] | Request indexing for the 20 to 30 most important pages, a few each day | Claude, after your OK |
+| [ ] | Check that GA4 counts a visit after cookies are accepted | Claude |
+| [ ] | See the received pages in Bing Webmaster Tools, IndexNow | You or Claude |
 
-### SEO
+## 2. To raise the score
 
-- [x] **Descriptions:** Dutch 91 to 99. The few short ones left are legal pages, where your own wording was kept.
-- [x] **Enough content:** 100% of content pages have at least 300 words in all 12 languages (Turkish was 92%).
-- [x] **Search Console, GA4 and Bing:** set up on 25 December. Search Console is verified by a DNS record in Hostinger (keep it). The new GA4 ID `G-2LC0N073S7` is in the code and starts counting after publishing. Bing imported the site and its three sitemaps from Search Console.
+| Done | Task | Score now | Who |
+|---|---|---:|---|
+| [ ] | LinkedIn, Facebook, X and YouTube pages. Texts: [BRAND-LAUNCH-KIT.md](../marketing/BRAND-LAUNCH-KIT.md) | 0 | You |
+| [ ] | Add the profile links to the footer and the site's code | 0 | Claude, after you send the links |
+| [ ] | Mentions on other websites: [MENTION-OPPORTUNITIES.md](../marketing/MENTION-OPPORTUNITIES.md) | 0 | You send. Ten new emails are ready: [OUTREACH-EMAILS-2026-12-26.md](../marketing/OUTREACH-EMAILS-2026-12-26.md) |
+| [ ] | Brand known by name | 20 | Follows from the two above |
+| [ ] | A real, qualified expert who agrees to be named | 50 | You |
+| [ ] | Google indexing and search visibility | 28 and 10 | Section 1, then weeks of time |
 
-### AEO
+## 3. Text that a person must check
 
-- [x] **Worked examples:** added to 11 converter overview pages and 3 payroll pages. Now found on 92 to 96% of content pages. The rest are mainly lookup tables, which already have examples in their answer text, plus six short guides in seven to nine languages.
-- [x] **Answer at the top:** 95% to 100%. All 12 guides now start with a quick answer.
+- [ ] Tax and salary tools, all 22 countries
+- [ ] Loan and mortgage texts
+- [ ] Health pages: BMI categories and age limits
+- [ ] Native speaker for each of the ten translated languages. All ten got new country text on 26 December. Files to send: [native-check](expert-texts/native-check/)
 
-### GEO
+## 4. Hostinger
 
-- [x] **Images and video:** videos on 11 to 13 pages per language (4 to 6 before). Charts on 94% of content pages. The other 15 are tools such as the random picker and the Roman numeral converter, where a chart would not help.
-- [x] **Links to sources:**
-  - [x] Swiss church tax: replaced with the church's own budget document, which shows 10% for 2025 to 2027.
-  - [x] Portugal: broken guide removed. The official gov.pt page already covers the same rates.
-  - [x] US body fat: replaced with a published study that describes the same measuring points. Opened and checked.
-  - [x] Canada: links now go to the fixed 2026 editions.
-  - [x] Switzerland: leaflets 2.01 and 2.07 are the January 2026 editions. Leaflet 2.08 has no 2026 edition yet.
-  - [x] Belgium in Dutch: four of the five replaceable links now open Dutch pages; the tax rates page stays French because its Dutch address could not be confirmed.
-  - [ ] Mexico: one official gazette link (`sidof.segob.gob.mx/notas/docFuente/5777649`) still does not load from this PC. Open it on another network.
+- [ ] Ask why `GPTBot` and Meta's crawler get error 429. GPTBot is only for AI training. The block may also affect Facebook link previews
+- [ ] Make `http://www` go to the site in one step instead of two
 
-### Accuracy and language
+## 5. Tests not done yet
 
-- [x] **Spain:** all 15 regions with the common tax system, from €17,094 (the 2026 minimum wage). Matches 90 published test values to within €0.08.
-- [x] **France, salary:** now 2026 pay and 2026 contributions. Income tax uses the scale in force today, because the new scale is passed but not yet law. The income tax tool stays on 2025 pay, which is what is taxed in 2026.
-- [x] **Germany:** the surcharge preset is now 2.9%, the official 2026 average.
-- [x] **Russia:** the mortgage preset is now 18.75%, the average for new homes on 23 December 2026.
-- [x] **Japan:** the mortgage preset is now 3.85%, the most common Flat 35 rate in December 2026.
-- [x] **Language scores:** Italian 87, Dutch 88, Portuguese 88, Russian 87, Turkish 87, Japanese 87, Chinese 88 (81 to 86 before). Scored by AI reviewers, before most of the mistakes they found were corrected. This does not replace a native speaker.
+- [ ] Google's speed test on the live site (daily limit reached on 25 December)
+- [ ] Google's Rich Results Test on key pages
+- [ ] Firefox, and a real iPhone
+- [ ] Ask ChatGPT, Gemini, Perplexity, Copilot and Google's AI the same questions, and note whether they name the site. Repeat each month
+- [ ] Links from other websites (needs an Ahrefs sign-in)
+- [ ] Visitors' real speed, once there is enough traffic
+- [ ] Open 8 official links from another network: urssaf.fr (2), inegi.org.mx (2), agirc-arrco.fr, kbs.de, sat.gob.mx, sidof.segob.gob.mx
 
-### Check again soon
+## 6. Small improvements
 
-- [ ] **France, around 31 December:** when the 2027 finance law is published, update the tax scale in the salary tool.
-- [ ] **Spain, early January:** Andalusia and the Canary Islands have passed tax cuts for 2026 that were not yet published on 24 December. Galicia has a similar bill.
+- [ ] **Your OK:** publish the finished changes below
+- [x] Shorten two US English descriptions
+- [x] Give the US sales tax page an example that is not 0%. It starts at 7%, marked as an example
+- [ ] Shorten long tax notes that appear more than once on a page
+- [x] Original text for country tools in the other ten languages: 779 pages
+- [x] UAE answers, and why US and UK mpg differ (US and UK English)
+- [ ] Pages that compete with each other: [SEARCH-RESEARCH-2026-12-25.md](SEARCH-RESEARCH-2026-12-25.md), section 4
+- [ ] Three phone homepage links are 1.5 px too small for the accessibility guideline. Needs your OK, because their size would change
 
-### Preparation for the High impact scores (25 December)
+## 7. Dates
 
-- [x] Homepages in ten more languages now link to their own country's tax tools.
-- [x] All 61 converter pairs are linked from one page, one click from the converters page.
-- [x] Salary pages no longer link to a student loan page that is hidden from Google in that language.
-- [x] Fuel converter tables use realistic values.
-- [x] Clearer search titles for six country tools in US and UK English, and one in French.
-- [x] Own text for 11 US and UK tools: income tax, salary and capital gains in both, plus 401(k), Social Security tax and benefit (US), National Insurance and Stamp Duty (UK).
-- [x] Own text for the eight main converter pairs in all 12 languages (96 texts).
-- [x] Separate limits text for the Canadian CPP and EI tools. The two pages still share much of their template.
-- [x] Text files for experts in 12 countries: [expert-texts](expert-texts/).
-- [x] Homepage speed: 100 when the test PC was free, 68 to 76 when it was busy. No fault found in the site; test again on the real server.
-- [ ] Later, after Search Console shows what is indexed: more own text for other converter pairs and country tools. See [INDEXING-FINDINGS.md](INDEXING-FINDINGS.md) and [WINNABLE-SEARCHES.md](WINNABLE-SEARCHES.md).
-- [ ] After publishing: ask for the first mentions with [MENTION-OPPORTUNITIES.md](../marketing/MENTION-OPPORTUNITIES.md).
+| Done | When | Task |
+|---|---|---|
+| [ ] | Around 31 December | France: new income tax scale |
+| [ ] | Early January | Spain: tax cuts in Andalusia, the Canary Islands and Galicia |
+| [ ] | January | US 2027 figures (looked up: [US-2027-FIGURES.md](US-2027-FIGURES.md)), and every country with a calendar tax year. The Dutch maximum credit rate goes from 12% to 13% |
+| [ ] | April | UK tax, student loan and National Insurance. Japan's food tax |
+| [ ] | 24 January | Search for the brand again and score the site again |
+| [ ] | Any time | Turkish loan limits and the Chinese housing loan subsidy, if they change |
 
-## 2. Needs you
+## 8. Your decisions
 
-| Done | Area | What to check | What is needed |
-|---|---|---|---|
-| [ ] | SEO | Impressions, clicks, positions and current indexing. The index figure used is from 14 December. | Access is ready. Google shows the data in a day or so |
-| [ ] | SEO | Visits. The new GA4 is in the local code only. | Publish |
-| [ ] | SEO | Visibility in Bing | Account is ready. Check the reports in a few days |
-| [ ] | SEO | Links from other websites | Ahrefs sign-in. Its verification code is already on the site. |
-| [ ] | GEO | Named expert (50) | A real, qualified reviewer who agrees to be named |
-| [ ] | GEO | Official brand profiles (0) | Real LinkedIn, YouTube, X or Facebook pages. Texts are ready in [BRAND-LAUNCH-KIT.md](../marketing/BRAND-LAUNCH-KIT.md). |
+- [ ] Keep the GitHub repository public, or make it private?
+- [ ] Say on the Editorial Policy page that new text in ten languages was written by AI and not yet read by native speakers?
 
-### Expert checks before publishing
+## 9. Files on this PC
 
-- [ ] **United States:** the six new texts on income tax, salary, 401(k), Social Security and capital gains
-- [ ] **United Kingdom:** the five new texts on Income Tax, salary, National Insurance, Stamp Duty and Capital Gains Tax
-- [ ] **Germany:** tax class, church tax and child answers; mortgage wording
-- [ ] **France:** net pay for 2026; mortgage lending limits
-- [ ] **Spain:** 14 payments, the 15 regional tax scales and the low-pay reductions
-- [ ] **Italy:** property tax (IMU), INPS thresholds and the 26% rate
-- [ ] **Netherlands:** state pension age, early repayment limit and property value objection period
-- [ ] **Brazil:** ICMS wording and the advice for people with two jobs
-- [ ] **Russia:** mortgage tax deduction limits
-- [ ] **Turkey:** consumer loan limits of 17 December 2026 and early repayment
-- [ ] **Japan:** 2026 tax rules and the food tax cut from April 2027
-- [ ] **China:** 15% minimum down payment, property tax and pension wording
-- [ ] **Health pages, all languages:** BMI categories and age limits
-- [ ] **Native speaker, each translated language:** the most important pages
+- [x] Put this list and the live report on GitHub, branch `seo-upgrade`
+- [x] New backup of the live version: `D:\Thecalculatorshouse-live-7056c71-2026-12-26.zip`
+- [ ] **You:** copy that backup to a USB drive or the cloud
+- [ ] Delete the test folder `D:\tch-prune-test` (Claude, when you say so)
 
-## 3. Only after publishing
+## Rules for every task
 
-### SEO
-
-- [ ] Check that the live site matches this PC, in all 12 languages.
-- [ ] Measure the real speed on Hostinger, on phone and desktop.
-- [ ] Submit the sitemaps in Search Console. Steps: [INDEXING-ACTION-PLAN.md](INDEXING-ACTION-PLAN.md).
-- [ ] Send the new pages to Bing with IndexNow. It is ready but has never been sent.
-- [ ] Confirm GA4 records visits after a visitor accepts cookies.
-- [ ] Follow Google indexing (28) and search visibility (10) for several weeks.
-- [ ] Check visitors' real speed (Core Web Vitals) once there is enough traffic.
-- [ ] Follow whether the brand is found by name (20).
-
-### AEO
-
-- [ ] Test key pages in Google's Rich Results Test. So far only the validity of the code was checked.
-- [ ] See whether Google shows the answers in search results.
-
-### GEO
-
-- [ ] Ask ChatGPT, Gemini, Perplexity and Google's AI answers real questions, and note whether they cite the site.
-- [ ] Look for mentions on other sites (0), and ask for some using the brand kit.
-
-## 4. Update regularly
-
-- [ ] **January:** tax and social security rates for countries with a calendar tax year. The Dutch maximum credit rate changes from 12% to 13% on 1 January 2027.
-- [ ] **April:** UK tax, student loan and National Insurance figures; Japan's food tax (1% for two years from 1 April 2027).
-- [ ] **When rules change:** Turkish loan limits and the Chinese housing loan subsidy.
-
-## What moves the score most
-
-1. **Publishing**, then giving Google time: indexing and search visibility.
-2. **Real profiles and mentions:** both are at 0.
-3. **A named expert:** now at 50.
-
-Section 1 is finished apart from the items still open there. The score can now only grow through publishing and the items in section 2.
+- No push, merge or publishing without your permission.
+- No change to design, animations, buttons or hover effects without your OK. Compare with `D:\Thecalculatorshouse-ui-baseline-2026-12-25`.
+- Never invent experts, reviews, profiles or numbers.

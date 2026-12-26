@@ -2629,8 +2629,13 @@
       {
         "question": "Can I use this for my business or freelance income?",
         "answer": "No. It covers wages from a job only and does not work out corporate tax on business activity. Foreign tax on the same pay is also outside the result."
+      },
+      {
+        "question": "Do I pay a pension contribution as an expat?",
+        "answer": "The state pension scheme is for UAE nationals, with separate arrangements for citizens of other Gulf states. Other foreign employees get an end-of-service gratuity instead. The calculator does not include either one."
       }
-    ]
+    ],
+    "updated": "2026-12-26"
   },
   "/countries/ca/income-tax": {
     "method": "Federal tax comes first. After any RRSP or other deductions you enter, income is taxed at 14% up to $58,523, 20.5% up to $117,045, and then 26%, 29% and 33%. The basic personal credit is subtracted next: $2,303.28 for most incomes, less for the highest ones. The tool then adds what an employee pays into the Canada Pension Plan and Employment Insurance. On $70,000, federal tax after the credit is $8,242.72, CPP is $3,956.75 and EI is $1,123.07. Provincial and territorial tax is not part of the total.",
@@ -2889,8 +2894,21 @@
       {
         "question": "What if another country taxes my UAE salary?",
         "answer": "That tax is not shown. The result covers UAE income tax on wages only, so any foreign tax would be on top."
+      },
+      {
+        "question": "Do expats pay income tax in the UAE?",
+        "answer": "No. The UAE does not levy income tax on individuals, whatever their nationality, so none is taken from an expat's wage. Your home country may still tax the same pay, depending on its rules on residence."
+      },
+      {
+        "question": "Is end-of-service gratuity part of take-home pay?",
+        "answer": "No, and this calculator leaves it out. It is a lump sum paid when a foreign employee leaves after at least one year. For full-time work it is 21 days of basic pay for each of the first five years and 30 days for each year after that, up to two years' pay in total."
+      },
+      {
+        "question": "What can still be deducted from a UAE salary?",
+        "answer": "Workers subscribe to unemployment insurance, which costs up to AED 5 a month on basic pay below AED 16,000 and up to AED 10 above it. UAE nationals also pay into the state pension scheme, which is not open to most expats. Neither is subtracted here."
       }
-    ]
+    ],
+    "updated": "2026-12-26"
   },
   "/countries/ca/salary": {
     "method": "Three federal-level amounts come off a Canadian salary in this tool: income tax after the basic personal credit, Canada Pension Plan contributions and Employment Insurance premiums. For $70,000 they are $8,242.72, $3,956.75 and $1,123.07. That leaves $56,677.46, an average of $4,723.12 a month. CPP is charged at 5.95% between $3,500 and $74,600, with a further 4% up to $85,000, and EI at 1.63% up to $68,900. Provincial or territorial tax is still to come off the result.",
@@ -3515,5 +3533,47 @@
         "answer": "Yes. The tool covers eligible cases with at least one year. Special contracts, disputed service dates and tax on notice pay are not handled."
       }
     ]
+  },
+  "/converters/fuel-economy/mpg-us-to-liters-per-100km": {
+    "faq": [
+      {
+        "question": "How many litres per 100 km is 35 miles per gallon (US)?",
+        "answer": "35 mpg (US) ≈ 6.7204 L/100 km. Compare that with 40 miles per gallon (US), where 40 mpg (US) ≈ 5.8804 L/100 km."
+      },
+      {
+        "question": "How do I turn litres per 100 km back into miles per gallon (US)?",
+        "answer": "Use mpg (US) = 235.215 ÷ L/100 km. As a check, 5 L/100 km ≈ 47.0429 mpg (US)."
+      },
+      {
+        "question": "How accurate is the miles per gallon (US) to litres per 100 km figure?",
+        "answer": "All the units involved are defined exactly. The answer is shown to four decimal places, much finer than real driving can match."
+      },
+      {
+        "question": "Why does 40 mpg in the UK differ from 40 mpg in the US?",
+        "answer": "The gallons are different sizes. A UK (imperial) gallon is about 4.546 litres and a US gallon is about 3.785 litres. So 40 mpg (UK) is 7.06 L/100 km, while 40 mpg (US) is 5.88 L/100 km. To turn a US figure into a UK one, multiply it by 1.201."
+      }
+    ],
+    "updated": "2026-12-26"
+  },
+  "/converters/fuel-economy/mpg-imperial-to-liters-per-100km": {
+    "faq": [
+      {
+        "question": "How many litres per 100 km is 55 miles per gallon (UK)?",
+        "answer": "55 mpg (UK) ≈ 5.136 L/100 km. Compare that with 60 miles per gallon (UK), where 60 mpg (UK) ≈ 4.708 L/100 km."
+      },
+      {
+        "question": "How do I turn litres per 100 km back into miles per gallon (UK)?",
+        "answer": "Use mpg (UK) = 282.481 ÷ L/100 km. As a check, 5 L/100 km ≈ 56.4962 mpg (UK)."
+      },
+      {
+        "question": "How accurate is the miles per gallon (UK) to litres per 100 km figure?",
+        "answer": "All the units involved are defined exactly. The answer is shown to four decimal places, much finer than real driving can match."
+      },
+      {
+        "question": "Why does 40 mpg in the UK differ from 40 mpg in the US?",
+        "answer": "The gallons are different sizes. A UK (imperial) gallon is about 4.546 litres and a US gallon is about 3.785 litres. So 40 mpg (UK) is 7.06 L/100 km, while 40 mpg (US) is 5.88 L/100 km. To turn a US figure into a UK one, multiply it by 1.201."
+      }
+    ],
+    "updated": "2026-12-26"
   }
 }
