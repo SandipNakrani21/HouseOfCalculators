@@ -1,6 +1,6 @@
 # Brazil: texts for expert review
 
-Copied from the site files on 25 December 2026. The pages are not published yet, and no qualified expert has checked them. Send the tax and loan part to a tax or finance expert, and the health part to a dietitian or doctor.
+Copied from the site files on 25 December 2026. The pages were published that day, and no qualified expert has checked them. Send the tax and loan part to a tax or finance expert, and the health part to a dietitian or doctor.
 
 ## Tax, loans and pensions
 

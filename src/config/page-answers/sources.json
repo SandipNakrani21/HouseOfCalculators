@@ -10366,5 +10366,73 @@
         "href": "https://www.gov.uk/capital-gains-tax/allowances"
       }
     ]
+  },
+  "/countries/ae/salary": {
+    "us": [
+      {
+        "name": "UAE Government portal: Taxation",
+        "href": "https://u.ae/en/information-and-services/finance-and-investment/taxation"
+      },
+      {
+        "name": "UAE Government portal: End-of-service benefits in the private sector",
+        "href": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector"
+      },
+      {
+        "name": "UAE Government portal: Insurance against job loss",
+        "href": "https://u.ae/en/information-and-services/jobs/Workplace-regulations/insurance/unemployment-insurance-scheme"
+      },
+      {
+        "name": "GPSSA: Federal Law No. 57 of 2023 on pensions",
+        "href": "https://www.gpssa.gov.ae/pages/en/media-center/news/gpssa-reviews-most-prominent-features-federal-law-no-57-2023"
+      }
+    ],
+    "gb": [
+      {
+        "name": "UAE Government portal: Taxation",
+        "href": "https://u.ae/en/information-and-services/finance-and-investment/taxation"
+      },
+      {
+        "name": "UAE Government portal: End-of-service benefits in the private sector",
+        "href": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector"
+      },
+      {
+        "name": "UAE Government portal: Insurance against job loss",
+        "href": "https://u.ae/en/information-and-services/jobs/Workplace-regulations/insurance/unemployment-insurance-scheme"
+      },
+      {
+        "name": "GPSSA: Federal Law No. 57 of 2023 on pensions",
+        "href": "https://www.gpssa.gov.ae/pages/en/media-center/news/gpssa-reviews-most-prominent-features-federal-law-no-57-2023"
+      }
+    ]
+  },
+  "/countries/ae/income-tax": {
+    "us": [
+      {
+        "name": "UAE Government portal: Taxation",
+        "href": "https://u.ae/en/information-and-services/finance-and-investment/taxation"
+      },
+      {
+        "name": "UAE Government portal: End-of-service benefits in the private sector",
+        "href": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector"
+      },
+      {
+        "name": "GPSSA: Federal Law No. 57 of 2023 on pensions",
+        "href": "https://www.gpssa.gov.ae/pages/en/media-center/news/gpssa-reviews-most-prominent-features-federal-law-no-57-2023"
+      }
+    ],
+    "gb": [
+      {
+        "name": "UAE Government portal: Taxation",
+        "href": "https://u.ae/en/information-and-services/finance-and-investment/taxation"
+      },
+      {
+        "name": "UAE Government portal: End-of-service benefits in the private sector",
+        "href": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector"
+      },
+      {
+        "name": "GPSSA: Federal Law No. 57 of 2023 on pensions",
+        "href": "https://www.gpssa.gov.ae/pages/en/media-center/news/gpssa-reviews-most-prominent-features-federal-law-no-57-2023"
+      }
+    ]
   }
 }

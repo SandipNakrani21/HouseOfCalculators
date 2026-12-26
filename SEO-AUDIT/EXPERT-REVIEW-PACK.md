@@ -1,15 +1,19 @@
 # Expert review pack
 
-Prepared 25 December 2026. For the "Expert checks before publishing" list in [PENDING-CHECKLIST.md](PENDING-CHECKLIST.md).
+Prepared 25 December 2026, updated 26 December 2026. For the expert check in [PENDING-CHECKLIST.md](PENDING-CHECKLIST.md).
 
 **No expert has checked anything here yet.** The claims were copied from the site on this PC. They are not confirmed by being in this file.
 
 How to use it:
 
 1. Pick a country. Find an expert (part 1) and check them in the register.
-2. Send the email (part 3) with only that country's table (part 2) and its text file from the [expert-texts](expert-texts/) folder. The new pages are not published yet, so the expert cannot open them.
+2. Send the email (part 3) with only that country's table (part 2) and its text files: the one from [expert-texts](expert-texts/) and the one from [country-tools](expert-texts/country-tools/).
 3. The expert fills in the last column. Correct the site first.
 4. Only then, and only with written consent, add the name (part 4).
+
+**Newest tax text.** [country-tools](expert-texts/country-tools/) has one file for each of the 22 countries, with every tax and payroll tool on the site: 81 pages. It includes the UAE answers of 26 December, which are not published yet. The other pages were published on 25 December and have not been checked by an expert either.
+
+**Native speakers.** [native-check](expert-texts/native-check/) has one file for each of the ten translated languages, with the text added on 26 December. It is not published yet.
 
 Paths are shown without the domain. A claim marked **example** is a worked figure that depends on the assumptions written on the page.
 
@@ -69,7 +73,7 @@ A link is given only where I opened the page. "Not opened" means the site refuse
 
 ### United States
 
-Six pages: income-tax, salary, 401k, social-security, social-security-benefit and capital-gains. Federal rules for 2026 only. The pages are not published yet, so attach that country's part of [US-and-UK.md](expert-texts/US-and-UK.md). The eight riskiest claims are below.
+Six pages: income-tax, salary, 401k, social-security, social-security-benefit and capital-gains. Federal rules for 2026 only. Attach that country's part of [US-and-UK.md](expert-texts/US-and-UK.md). The eight riskiest claims are below.
 
 | # | Page | Claim on the site | What to confirm | Source used by the site | Correct? / Change to |
 |---|---|---|---|---|---|
@@ -84,7 +88,7 @@ Six pages: income-tax, salary, 401k, social-security, social-security-benefit an
 
 ### United Kingdom
 
-Five pages: income-tax, salary, national-insurance, stamp-duty and capital-gains. Rules for 2026/27. Income Tax covers England, Wales and Northern Ireland; Stamp Duty covers England and Northern Ireland. The pages are not published yet, so attach that country's part of [US-and-UK.md](expert-texts/US-and-UK.md). The eight riskiest claims are below.
+Five pages: income-tax, salary, national-insurance, stamp-duty and capital-gains. Rules for 2026/27. Income Tax covers England, Wales and Northern Ireland; Stamp Duty covers England and Northern Ireland. Attach that country's part of [US-and-UK.md](expert-texts/US-and-UK.md). The eight riskiest claims are below.
 
 | # | Page | Claim on the site | What to confirm | Source used by the site | Correct? / Change to |
 |---|---|---|---|---|---|
@@ -248,6 +252,10 @@ Page: `/ru-ru/calculators/finance/mortgage` unless another path is shown.
 | 6 | `/zh-cn/calculators/finance/pension` | “上限是每年12,000元，存入的钱在限额内可以税前扣除，领取时单独按3%缴纳个人所得税。” | Personal pension: ¥12,000 a year, deductible, taxed at 3% when paid out | Jiangsu tax office | |
 | 7 | pension | “单位缴费每年不超过参加年金职工工资总额的8%，单位和职工合计不超过12%。” | Company pension: employer up to 8%, both together up to 12% | State Council Gazette 2026 | |
 | 8 | pension | “要看缴费年限、缴费基数、当地计发基数和个人账户余额，本工具算不出来。” | The basic pension depends on several records; this tool cannot work it out | No source listed | |
+
+### Countries without their own table
+
+United Arab Emirates, India, Canada, Australia, Austria, Switzerland, Belgium, Mexico, Portugal and Poland. Use their file in [country-tools](expert-texts/country-tools/). Ask for a tax adviser licensed in that country, and check the licence with the body that issued it. For the UAE, please check four points: no income tax on wages, the end-of-service gratuity (21 and 30 days of basic pay, limit of two years' pay), the cost of unemployment insurance (up to AED 5 or AED 10 a month) and who pays into the state pension scheme.
 
 ### Health, all languages
 
